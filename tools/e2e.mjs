@@ -1,0 +1,631 @@
+// 端到端回归：通过 Chrome DevTools Protocol 驱动本机 Edge（无第三方依赖）。
+// 运行：node tools/e2e.mjs
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const shotsDir = path.join(root, 'docs', 'shots');
+fs.mkdirSync(shotsDir, { recursive: true });
+fs.rmSync(path.join(shotsDir, 'failure-state.png'), { force: true }); // 上一轮失败留图不代表本轮结果
+const edgePath = process.env.EDGE_PATH || 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
+const port = Number(process.env.CDP_PORT || 9333);
+const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'shalue-e2e-'));
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const results = [];
+let cdp;
+let child;
+let failure = null;
+const consoleErrors = [];
+const pageErrors = [];
+
+function check(condition, message, detail = '') {
+  if (condition) results.push(`  ✓ ${message}`);
+  else {
+    results.push(`  ✗ ${message}${detail ? ` — ${detail}` : ''}`);
+    throw new Error(`${message}${detail ? ` — ${detail}` : ''}`);
+  }
+}
+
+class CDP {
+  constructor(ws) {
+    this.ws = ws; this.nextId = 1; this.pending = new Map(); this.listeners = new Map();
+    ws.addEventListener('message', (event) => {
+      let msg; try { msg = JSON.parse(event.data); } catch { return; }
+      if (msg.id) {
+        const p = this.pending.get(msg.id); if (!p) return; this.pending.delete(msg.id);
+        if (msg.error) p.reject(new Error(`${p.method}: ${msg.error.message}`)); else p.resolve(msg.result);
+      } else if (msg.method) (this.listeners.get(msg.method) || []).forEach((fn) => fn(msg.params));
+    });
+    ws.addEventListener('close', () => { for (const p of this.pending.values()) p.reject(new Error('CDP socket closed')); this.pending.clear(); });
+  }
+  on(method, fn) { if (!this.listeners.has(method)) this.listeners.set(method, []); this.listeners.get(method).push(fn); }
+  send(method, params = {}) {
+    return new Promise((resolve, reject) => { const id = this.nextId++; this.pending.set(id, { resolve, reject, method }); this.ws.send(JSON.stringify({ id, method, params })); });
+  }
+}
+async function waitForHttp(url, timeoutMs = 15000) {
+  const start = Date.now();
+  while (Date.now() - start < timeoutMs) { try { const r = await fetch(url); if (r.ok) return r; } catch { /* wait */ } await sleep(150); }
+  throw new Error(`等待本地调试端口超时：${url}`);
+}
+async function evaluate(expression) {
+  const res = await cdp.send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
+  if (res.exceptionDetails) {
+    const desc = res.exceptionDetails.exception && res.exceptionDetails.exception.description;
+    throw new Error(`页面脚本异常：${desc || res.exceptionDetails.text}（表达式：${expression.slice(0, 140)}）`);
+  }
+  return res.result.value;
+}
+async function waitFor(expression, timeoutMs = 6000, label = '') {
+  const start = Date.now();
+  while (Date.now() - start < timeoutMs) { try { if (await evaluate(expression)) return; } catch { /* mid-navigation */ } await sleep(70); }
+  await shot('failure-state.png').catch(() => {});
+  throw new Error(`等待条件超时${label ? `：${label}` : ''} — ${expression}`);
+}
+async function setViewport(width, height, mobile = false) { await cdp.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile }); await sleep(120); }
+async function go(hash, waitSelector = '#main') {
+  const before = await evaluate('location.hash');
+  if (before !== hash) { await evaluate(`location.hash = ${JSON.stringify(hash)}`); await sleep(90); }
+  await waitFor(`!!document.querySelector(${JSON.stringify(waitSelector)})`, 6000, `${hash} 渲染`);
+  await sleep(90);
+}
+async function click(selector) {
+  const found = await evaluate(`(() => { const el = document.querySelector(${JSON.stringify(selector)}); if (!el) return false; el.click(); return true; })()`);
+  if (!found) throw new Error(`找不到可点击元素：${selector}`);
+  await sleep(110);
+}
+async function shot(filename, { full = false } = {}) {
+  const params = { format: 'png', fromSurface: true, captureBeyondViewport: full };
+  if (full) { const m = await cdp.send('Page.getLayoutMetrics'); const size = m.cssContentSize || m.contentSize; params.clip = { x: 0, y: 0, width: Math.ceil(size.width), height: Math.ceil(size.height), scale: 1 }; }
+  const res = await cdp.send('Page.captureScreenshot', params);
+  fs.writeFileSync(path.join(shotsDir, filename), Buffer.from(res.data, 'base64'));
+}
+async function readStudy() { const raw = await evaluate('localStorage.getItem("shalue.sgs.study.v1")'); return raw ? JSON.parse(raw) : null; }
+async function assertNoOverflow(label) {
+  const info = await evaluate('({ sw: document.documentElement.scrollWidth, iw: window.innerWidth, bw: document.body.scrollWidth })');
+  check(info.sw <= info.iw + 1, `${label} 无页面级横向溢出`, JSON.stringify(info));
+}
+async function setInput(selector, value, eventName = 'input') {
+  const ok = await evaluate(`(() => { const el = document.querySelector(${JSON.stringify(selector)}); if (!el) return false; el.value = ${JSON.stringify(value)}; el.dispatchEvent(new Event(${JSON.stringify(eventName)}, { bubbles: true })); return true; })()`);
+  if (!ok) throw new Error(`找不到输入框：${selector}`);
+  await sleep(130);
+}
+async function waitImages(selector) {
+  await waitFor(`Array.from(document.querySelectorAll(${JSON.stringify(selector)})).every(img => img.complete && img.naturalWidth > 0)`, 6000, `图片加载 ${selector}`);
+}
+async function jumpTo(selector, offset = 84) {
+  const ok = await evaluate(`(() => { const el=document.querySelector(${JSON.stringify(selector)}); if(!el) return false; const h=document.documentElement; const prev=h.style.scrollBehavior; h.style.scrollBehavior='auto'; window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + window.scrollY - ${offset})); h.style.scrollBehavior=prev; return true; })()`);
+  if (!ok) throw new Error(`找不到要滚动到的区块：${selector}`);
+  await sleep(220);
+}
+
+async function main() {
+  console.log('[1/9] 启动无头 Edge 并连接 CDP …');
+  child = spawn(edgePath, ['--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--hide-scrollbars', '--mute-audio', `--remote-debugging-port=${port}`, '--remote-allow-origins=*', `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
+  const listRes = await waitForHttp(`http://127.0.0.1:${port}/json/list`);
+  const pageTarget = (await listRes.json()).find((t) => t.type === 'page');
+  if (!pageTarget) throw new Error('没有找到可用页面目标');
+  const ws = new WebSocket(pageTarget.webSocketDebuggerUrl);
+  await new Promise((resolve, reject) => { ws.addEventListener('open', resolve, { once: true }); ws.addEventListener('error', reject, { once: true }); });
+  cdp = new CDP(ws);
+  cdp.on('Runtime.exceptionThrown', (p) => pageErrors.push(p.exceptionDetails && (p.exceptionDetails.exception?.description || p.exceptionDetails.text)));
+  cdp.on('Runtime.consoleAPICalled', (p) => { if (p.type === 'error') consoleErrors.push(p.args.map((a) => a.value ?? a.description).join(' ')); });
+  cdp.on('Log.entryAdded', (p) => { if (p.entry && p.entry.level === 'error') consoleErrors.push(p.entry.text); });
+  await cdp.send('Page.enable'); await cdp.send('Runtime.enable'); await cdp.send('Log.enable');
+  await setViewport(1440, 1100, false);
+  const indexUrl = pathToFileURL(path.join(root, 'index.html')).href;
+  await cdp.send('Page.navigate', { url: indexUrl });
+  await waitFor('document.readyState === "complete" && !!document.querySelector(".hero")', 10000, '首次首页加载');
+  await evaluate('localStorage.clear(); location.hash = "#/home"');
+  await cdp.send('Page.reload', { ignoreCache: true });
+  await sleep(350);
+  await waitFor('document.readyState === "complete" && !!document.querySelector(".hero")', 10000, '清空状态后的首页');
+  await sleep(400);
+
+  console.log('[2/9] 首页、牌堆图谱与主题绘卷牌面 …');
+  check((await evaluate('document.title')).includes('杀略'), '首页标题正确');
+  check((await evaluate('document.querySelectorAll(".desk-card").length')) === 3, '首页三张桌案入口存在');
+  check((await evaluate('document.querySelector(".hero-lead").textContent')).includes('396') && (await evaluate('document.querySelector(".hero-lead").textContent')).includes('842'), 'Hero 展示 396 位近十年武将 / 842 技能词条');
+  await waitImages('.hero-mini-card img');
+  check(await evaluate('document.querySelector(".hero-mini-card.one img").getAttribute("src").includes("assets/cards/") && document.querySelector(".hero-portrait img").getAttribute("src").includes("g711")'), '首页使用主题绘卷牌面与魔孙权立绘');
+  check(await evaluate('!!document.querySelector(".home-tool-promo a[href=\\"#/tools\\"]") && document.querySelector(".home-tool-promo").textContent.includes("十六州")'), '首页提供离线工具入口并提及裴秀十六州');
+  await assertNoOverflow('首页 @1440');
+  await shot('desktop-home.png', { full: true }); await shot('desktop-home-viewport.png');
+
+  await click('[data-action="home-cta"]');
+  await waitFor('location.hash === "#/cards" && document.querySelectorAll(".matrix-row").length === 13', 6000, '主 CTA 打开牌阵');
+  const matrixInfo = await evaluate(`({ rows: document.querySelectorAll('.matrix-row').length, top: document.querySelectorAll('.matrix-toprow').length, heads: document.querySelectorAll('.matrix-suit-head').length, chips: Array.from(document.querySelectorAll('.matrix-chip')).reduce((s,a)=>{const m=a.textContent.match(/×(\\d+)/);return s+(m?Number(m[1]):1)},0) })`);
+  check(matrixInfo.rows === 13 && matrixInfo.top === 1 && matrixInfo.heads === 4 && matrixInfo.chips === 160, '牌阵 13×4 仍代表 160 张实体牌', JSON.stringify(matrixInfo));
+  check((await readStudy()).daily.matrix === true, '浏览牌阵完成今日牌阵任务');
+  await assertNoOverflow('牌阵 @1440'); await shot('desktop-matrix.png', { full: true });
+  await setInput('#cardSearch', '酒');
+  await waitFor('document.querySelectorAll(".matrix-chip.is-match").length === 5', 3000, '牌阵搜索高亮 5 张酒');
+  await click('[data-action="set-card-view"][data-view="grid"]');
+  await waitFor('document.querySelectorAll(".card-tile").length === 1 && document.querySelector(".tile-name").textContent === "酒"', 4000, '搜索酒时图鉴只显示酒');
+  await waitImages('.tile-art-img');
+  await click('[data-action="clear-card-search"]');
+  await waitFor('document.querySelectorAll(".card-tile").length === 43', 4000, '清空搜索回到 43 种牌名');
+  await waitImages('.tile-art-img');
+  check(await evaluate('Array.from(document.querySelectorAll(".tile-art-img")).every(img => img.getAttribute("src").startsWith("assets/cards/")) && document.querySelectorAll(".tile-art-img").length === 43 && Array.from(document.querySelectorAll(".tile-art-img")).every(img => img.naturalWidth === 540 && img.naturalHeight === 756)'), '43 种牌名全部展示 540×756 主题绘卷牌面');
+  check((await evaluate('document.querySelector(".card-art-note").textContent')).includes('并非游戏内原版牌面') && (await evaluate('document.querySelector(".card-art-note").textContent')).includes('主题绘卷'), '牌堆图谱明确标注主题绘卷为基于官方武将 / 皮肤原画的重制牌面');
+  await shot('desktop-cards-grid.png', { full: true }); await shot('desktop-cards-grid-viewport.png');
+  await click('[data-action="set-card-category"][data-value="trick"]');
+  await waitFor('document.querySelectorAll(".card-tile").length === 15', 4000, '锦囊筛选 15 种');
+  await click('[data-action="set-card-group"][data-value="delayed"]');
+  await waitFor('document.querySelectorAll(".card-tile").length === 3', 4000, '延时锦囊筛选 3 种');
+  await click('[data-action="reset-card-filters"]');
+  await waitFor('document.querySelectorAll(".card-tile").length === 43', 4000, '重置卡牌筛选');
+  await click('[data-action="set-card-view"][data-view="stats"]');
+  await waitFor('!!document.querySelector(".donut") && document.querySelectorAll(".rank-col").length === 13', 4000, '统计页渲染');
+  await shot('desktop-stats.png', { full: true });
+  await click('[data-action="set-card-view"][data-view="grid"]');
+  await waitFor('document.querySelectorAll(".card-tile").length === 43', 4000, '返回图鉴');
+
+  console.log('[3/9] 卡牌详情、武将列表与筛选 …');
+  await click('a.card-tile[href="#/card/sha"]');
+  await waitFor('location.hash === "#/card/sha" && document.querySelector(".card-detail-content h1")?.textContent === "杀"', 5000, '卡牌详情：杀');
+  await waitImages('.card-tile-large .tile-art-img');
+  const cardArtGeo = await evaluate(`(() => { const img=document.querySelector('.card-tile-large .tile-art-img').getBoundingClientRect(); const box=document.querySelector('.card-tile-large .tile-art').getBoundingClientRect(); const name=document.querySelector('.card-tile-large .tile-name').getBoundingClientRect(); return {ib:img.bottom,bb:box.bottom,nt:name.top,ok:img.bottom<=box.bottom+4 && img.top>=box.top-4 && box.bottom+4<=name.top+1}; })()`);
+  check(cardArtGeo.ok, '卡牌详情的大图落在牌面展示区，不压住牌名', JSON.stringify(cardArtGeo));
+  check((await evaluate('document.querySelectorAll(".dist-row").length')) === 4, '【杀】在四个花色中都有分布');
+  check((await readStudy()).viewedCards.includes('sha'), '打开卡牌详情会计入已阅');
+  await shot('desktop-card-detail.png', { full: true });
+  await click('[data-action="toggle-mastered-card"]');
+  check((await readStudy()).masteredCards.includes('sha'), '已熟记写入 localStorage');
+  await click('[data-action="toggle-mastered-card"]');
+
+  await go('#/generals', '.general-grid');
+  await waitFor('document.querySelectorAll(".general-tile").length === 24', 5000, '武将列表初始加载 24 位');
+  check((await evaluate('document.querySelector(".results-meta").textContent')).includes('396') && (await evaluate('document.querySelector(".results-meta").textContent')).includes('842'), '列表显示 396 位武将 / 842 个技能词条');
+  check((await evaluate('document.querySelector(".library-strip").textContent')).includes('857') && (await evaluate('document.querySelector(".library-strip").textContent')).includes('2017') && (await evaluate('document.querySelector(".library-strip").textContent')).includes('2026'), '概览条展示 2017–2026 十年分布与 857 张额外皮肤');
+  check((await evaluate('document.querySelector(".general-tile .year-badge").textContent')) === '2026', '武将列表按首发时间由新到旧排列，首屏从 2026 开始');
+  await assertNoOverflow('武将列表 @1440');
+  await shot('desktop-generals-viewport.png'); await shot('desktop-generals.png', { full: true });
+  await click('[data-action="load-more-generals"]');
+  await waitFor('document.querySelectorAll(".general-tile").length === 48', 4000, '加载更多到 48 位');
+  await click('[data-action="set-general-faction"][data-value="shen"]');
+  await waitFor('document.querySelectorAll(".general-tile").length === 8', 4000, '神势力 8 位');
+  check(await evaluate('Array.from(document.querySelectorAll(".gt-name")).map(e => e.textContent).includes("神黄忠")'), '神势力筛选中包含神黄忠');
+  await click('[data-action="reset-general-filters"]');
+  await waitFor('document.querySelectorAll(".general-tile").length === 24', 4000, '重置筛选');
+  await click('[data-action="set-general-year"][data-value="2025"]');
+  await waitFor('document.querySelector(".results-meta").textContent.includes("59 位武将")', 4000, '2025 年 59 位');
+  await click('[data-action="reset-general-filters"]');
+  await waitFor('document.querySelectorAll(".general-tile").length === 24', 4000, '再重置筛选');
+  await click('[data-action="set-general-year"][data-value="2017"]');
+  await waitFor('document.querySelector(".results-meta").textContent.includes("14 位武将")', 4000, '2017 年 14 位');
+  await click('[data-action="reset-general-filters"]');
+  await waitFor('document.querySelectorAll(".general-tile").length === 24', 4000, '重置 2017 筛选');
+  await click('[data-action="set-general-faction"][data-value="jin"]');
+  await waitFor('document.querySelector(".results-meta").textContent.includes("26 位武将")', 4000, '晋势力 26 位');
+  await setInput('#generalSearch', '晋司马懿');
+  await waitFor('document.querySelectorAll(".general-tile").length === 1 && document.querySelector(".gt-name").textContent === "晋司马懿"', 4000, '晋势力搜索命中晋司马懿');
+  await click('[data-action="clear-general-search"]');
+  await waitFor('document.querySelector(".results-meta").textContent.includes("26 位武将")', 4000, '清空晋势力内搜索');
+  await click('[data-action="reset-general-filters"]');
+  await waitFor('document.querySelectorAll(".general-tile").length === 24', 4000, '重置晋势力筛选');
+  await evaluate(`(() => { const s=document.querySelector('#generalRole'); s.value='控制'; s.dispatchEvent(new Event('change',{bubbles:true})); })()`);
+  await waitFor('document.querySelector(".results-meta").textContent.includes("141 位武将")', 4000, '经典定位“控制”共 141 位');
+  await shot('desktop-generals-role.png', { full: true });
+  await click('[data-action="reset-general-filters"]');
+  await waitFor('document.querySelectorAll(".general-tile").length === 24', 4000, '重置定位筛选');
+  await evaluate(`(() => { const s=document.querySelector('#generalFamily'); s.value='魔'; s.dispatchEvent(new Event('change',{bubbles:true})); })()`);
+  await waitFor('document.querySelectorAll(".general-tile").length === 7 && document.querySelector(".results-meta").textContent.includes("7 位武将")', 4000, '魔系列 7 位');
+  check(await evaluate('Array.from(document.querySelectorAll(".gt-name")).map(e => e.textContent).includes("魔孙权")'), '魔系列中包含魔孙权');
+  await shot('desktop-generals-magic.png', { full: true });
+  await click('[data-action="reset-general-filters"]');
+  await waitFor('document.querySelectorAll(".general-tile").length === 24', 4000, '重置系列筛选');
+  await setInput('#generalSearch', '权御');
+  await waitFor('document.querySelectorAll(".general-tile").length === 1 && document.querySelector(".gt-name").textContent === "魔孙权"', 4000, '搜索权御命中魔孙权');
+  await click('[data-action="clear-general-search"]');
+  await waitFor('document.querySelectorAll(".general-tile").length === 24', 4000, '清空武将搜索');
+
+  console.log('[4/9] 新武将详情：原文、机制词典、皮肤、个人笔记 …');
+  await go('#/general/g711', '.general-hero');
+  await waitFor('document.querySelector(".general-hero h1").textContent === "魔孙权"', 4000, '进入魔孙权详情');
+  check((await evaluate('document.querySelectorAll(".skill-card").length')) === 3, '魔孙权有 3 个技能卡（权御 / 天恩 / 乾纲）');
+  check((await evaluate('document.querySelectorAll(".guide-list li").length')) >= 3, '上手速览至少有 3 条线索');
+  check((await evaluate('document.querySelectorAll(".skin-card").length')) === 2, '皮肤区包含经典原画 + 1 张额外皮肤');
+  check((await evaluate('document.querySelector(".gh-tagline").textContent')).includes('血铸六剑') && !(await evaluate('!!document.querySelector(".gh-summary")')), 'Hero 标签正确且不重复展示同一段官方评语');
+  check((await readStudy()).viewedGenerals.includes('g711'), '浏览新武将计入已读武将');
+  await evaluate('Array.from(document.querySelectorAll(".mechanic-box")).find(d => d.textContent.includes("入魔"))?.querySelector("summary")?.click()');
+  await sleep(150);
+  check(await evaluate('!!document.querySelector(".mechanic-box[open]") && document.querySelector(".mechanic-box[open] dd").textContent.includes("入魔")'), '机制词典可展开并解释“入魔”');
+  // 加载皮肤懒图、检查大图查看器与键盘切换
+  await jumpTo('#skinsSection', 88);
+  await sleep(300);
+  await waitImages('.skin-card img');
+  await shot('desktop-skins-viewport.png');
+  await click('.skin-card');
+  await waitFor('!!document.querySelector(".lightbox-card")', 3000, '皮肤大图打开');
+  check((await evaluate('document.querySelector(".lightbox-stage img").getAttribute("src")')).endsWith('g711.webp'), '大图首张是经典原画');
+  await click('[data-action="skin-next"]');
+  await waitFor('document.querySelector(".lightbox-foot h3").textContent.includes("秉钧持衡")', 3000, '切到下一张皮肤');
+  await cdp.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'ArrowLeft', code: 'ArrowLeft', windowsVirtualKeyCode: 37 });
+  await cdp.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'ArrowLeft', code: 'ArrowLeft', windowsVirtualKeyCode: 37 });
+  await sleep(180);
+  check((await evaluate('document.querySelector(".lightbox-foot h3").textContent')).includes('经典原画'), '方向键可切回上一张原画');
+  await cdp.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+  await cdp.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+  await sleep(180);
+  check(!(await evaluate('!!document.querySelector(".lightbox-card")')), 'Esc 关闭皮肤大图');
+  // 总体心得 + 技能理解
+  const generalNoteText = '我的连招：先观察权御，再决定是否入魔。\n第二行：没有把握时别急着送牌。';
+  await setInput('#generalNote', generalNoteText);
+  check((await readStudy()).notes['g:g711'] === generalNoteText, '总体心得自动写入 localStorage');
+  check((await evaluate('document.querySelector("#generalNoteCount").textContent')) === String(generalNoteText.length), '总体心得字数即时更新');
+  const skillNoteText = '我的理解：权御先看全场选什么，再决定自己的效果与入魔时机。';
+  await setInput('textarea[data-note-skill="g711"][data-skill-index="0"]', skillNoteText);
+  check((await readStudy()).notes['s:g711::权御'] === skillNoteText, '单个技能的理解单独保存');
+  check((await evaluate('document.querySelector("#noteSaveStatus").textContent')).includes('已保存') || (await evaluate('document.querySelector("#noteSaveStatus").textContent')).includes('自动保存'), '保存状态提示正常');
+  check((await evaluate('document.querySelector("[data-note-count]").textContent')) === '2', '侧栏即时更新已记录 2 条个人笔记');
+  check(await evaluate('!!document.querySelector(".skill-index-mark em")'), '输入技能笔记后“有笔记”标记即时出现');
+  await evaluate('window.scrollTo(0, 0)');
+  await sleep(250);
+  await shot('desktop-general-detail.png', { full: true });
+  await click('[data-action="toggle-mastered-general"]');
+  check((await readStudy()).masteredGenerals.includes('g711'), '已掌握写入 localStorage');
+  // 社区元数据与外部直达：族荀彧的称号 / 经典定位 / 阵亡台词；晋司马懿的晋势力映射。
+  await go('#/general/g712', '.general-hero');
+  await waitFor('document.querySelector(".general-hero h1").textContent === "族荀彧"', 4000, '进入族荀彧详情');
+  check((await evaluate('document.querySelector(".gh-honor")?.textContent || ""')).includes('宏汉公衡'), '详情展示 BWIKI 称号“宏汉公衡”');
+  check((await evaluate('document.querySelector(".gh-roles")?.textContent || ""')).includes('卖血'), '详情展示 BWIKI 经典定位（含“卖血”）');
+  check((await evaluate('document.querySelector(".gh-quote")?.textContent || ""')).includes('生无救时'), '详情展示清洗后的经典阵亡台词');
+  check(await evaluate('!!document.querySelector(".external-links a[href*=\\"wiki.biligame.com\\"]") && document.querySelectorAll(".external-links a").length === 1 && !document.querySelector(".external-links a[href*=\\"olwiki\\"]")'), '内置武将详情仅保留实际采用的 BWIKI 直达链接，未采用的 OLWIKI 链接已移除');
+  await shot('desktop-general-g712.png');
+  await go('#/general/g7003', '.general-hero');
+  await waitFor('document.querySelector(".general-hero h1").textContent === "晋司马懿"', 4000, '进入晋司马懿详情');
+  check((await evaluate('document.querySelector(".gh-faction").textContent')).includes('晋') && (await evaluate('document.querySelectorAll(".skill-card").length')) === 4, '晋势力版本正确映射（晋司马懿 · 4 个技能）');
+  check((await evaluate('document.querySelector(".gh-honor")?.textContent || ""')).includes('通权达变'), '晋司马懿展示称号“通权达变”');
+  await shot('desktop-general-jin.png');
+  await go('#/generals', '.general-grid');
+  await click('[data-action="set-general-scope"][data-value="note"]');
+  await waitFor('document.querySelectorAll(".general-tile").length === 1 && document.querySelector(".gt-name").textContent === "魔孙权"', 4000, '有笔记范围只显示魔孙权');
+  check(await evaluate('!!document.querySelector(".note-flag")'), '武将卡片显示笔记数量标记');
+  await click('[data-action="set-general-scope"][data-value="mastered"]');
+  await waitFor('document.querySelectorAll(".general-tile").length === 1', 4000, '已掌握范围显示 1 位');
+  await click('[data-action="reset-general-filters"]');
+  await waitFor('document.querySelectorAll(".general-tile").length === 24', 4000, '重置到全部');
+  await setInput('#generalSearch', '我的连招');
+  await waitFor('document.querySelectorAll(".general-tile").length === 1 && document.querySelector(".gt-name").textContent === "魔孙权"', 4000, '搜索自己的笔记能找到对应武将');
+  await click('[data-action="clear-general-search"]');
+  await waitFor('document.querySelectorAll(".general-tile").length === 24', 4000, '清空笔记搜索');
+
+  console.log('[5/9] 武将工坊：JSON 导入、手动编辑、原画/皮肤上传、备份、删除 …');
+  await click('[data-action="open-workshop"][data-mode="import"]');
+  await waitFor('!!document.querySelector(".workshop-card")', 3000, '打开武将工坊');
+  await shot('desktop-workshop-import.png');
+  await click('[data-action="fill-import-template"]');
+  await waitFor('document.querySelector("#importText").value.includes("试作·云间客")', 2000, '填入 JSON 示例模板');
+  await click('[data-action="run-import"]');
+  await waitFor('!document.querySelector(".workshop-card")', 5000, '导入完成关闭弹窗');
+  let study = await readStudy();
+  check(study.customGenerals.length === 1 && study.customGenerals[0].id === 'my-example-general', 'JSON 模板导入为 1 位自建武将');
+  check(study.notes['g:my-example-general']?.includes('这是通过 JSON 导入的示例条目'), '模板里的 notes 成为总体心得');
+  check((await evaluate('document.querySelector(".library-strip").textContent')).includes('我的自建 1') || (await evaluate('document.querySelector(".library-strip").textContent')).includes('1 位'), '列表概览更新自建数量');
+  await go('#/general/my-example-general', '.general-hero');
+  await waitFor('document.querySelector(".general-hero h1").textContent === "试作·云间客"', 4000, '打开导入的自建武将');
+  check((await evaluate('document.querySelectorAll(".skill-card").length')) === 1 && (await evaluate('document.querySelector(".gh-art img").getAttribute("src")')).startsWith('data:image/svg+xml'), '自建武将显示技能与自动文字占位原画');
+  check((await evaluate('document.querySelector("#generalNote").value')).includes('这是通过 JSON 导入的示例条目'), '导入时的心得显示在总体心得框');
+  await click('[data-action="open-workshop"][data-mode="edit"]');
+  await waitFor('!!document.querySelector("#manualGeneralForm") && document.querySelector("#manualName").value === "试作·云间客"', 3000, '编辑表单带出原数据');
+  await shot('desktop-workshop-manual.png');
+  await setInput('#manualName', '试作·云间客·改');
+  await click('[data-action="add-skill-row"]');
+  await waitFor('document.querySelectorAll("#skillRows .skill-edit-row").length === 2', 2000, '新增第二行技能');
+  await evaluate(`(() => { const row=document.querySelectorAll('#skillRows .skill-edit-row')[1]; const put=(k,v)=>{ const el=row.querySelector('[data-skill-field="'+k+'"]'); el.value=v; el.dispatchEvent(new Event('input',{bubbles:true})); }; put('name','回风'); put('timing','出牌阶段限一次'); put('tags','过牌、转化'); put('rule','出牌阶段限一次，你可以弃置一张牌，然后摸一张牌。'); })()`);
+  // 用 Canvas 生成一张测试原画并通过文件 input 触发压缩上传
+  await evaluate(`(async () => { const c=document.createElement('canvas'); c.width=120; c.height=150; const x=c.getContext('2d'); x.fillStyle='#335a63'; x.fillRect(0,0,120,150); x.fillStyle='#ecd29a'; x.fillRect(30,26,60,60); x.fillStyle='#18231f'; x.fillRect(18,112,84,12); const blob=await new Promise(r=>c.toBlob(r,'image/png')); const dt=new DataTransfer(); dt.items.add(new File([blob],'云间客原画.png',{type:'image/png'})); const inp=document.getElementById('manualPortrait'); inp.files=dt.files; inp.dispatchEvent(new Event('change',{bubbles:true})); return true; })()`);
+  await waitFor('(() => { const i=document.querySelector("#manualPortraitPreview"); return i && !i.hidden && i.src.startsWith("data:image/webp"); })()', 5000, '原画压缩预览');
+  await evaluate(`(async () => { const c=document.createElement('canvas'); c.width=100; c.height=130; const x=c.getContext('2d'); x.fillStyle='#643c55'; x.fillRect(0,0,100,130); x.fillStyle='#f2d9a6'; x.fillRect(24,26,52,52); const blob=await new Promise(r=>c.toBlob(r,'image/png')); const dt=new DataTransfer(); dt.items.add(new File([blob],'听雨.png',{type:'image/png'})); const inp=document.getElementById('manualSkins'); inp.files=dt.files; inp.dispatchEvent(new Event('change',{bubbles:true})); return true; })()`);
+  await waitFor('document.querySelectorAll("#manualSkinsPreview .draft-skin").length === 1', 5000, '皮肤草稿上传预览');
+  check((await evaluate('document.querySelector("#manualSkinsPreview .draft-skin").textContent')).includes('听雨'), '皮肤名取用上传文件文件名');
+  await evaluate('document.querySelector("#manualGeneralForm").requestSubmit()');
+  await waitFor('!document.querySelector(".workshop-card") && document.querySelector(".general-hero h1")?.textContent === "试作·云间客·改"', 5000, '保存手动编辑');
+  study = await readStudy();
+  const custom = study.customGenerals[0];
+  check(custom.name === '试作·云间客·改' && custom.skills.length === 2 && custom.skills[1].name === '回风', '手动编辑保存新名称与第二个技能');
+  check(custom.art.startsWith('data:image/webp') && custom.skins.length === 1 && custom.skins[0].name === '听雨', '压缩后的原画与皮肤写入本地自建数据');
+  check((await evaluate('document.querySelectorAll(".skill-card").length')) === 2 && (await evaluate('document.querySelectorAll(".skin-card").length')) === 2, '保存后详情立即显示 2 个技能 / 原画 + 皮肤');
+  check((await evaluate('document.querySelector("#generalNote").value')).includes('这是通过 JSON 导入的示例条目'), '编辑技能后总体心得仍保留');
+  // 刷新验证自建内容与图片留在本机
+  await cdp.send('Page.reload', { ignoreCache: true });
+  await sleep(350);
+  await waitFor('!!document.querySelector(".general-hero h1") && document.querySelector(".general-hero h1").textContent === "试作·云间客·改"', 9000, '刷新后自建详情仍在');
+  check((await evaluate('document.querySelectorAll(".skill-card").length')) === 2 && (await evaluate('document.querySelector(".gh-art img").getAttribute("src")')).startsWith('data:image/webp'), '刷新后自建技能与原画仍然保留');
+  check((await evaluate('document.querySelector("#generalNote").value')).includes('这是通过 JSON 导入的示例条目'), '刷新后自建武将自己的心得仍在');
+  // 导出备份与删除
+  await go('#/generals', '.general-grid');
+  await click('[data-action="open-workshop"][data-mode="import"]');
+  await waitFor('!!document.querySelector(".workshop-card")', 3000, '再次打开工坊');
+  await click('[data-action="download-backup"]');
+  await sleep(200);
+  check((await evaluate('document.querySelector("#toast").textContent')).includes('已导出备份'), '导出备份给出反馈');
+  await cdp.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+  await cdp.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+  await sleep(180);
+  check(!(await evaluate('!!document.querySelector(".workshop-card")')), 'Esc 关闭工坊');
+  await go('#/general/my-example-general', '.general-hero');
+  await evaluate('window.confirm = () => true');
+  await click('[data-action="delete-custom-general"]');
+  await waitFor('location.hash === "#/generals" && document.querySelector(".general-grid")', 5000, '删除自建武将后回到列表');
+  study = await readStudy();
+  check(study.customGenerals.length === 0 && !Object.keys(study.notes).some((k) => k.includes('my-example-general')), '删除自建武将同时清理它的笔记');
+  check((await evaluate('document.querySelectorAll(".general-tile").length')) === 24, '删除后列表恢复 24 张首屏卡片');
+  check((await evaluate('document.querySelector(".library-strip").textContent')).includes('我的自建 0') || (await evaluate('document.querySelector(".library-strip").textContent')).includes('0 位'), '概览条自建数量回到 0');
+  // 空 customGenerals、只有 notes 的备份仍可只恢复笔记
+  await click('[data-action="open-workshop"][data-mode="import"]');
+  await waitFor('!!document.querySelector(".workshop-card")', 3000, '打开笔记备份导入');
+  await setInput('#importText', JSON.stringify({ customGenerals: [], notes: { 'g:g712': '仅笔记恢复测试：族荀彧的定安要留意同名牌第二次使用。' } }));
+  await click('[data-action="run-import"]');
+  await waitFor('!document.querySelector(".workshop-card")', 5000, '仅笔记备份导入成功');
+  study = await readStudy();
+  check(study.customGenerals.length === 0 && study.notes['g:g712']?.includes('仅笔记恢复测试'), '空 customGenerals 的备份可以只合并 notes 到内置武将');
+
+  console.log('[6/9] 自测演练：新武将题池、成绩、错题回看与持久化 …');
+  await go('#/quiz', '.quiz-modes');
+  check((await evaluate('document.querySelectorAll(".mode-card").length')) === 3, '自测起始页有三种模式');
+  check((await evaluate('document.querySelector(".quiz-page .page-head p").textContent')).includes('26 道固定'), '自测页展示固定题与动态题说明');
+  await shot('desktop-quiz-start.png', { full: true });
+  await click('[data-action="start-quiz"][data-mode="mixed"]');
+  await waitFor('!!document.querySelector(".quiz-card") && document.querySelectorAll(".quiz-option").length === 4', 5000, '综合演练第 1 题');
+  await shot('desktop-quiz-question.png');
+  for (let i = 0; i < 8; i += 1) {
+    check((await evaluate('document.querySelectorAll(".quiz-option").length')) === 4, `第 ${i + 1} 题有 4 个选项`);
+    await click('.quiz-option[data-choice="0"]');
+    await waitFor('!!document.querySelector(".quiz-feedback") && !!document.querySelector("[data-action=\\"next-quiz\\"]")', 4000, `第 ${i + 1} 题反馈`);
+    if (i === 0) await shot('desktop-quiz-feedback.png');
+    await click('[data-action="next-quiz"]');
+    if (i < 7) await waitFor('!!document.querySelector(".quiz-card") && !!document.querySelector(".quiz-option")', 4000, `进入第 ${i + 2} 题`);
+    else await waitFor('!!document.querySelector(".result-hero")', 5000, '第 8 题后进入结果页');
+  }
+  await shot('desktop-quiz-results.png', { full: true });
+  study = await readStudy();
+  const ringText = await evaluate('document.querySelector(".result-ring-inner b").textContent');
+  const ringScore = Number(ringText.match(/^\d+/)[0]);
+  check(study.quizStats.mixed.sessions === 1 && study.quizStats.mixed.answered === 8 && study.quizStats.mixed.best === ringScore, '完成一轮写入统计、最佳成绩');
+  check((await readStudy()).daily.quiz === true && study.quizStats.mixed.correct === ringScore, '综合自测完成今日任务');
+  const wrongCards = await evaluate('document.querySelectorAll(".review-card").length');
+  check(wrongCards === 8 - ringScore, '错题回看数量 = 8 − 得分', `${wrongCards} vs ${8 - ringScore}`);
+  await click('[data-action="leave-quiz"]');
+  await waitFor('!!document.querySelector(".quiz-modes")', 4000, '返回自测模式选择');
+  await click('[data-action="start-quiz"][data-mode="cards"]');
+  await waitFor('!!document.querySelector(".quiz-card") && document.querySelector(".quiz-progress-label").textContent.includes("卡牌识记")', 4000, '卡牌识记模式');
+  await click('.quiz-option[data-choice="0"]');
+  await waitFor('!!document.querySelector(".quiz-feedback")', 3000, '卡牌题反馈');
+  await click('[data-action="leave-quiz"]');
+  await waitFor('!!document.querySelector(".quiz-modes")', 4000, '中途退出卡牌模式');
+  study = await readStudy();
+  check(study.quizStats.cards.answered === 1 && study.quizStats.cards.sessions === 0, '中途作答计入已答，不计完成轮数');
+  await click('[data-action="start-quiz"][data-mode="skills"]');
+  await waitFor('!!document.querySelector(".quiz-card") && document.querySelector(".q-domain").textContent.includes("武将技能")', 4000, '技能模式题目域');
+  check(!(await evaluate('document.querySelector(".quiz-prompt").textContent.includes("以下哪个技能是主公技")')), '技能题池已切换为新武将库，而非旧的经典题');
+  await click('[data-action="leave-quiz"]');
+  await waitFor('!!document.querySelector(".quiz-modes")', 4000, '退出技能模式');
+
+  console.log('[7/9] 刷新持久化、数据说明 …');
+  await go('#/home', '.hero');
+  await waitFor('!!document.querySelector(".hero")', 4000, '回到首页');
+  check((await evaluate('document.querySelector(".tasks-head b").textContent')).includes('3 / 3'), '完成三项后首页今日任务显示 3 / 3');
+  await cdp.send('Page.reload', { ignoreCache: true });
+  await sleep(350);
+  await waitFor('document.readyState === "complete" && !!document.querySelector(".hero")', 9000, '首页刷新');
+  study = await readStudy();
+  check(study.notes['g:g711'] === generalNoteText && study.notes['s:g711::权御'] === skillNoteText, '刷新后个人笔记仍在 localStorage');
+  check(study.masteredGenerals.includes('g711') && study.quizStats.mixed.sessions === 1, '刷新后掌握状态与自测统计保留');
+  check((await evaluate('document.querySelector(".study-card").textContent')).includes('我的研习册') && (await evaluate('document.querySelector(".tasks-head b").textContent')).includes('3 / 3'), '刷新后首页任务状态保留');
+  await shot('desktop-home-progress.png', { full: true });
+  await click('[data-action="open-about"]');
+  await waitFor('!!document.querySelector(".modal-card")', 3000, '打开数据说明');
+  const aboutText = await evaluate('document.querySelector(".modal-card").textContent');
+  check(aboutText.includes('396') && aboutText.includes('2017-01-01') && aboutText.includes('BWIKI') && aboutText.includes('localStorage') && aboutText.includes('主题绘卷') && aboutText.includes('并非游戏内原版牌面') && aboutText.includes('裴秀'), '数据说明涵盖近十年武将范围、BWIKI、主题绘卷牌面来源边界、裴秀与本地存储');
+  await shot('desktop-about.png');
+  await cdp.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+  await cdp.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+  await sleep(180);
+  check(!(await evaluate('!!document.querySelector(".card[role=dialog]") || !!document.querySelector(".modal-card")')), 'Esc 关闭数据说明');
+
+  console.log('[8/9] 裴秀十六州离线路线、机制词典与资料索引 …');
+  await go('#/tools', '.px-tool');
+  check((await evaluate('document.title')).includes('研习工具'), '工具页标题正确');
+  check((await evaluate('document.querySelectorAll(".px-state-btn").length')) === 16 && (await evaluate('document.querySelectorAll(".px-board .px-cell").length')) === 25, '裴秀地图含 16 个州按钮与 5×5 棋盘');
+  check((await evaluate('document.querySelector(".px-board-head").textContent')).includes('司州') && (await evaluate('document.querySelector(".px-board-head").textContent')).includes('第 13 格') && (await evaluate('document.querySelectorAll(".px-board .px-cell.is-active").length')) === 12, '默认司州地图有 12 个可行走格，起点为 13');
+  await waitFor('document.querySelectorAll(".px-steps li").length === 5 && document.querySelector(".px-result .px-metrics").textContent.includes("4 / 4")', 6000, '司州默认最优路线');
+  const pxMetrics = await evaluate('document.querySelector(".px-result .px-metrics").textContent');
+  check(pxMetrics.includes('5') && pxMetrics.includes('2') && pxMetrics.includes('4 / 4'), '司州最优路线：5 步 / 2 张方片 / 收集 4 个内容格', pxMetrics);
+  check((await evaluate('document.querySelectorAll(".px-skill-card").length')) === 4 && (await evaluate('document.querySelector(".px-city-results").textContent')).includes('闻喜'), '路线按顺序列出 4 个城市技能，包含“闻喜”');
+  check((await evaluate('document.querySelectorAll(".px-cell-order").length')) === 4, '棋盘上为 4 个目标格标出收集顺序');
+  const pxTone = await evaluate(`(() => { const empty = getComputedStyle(document.querySelector('.px-cell.is-empty')); const active = getComputedStyle(document.querySelector('.px-cell.is-active:not(.has-special)')); const special = getComputedStyle(document.querySelector('.px-cell.is-active.has-special')); const nums = empty.backgroundColor.match(/[\\d.]+/g) || []; return { emptyAlpha: nums.length >= 4 ? Number(nums[3]) : 1, activeBg: active.backgroundImage, specialBg: special.backgroundImage }; })()`);
+  check(pxTone.emptyAlpha < 0.05 && pxTone.activeBg.includes('gradient') && pxTone.specialBg.includes('gradient') && pxTone.activeBg !== pxTone.specialBg, '棋盘层级：空白格更淡，通路格与内容格使用更深且不同的渐变', JSON.stringify(pxTone));
+  const geoInfo = await evaluate(`(() => { const map = document.querySelector('.px-geo-map'); const r = map.getBoundingClientRect(); const list = document.querySelector('.px-geo-list'); return { pins: document.querySelectorAll('.px-geo-pin').length, items: document.querySelectorAll('.px-geo-item').length, provinces: document.querySelectorAll('.px-geo-provinces path').length, inset: document.querySelectorAll('.px-geo-inset path').length, insetLabel: document.querySelector('.px-geo-inset-label')?.textContent || '', ratio: r.width / r.height, width: r.width, viewport: innerWidth, cols: getComputedStyle(list).gridTemplateColumns.split(' ').filter(Boolean).length, compass: getComputedStyle(document.querySelector('.px-geo-compass')).display }; })()`);
+  check(geoInfo.pins === 16 && geoInfo.items === 16 && geoInfo.provinces >= 30 && geoInfo.inset >= 10 && geoInfo.insetLabel.includes('南海诸岛'), 'v5 十六州方位图含 16 个点位、16 条说明、30+ 省级轮廓与南海诸岛插图', JSON.stringify(geoInfo));
+  check(Math.abs(geoInfo.ratio - 900 / 642) < 0.04 && geoInfo.width > geoInfo.viewport * 0.55 && geoInfo.cols === 4 && geoInfo.compass !== 'none', '方位图为全宽正形比例收藏地图，四列说明布局并带罗盘', JSON.stringify(geoInfo));
+  check((await evaluate('document.querySelector(".px-geo-item").textContent')).includes('司州') && (await evaluate('document.querySelector(".px-geo-item").textContent')).includes('洛阳') && (await evaluate('document.querySelector(".px-geo-pin.is-active")?.dataset.map')) === '1', '方位图首个高亮为司州 · 今河南洛阳一带');
+  await jumpTo('#pxGeo', 86); await sleep(220); await shot('desktop-tools-geo.png');
+  await click('.px-geo-pin[data-map="13"]');
+  await waitFor('document.querySelector(".px-board-head b").textContent === "幽州" && document.querySelector(".px-geo-pin.is-active")?.dataset.map === "13"', 5000, '点击方位图幽州切换州地图');
+  check((await evaluate('document.querySelector(".px-geo-item.is-active").textContent')).includes('北京'), '方位图列表同步高亮幽州与今北京参照城市');
+  await click('[data-action="peixiu-state"][data-map="1"]');
+  await waitFor('document.querySelector(".px-board-head b").textContent === "司州"', 5000, '切回司州继续内容格测试');
+  await evaluate('window.scrollTo(0,0)'); await sleep(220);
+  await shot('desktop-tools.png', { full: true }); await shot('desktop-tools-viewport.png');
+  // 点击内容格 17：成为起点并取走该格
+  await click('[data-action="peixiu-cell"][data-cell="17"]');
+  await waitFor('document.querySelector(".px-board-head").textContent.includes("第 17 格") && document.querySelector(".px-result .px-metrics").textContent.includes("3 / 3")', 5000, '取走 17 格后重算路线');
+  check(await evaluate('!!document.querySelector(".px-cell.is-start[data-cell=\\"17\\"]") && document.querySelector(".px-skill-card")?.textContent.includes("闻喜") !== true'), '点击内容格 17 同时设为起点并取走其内容与技能奖励');
+  await click('[data-action="peixiu-reset"]');
+  await waitFor('document.querySelector(".px-board-head").textContent.includes("第 13 格") && document.querySelector(".px-result .px-metrics").textContent.includes("4 / 4")', 5000, '重置地图恢复 13 格起点与 4 个内容');
+  await click('[data-action="peixiu-state"][data-map="14"]');
+  await waitFor('document.querySelector(".px-board-head b").textContent === "并州" && document.querySelector(".px-state-btn.is-active b").textContent === "并州"', 5000, '切换到并州地图');
+  check((await evaluate('document.querySelectorAll(".px-board .px-cell.is-active").length')) > 5 && !(await evaluate('document.querySelector(".px-result").textContent.includes("undefined")')), '并州重新计算且结果不含 undefined');
+  // 裴秀详情直达工具
+  await go('#/general/g606', '.general-hero');
+  await waitFor('document.querySelector(".general-hero h1").textContent === "裴秀"', 4000, '打开裴秀详情');
+  check(await evaluate('!!document.querySelector(".gh-actions a[href=\\"#/tools\\"]")'), '裴秀详情页提供十六州路线工具直达按钮');
+  await go('#/tools', '.px-tool');
+  check((await evaluate('document.querySelectorAll(".glossary-card").length')) === 31, '离线机制词典展示 31 条');
+  await setInput('#glossarySearch', '入魔');
+  await waitFor('Array.from(document.querySelectorAll(".glossary-card")).some(c => c.textContent.includes("入魔")) && document.querySelectorAll(".glossary-card").length < 31', 3000, '机制词典搜索“入魔”');
+  check((await evaluate('document.querySelector("#glossaryList").textContent')).includes('入魔'), '机制词典可按关键词过滤');
+  await setInput('#glossarySearch', '');
+  await waitFor('document.querySelectorAll(".glossary-card").length === 31', 3000, '清空机制词典搜索');
+  await jumpTo('#glossary', 86); await sleep(220); await shot('desktop-tools-glossary.png');
+  // 数值百科：16 条核心数值、武器表、武将数值分布
+  check((await evaluate('document.querySelectorAll(".num-item").length')) === 16, '数值百科展示 16 条核心数值');
+  check((await evaluate('document.querySelector("#knowledge").textContent')).includes('手牌上限') && (await evaluate('document.querySelector("#knowledge").textContent')).includes('= 当前体力值') && (await evaluate('document.querySelector("#knowledge").textContent')).includes('濒死求桃'), '数值百科覆盖手牌上限、濒死等核心数值');
+  check((await evaluate('document.querySelectorAll(".weapon-table tbody tr").length')) === 5 && (await evaluate('document.querySelector(".weapon-table").textContent')).includes('诸葛连弩') && (await evaluate('document.querySelector(".weapon-table").textContent')).includes('麒麟弓'), '武器攻击范围表覆盖 1–5 并列出军争武器');
+  check((await evaluate('document.querySelector(".gstat-top").textContent')).includes('396') && (await evaluate('document.querySelector(".gstat-top").textContent')).includes('319') && (await evaluate('document.querySelectorAll(".gstat-bar").length')) === 9, '当前武将库的体力 / 技能分布与皮肤覆盖实时统计');
+  check((await evaluate('document.querySelectorAll(".concept-card").length')) === 49 && (await evaluate('document.querySelectorAll(".concept-groups .chip").length')) === 5, 'BWIKI 概念百科展示 49 条 / 4 类（含“全部”）');
+  await jumpTo('#knowledge', 86); await sleep(220); await shot('desktop-tools-knowledge.png');
+  await setInput('#conceptSearch', '议事');
+  await waitFor('document.querySelectorAll(".concept-card").length === 1 && document.querySelector(".concept-card h4").textContent === "议事"', 3000, '概念百科搜索“议事”');
+  check((await evaluate('document.querySelector(".concept-card").textContent')).includes('红色') && (await evaluate('document.querySelector(".concept-card").textContent')).includes('黑色'), '概念“议事”释义包含红黑意见比较');
+  await setInput('#conceptSearch', '');
+  await waitFor('document.querySelectorAll(".concept-card").length === 49', 3000, '清空概念百科搜索');
+  await click('[data-action="set-concept-group"][data-value="国战专属术语"]');
+  await waitFor('document.querySelectorAll(".concept-card").length === 8', 3000, '国战专属术语 8 条');
+  check((await evaluate('document.querySelector("#conceptList").textContent')).includes('珠联璧合') || (await evaluate('document.querySelector("#conceptList").textContent')).includes('围攻'), '国战专属术语包含围攻 / 队列等概念');
+  await jumpTo('#concepts', 86); await sleep(220); await shot('desktop-tools-concepts.png');
+  await click('[data-action="set-concept-group"][data-value="all"]');
+  await waitFor('document.querySelectorAll(".concept-card").length === 49', 3000, '概念百科回到全部分组');
+  // 游戏模式规则：8 个标签页与关键现行规则
+  await jumpTo('#modes', 86); await sleep(220); await shot('desktop-tools-modes.png');
+  check((await evaluate('document.querySelectorAll(".mode-tab-btn").length')) === 8 && (await evaluate('document.querySelector("#modePanel h3").textContent')) === '军八 · 身份场', '模式规则速查含 8 个标签页，默认显示军八身份场');
+  check((await evaluate('document.querySelector("#modePanel").textContent')).includes('忠臣 2') && (await evaluate('document.querySelector("#modePanel").textContent')).includes('反贼 4') && (await evaluate('document.querySelector("#modePanel").textContent')).includes('摸 3 张牌'), '军八身份场展示八人配置与击杀奖励');
+  await click('[data-action="set-mode-tab"][data-mode="doudizhu"]');
+  await waitFor('document.querySelector("#modePanel h3").textContent === "斗地主" && document.querySelector("#modePanel").textContent.includes("自动摸 1 张牌")', 4000, '斗地主现行规则面板');
+  check((await evaluate('document.querySelector("#modePanel").textContent')).includes('跋扈') && (await evaluate('document.querySelector("#modePanel").textContent')).includes('飞扬') && (await evaluate('document.querySelector("#modePanel").textContent')).includes('体力上限 +1'), '斗地主面板含跋扈 / 飞扬 / 地主体力上限 +1');
+  await click('[data-action="set-mode-tab"][data-mode="danqi"]');
+  await waitFor('document.querySelector("#modePanel h3").textContent === "单骑无双" && document.querySelector("#modePanel").textContent.includes("虎符") && document.querySelector("#modePanel").textContent.includes("15 分钟")', 4000, '单骑无双规则面板');
+  check((await evaluate('document.querySelector("#modePanel").textContent')).includes('竞价') && (await evaluate('document.querySelector("#modePanel").textContent')).includes('额外技能上限 2'), '单骑无双面板含竞价、虎符商店与额外技能上限');
+  await click('[data-action="set-mode-tab"][data-mode="guozhan"]');
+  await waitFor('document.querySelector("#modePanel h3").textContent === "国战" && document.querySelector("#modePanel").textContent.includes("鏖战") && document.querySelector("#modePanel").textContent.includes("珠联璧合")', 4000, '国战规则面板');
+  await click('[data-action="set-mode-tab"][data-mode="ranked"]');
+  await waitFor('document.querySelector("#modePanel h3").textContent === "2v2 排位赛" && document.querySelector("#modePanel").textContent.includes("1 号位和 4 号位")', 4000, '2v2 排位赛规则面板');
+  check((await evaluate('document.querySelector(".mode-source-index").textContent')).includes('2025-09-22') && (await evaluate('document.querySelector(".mode-source-index").textContent')).includes('2024-07-29'), '模式面板附官方公告日期与出处');
+  // 资料索引：不出现未实际采用的 OLWIKI，新增规则来源与地图底图说明
+  const resourcesText = await evaluate('document.querySelector(".resources-section").textContent');
+  check((await evaluate('document.querySelectorAll(".resource-card").length')) === 4 && resourcesText.includes('官方模式介绍') && resourcesText.includes('DataV.GeoAtlas') && !/olwiki/i.test(resourcesText) && (await evaluate('document.querySelectorAll(".resources-section a[href*=\\"olwiki\\"]").length')) === 0, '资料索引已移除未采用的 OLWIKI，并补充规则出处与方位底图来源');
+
+  console.log('[9/9] 手机端 390 × 844 与多断点巡检 …');
+  await setViewport(390, 844, true);
+  await go('#/home', '.hero');
+  await evaluate('window.scrollTo(0,0)');
+  await assertNoOverflow('首页 @390');
+  await shot('mobile-home.png', { full: true }); await shot('mobile-home-viewport.png');
+  await go('#/tools', '.px-tool');
+  await waitFor('document.querySelectorAll(".px-board .px-cell.is-active").length === 12', 4000, '手机裴秀工具');
+  await assertNoOverflow('裴秀工具 @390');
+  await shot('mobile-tools.png', { full: true }); await shot('mobile-tools-viewport.png');
+  await go('#/cards', '.card-tile');
+  await waitFor('document.querySelectorAll(".card-tile").length === 43', 4000, '手机图鉴');
+  await waitImages('.tile-art-img');
+  await assertNoOverflow('图鉴 @390');
+  await shot('mobile-cards.png', { full: true }); await shot('mobile-cards-viewport.png');
+  await go('#/card/huogong', '.card-detail-content');
+  await waitImages('.card-tile-large .tile-art-img');
+  const mobileCardGeo = await evaluate(`(() => { const img=document.querySelector('.card-tile-large .tile-art-img').getBoundingClientRect(); const box=document.querySelector('.card-tile-large .tile-art').getBoundingClientRect(); const name=document.querySelector('.card-tile-large .tile-name').getBoundingClientRect(); return {ib:img.bottom,bb:box.bottom,nt:name.top,ok:img.bottom<=box.bottom+4 && box.bottom+4<=name.top+1}; })()`);
+  check(mobileCardGeo.ok, '手机卡牌详情原画不压住牌名');
+  await assertNoOverflow('卡牌详情 @390');
+  await shot('mobile-card-detail.png', { full: true });
+  await go('#/cards', '.card-tile');
+  await click('[data-action="set-card-view"][data-view="matrix"]');
+  await waitFor('!!document.querySelector(".matrix-card") && document.querySelectorAll(".matrix-row").length === 13', 4000, '手机牌阵');
+  await assertNoOverflow('牌阵 @390');
+  check(await evaluate('document.querySelector(".matrix-scroll").scrollWidth > document.querySelector(".matrix-scroll").clientWidth'), '手机牌阵仅在自身容器内横向滚动');
+  await shot('mobile-matrix.png', { full: true });
+  await go('#/generals', '.general-grid');
+  await waitFor('document.querySelectorAll(".general-tile").length === 24', 4000, '手机武将列表');
+  await assertNoOverflow('武将列表 @390');
+  await shot('mobile-generals.png', { full: true }); await shot('mobile-generals-viewport.png');
+  await click('[data-action="open-workshop"][data-mode="import"]');
+  await waitFor('!!document.querySelector(".workshop-card")', 3000, '手机导入弹窗');
+  await assertNoOverflow('导入弹窗 @390');
+  await shot('mobile-workshop-import.png');
+  await click('[data-action="workshop-tab"][data-mode="manual"]');
+  await waitFor('!!document.querySelector("#manualGeneralForm")', 3000, '手机手动新建表单');
+  await assertNoOverflow('手动新建 @390');
+  await shot('mobile-workshop-manual.png');
+  await cdp.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+  await cdp.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+  await sleep(180);
+  await go('#/general/g712', '.general-hero');
+  await waitFor('document.querySelector(".general-hero h1").textContent === "族荀彧"', 4000, '手机打开族荀彧详情');
+  await assertNoOverflow('武将详情 @390');
+  await jumpTo('#skinsSection', 88);
+  await sleep(300);
+  await waitImages('.skin-card img');
+  await shot('mobile-skins-viewport.png');
+  await click('.skin-card');
+  await waitFor('!!document.querySelector(".lightbox-card")', 3000, '手机皮肤大图');
+  await assertNoOverflow('皮肤大图 @390');
+  await shot('mobile-lightbox.png');
+  await cdp.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+  await cdp.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+  await sleep(180);
+  await evaluate('window.scrollTo(0,0)'); await sleep(160);
+  await shot('mobile-general-detail.png', { full: true });
+  await go('#/quiz', '.quiz-modes');
+  await assertNoOverflow('自测起始页 @390');
+  await click('[data-action="start-quiz"][data-mode="skills"]');
+  await waitFor('!!document.querySelector(".quiz-card")', 4000, '手机技能题');
+  await assertNoOverflow('答题页 @390');
+  await evaluate('window.scrollTo(0,0)');
+  await shot('mobile-quiz-question.png', { full: true });
+  await click('[data-action="leave-quiz"]');
+  await waitFor('!!document.querySelector(".quiz-modes")', 4000, '手机退出自测');
+
+  // 多断点横向溢出巡检
+  for (const width of [1280, 1024, 900, 680, 480, 360]) {
+    await setViewport(width, 900, false);
+    await go('#/home', '.hero'); await assertNoOverflow(`首页 @${width}`);
+    if ([1024, 680, 360].includes(width)) await shot(`audit-home-${width}.png`);
+    if (width === 360) {
+      const fit = await evaluate(`({ nav: Array.from(document.querySelectorAll('.nav-link')).map(el => { const r=el.getBoundingClientRect(); return r.left>=-0.5 && r.right<=window.innerWidth+0.5; }), progress: (() => { const r=document.querySelector('.progress-pill').getBoundingClientRect(); return r.left>=0 && r.right<=window.innerWidth+0.5; })() })`);
+      check(fit.nav.every(Boolean) && fit.progress, '360 宽度下五项导航与进度胶囊都完整可见', JSON.stringify(fit));
+    }
+    await go('#/cards', '#cardResults');
+    if (!(await evaluate('!!document.querySelector(".card-tile")'))) await click('[data-action="set-card-view"][data-view="grid"]');
+    await waitFor('document.querySelectorAll(".card-tile").length === 43', 4000, `图鉴 @${width}`);
+    await assertNoOverflow(`图鉴 @${width}`);
+    await click('[data-action="set-card-view"][data-view="matrix"]'); await waitFor('!!document.querySelector(".matrix-card")', 3000, `牌阵 @${width}`); await assertNoOverflow(`牌阵 @${width}`);
+    await click('[data-action="set-card-view"][data-view="stats"]'); await waitFor('!!document.querySelector(".donut")', 3000, `统计 @${width}`); await assertNoOverflow(`统计 @${width}`);
+    await go('#/generals', '.general-grid'); await assertNoOverflow(`武将列表 @${width}`);
+    await go('#/general/g712', '.general-hero'); await assertNoOverflow(`武将详情 @${width}`);
+    await go('#/card/sha', '.card-detail-content'); await assertNoOverflow(`卡牌详情 @${width}`);
+    await go('#/quiz', '.quiz-modes, .quiz-shell'); await assertNoOverflow(`答题页 @${width}`);
+    await go('#/tools', '.px-tool'); await assertNoOverflow(`裴秀工具 @${width}`);
+  }
+
+  // 最终桌面首页截图
+  await setViewport(1440, 1100, false);
+  await go('#/home', '.hero');
+  await sleep(200);
+  await shot('desktop-home-final.png', { full: true });
+
+  const relevantConsoleErrors = consoleErrors.filter((t) => !/favicon|ERR_ABORTED|Failed to load resource.*ERR_FILE_NOT_FOUND/i.test(t));
+  check(pageErrors.length === 0, '页面无未捕获异常', pageErrors.join(' | '));
+  check(relevantConsoleErrors.length === 0, '控制台无报错', relevantConsoleErrors.join(' | '));
+  return { checks: results.length };
+}
+
+try {
+  const info = await main();
+  console.log(results.join('\n'));
+  console.log(`\n全部端到端检查通过 ✓  共 ${info.checks} 条断言；截图目录：docs/shots（共 ${fs.readdirSync(shotsDir).filter((f) => f.endsWith('.png')).length} 个 PNG）`);
+} catch (err) {
+  failure = err;
+  console.error('\n端到端测试失败：', err && err.stack ? err.stack : err);
+  if (results.length) console.error(results.join('\n'));
+  if (consoleErrors.length) console.error('控制台错误：\n' + consoleErrors.join('\n'));
+  if (pageErrors.length) console.error('页面异常：\n' + pageErrors.join('\n'));
+} finally {
+  try { if (cdp) await cdp.send('Browser.close'); } catch { /* ignore */ }
+  try { if (child) child.kill(); } catch { /* ignore */ }
+  await sleep(400);
+  try { fs.rmSync(profile, { recursive: true, force: true }); } catch { /* Edge 可能仍占用 */ }
+}
+if (failure) process.exit(1);

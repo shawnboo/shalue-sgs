@@ -1,0 +1,1600 @@
+{
+  "meta": {
+    "title": "裴秀 · 十六州地图",
+    "subtitle": "官方地图数据的离线路线搜索器",
+    "sourceUrl": "https://web.sanguosha.com/220/u3d/AppCfgData/cha_spellextend.sgs",
+    "sourceFields": "cha_spellextend.json → PXcell / PXreward",
+    "referenceUrl": "https://peixiu.hmty.top/",
+    "updatedAt": "2026-12-20",
+    "note": "地图、效果与城市技能数据取自三国杀OL公开静态配置（2026-12-20 读取）；路线求解为本应用原创实现，参考了社区工具 peixiu.hmty.top 的玩法呈现。界面与数据仅供个人学习，版权归权利人所有。"
+  },
+  "cells": [
+    {
+      "cellID": 1,
+      "name": "司州",
+      "cells": [
+        7,
+        9,
+        10,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18,
+        21,
+        22,
+        23
+      ],
+      "preCell": 13,
+      "specialCells": [
+        {
+          "cellId": 17,
+          "effectId": 1,
+          "param1": 1,
+          "param2": 0
+        },
+        {
+          "cellId": 23,
+          "effectId": 3,
+          "param1": 1,
+          "param2": 1
+        },
+        {
+          "cellId": 7,
+          "effectId": 3,
+          "param1": 4,
+          "param2": 1
+        },
+        {
+          "cellId": 10,
+          "effectId": 1,
+          "param1": 2,
+          "param2": 0
+        }
+      ],
+      "rewards": [
+        {
+          "cellId": 26,
+          "rewardId": 4
+        },
+        {
+          "cellId": 7,
+          "rewardId": 2
+        },
+        {
+          "cellId": 10,
+          "rewardId": 19
+        },
+        {
+          "cellId": 17,
+          "rewardId": 3
+        },
+        {
+          "cellId": 23,
+          "rewardId": 1
+        }
+      ],
+      "color": 4,
+      "mapPos": "14,10"
+    },
+    {
+      "cellID": 2,
+      "name": "兖州",
+      "cells": [
+        9,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18,
+        19,
+        21,
+        22,
+        23,
+        24
+      ],
+      "preCell": 18,
+      "specialCells": [
+        {
+          "cellId": 12,
+          "effectId": 1,
+          "param1": 2,
+          "param2": 0
+        },
+        {
+          "cellId": 23,
+          "effectId": 2,
+          "param1": 1,
+          "param2": 0
+        },
+        {
+          "cellId": 21,
+          "effectId": 3,
+          "param1": 3,
+          "param2": 1
+        },
+        {
+          "cellId": 9,
+          "effectId": 3,
+          "param1": 4,
+          "param2": 3
+        }
+      ],
+      "rewards": [
+        {
+          "cellId": 26,
+          "rewardId": 12
+        },
+        {
+          "cellId": 9,
+          "rewardId": 5
+        },
+        {
+          "cellId": 12,
+          "rewardId": 7
+        },
+        {
+          "cellId": 21,
+          "rewardId": 6
+        },
+        {
+          "cellId": 23,
+          "rewardId": 47
+        }
+      ],
+      "color": 4,
+      "mapPos": "17,11"
+    },
+    {
+      "cellID": 3,
+      "name": "青州",
+      "cells": [
+        4,
+        6,
+        7,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        17,
+        18,
+        22
+      ],
+      "preCell": 17,
+      "specialCells": [
+        {
+          "cellId": 18,
+          "effectId": 3,
+          "param1": 2,
+          "param2": 1
+        },
+        {
+          "cellId": 6,
+          "effectId": 1,
+          "param1": 2,
+          "param2": 0
+        },
+        {
+          "cellId": 12,
+          "effectId": 1,
+          "param1": 1,
+          "param2": 0
+        },
+        {
+          "cellId": 9,
+          "effectId": 1,
+          "param1": 2,
+          "param2": 0
+        }
+      ],
+      "rewards": [
+        {
+          "cellId": 26,
+          "rewardId": 14
+        },
+        {
+          "cellId": 6,
+          "rewardId": 76
+        },
+        {
+          "cellId": 9,
+          "rewardId": 36
+        },
+        {
+          "cellId": 12,
+          "rewardId": 11
+        },
+        {
+          "cellId": 18,
+          "rewardId": 10
+        }
+      ],
+      "color": 4,
+      "mapPos": "17,7"
+    },
+    {
+      "cellID": 4,
+      "name": "冀州",
+      "cells": [
+        7,
+        8,
+        9,
+        11,
+        12,
+        13,
+        14,
+        17,
+        18,
+        19,
+        20,
+        23
+      ],
+      "preCell": 13,
+      "specialCells": [
+        {
+          "cellId": 17,
+          "effectId": 3,
+          "param1": 2,
+          "param2": 1
+        },
+        {
+          "cellId": 11,
+          "effectId": 1,
+          "param1": 1,
+          "param2": 0
+        },
+        {
+          "cellId": 19,
+          "effectId": 2,
+          "param1": 1,
+          "param2": 0
+        },
+        {
+          "cellId": 9,
+          "effectId": 1,
+          "param1": 2,
+          "param2": 0
+        }
+      ],
+      "rewards": [
+        {
+          "cellId": 26,
+          "rewardId": 18
+        },
+        {
+          "cellId": 9,
+          "rewardId": 16
+        },
+        {
+          "cellId": 11,
+          "rewardId": 48
+        },
+        {
+          "cellId": 17,
+          "rewardId": 17
+        },
+        {
+          "cellId": 19,
+          "rewardId": 15
+        }
+      ],
+      "color": 4,
+      "mapPos": "21,10"
+    },
+    {
+      "cellID": 5,
+      "name": "豫州",
+      "cells": [
+        6,
+        7,
+        8,
+        9,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        22
+      ],
+      "preCell": 13,
+      "specialCells": [
+        {
+          "cellId": 17,
+          "effectId": 3,
+          "param1": 2,
+          "param2": 3
+        },
+        {
+          "cellId": 6,
+          "effectId": 3,
+          "param1": 3,
+          "param2": 1
+        },
+        {
+          "cellId": 8,
+          "effectId": 1,
+          "param1": 1,
+          "param2": 0
+        },
+        {
+          "cellId": 14,
+          "effectId": 1,
+          "param1": 2,
+          "param2": 0
+        }
+      ],
+      "rewards": [
+        {
+          "cellId": 26,
+          "rewardId": 23
+        },
+        {
+          "cellId": 6,
+          "rewardId": 20
+        },
+        {
+          "cellId": 8,
+          "rewardId": 77
+        },
+        {
+          "cellId": 14,
+          "rewardId": 78
+        },
+        {
+          "cellId": 17,
+          "rewardId": 79
+        }
+      ],
+      "color": 3,
+      "mapPos": "15,14"
+    },
+    {
+      "cellID": 6,
+      "name": "徐州",
+      "cells": [
+        3,
+        8,
+        11,
+        12,
+        13,
+        17,
+        18,
+        19,
+        22,
+        23,
+        24,
+        25
+      ],
+      "preCell": 13,
+      "specialCells": [
+        {
+          "cellId": 23,
+          "effectId": 3,
+          "param1": 3,
+          "param2": 1
+        },
+        {
+          "cellId": 19,
+          "effectId": 2,
+          "param1": 1,
+          "param2": 0
+        },
+        {
+          "cellId": 11,
+          "effectId": 1,
+          "param1": 2,
+          "param2": 0
+        },
+        {
+          "cellId": 8,
+          "effectId": 1,
+          "param1": 1,
+          "param2": 0
+        }
+      ],
+      "rewards": [
+        {
+          "cellId": 26,
+          "rewardId": 26
+        },
+        {
+          "cellId": 8,
+          "rewardId": 27
+        },
+        {
+          "cellId": 11,
+          "rewardId": 24
+        },
+        {
+          "cellId": 19,
+          "rewardId": 25
+        },
+        {
+          "cellId": 23,
+          "rewardId": 21
+        }
+      ],
+      "color": 3,
+      "mapPos": "19,13"
+    },
+    {
+      "cellID": 7,
+      "name": "荆州",
+      "cells": [
+        6,
+        7,
+        8,
+        9,
+        11,
+        12,
+        13,
+        14,
+        17,
+        18,
+        19,
+        20
+      ],
+      "preCell": 13,
+      "specialCells": [
+        {
+          "cellId": 17,
+          "effectId": 3,
+          "param1": 2,
+          "param2": 1
+        },
+        {
+          "cellId": 20,
+          "effectId": 1,
+          "param1": 1,
+          "param2": 0
+        },
+        {
+          "cellId": 9,
+          "effectId": 2,
+          "param1": 1,
+          "param2": 0
+        },
+        {
+          "cellId": 11,
+          "effectId": 1,
+          "param1": 2,
+          "param2": 0
+        }
+      ],
+      "rewards": [
+        {
+          "cellId": 26,
+          "rewardId": 33
+        },
+        {
+          "cellId": 9,
+          "rewardId": 29
+        },
+        {
+          "cellId": 11,
+          "rewardId": 32
+        },
+        {
+          "cellId": 17,
+          "rewardId": 30
+        },
+        {
+          "cellId": 20,
+          "rewardId": 31
+        }
+      ],
+      "color": 3,
+      "mapPos": "11,14"
+    },
+    {
+      "cellID": 8,
+      "name": "扬州",
+      "cells": [
+        8,
+        9,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        20,
+        22,
+        23
+      ],
+      "preCell": 14,
+      "specialCells": [
+        {
+          "cellId": 8,
+          "effectId": 2,
+          "param1": 1,
+          "param2": 0
+        },
+        {
+          "cellId": 18,
+          "effectId": 1,
+          "param1": 4,
+          "param2": 0
+        },
+        {
+          "cellId": 22,
+          "effectId": 3,
+          "param1": 2,
+          "param2": 1
+        },
+        {
+          "cellId": 20,
+          "effectId": 3,
+          "param1": 1,
+          "param2": 1
+        }
+      ],
+      "rewards": [
+        {
+          "cellId": 26,
+          "rewardId": 28
+        },
+        {
+          "cellId": 8,
+          "rewardId": 34
+        },
+        {
+          "cellId": 18,
+          "rewardId": 13
+        },
+        {
+          "cellId": 20,
+          "rewardId": 40
+        },
+        {
+          "cellId": 22,
+          "rewardId": 35
+        }
+      ],
+      "color": 3,
+      "mapPos": "17,16"
+    },
+    {
+      "cellID": 9,
+      "name": "秦州",
+      "cells": [
+        2,
+        7,
+        8,
+        12,
+        13,
+        14,
+        15,
+        18,
+        19,
+        20,
+        22,
+        23
+      ],
+      "preCell": 13,
+      "specialCells": [
+        {
+          "cellId": 12,
+          "effectId": 3,
+          "param1": 3,
+          "param2": 1
+        },
+        {
+          "cellId": 14,
+          "effectId": 1,
+          "param1": 1,
+          "param2": 0
+        },
+        {
+          "cellId": 20,
+          "effectId": 2,
+          "param1": 1,
+          "param2": 0
+        },
+        {
+          "cellId": 22,
+          "effectId": 1,
+          "param1": 2,
+          "param2": 0
+        }
+      ],
+      "rewards": [
+        {
+          "cellId": 26,
+          "rewardId": 38
+        },
+        {
+          "cellId": 12,
+          "rewardId": 37
+        },
+        {
+          "cellId": 14,
+          "rewardId": 39
+        },
+        {
+          "cellId": 22,
+          "rewardId": 41
+        },
+        {
+          "cellId": 20,
+          "rewardId": 80
+        }
+      ],
+      "color": 2,
+      "mapPos": "7,10"
+    },
+    {
+      "cellID": 10,
+      "name": "益州",
+      "cells": [
+        3,
+        8,
+        12,
+        13,
+        14,
+        17,
+        18,
+        19,
+        20,
+        23,
+        24,
+        25
+      ],
+      "preCell": 14,
+      "specialCells": [
+        {
+          "cellId": 8,
+          "effectId": 3,
+          "param1": 4,
+          "param2": 2
+        },
+        {
+          "cellId": 17,
+          "effectId": 2,
+          "param1": 2,
+          "param2": 0
+        },
+        {
+          "cellId": 20,
+          "effectId": 1,
+          "param1": 1,
+          "param2": 0
+        },
+        {
+          "cellId": 23,
+          "effectId": 1,
+          "param1": 1,
+          "param2": 0
+        }
+      ],
+      "rewards": [
+        {
+          "cellId": 26,
+          "rewardId": 44
+        },
+        {
+          "cellId": 8,
+          "rewardId": 9
+        },
+        {
+          "cellId": 17,
+          "rewardId": 59
+        },
+        {
+          "cellId": 20,
+          "rewardId": 50
+        },
+        {
+          "cellId": 23,
+          "rewardId": 49
+        }
+      ],
+      "color": 2,
+      "mapPos": "6,16"
+    },
+    {
+      "cellID": 11,
+      "name": "梁州",
+      "cells": [
+        3,
+        4,
+        7,
+        8,
+        9,
+        12,
+        13,
+        14,
+        18,
+        19,
+        20,
+        24
+      ],
+      "preCell": 13,
+      "specialCells": [
+        {
+          "cellId": 4,
+          "effectId": 3,
+          "param1": 4,
+          "param2": 3
+        },
+        {
+          "cellId": 12,
+          "effectId": 2,
+          "param1": 1,
+          "param2": 0
+        },
+        {
+          "cellId": 8,
+          "effectId": 1,
+          "param1": 1,
+          "param2": 0
+        },
+        {
+          "cellId": 20,
+          "effectId": 1,
+          "param1": 2,
+          "param2": 0
+        }
+      ],
+      "rewards": [
+        {
+          "cellId": 26,
+          "rewardId": 43
+        },
+        {
+          "cellId": 4,
+          "rewardId": 42
+        },
+        {
+          "cellId": 8,
+          "rewardId": 22
+        },
+        {
+          "cellId": 12,
+          "rewardId": 45
+        },
+        {
+          "cellId": 20,
+          "rewardId": 46
+        }
+      ],
+      "color": 2,
+      "mapPos": "8,14"
+    },
+    {
+      "cellID": 12,
+      "name": "雍州",
+      "cells": [
+        1,
+        6,
+        7,
+        12,
+        14,
+        15,
+        17,
+        18,
+        19,
+        22,
+        23,
+        24
+      ],
+      "preCell": 18,
+      "specialCells": [
+        {
+          "cellId": 24,
+          "effectId": 3,
+          "param1": 1,
+          "param2": 2
+        },
+        {
+          "cellId": 15,
+          "effectId": 1,
+          "param1": 2,
+          "param2": 0
+        },
+        {
+          "cellId": 17,
+          "effectId": 1,
+          "param1": 1,
+          "param2": 0
+        },
+        {
+          "cellId": 7,
+          "effectId": 2,
+          "param1": 1,
+          "param2": 0
+        }
+      ],
+      "rewards": [
+        {
+          "cellId": 26,
+          "rewardId": 73
+        },
+        {
+          "cellId": 7,
+          "rewardId": 54
+        },
+        {
+          "cellId": 15,
+          "rewardId": 52
+        },
+        {
+          "cellId": 17,
+          "rewardId": 53
+        },
+        {
+          "cellId": 24,
+          "rewardId": 51
+        }
+      ],
+      "color": 2,
+      "mapPos": "10,10"
+    },
+    {
+      "cellID": 13,
+      "name": "幽州",
+      "cells": [
+        4,
+        9,
+        12,
+        13,
+        14,
+        16,
+        17,
+        19,
+        20,
+        21,
+        22,
+        25
+      ],
+      "preCell": 21,
+      "specialCells": [
+        {
+          "cellId": 22,
+          "effectId": 1,
+          "param1": 1,
+          "param2": 0
+        },
+        {
+          "cellId": 12,
+          "effectId": 1,
+          "param1": 1,
+          "param2": 0
+        },
+        {
+          "cellId": 4,
+          "effectId": 1,
+          "param1": 1,
+          "param2": 0
+        },
+        {
+          "cellId": 25,
+          "effectId": 1,
+          "param1": 2,
+          "param2": 0
+        }
+      ],
+      "rewards": [
+        {
+          "cellId": 26,
+          "rewardId": 74
+        },
+        {
+          "cellId": 4,
+          "rewardId": 57
+        },
+        {
+          "cellId": 12,
+          "rewardId": 56
+        },
+        {
+          "cellId": 22,
+          "rewardId": 55
+        },
+        {
+          "cellId": 25,
+          "rewardId": 58
+        }
+      ],
+      "color": 1,
+      "mapPos": "19,3"
+    },
+    {
+      "cellID": 14,
+      "name": "并州",
+      "cells": [
+        4,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14,
+        17,
+        18,
+        19,
+        20,
+        24
+      ],
+      "preCell": 24,
+      "specialCells": [
+        {
+          "cellId": 4,
+          "effectId": 3,
+          "param1": 4,
+          "param2": 2
+        },
+        {
+          "cellId": 13,
+          "effectId": 1,
+          "param1": 1,
+          "param2": 0
+        },
+        {
+          "cellId": 17,
+          "effectId": 1,
+          "param1": 1,
+          "param2": 0
+        },
+        {
+          "cellId": 20,
+          "effectId": 1,
+          "param1": 1,
+          "param2": 0
+        }
+      ],
+      "rewards": [
+        {
+          "cellId": 26,
+          "rewardId": 71
+        },
+        {
+          "cellId": 4,
+          "rewardId": 61
+        },
+        {
+          "cellId": 13,
+          "rewardId": 62
+        },
+        {
+          "cellId": 17,
+          "rewardId": 60
+        },
+        {
+          "cellId": 20,
+          "rewardId": 63
+        }
+      ],
+      "color": 1,
+      "mapPos": "14,7"
+    },
+    {
+      "cellID": 15,
+      "name": "凉州",
+      "cells": [
+        1,
+        2,
+        3,
+        6,
+        7,
+        12,
+        13,
+        14,
+        17,
+        19,
+        20,
+        22,
+        25
+      ],
+      "preCell": 25,
+      "specialCells": [
+        {
+          "cellId": 6,
+          "effectId": 1,
+          "param1": 3,
+          "param2": 0
+        },
+        {
+          "cellId": 14,
+          "effectId": 1,
+          "param1": 2,
+          "param2": 0
+        },
+        {
+          "cellId": 12,
+          "effectId": 3,
+          "param1": 2,
+          "param2": 2
+        },
+        {
+          "cellId": 3,
+          "effectId": 3,
+          "param1": 1,
+          "param2": 1
+        }
+      ],
+      "rewards": [
+        {
+          "cellId": 26,
+          "rewardId": 75
+        },
+        {
+          "cellId": 3,
+          "rewardId": 66
+        },
+        {
+          "cellId": 6,
+          "rewardId": 67
+        },
+        {
+          "cellId": 12,
+          "rewardId": 64
+        },
+        {
+          "cellId": 14,
+          "rewardId": 65
+        }
+      ],
+      "color": 1,
+      "mapPos": "5,7"
+    },
+    {
+      "cellID": 16,
+      "name": "宁州",
+      "cells": [
+        6,
+        11,
+        12,
+        13,
+        16,
+        17,
+        18,
+        19,
+        20,
+        22,
+        23,
+        24
+      ],
+      "preCell": 6,
+      "specialCells": [
+        {
+          "cellId": 19,
+          "effectId": 3,
+          "param1": 1,
+          "param2": 2
+        },
+        {
+          "cellId": 13,
+          "effectId": 2,
+          "param1": 1,
+          "param2": 0
+        },
+        {
+          "cellId": 22,
+          "effectId": 2,
+          "param1": 1,
+          "param2": 0
+        },
+        {
+          "cellId": 16,
+          "effectId": 1,
+          "param1": 3,
+          "param2": 0
+        }
+      ],
+      "rewards": [
+        {
+          "cellId": 26,
+          "rewardId": 68
+        },
+        {
+          "cellId": 13,
+          "rewardId": 70
+        },
+        {
+          "cellId": 16,
+          "rewardId": 69
+        },
+        {
+          "cellId": 19,
+          "rewardId": 8
+        },
+        {
+          "cellId": 22,
+          "rewardId": 72
+        }
+      ],
+      "color": 1,
+      "mapPos": "4,18"
+    }
+  ],
+  "rewards": [
+    {
+      "id": 1,
+      "name": "温县",
+      "desc": "你加1点体力上限并回复1点体力，然后获得一张【虚妄之冕】。",
+      "text": "泉流常温，士忻浴德，民利灌溉"
+    },
+    {
+      "id": 2,
+      "name": "闻喜",
+      "desc": "你每回合首次使用一个花色的牌后，你摸一张牌。",
+      "text": "萃峨崤香山诸胜，士大夫之林薮"
+    },
+    {
+      "id": 3,
+      "name": "弘农",
+      "desc": "你可以重铸任意张装备牌并回复1点体力。",
+      "text": "太华高五千仞，削成而四方"
+    },
+    {
+      "id": 4,
+      "name": "司州",
+      "desc": "你可以获得一名角色一张手牌。",
+      "text": "省司隶置司州，首出庶物，万国咸宁"
+    },
+    {
+      "id": 5,
+      "name": "泰山",
+      "desc": "将一张【螭纹玉佩】置入手牌。",
+      "text": "岱宗也，王者封禅于其山，示增高也"
+    },
+    {
+      "id": 6,
+      "name": "陈留",
+      "desc": "你跳过弃牌阶段。",
+      "text": "正朔、郊祀、礼乐制度皆如旧"
+    },
+    {
+      "id": 7,
+      "name": "鄄城",
+      "desc": "你判定，若为黑色，你获得判定牌并重复此流程。",
+      "text": "揽騑辔以抗策，怅盘桓而不能去"
+    },
+    {
+      "id": 8,
+      "name": "句町",
+      "desc": "你可以失去1点体力，然后摸三张牌。",
+      "text": "故句町王国，其置自濮王"
+    },
+    {
+      "id": 9,
+      "name": "成都",
+      "desc": "你对自己使用牌后，你摸一张牌（每回合限一次）。",
+      "text": "一年所居成聚，二年成邑，三年成都"
+    },
+    {
+      "id": 10,
+      "name": "北海",
+      "desc": "你将手牌摸至体力上限。",
+      "text": "井蛙不可以语于海，夏虫不可以语于冰"
+    },
+    {
+      "id": 11,
+      "name": "临淄",
+      "desc": "你获得弃牌堆中三张随机的梅花牌。",
+      "text": "高树多悲风，海水扬其波"
+    },
+    {
+      "id": 12,
+      "name": "兖州",
+      "desc": "你回复体力后，你摸一张牌（每回合限一次）。",
+      "text": "五星流为兖州，取兖水以名焉"
+    },
+    {
+      "id": 13,
+      "name": "合肥",
+      "desc": "你可以弃置至多两张牌，然后摸等量的牌。",
+      "text": "夏水暴长，施合于肥，故曰合肥也"
+    },
+    {
+      "id": 14,
+      "name": "青州",
+      "desc": "你可以弃置所有手牌，然后摸等量的牌。",
+      "text": "虚危流为青州，取土色为青以名也"
+    },
+    {
+      "id": 15,
+      "name": "平原",
+      "desc": "你失去最后的手牌后，你摸一张牌（每回合限一次）。",
+      "text": "本有原山，无木石，与地自然"
+    },
+    {
+      "id": 16,
+      "name": "渤海",
+      "desc": "你可以弃置一张武器牌，然后摸两张牌。",
+      "text": "在渤海之滨，风俗鸷戾，高气力，轻奸凶"
+    },
+    {
+      "id": 17,
+      "name": "巨鹿",
+      "desc": "你失去黑桃2~9的牌后，你摸一张牌（每回合限一次）。",
+      "text": "济水出共山南东丘，绝巨鹿泽"
+    },
+    {
+      "id": 18,
+      "name": "冀州",
+      "desc": "你从牌堆获得一张【万箭齐发】。",
+      "text": "昴毕散为冀州，取帝王所冀以名"
+    },
+    {
+      "id": 19,
+      "name": "邯郸",
+      "desc": "你使用一张非伤害普通锦囊牌后，你令一名角色获得此牌（每回合限一次）。",
+      "text": "邯郸山在东城下，城郭从邑，故加邑云"
+    },
+    {
+      "id": 20,
+      "name": "许昌",
+      "desc": "你可令一名其他角色攻击范围增加至与你相同。",
+      "text": "故许男国，天子见许男于洧上者也"
+    },
+    {
+      "id": 21,
+      "name": "广陵",
+      "desc": "你可以将两张牌当一张【五谷丰登】使用。",
+      "text": "吴王濞所都，城周十四里半"
+    },
+    {
+      "id": 22,
+      "name": "巴西",
+      "desc": "你可以指定一名其他角色，其当前手牌无次数限制。",
+      "text": "刘璋分巴为三于江州，此其一焉"
+    },
+    {
+      "id": 23,
+      "name": "豫州",
+      "desc": "你可以进入连环状态，令一名体力值小于你的角色回复1点体力。",
+      "text": "钩钤星别为豫州，禀中和之气，性理安舒也"
+    },
+    {
+      "id": 24,
+      "name": "彭城",
+      "desc": "你可以令一名其他角色交给你一张牌，然后其回复1点体力。",
+      "text": "彭城为西楚，项羽都焉"
+    },
+    {
+      "id": 25,
+      "name": "东海",
+      "desc": "你令一名角色下个摸牌阶段多摸一张牌。",
+      "text": "浅不足与测深，愚不足与谋知"
+    },
+    {
+      "id": 26,
+      "name": "徐州",
+      "desc": "你可以指定一名其他角色，其于其的回合外使用牌后摸一张牌。",
+      "text": "天氐流为徐州，取舒缓之义，或以徐丘立名"
+    },
+    {
+      "id": 27,
+      "name": "琅琊",
+      "desc": "你观看牌堆顶的五张牌，然后以任意顺序置于牌堆顶或牌堆底。",
+      "text": "始皇灭齐，遂登琅琊山，筑层台于上"
+    },
+    {
+      "id": 28,
+      "name": "扬州",
+      "desc": "你可以令一名其他角色回复1点体力。",
+      "text": "牵牛流为扬州，州界多水，水波扬也"
+    },
+    {
+      "id": 29,
+      "name": "南阳",
+      "desc": "你可以重铸一张锦囊牌，与一名角色各回复1点体力。",
+      "text": "在国之南而地阳也，奇峰列笋，横溪带襟"
+    },
+    {
+      "id": 30,
+      "name": "襄阳",
+      "desc": "你可以移动场上一张牌。",
+      "text": "城在襄水之阳，檀溪带其西，岘山亘其南"
+    },
+    {
+      "id": 31,
+      "name": "江夏",
+      "desc": "你可以令一名其他角色摸两张牌，然后交给你一张牌。",
+      "text": "夏水过郡入江，临江有黄鹤矶，鹦鹉洲"
+    },
+    {
+      "id": 32,
+      "name": "上庸",
+      "desc": "你可以与一名其他角色各摸一张牌。",
+      "text": "本春秋庸国，当秦楚之噤喉，踞房麋之逼侧"
+    },
+    {
+      "id": 33,
+      "name": "荆州",
+      "desc": "你可以交给一名角色任意张手牌。",
+      "text": "轸星散为荆州，荆，强也，亦曰警也"
+    },
+    {
+      "id": 34,
+      "name": "寿春",
+      "desc": "你可令一名角色加1点体力上限。",
+      "text": "禹会诸侯于涂山，执玉帛者万国"
+    },
+    {
+      "id": 35,
+      "name": "庐江",
+      "desc": "你可以拼点，赢的角色摸两张牌。",
+      "text": "庐江，水出三天子都；庐山，九江之镇也"
+    },
+    {
+      "id": 36,
+      "name": "东莱",
+      "desc": "你可令一名角色使用的下一张牌无次数和距离限制。",
+      "text": "在齐国之东，东莱山有神人，欲见天子"
+    },
+    {
+      "id": 37,
+      "name": "陇西",
+      "desc": "你从牌堆中获得一张防御坐骑牌。",
+      "text": "汉阳有陇山，其山堆旁崩，声闻数百里"
+    },
+    {
+      "id": 38,
+      "name": "秦州",
+      "desc": "你可选择一名其他角色，其使用的下一张牌对你无效。",
+      "text": "古西戎地，秦始封之邑"
+    },
+    {
+      "id": 39,
+      "name": "天水",
+      "desc": "你可以弃置一名角色一张手牌，若不为【杀】，你摸两张牌。",
+      "text": "上邽城前有湖中，冬夏中停无增减"
+    },
+    {
+      "id": 40,
+      "name": "居巢",
+      "desc": "你可以弃置你与一名角色各一张牌。",
+      "text": "古巢国也。汤伐桀，桀奔南巢，即巢泽也"
+    },
+    {
+      "id": 41,
+      "name": "阴平",
+      "desc": "其他角色计算与你的距离+1。",
+      "text": "汉武时，开西南夷，置阴平道以统其众"
+    },
+    {
+      "id": 42,
+      "name": "汉中",
+      "desc": "你可以与一名其他角色交换手牌。",
+      "text": "漾水东流为沔，至汉中为汉水，因水名也"
+    },
+    {
+      "id": 43,
+      "name": "梁州",
+      "desc": "你成为【杀】的目标后，使用者弃置一张牌。",
+      "text": "华阳黑水之地，言西方金刚之气强梁"
+    },
+    {
+      "id": 44,
+      "name": "益州",
+      "desc": "你不能成为延时锦囊牌的目标。",
+      "text": "参伐流为益州，言其所在之地险阨也"
+    },
+    {
+      "id": 45,
+      "name": "绵竹",
+      "desc": "结束阶段，你观看牌堆顶三张牌，然后可以获得其中类型不同的牌各一张。",
+      "text": "刘焉初所治，以儒学教，号侔洙泗，有多士"
+    },
+    {
+      "id": 46,
+      "name": "涪陵",
+      "desc": "你的装备牌不能被其他角色弃置。",
+      "text": "涪陵水，延江之枝津，分水北注"
+    },
+    {
+      "id": 47,
+      "name": "任城",
+      "desc": "你每有一张【杀】，手牌上限便+1。",
+      "text": "夏后氏之任国也，光武破庞萌于桃乡"
+    },
+    {
+      "id": 48,
+      "name": "常山",
+      "desc": "你从牌堆中获得两张【闪】。",
+      "text": "太行恒山，至于碣石，有恒水出焉"
+    },
+    {
+      "id": 49,
+      "name": "朱提",
+      "desc": "你受到属性伤害改为回复等量体力（每回合限一次）。",
+      "text": "山名，在县西南。其民好学，多士人"
+    },
+    {
+      "id": 50,
+      "name": "牂牁",
+      "desc": "你受到伤害后，你可以弃置你与伤害来源各一张牌。",
+      "text": "南海有浮石之山，牂牁有沉羽之流"
+    },
+    {
+      "id": 51,
+      "name": "京兆",
+      "desc": "若有角色本回合对你使用过：【杀】/伤害锦囊牌，伤害锦囊牌/【杀】对你无效。",
+      "text": "项籍灭秦，分其地为三，谓之三秦"
+    },
+    {
+      "id": 52,
+      "name": "冯翊",
+      "desc": "你可以回复1点体力。",
+      "text": "项籍灭秦，分其地为三，谓之三秦"
+    },
+    {
+      "id": 53,
+      "name": "扶风",
+      "desc": "你从牌堆获得一张你手牌中未拥有类型的牌。",
+      "text": "项籍灭秦，分其地为三，谓之三秦"
+    },
+    {
+      "id": 54,
+      "name": "安定",
+      "desc": "防止你因传导受到的属性伤害。",
+      "text": "处山谷之间，修习武备，人皆以驰射为事"
+    },
+    {
+      "id": 55,
+      "name": "范阳",
+      "desc": "你可以对攻击范围内的一名角色造成1点伤害。",
+      "text": "春秋燕地，有涿水出上谷涿鹿县"
+    },
+    {
+      "id": 56,
+      "name": "北平",
+      "desc": "你从牌堆中获得两张【杀】。",
+      "text": "泃河水出右北平西山白杨谷，流迳平谷县"
+    },
+    {
+      "id": 57,
+      "name": "玄菟",
+      "desc": "有角色进入濒死状态时，你获得使其进入此濒死状态的牌（每回合限一次）。",
+      "text": "玄菟北有山，山有花，人取，纺绩葛布"
+    },
+    {
+      "id": 58,
+      "name": "带方",
+      "desc": "你的属性【杀】不能被响应。",
+      "text": "公孙康以南荒地为带方郡，旧人稍出"
+    },
+    {
+      "id": 59,
+      "name": "临邛",
+      "desc": "你可以令任意名角色同时弃置一张牌。",
+      "text": "临邛有火井，昏夜之时，光兴上照"
+    },
+    {
+      "id": 60,
+      "name": "祁县",
+      "desc": "你可以重铸一张装备牌，视为使用一张【杀】或【过河拆桥】（每回合限一次）。",
+      "text": "延袤百余里，度分西宿"
+    },
+    {
+      "id": 61,
+      "name": "雁门",
+      "desc": "你从牌堆中获得一张武器牌和一张进攻坐骑牌。",
+      "text": "东临汾水，西倚高山"
+    },
+    {
+      "id": 62,
+      "name": "九原",
+      "desc": "你使用【杀】可以额外指定任意名目标。",
+      "text": "死者若可作也，吾谁与归"
+    },
+    {
+      "id": 63,
+      "name": "武乡",
+      "desc": "你从牌堆中获得一张【火攻】。",
+      "text": "秦厉恭公伐大荔，取其王城"
+    },
+    {
+      "id": 64,
+      "name": "玉门",
+      "desc": "已连环的角色不能响应你的牌。",
+      "text": "不敢望到酒泉郡，但愿生入玉门关"
+    },
+    {
+      "id": 65,
+      "name": "武威",
+      "desc": "你使用伤害牌可以额外指定一个目标（每回合限一次）。",
+      "text": "匈奴浑邪王杀休屠王，以其众置武威县"
+    },
+    {
+      "id": 66,
+      "name": "居延",
+      "desc": "你从牌堆中获得三张攻击范围各不相同的武器牌。",
+      "text": "居延泽，形如月生五日也，弱水入流沙"
+    },
+    {
+      "id": 67,
+      "name": "敦煌",
+      "desc": "你的【杀】被抵消后，你摸一张牌。",
+      "text": "出美瓜，水有县泉之神，山有鸣沙之异"
+    },
+    {
+      "id": 68,
+      "name": "宁州",
+      "desc": "你使用的【杀】不能被抵消，且造成的伤害均视为体力流失。",
+      "text": "七郡斗绝，土人屈塞，复宁州以相镇慰"
+    },
+    {
+      "id": 69,
+      "name": "哀牢",
+      "desc": "你可以令一名角色选择：其弃置两张牌，或其失去1点体力。",
+      "text": "汉德广，开不宾。渡兰沧，为他人"
+    },
+    {
+      "id": 70,
+      "name": "滇池",
+      "desc": "一名角色受到火焰伤害后，你可以令其失去1点体力（每回合限一次）。",
+      "text": "故滇国，有泽下流浅狭如倒流，池中有神马"
+    },
+    {
+      "id": 71,
+      "name": "并州",
+      "desc": "你可以视为使用一张【决斗】。",
+      "text": "营室流为并州，以其在两谷之间为名"
+    },
+    {
+      "id": 72,
+      "name": "南涪",
+      "desc": "你可以失去1点体力，视为使用一张【杀】。",
+      "text": "孔翠群翔，犀象竞驰。白雉朝雊，猩猩夜啼"
+    },
+    {
+      "id": 73,
+      "name": "雍州",
+      "desc": "你可以摸两张牌，然后将手牌弃至手牌上限。",
+      "text": "阴阳气雍阏，以其四山之地，故以雍名焉"
+    },
+    {
+      "id": 74,
+      "name": "幽州",
+      "desc": "你加1点体力上限。",
+      "text": "箕星散为幽州，北方太阴，故以幽冥为号"
+    },
+    {
+      "id": 75,
+      "name": "凉州",
+      "desc": "你可以将一张黑色牌当【杀】使用。",
+      "text": "南隔西羌，西通西域，其金行土地寒凉"
+    },
+    {
+      "id": 76,
+      "name": "乐安",
+      "desc": "你从牌堆获得一张属性【杀】和一张【铁索连环】。",
+      "text": "有千乘城，齐景公有马千驷，畋于青田"
+    },
+    {
+      "id": 77,
+      "name": "沛县",
+      "desc": "你的普通锦囊牌不能被响应。",
+      "text": "昔许由隐于沛泽，即是县也，县取泽为名"
+    },
+    {
+      "id": 78,
+      "name": "谯县",
+      "desc": "你受到伤害后，可以摸一张牌。",
+      "text": "魏氏先人本国，有魏五都其一"
+    },
+    {
+      "id": 79,
+      "name": "汝南",
+      "desc": "你可以令一名角色摸等同于你手牌上限的牌。",
+      "text": "城之西北，汝水枝别左出，形若垂瓠"
+    },
+    {
+      "id": 80,
+      "name": "武都",
+      "desc": "你使用牌无次数限制。",
+      "text": "土地崄岨，有麻田。其人多勇戆"
+    }
+  ]
+}

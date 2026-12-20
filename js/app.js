@@ -1,0 +1,2611 @@
+/* 杀略 · 三国杀OL研习台 — 离线单页应用（原生 JavaScript，无外部依赖） */
+(() => {
+  'use strict';
+
+  const DATA = window.SGS_DATA;
+  const app = document.getElementById('app');
+  const modalRoot = document.getElementById('modal-root');
+  const toastEl = document.getElementById('toast');
+  if (!DATA || !app) {
+    if (app) app.innerHTML = '<main class="fatal-state"><h1>数据没有加载成功</h1><p>请确认 js/data.js 与 index.html 位于同一应用目录下。</p></main>';
+    return;
+  }
+
+  const { cards, deck, groups, factions, generals, questions, meta, mechanics } = DATA;
+  const STORAGE_KEY = 'shalue.sgs.study.v1';
+  const MODES = ['cards', 'skills', 'mixed'];
+  const MODE_META = {
+    cards: { label: '卡牌识记', short: '只练牌堆', icon: 'cards', desc: '牌堆结构、花色点数与卡牌规则，8 题一轮。' },
+    skills: { label: '技能理解', short: '只练技能', icon: 'generals', desc: '从界限突破到魔系列，技能归属、原文识别与关键词，8 题一轮。' },
+    mixed: { label: '综合演练', short: '卡牌 + 技能', icon: 'target', desc: '卡牌 4 题 + 技能 4 题，检验综合记忆。' }
+  };
+
+  // ───────────────────────────── 基础常量、图标 ─────────────────────────────
+
+  const ICONS = {
+    home: '<path d="M3 10.8 12 3l9 7.8"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/>',
+    cards: '<rect x="7" y="3" width="12" height="16" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h10"/>',
+    generals: '<circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 3.6-6 8-6s7.2 2 8 6"/>',
+    quiz: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12 2.4 2.4 4.8-5"/>',
+    arrowRight: '<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>',
+    arrowLeft: '<path d="M19 12H5"/><path d="m11 18-6-6 6-6"/>',
+    chevronLeft: '<path d="m15 18-6-6 6-6"/>',
+    chevronRight: '<path d="m9 18 6-6-6-6"/>',
+    arrowUpRight: '<path d="M7 17 17 7"/><path d="M8 7h9v9"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+    close: '<path d="m6 6 12 12M18 6 6 18"/>',
+    check: '<path d="m5 12.5 4.2 4.2L19 6.5"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5h.01"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    layers: '<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/>',
+    grid: '<rect x="3" y="3" width="7" height="7" rx="1.3"/><rect x="14" y="3" width="7" height="7" rx="1.3"/><rect x="3" y="14" width="7" height="7" rx="1.3"/><rect x="14" y="14" width="7" height="7" rx="1.3"/>',
+    stats: '<path d="M20 20H4"/><path d="M6 20v-7"/><path d="M12 20V6"/><path d="M18 20V10"/>',
+    rotate: '<path d="M20 7v5h-5"/><path d="M19 12a7.5 7.5 0 1 0-2.2 6"/>',
+    trophy: '<path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4v1a3 3 0 0 0 3 3"/><path d="M17 6h3v1a3 3 0 0 1-3 3"/>',
+    book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"/><path d="M4 19a2 2 0 0 1 2-2h14"/>',
+    spark: '<path d="m12 3 1.6 5.4L19 10l-5.4 1.6L12 17l-1.6-5.4L5 10l5.4-1.6L12 3Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/>',
+    target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/>',
+    eye: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    upload: '<path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 17v3h16v-3"/>',
+    download: '<path d="M12 4v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/>',
+    edit: '<path d="M4 20h4l11-11-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/>',
+    trash: '<path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/>',
+    note: '<path d="M5 4h14v13H9l-4 4V4Z"/><path d="M9 9h6M9 13h4"/>',
+    image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-5-5L5 20"/>',
+    filter: '<path d="M4 6h16M7 12h10M10 18h4"/>',
+    compass: '<circle cx="12" cy="12" r="9"/><path d="m16 8-2.3 5.7L8 16l2.3-5.7L16 8Z"/>',
+    map: '<path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z"/><path d="M9 3v15M15 6v15"/>'
+  };
+
+  function icon(name, size = 18, stroke = 1.8) {
+    return `<svg class="icon" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${stroke}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ''}</svg>`;
+  }
+
+  const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  const pad2 = (n) => String(n).padStart(2, '0');
+  const RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+  const SUIT_ORDER = ['heart', 'diamond', 'club', 'spade'];
+  const SUIT_META = {
+    heart: { glyph: '♥', label: '红桃', color: 'red' },
+    diamond: { glyph: '♦', label: '方片', color: 'red' },
+    club: { glyph: '♣', label: '梅花', color: 'black' },
+    spade: { glyph: '♠', label: '黑桃', color: 'black' }
+  };
+  const CATEGORY_META = {
+    basic: { label: '基本牌', color: '#b1493a', soft: '#f3d7c9' },
+    trick: { label: '锦囊牌', color: '#3a8174', soft: '#d9eae2' },
+    equip: { label: '装备牌', color: '#a17a45', soft: '#efe1c9' }
+  };
+  const CATEGORY_FILTERS = [
+    { key: 'all', label: '全部' },
+    { key: 'basic', label: '基本牌' },
+    { key: 'trick', label: '锦囊牌' },
+    { key: 'equip', label: '装备牌' }
+  ];
+  const SUB_FILTERS = {
+    trick: [
+      { key: 'all', label: '全部锦囊' },
+      { key: 'ordinary', label: '普通锦囊' },
+      { key: 'delayed', label: '延时锦囊' }
+    ],
+    equip: [
+      { key: 'all', label: '全部装备' },
+      { key: 'weapon', label: '武器' },
+      { key: 'armor', label: '防具' },
+      { key: 'horse', label: '坐骑' }
+    ]
+  };
+
+  const CARD_BY_ID = new Map(cards.map((c) => [c.id, c]));
+  const CARD_BY_NAME = new Map(cards.map((c) => [c.name, c]));
+  const BUILTIN_GENERALS = generals.map((g) => ({ ...g, builtin: true })).sort((a, b) => b.releaseDate.localeCompare(a.releaseDate) || a.name.localeCompare(b.name, 'zh-Hans-CN'));
+  // 武将库 = 内置近十年已上线武将 + 用户自建武将；导入/编辑后会随时重建。
+  let GENERALS = [];
+  let GENERAL_BY_ID = new Map();
+  let GENERAL_VIEW = GENERAL_BY_ID;
+  let ALL_SKILLS = [];
+  let DYNAMIC_BANK = { cards: [], skills: [] };
+  let QUESTION_BANK = { cards: [], skills: [] };
+
+  // ───────────────────────────── 预计算统计 ─────────────────────────────
+
+  const DECK_STATS = {
+    total: deck.length,
+    byCategory: { basic: 0, trick: 0, equip: 0 },
+    byGroup: {},
+    bySuit: { heart: 0, diamond: 0, club: 0, spade: 0 },
+    byRank: Object.fromEntries(RANKS.map((r) => [r, 0])),
+    suitCategory: Object.fromEntries(SUIT_ORDER.map((s) => [s, { basic: 0, trick: 0, equip: 0 }])),
+    names: new Map()
+  };
+  const CARD_STATS = new Map();
+  for (const card of cards) {
+    CARD_STATS.set(card.id, {
+      suits: { heart: 0, diamond: 0, club: 0, spade: 0 },
+      bySuit: { heart: [], diamond: [], club: [], spade: [] },
+      positions: []
+    });
+  }
+  for (const item of deck) {
+    const card = CARD_BY_ID.get(item.cardId);
+    DECK_STATS.byCategory[card.category] += 1;
+    DECK_STATS.byGroup[card.group] = (DECK_STATS.byGroup[card.group] || 0) + 1;
+    DECK_STATS.bySuit[item.suit] += 1;
+    DECK_STATS.byRank[item.rank] += 1;
+    DECK_STATS.suitCategory[item.suit][card.category] += 1;
+    DECK_STATS.names.set(card.name, (DECK_STATS.names.get(card.name) || 0) + 1);
+    const st = CARD_STATS.get(card.id);
+    st.suits[item.suit] += 1;
+    st.bySuit[item.suit].push(item.rank);
+    st.positions.push({ suit: item.suit, rank: item.rank });
+  }
+  // A guard so a data edit that breaks totals is loud in the console without taking the page down.
+  if (DECK_STATS.total !== 160) console.warn('牌堆数据不是 160 张，请运行 tools/build-data.mjs 校验。');
+
+  const GROUP_FILTER_COUNTS = (() => {
+    const out = {
+      trick: { all: { names: 0, total: 0 }, ordinary: { names: 0, total: 0 }, delayed: { names: 0, total: 0 } },
+      equip: { all: { names: 0, total: 0 }, weapon: { names: 0, total: 0 }, armor: { names: 0, total: 0 }, horse: { names: 0, total: 0 } }
+    };
+    cards.forEach((c) => {
+      const total = DECK_STATS.names.get(c.name) || 0;
+      if (c.category === 'trick') {
+        out.trick.all.names += 1; out.trick.all.total += total;
+        out.trick[c.group].names += 1; out.trick[c.group].total += total;
+      }
+      if (c.category === 'equip') {
+        out.equip.all.names += 1; out.equip.all.total += total;
+        const key = c.group.startsWith('horse') ? 'horse' : c.group;
+        out.equip[key].names += 1; out.equip[key].total += total;
+      }
+    });
+    return out;
+  })();
+
+  // ───────────────────────────── 学习状态（localStorage） ─────────────────────────────
+
+  function todayKey() {
+    const d = new Date();
+    return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+  }
+  function freshStats() { return { answered: 0, correct: 0, sessions: 0, best: 0 }; }
+  function defaultDaily() { return { date: todayKey(), matrix: false, general: false, quiz: false }; }
+  function defaultStudy() {
+    return {
+      viewedCards: [], masteredCards: [], viewedGenerals: [], masteredGenerals: [],
+      inlineAnswers: {}, quizStats: { cards: freshStats(), skills: freshStats(), mixed: freshStats() },
+      lastVisited: null, daily: defaultDaily(), anchorIndex: 0,
+      customGenerals: [], notes: {}
+    };
+  }
+  function loadStudy() {
+    const base = defaultStudy();
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return base;
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== 'object') return base;
+      const s = { ...base, ...parsed };
+      for (const key of ['viewedCards', 'masteredCards', 'viewedGenerals', 'masteredGenerals']) {
+        s[key] = Array.from(new Set(Array.isArray(parsed[key]) ? parsed[key] : []));
+      }
+      s.inlineAnswers = parsed.inlineAnswers && typeof parsed.inlineAnswers === 'object' ? parsed.inlineAnswers : {};
+      s.customGenerals = Array.isArray(parsed.customGenerals) ? parsed.customGenerals : [];
+      s.notes = parsed.notes && typeof parsed.notes === 'object' && !Array.isArray(parsed.notes) ? parsed.notes : {};
+      for (const mode of MODES) s.quizStats[mode] = { ...freshStats(), ...(parsed.quizStats && parsed.quizStats[mode] ? parsed.quizStats[mode] : {}) };
+      s.lastVisited = parsed.lastVisited && typeof parsed.lastVisited === 'object' ? parsed.lastVisited : null;
+      s.anchorIndex = Number.isInteger(parsed.anchorIndex) ? parsed.anchorIndex : 0;
+      s.daily = parsed.daily && typeof parsed.daily === 'object' ? parsed.daily : defaultDaily();
+      return s;
+    } catch (err) {
+      return base;
+    }
+  }
+  let lastSaveError = '';
+  function saveStudy() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(study));
+      lastSaveError = '';
+      return true;
+    } catch (err) {
+      // 私密模式、空间已满或存储不可用时，本次会话仍可继续，但要让用户知道没有落盘。
+      lastSaveError = err && err.name === 'QuotaExceededError' ? '浏览器本地空间不足，请导出备份并精简自定义图片或笔记。' : '浏览器禁止了本地存储，本次修改可能无法在刷新后保留。';
+      return false;
+    }
+  }
+  let study = loadStudy();
+  function ensureDaily() {
+    if (!study.daily || study.daily.date !== todayKey()) {
+      study.daily = defaultDaily();
+      saveStudy();
+    }
+  }
+  function markDaily(key) {
+    ensureDaily();
+    if (!study.daily[key]) { study.daily[key] = true; saveStudy(); }
+  }
+  const has = (list, id) => Array.isArray(list) && list.includes(id);
+  function addUnique(list, id) { if (!list.includes(id)) { list.push(id); return true; } return false; }
+  function toggleInList(list, id) {
+    const i = list.indexOf(id);
+    if (i >= 0) { list.splice(i, 1); return false; }
+    list.push(id); return true;
+  }
+  function dayNumber() {
+    const now = new Date();
+    const start = new Date(now.getFullYear(), 0, 0);
+    return Math.floor((now - start) / 86400000);
+  }
+  function todayGeneral() {
+    const i = ((dayNumber() % GENERALS.length) + GENERALS.length) % GENERALS.length;
+    return GENERALS[i];
+  }
+  function overallStats() {
+    let answered = 0, correct = 0, sessions = 0;
+    for (const mode of MODES) {
+      answered += study.quizStats[mode].answered || 0;
+      correct += study.quizStats[mode].correct || 0;
+      sessions += study.quizStats[mode].sessions || 0;
+    }
+    return { answered, correct, sessions, accuracy: answered ? Math.round((correct / answered) * 100) : null };
+  }
+
+  // ───────────────────────────── 路由与应用状态 ─────────────────────────────
+
+  const state = {
+    cardView: 'grid',
+    cardCategory: 'all',
+    cardGroup: 'all',
+    cardSearch: '',
+    generalFaction: 'all',
+    generalYear: 'all',
+    generalFamily: 'all',
+    generalRole: 'all',
+    generalScope: 'all',
+    generalSearch: '',
+    generalLimit: 24,
+    glossarySearch: '',
+    conceptSearch: '',
+    conceptGroup: 'all',
+    modeTab: 'identity',
+    peixiu: { mapId: null, start: null, removed: [] },
+    quizSession: null
+  };
+
+  function parseRoute() {
+    const raw = location.hash.replace(/^#\/?/, '');
+    const [pathPart] = raw.split('?');
+    const segments = pathPart.split('/').filter(Boolean).map((s) => { try { return decodeURIComponent(s); } catch (err) { return s; } });
+    const first = segments[0] || 'home';
+    if (first === 'home') return { name: 'home' };
+    if (first === 'cards') return { name: 'cards' };
+    if (first === 'card' && segments[1]) return { name: 'card', id: segments[1] };
+    if (first === 'generals') return { name: 'generals' };
+    if (first === 'general' && segments[1]) return { name: 'general', id: segments[1] };
+    if (first === 'tools') return { name: 'tools' };
+    if (first === 'quiz') return { name: 'quiz' };
+    return { name: 'notfound' };
+  }
+  function navigate(hash) {
+    if (location.hash === hash) renderApp({ scrollTop: true });
+    else location.hash = hash;
+  }
+  function currentRoute() { return parseRoute(); }
+
+  // ───────────────────────────── 小题库（静态 + 运行时动态） ─────────────────────────────
+
+  function makeRng(seed) {
+    let t = seed >>> 0;
+    return () => {
+      t += 0x6D2B79F5;
+      let r = Math.imul(t ^ (t >>> 15), 1 | t);
+      r ^= r + Math.imul(r ^ (r >>> 7), 61 | r);
+      return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function seededShuffle(list, rng) {
+    const a = [...list];
+    for (let i = a.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(rng() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+  function shuffle(list) {
+    const a = [...list];
+    for (let i = a.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+  function sample(list, n) { return shuffle(list).slice(0, n); }
+
+  // ───────────────────────────── 武将库：内置 + 自建/导入 ─────────────────────────────
+
+  const FACTION_ALIASES = {
+    wei: 'wei', 魏: 'wei', 曹魏: 'wei', shu: 'shu', 蜀: 'shu', 蜀汉: 'shu',
+    wu: 'wu', 吴: 'wu', 东吴: 'wu', qun: 'qun', 群: 'qun', 群雄: 'qun', shen: 'shen', 神: 'shen', 神将: 'shen'
+  };
+  function normalizeImageRef(value) {
+    const v = String(value || '').trim();
+    if (!v) return '';
+    if (/^data:image\/(?:png|jpe?g|webp|gif);base64,/i.test(v) || /^https?:\/\//i.test(v) || v.startsWith('assets/')) return v;
+    return '';
+  }
+  function placeholderPortrait(name, factionKey) {
+    const f = factions[factionKey] || factions.qun;
+    const ch = Array.from(String(name || '将').trim())[0] || '将';
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 760"><defs><radialGradient id="g" cx="50%" cy="32%" r="80%"><stop offset="0" stop-color="${f.color}"/><stop offset="1" stop-color="#18221e"/></radialGradient></defs><rect width="600" height="760" fill="url(#g)"/><circle cx="300" cy="305" r="186" fill="none" stroke="#f3d9a3" stroke-opacity=".35" stroke-width="2"/><circle cx="300" cy="305" r="150" fill="#0d1714" fill-opacity=".26"/><text x="300" y="411" text-anchor="middle" font-family="KaiTi,STKaiti,serif" font-size="212" font-weight="700" fill="#f6e6c5">${esc(ch)}</text><text x="300" y="624" text-anchor="middle" font-family="Noto Serif SC,SimSun,serif" font-size="44" font-weight="700" fill="#f6e6c5">${esc(f.label)} · ${esc(name)}</text><text x="300" y="676" text-anchor="middle" font-family="Microsoft YaHei,sans-serif" font-size="21" letter-spacing="4" fill="#d7c29c" fill-opacity=".75">我 的 武 将 库</text></svg>`;
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+  function newCustomId(taken = []) {
+    let id = '';
+    do { id = `my-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`; } while (taken.includes(id) || GENERAL_BY_ID.has(id) || BUILTIN_GENERALS.some((g) => g.id === id));
+    return id;
+  }
+  function customGuideFromSkills(skills) {
+    const guides = [];
+    const timings = [];
+    const kinds = new Map();
+    const mechs = [];
+    for (const s of skills || []) {
+      if (s.timing && !['按技能原文', '常驻生效'].includes(s.timing)) {
+        for (const t of s.timing.split(' · ')) if (!timings.includes(t)) timings.push(t);
+      }
+      for (const k of s.kind.split(' · ')) kinds.set(k, (kinds.get(k) || 0) + 1);
+      for (const m of s.mechanics || []) if (!mechs.includes(m)) mechs.push(m);
+    }
+    if (timings.length) guides.push(`发动窗口：${timings.slice(0, 4).join('；')}${timings.length > 4 ? '…' : ''}。`);
+    if (kinds.size) guides.push('技能结构：' + [...kinds.entries()].map(([k, n]) => `${n} 个${k}`).join('、') + '。');
+    if (mechs.length) guides.push(`关键词：${mechs.slice(0, 7).join('、')}。`);
+    if (!guides.length) guides.push('还没有技能，可在编辑面板补充技能名称与原文。');
+    return guides;
+  }
+  function normalizeCustomGeneral(raw) {
+    if (!raw || typeof raw !== 'object') throw new Error('不是有效的武将对象');
+    const name = String(raw.name ?? '').trim().slice(0, 40);
+    if (!name) throw new Error('缺少武将名');
+    const fkey = FACTION_ALIASES[String(raw.faction || '').trim().toLowerCase()] || FACTION_ALIASES[String(raw.faction || '').trim()];
+    if (!fkey) throw new Error(`势力无效：${raw.faction || '（空）'}（支持 wei/shu/wu/qun/shen 或 魏/蜀/吴/群/神）`);
+    const hp = Number(raw.hp);
+    if (!Number.isInteger(hp) || hp < 1 || hp > 30) throw new Error('体力上限应为 1–30 的整数');
+    const gender = ['男', '女', '—'].includes(raw.gender) ? raw.gender : '男';
+    const rawSkills = Array.isArray(raw.skills) ? raw.skills : [];
+    if (rawSkills.length > 16) throw new Error('技能数量过多（最多 16 个）');
+    const skills = rawSkills.map((s, idx) => {
+      if (!s || typeof s !== 'object') throw new Error(`第 ${idx + 1} 个技能无效`);
+      const sname = String(s.name ?? '').trim().slice(0, 30);
+      const rule = String(s.rule ?? '').trim().slice(0, 4000);
+      if (!sname) throw new Error(`第 ${idx + 1} 个技能缺少名称`);
+      if (!rule) throw new Error(`技能「${sname}」缺少技能原文`);
+      const tagsRaw = Array.isArray(s.tags) ? s.tags : String(s.tags || '').split(/[，,、;；\s]+/);
+      const tags = Array.from(new Set(tagsRaw.map((x) => String(x).trim()).filter(Boolean))).slice(0, 8);
+      return {
+        id: `user-skill-${idx + 1}`, name: sname, kind: String(s.kind || '主动技').trim().slice(0, 30) || '主动技',
+        timing: String(s.timing || '按技能原文').trim().slice(0, 80) || '按技能原文',
+        tags: tags.length ? tags : ['自建'], rule, strategy: String(s.strategy || '').trim().slice(0, 1200),
+        mechanics: mechanics.filter((m) => m.name.length <= 18 && rule.includes(m.name)).map((m) => m.name).slice(0, 8)
+      };
+    });
+    if (!skills.length) throw new Error(`「${name}」至少需要 1 个技能（含名称与技能原文）`);
+    const rawSkins = Array.isArray(raw.skins) ? raw.skins : [];
+    if (rawSkins.length > 24) throw new Error('皮肤图片过多（最多 24 张）');
+    const skins = [];
+    rawSkins.forEach((s, idx) => {
+      const src = typeof s === 'string' ? s : (s && (s.image || s.url || s.file || s.src));
+      const image = normalizeImageRef(src);
+      if (!image) return;
+      skins.push({ id: `user-skin-${idx + 1}`, name: String((s && s.name) || `皮肤 ${idx + 1}`).trim().slice(0, 40) || `皮肤 ${idx + 1}`, form: 1, file: image, custom: true });
+    });
+    const art = normalizeImageRef(raw.art || raw.portrait || raw.image) || placeholderPortrait(name, fkey);
+    const rawDate = String(raw.releaseDate || '').trim();
+    const releaseDate = /^\d{4}-\d{2}-\d{2}$/.test(rawDate) ? rawDate : todayKey();
+    const year = Number(releaseDate.slice(0, 4));
+    const tagline = String(raw.tagline || raw.summary || '我的自建武将').trim().slice(0, 100) || '我的自建武将';
+    const summary = String(raw.summary || raw.tagline || '由我导入 / 新建的武将，欢迎补充技能原文、皮肤与心得。').trim().slice(0, 300) || '我的自建武将';
+    const bio = String(raw.bio || '暂无小传，可在编辑面板补充。').trim().slice(0, 800) || '暂无小传。';
+    const rawId = String(raw.id || '').trim();
+    const id = /^[a-zA-Z0-9_-]{2,48}$/.test(rawId) ? rawId : '';
+    return {
+      id, custom: true, builtin: false, name, faction: fkey, hp, gender,
+      quality: String(raw.quality || '自建').trim().slice(0, 16) || '自建',
+      releaseDate, year: Number.isFinite(year) ? year : new Date().getFullYear(),
+      pack: String(raw.pack || raw.series || '我的自建').trim().slice(0, 40) || '我的自建',
+      family: '我的自建', series: String(raw.series || raw.pack || '我的自建').trim().slice(0, 60) || '我的自建',
+      tagline, summary, bio, artist: String(raw.artist || '用户导入').trim().slice(0, 40) || '用户导入',
+      skills, skins, art, guide: Array.isArray(raw.guide) && raw.guide.length ? raw.guide.map(String).slice(0, 6) : customGuideFromSkills(skills),
+      sourceNote: '', userAdded: true
+    };
+  }
+  function customIds() { return (study.customGenerals || []).map((g) => g.id); }
+  function rebuildLibrary() {
+    const customs = (study.customGenerals || []).map((g) => ({
+      ...g, builtin: false, custom: true, family: '我的自建',
+      art: g.art || placeholderPortrait(g.name, g.faction), guide: g.guide || customGuideFromSkills(g.skills)
+    }));
+    GENERALS = [...BUILTIN_GENERALS, ...customs].map((g, index) => ({ ...g, index }));
+    GENERAL_BY_ID = new Map(GENERALS.map((g) => [g.id, g]));
+    GENERAL_VIEW = GENERAL_BY_ID;
+    ALL_SKILLS = GENERALS.flatMap((g) => g.skills.map((s, i) => ({ ...s, generalId: g.id, generalName: g.name, faction: g.faction, skillIndex: i })));
+    DYNAMIC_BANK = buildDynamicBank();
+    QUESTION_BANK = {
+      cards: [...questions.filter((q) => q.domain === 'cards'), ...DYNAMIC_BANK.cards],
+      skills: [...questions.filter((q) => q.domain === 'skills'), ...DYNAMIC_BANK.skills]
+    };
+    study.viewedCards = study.viewedCards.filter((id) => CARD_BY_ID.has(id));
+    study.masteredCards = study.masteredCards.filter((id) => CARD_BY_ID.has(id));
+    study.viewedGenerals = study.viewedGenerals.filter((id) => GENERAL_BY_ID.has(id));
+    study.masteredGenerals = study.masteredGenerals.filter((id) => GENERAL_BY_ID.has(id));
+    if (study.lastVisited) {
+      if (study.lastVisited.type === 'general' && !GENERAL_BY_ID.has(study.lastVisited.id)) study.lastVisited = null;
+      if (study.lastVisited.type === 'card' && !CARD_BY_ID.has(study.lastVisited.id)) study.lastVisited = null;
+    }
+  }
+
+  // ───────────────────────────── 小题库（运行时动态生成） ─────────────────────────────
+
+  function buildDynamicBank() {
+    const rng = makeRng(20261220);
+    const out = { cards: [], skills: [] };
+    const push = (domain, id, topic, prompt, correct, wrongs, explain) => {
+      const options = seededShuffle([correct, ...wrongs], rng);
+      out[domain].push({ id, domain, topic, prompt, options, answer: options.indexOf(correct), explain, dynamic: true });
+    };
+    // 归属与原文题：只在名称/原文没有歧义时出题（共享技能如马术、宗族技不会产生多解）
+    const nameOwners = new Map();
+    const ruleOwners = new Map();
+    for (const s of ALL_SKILLS) {
+      if (!nameOwners.has(s.name)) nameOwners.set(s.name, new Set());
+      nameOwners.get(s.name).add(s.generalId);
+      if (!ruleOwners.has(s.rule)) ruleOwners.set(s.rule, new Set());
+      ruleOwners.get(s.rule).add(s.generalId);
+    }
+    const uniqueSkillNames = [...new Set(ALL_SKILLS.map((s) => s.name))];
+    for (const g of GENERALS) {
+      for (const skill of g.skills) {
+        if (nameOwners.get(skill.name).size === 1) {
+          const wrong = seededShuffle(GENERALS.filter((x) => x.id !== g.id), rng).slice(0, 3).map((x) => x.name);
+          if (wrong.length === 3) push('skills', `dyn-owner-${g.id}-${skill.name}`, '技能归属', `技能「${skill.name}」属于下列哪位武将？`, g.name, wrong, `「${skill.name}」是${factions[g.faction].full}${g.name}的技能。可在「${g.name}」的武将档案查看技能原文与关键词。`);
+        }
+        if (ruleOwners.get(skill.rule).size === 1) {
+          const wrongNames = seededShuffle(uniqueSkillNames.filter((x) => x !== skill.name), rng).slice(0, 3);
+          if (wrongNames.length === 3) push('skills', `dyn-rule-${g.id}-${skill.name}`, '读原文认技能', `下面这段技能描述，对应哪个技能？\n「${skill.rule}」`, `【${skill.name}】`, wrongNames.map((x) => `【${x}】`), `这是${factions[g.faction].full}${g.name}的「${skill.name}」。关键词：${skill.tags.join('、')}。`);
+        }
+      }
+    }
+    // 数量题
+    const byCount = new Map();
+    cards.forEach((c) => { if (!byCount.has(c.count)) byCount.set(c.count, []); byCount.get(c.count).push(c); });
+    [...byCount.keys()].sort((a, b) => a - b).forEach((count) => {
+      const target = seededShuffle(byCount.get(count), rng)[0];
+      const wrong = seededShuffle(cards.filter((c) => c.count !== count), rng).slice(0, 3);
+      push('cards', `dyn-count-${count}`, '牌名数量', `经典军争牌堆中，下列哪张牌恰好有 ${count} 张？`, `【${target.name}】`, wrong.map((c) => `【${c.name}】`), `【${target.name}】有 ${count} 张。其他选项：${wrong.map((c) => `【${c.name}】${c.count} 张`).join('、')}。`);
+    });
+    // 花色点数位置题
+    const slots = [];
+    for (const rank of RANKS) {
+      for (const suit of SUIT_ORDER) {
+        const inSlot = deck.filter((d) => d.suit === suit && d.rank === rank);
+        const nameCounts = new Map();
+        inSlot.forEach((d) => nameCounts.set(d.name, (nameCounts.get(d.name) || 0) + 1));
+        slots.push({ rank, suit, names: [...nameCounts.keys()], nameCounts, total: inSlot.length });
+      }
+    }
+    for (const slot of seededShuffle(slots, rng).slice(0, 26)) {
+      const correctName = seededShuffle(slot.names, rng)[0];
+      const wrong = seededShuffle(cards.filter((c) => !slot.names.includes(c.name)), rng).slice(0, 3).map((c) => `【${c.name}】`);
+      push('cards', `dyn-slot-${slot.suit}-${slot.rank}`, '花色点数', `经典军争牌堆中，${SUIT_META[slot.suit].label}${slot.rank} 这个位置包含以下哪张牌？`, `【${correctName}】`, wrong, `${SUIT_META[slot.suit].label}${slot.rank} 共 ${slot.total} 张：${slot.names.map((n) => `【${n}】${slot.nameCounts.get(n) > 1 ? `×${slot.nameCounts.get(n)}` : ''}`).join('、')}。`);
+    }
+    return out;
+  }
+  function prepareQuizQuestion(q) {
+    const options = shuffle(q.options.map((text, i) => ({ text, correct: i === q.answer })));
+    return { ...q, options: options.map((o) => o.text), answer: options.findIndex((o) => o.correct) };
+  }
+  function startQuiz(mode) {
+    if (!MODES.includes(mode)) mode = 'mixed';
+    let picked;
+    if (mode === 'mixed') picked = shuffle([...sample(QUESTION_BANK.cards, 4), ...sample(QUESTION_BANK.skills, 4)]);
+    else picked = sample(QUESTION_BANK[mode], 8);
+    state.quizSession = {
+      mode, questions: picked.map(prepareQuizQuestion), index: 0,
+      answers: Array.from({ length: picked.length }, () => null), completed: false, score: 0
+    };
+    if (currentRoute().name === 'quiz') renderApp({ scrollTop: true });
+    else location.hash = '#/quiz';
+  }
+  function answerQuiz(choice) {
+    const s = state.quizSession;
+    if (!s || s.completed) return;
+    if (s.answers[s.index]) return;
+    const q = s.questions[s.index];
+    const correct = choice === q.answer;
+    s.answers[s.index] = { choice, correct };
+    const st = study.quizStats[s.mode];
+    st.answered += 1;
+    if (correct) st.correct += 1;
+    saveStudy();
+    renderApp({ preserveScroll: true });
+  }
+  function nextQuiz() {
+    const s = state.quizSession;
+    if (!s || s.completed || !s.answers[s.index]) return;
+    if (s.index < s.questions.length - 1) {
+      s.index += 1;
+      renderApp({ scrollTop: true });
+    } else {
+      finishQuiz();
+    }
+  }
+  function finishQuiz() {
+    const s = state.quizSession;
+    if (!s || s.completed) return;
+    s.score = s.answers.filter((a) => a && a.correct).length;
+    s.completed = true;
+    const st = study.quizStats[s.mode];
+    st.sessions += 1;
+    st.best = Math.max(st.best || 0, s.score);
+    markDaily('quiz');
+    saveStudy();
+    renderApp({ scrollTop: true });
+  }
+
+  // ───────────────────────────── 记忆锚点 / 今日任务 ─────────────────────────────
+
+  const ANCHORS = [
+    {
+      key: 'shan', search: '闪', category: 'basic', group: 'all',
+      title: '二十四张【闪】，<em>张张是红牌。</em>',
+      text: '黑色牌堆里找不到一张【闪】：红桃 7 张，方片 17 张。记住“全红”，就排除了半个牌堆。',
+      visual: `<div class="anchor-bars">
+        <div class="ab-row"><span class="ab-label red"><i>♥</i>红桃</span><span class="ab-track"><i style="width:41.2%"></i></span><b>7</b></div>
+        <div class="ab-row"><span class="ab-label red"><i>♦</i>方片</span><span class="ab-track"><i style="width:100%"></i></span><b>17</b></div>
+        <div class="ab-zero"><span>♣ 梅花 0</span><span>♠ 黑桃 0</span></div>
+      </div>`
+    },
+    {
+      key: 'tricks', search: '', category: 'trick', group: 'all',
+      title: '锦囊虽多，<em>黑色占六成。</em>',
+      text: '50 张锦囊里，红色 20 张、黑色 30 张。别忘了【铁索连环】6 张全是黑色。',
+      visual: `<div class="anchor-bars">
+        <div class="ab-row"><span class="ab-label red"><i>●</i>红色锦囊</span><span class="ab-track ab-red"><i style="width:66.7%"></i></span><b>20</b></div>
+        <div class="ab-row"><span class="ab-label black"><i>●</i>黑色锦囊</span><span class="ab-track ab-black"><i style="width:100%"></i></span><b>30</b></div>
+        <div class="ab-caption">50 张 = 普通锦囊 43 张 + 延时锦囊 7 张</div>
+      </div>`
+    },
+    {
+      key: 'sha', search: '杀', category: 'basic', group: 'all',
+      title: '四十四张【杀】，<em>藏着三种伤害。</em>',
+      text: '普通【杀】30 张、火【杀】5 张、雷【杀】9 张。火杀全红，雷杀全黑。',
+      visual: `<div class="anchor-bars">
+        <div class="ab-row"><span class="ab-label ink"><i>杀</i>普通</span><span class="ab-track"><i style="width:100%"></i></span><b>30</b></div>
+        <div class="ab-row"><span class="ab-label fire"><i>火</i>火杀</span><span class="ab-track ab-fire"><i style="width:16.7%"></i></span><b>5</b></div>
+        <div class="ab-row"><span class="ab-label thunder"><i>雷</i>雷杀</span><span class="ab-track ab-thunder"><i style="width:30%"></i></span><b>9</b></div>
+      </div>`
+    },
+    {
+      key: 'jiu', search: '酒', category: 'basic', group: 'all',
+      title: '【酒】的点数，<em>非 3 即 9。</em>',
+      text: '黑桃 3、9，梅花 3、9，方片 9。整副牌里，找不到一张红桃【酒】。',
+      visual: `<div class="jiu-pips">
+        <span><i class="black">♠</i><b>3</b><small>酒</small></span><span><i class="black">♠</i><b>9</b><small>酒</small></span>
+        <span><i class="black">♣</i><b>3</b><small>酒</small></span><span><i class="black">♣</i><b>9</b><small>酒</small></span>
+        <span><i class="red">♦</i><b>9</b><small>酒</small></span>
+        <div class="jiu-zero"><i>♥</i> 没有红桃酒</div>
+      </div>`
+    },
+    {
+      key: 'horses', search: '', category: 'equip', group: 'horse',
+      title: '七匹马，<em>点数只看 5 和 K。</em>',
+      text: '+1 防御马 4 匹，-1 进攻马 3 匹。只有【爪黄飞电】是红桃，唯一一张。',
+      visual: `<div class="horse-grid">
+        <div><h4>+1 防御马</h4><p><span><i class="black">♣</i>5 绝影</span><span><i class="black">♣</i>5 的卢</span><span><i class="red">♥</i>K 爪黄飞电</span><span><i class="red">♦</i>K 骅骝</span></p></div>
+        <div><h4>-1 进攻马</h4><p><span><i class="red">♥</i>5 赤兔</span><span><i class="black">♠</i>K 大宛</span><span><i class="red">♦</i>K 紫骍</span></p></div>
+      </div>`
+    }
+  ];
+
+  function nextHomeAction() {
+    ensureDaily();
+    if (!study.daily.matrix) return { type: 'matrix', label: '开始今日研习' };
+    if (!study.daily.general) return { type: 'general', label: '认识今日武将' };
+    if (!study.daily.quiz) return { type: 'quiz', label: '完成今日自测' };
+    return { type: 'review', label: '继续自由研习' };
+  }
+  function doHomeAction(action) {
+    ensureDaily();
+    if (action === 'matrix') {
+      state.cardView = 'matrix'; state.cardCategory = 'all'; state.cardGroup = 'all'; state.cardSearch = '';
+      navigate('#/cards');
+    } else if (action === 'general') {
+      navigate(`#/general/${todayGeneral().id}`);
+    } else if (action === 'quiz') {
+      startQuiz('mixed');
+    } else {
+      const last = study.lastVisited;
+      if (last && last.type === 'card' && CARD_BY_ID.has(last.id)) navigate(`#/card/${last.id}`);
+      else if (last && last.type === 'general' && GENERAL_BY_ID.has(last.id)) navigate(`#/general/${last.id}`);
+      else navigate('#/cards');
+    }
+  }
+
+  // ───────────────────────────── 顶部栏、底部栏、弹窗 ─────────────────────────────
+
+  function renderHeader(r) {
+    const seen = study.viewedCards.length + study.viewedGenerals.length;
+    const pct = Math.min(100, Math.round((seen / (cards.length + GENERALS.length)) * 100));
+    const inCards = r.name === 'cards' || r.name === 'card';
+    const inGenerals = r.name === 'generals' || r.name === 'general';
+    const nav = [
+      { key: 'home', href: '#/home', label: '首页', icon: 'home', active: r.name === 'home' },
+      { key: 'cards', href: '#/cards', label: '牌堆图谱', icon: 'cards', active: inCards },
+      { key: 'generals', href: '#/generals', label: '武将档案', icon: 'generals', active: inGenerals },
+      { key: 'tools', href: '#/tools', label: '工具', icon: 'compass', active: r.name === 'tools' },
+      { key: 'quiz', href: '#/quiz', label: '自测演练', icon: 'quiz', active: r.name === 'quiz' }
+    ];
+    return `<header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="#/home" aria-label="杀略 · 返回首页">
+          <span class="brand-seal" aria-hidden="true">杀</span>
+          <span class="brand-text"><b>杀略</b><small>三国杀OL研习台</small></span>
+        </a>
+        <nav class="main-nav" aria-label="主导航">
+          ${nav.map((n) => `<a class="nav-link ${n.active ? 'is-active' : ''}" href="${n.href}" ${n.active ? 'aria-current="page"' : ''}>${icon(n.icon, 17)}<span>${n.label}</span></a>`).join('')}
+        </nav>
+        <div class="topbar-actions">
+          <button type="button" class="topbar-about" data-action="open-about" aria-label="打开数据与范围说明">${icon('info', 18)}<span>数据说明</span></button>
+          <a class="progress-pill" href="#/home" aria-label="研习进度：已读 ${pct}%">
+            <span class="progress-ring" style="--p:${pct * 3.6}deg" aria-hidden="true"></span>
+            <span>已读 <b>${pct}%</b></span>
+          </a>
+        </div>
+      </div>
+    </header>`;
+  }
+
+  function renderFooter() {
+    return `<footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand"><b>杀略</b><span>识牌 · 读将 · 练技</span></div>
+        <p class="footer-note">范围：经典军争八人牌堆 160 张（含 43 张主题绘卷牌面）· 2017–2026 年首发的 ${meta.generalCount} 位已上线武将（${meta.skillCount} 个技能词条、${meta.skinImageCount} 张皮肤）· 裴秀十六州离线路线工具。支持导入自建武将与个人心得。资料核对 ${esc(meta.updatedAt)}，游戏素材与设定版权归权利人所有，仅供个人学习交流。</p>
+        <button type="button" class="footer-btn" data-action="open-about">数据与范围说明 ${icon('arrowUpRight', 14)}</button>
+      </div>
+    </footer>`;
+  }
+
+  let lastModalTrigger = null;
+  function openAbout() {
+    lastModalTrigger = document.activeElement;
+    modalRoot.innerHTML = `<div class="modal-backdrop">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="aboutTitle" tabindex="-1">
+        <button type="button" class="modal-close" data-action="close-modal" aria-label="关闭数据说明">${icon('close', 20)}</button>
+        <span class="kicker">ABOUT THIS EDITION</span>
+        <h2 id="aboutTitle">数据与范围说明</h2>
+        <p class="modal-lead">把范围说清楚，比假装无所不包更有用。这一版把时间线拉长到近十年：认清牌堆与主题绘卷牌面、读懂 2017–2026 年首发的 ${meta.generalCount} 位武将、收好皮肤与关键词；还能离线用裴秀十六州路线规划器，把自己的研究和心得写进武将库。</p>
+        <div class="about-grid">
+          <section>
+            <h3>${icon('cards', 18)} 牌堆范围</h3>
+            <p>采用玩家常用的<strong>标准版 + 军争篇经典军争八人牌堆</strong>，共 <strong>160 张</strong>，归并为 43 种牌名。逐张录入了花色与点数：四花色各 40 张；2 与 Q 各 14 张，其余点数各 12 张。不混入用间篇等后续扩展，活动场实际牌堆请以游戏内为准。</p>
+            <p>每张牌名都配有「杀略 · 主题绘卷」牌面：用本应用已收录的<strong>官方武将 / 皮肤原画</strong>重新设计成 540×756 的收藏卡（深色牌框、金箔题签与朱砂小印），<strong>并非游戏内原版牌面</strong>。牌名、张数、花色点数与规则仍按官方军争牌表；插画版权仍归游卡桌游所有。</p>
+            <p class="source-line">牌表参照：三国杀官方社区《军争模式一副牌所有牌数》（tid 4222）及同主题官方静态资料；主题绘卷插画来自本应用 generals / skins 中已收录的官方原画，主题映射与生成脚本见 tools/build_card_faces.py。</p>
+          </section>
+          <section>
+            <h3>${icon('generals', 18)} 武将范围</h3>
+            <p>收录 <strong>2017-01-01 至 2026-12-20 首发的 ${meta.generalCount} 位已上线武将</strong>，共 <strong>${meta.skillCount} 个技能词条</strong>（${meta.uniqueSkillCount} 个不重复技能名），覆盖魏、蜀、吴、群、晋、神。名册、上线日期、称号、经典定位、经典画师、形象故事与阵亡台词据三国杀OL BWIKI；技能原文取自 OL 客户端配置 <code>cha_spell.sgs</code>（${esc(meta.updatedAt)} 核对）；机制词典取自同配置的 <code>spellnotes</code>。</p>
+            <p class="source-line">“上手速览”是从技能文本自动摘录的时机、次数与关键词提示，不是高阶实战结论；真正的使用心得请写在“我的理解”里。另有 ${meta.excludedCount || 21} 位不会上线 / 测试中 / 配置未启用的候选没有纳入。裴秀十六州路线工具使用官方 <code>cha_spellextend.sgs</code> 的地图数据。</p>
+          </section>
+          <section>
+            <h3>${icon('eye', 18)} 素材与使用</h3>
+            <p>武将原画与皮肤来自本地官方静态资源存档，已压缩为 WebP；<strong>${meta.skinImageCount} 张额外皮肤</strong>覆盖 ${meta.withSkins} 位武将，其余以经典原画展示。何进、韩遂、牛金三位使用同角色 1V1 版官方原画的回退，详见数据来源文档。三国杀、武将原画、皮肤及相关设定版权归游卡桌游与原作者所有；本应用为独立制作的免费学习工具，不作商业使用。</p>
+          </section>
+          <section>
+            <h3>${icon('book', 18)} 进度、自建与笔记</h3>
+            <p>学习进度、每日任务、笔记、自建武将、导入的皮肤和成绩都只写入<strong>当前浏览器的 localStorage</strong>，不会上传。清除站点数据、换设备或换浏览器后不会自动同步，记得在“导入 / 备份”里导出 JSON 备份。自建图片会占用本地空间；如果你的图片是网络链接，需要联网才能显示。</p>
+          </section>
+        </div>
+        <div class="modal-foot">
+          <span>版本 ${esc(meta.updatedAt)} · 离线版</span>
+          <button type="button" class="btn btn-primary btn-small" data-action="close-modal">知道了</button>
+        </div>
+      </div>
+    </div>`;
+    document.body.classList.add('modal-open');
+    const card = modalRoot.querySelector('.modal-card');
+    if (card) card.focus({ preventScroll: true });
+  }
+  function closeModal() {
+    if (!modalRoot.innerHTML) return;
+    modalRoot.innerHTML = '';
+    lightboxState = null;
+    document.body.classList.remove('modal-open');
+    if (lastModalTrigger && typeof lastModalTrigger.focus === 'function') lastModalTrigger.focus({ preventScroll: true });
+    lastModalTrigger = null;
+  }
+  let toastTimer = null;
+  function showToast(message) {
+    if (!toastEl) return;
+    toastEl.textContent = message;
+    toastEl.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('is-show'), 2200);
+  }
+
+  // ───────────────────────────── 首页 ─────────────────────────────
+
+  function renderHome() {
+    ensureDaily();
+    const next = nextHomeAction();
+    const doneCount = ['matrix', 'general', 'quiz'].filter((k) => study.daily[k]).length;
+    const today = todayGeneral();
+    const anchorIndex = ((study.anchorIndex % ANCHORS.length) + ANCHORS.length) % ANCHORS.length;
+    const anchor = ANCHORS[anchorIndex];
+    const overall = overallStats();
+    const visited = study.viewedCards.length + study.viewedGenerals.length;
+    const pct = Math.min(100, Math.round((visited / (cards.length + GENERALS.length)) * 100));
+    const accuracyText = overall.accuracy === null ? '待自测' : `${overall.accuracy}%`;
+    const accuracySub = overall.answered ? `<small>已答 ${overall.answered} 题</small>` : '<small>完成一轮即记录</small>';
+    const heroCard = (name, suit, rank) => {
+      const card = CARD_BY_NAME.get(name);
+      return `<div class="hero-mini-card ${suit === 'spade' ? 'two' : 'one'}" aria-hidden="true"><img src="${card.art}" alt=""></div>`;
+    };
+
+    return `<div class="home-page container">
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="hero-ridges" aria-hidden="true">
+          <svg viewBox="0 0 820 600" preserveAspectRatio="none"><path d="M0 470 C120 380 180 430 280 330 C360 250 450 360 540 290 C640 220 720 300 820 190 L820 600 L0 600 Z" fill="rgba(202,176,128,.055)"/><path d="M0 540 C150 470 250 520 370 420 C470 350 560 440 660 370 C730 320 770 350 820 310 L820 600 L0 600 Z" fill="rgba(8,14,12,.26)"/></svg>
+        </div>
+        <div class="hero-copy">
+          <div class="hero-eyebrow">${icon('spark', 14)} 三国杀OL · 卡牌与武将研习台</div>
+          <h1 id="heroTitle">识牌知将，<br><span class="gold">落子有章。</span></h1>
+          <p class="hero-lead">从 160 张带原画的军争牌堆，到 2017–2026 年首发的 ${meta.generalCount} 位已上线武将、${meta.skillCount} 个技能词条。看图鉴、读原文、收皮肤、记自己的理解，再用自测把知识钉牢。</p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" data-action="home-cta">${next.label} ${icon('arrowRight', 17)}</button>
+            <a class="btn btn-ghost-light" href="#/generals">先看武将档案</a>
+          </div>
+          <div class="hero-stats" aria-label="内容规模">
+            <div class="hero-stat"><b>160</b><span>张军争牌</span></div>
+            <div class="hero-stat"><b>43</b><span>种牌名</span></div>
+            <div class="hero-stat"><b>${meta.generalCount}</b><span>位近十年上线武将</span></div>
+            <div class="hero-stat"><b>${meta.skillCount}</b><span>个技能词条</span></div>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-arch"></div>
+          <div class="hero-arch hero-arch-outer"></div>
+          <div class="hero-portrait">
+            <img src="assets/generals/g711.webp" alt="">
+          </div>
+          <span class="hero-caption">魔孙权 · 乾纲独断</span>
+          ${heroCard('火杀', 'diamond', '4')}
+          ${heroCard('无懈可击', 'spade', 'J')}
+        </div>
+      </section>
+
+      <section class="home-section" aria-labelledby="desksTitle">
+        <div class="section-heading-row">
+          <div><span class="kicker">THREE DESKS</span><h2 id="desksTitle">三张桌案，循序研习</h2></div>
+          <p class="section-side-note">先认清结构，再读懂技能，最后用自测把记忆钉牢。</p>
+        </div>
+        <div class="desk-grid">
+          <a class="desk-card desk-cards" href="#/cards" data-card-view="grid">
+            <div class="desk-top"><span class="desk-index">01 / ATLAS</span><span class="desk-icon">${icon('cards', 22)}</span></div>
+            <h3>牌堆图谱</h3>
+            <p>43 种牌名、160 张实体牌。按花色与点数排成牌阵，把整副牌看得见、对得上。</p>
+            <div class="desk-visual" aria-hidden="true">
+              <div class="desk-fan">
+                <span class="df-card df-1"><i>♥</i><b>闪</b></span>
+                <span class="df-card df-2"><i>♦</i><b>杀</b></span>
+                <span class="df-card df-3"><i>♣</i><b>拆</b></span>
+              </div>
+              <span class="desk-visual-caption">160 张 · 4 花色 · 13 点数</span>
+            </div>
+            <div class="desk-foot"><span><b>160</b> 张牌 · <b>43</b> 种牌名</span><span class="desk-go">打开图鉴 ${icon('arrowRight', 15)}</span></div>
+          </a>
+          <a class="desk-card desk-generals" href="#/generals">
+            <div class="desk-top"><span class="desk-index">02 / ARCHIVE</span><span class="desk-icon">${icon('generals', 22)}</span></div>
+            <h3>武将档案</h3>
+            <p>从一将成名、界限突破到谋定天下、门阀士族与魔系列：近十年 ${meta.generalCount} 位已上线武将，原文、机制词典、皮肤与上手线索都在手边。</p>
+            <div class="desk-visual" aria-hidden="true">
+              <div class="desk-avatars">
+                <span class="da da-1"><img src="assets/generals/g717.webp" alt=""></span>
+                <span class="da da-2"><img src="assets/generals/g712.webp" alt=""></span>
+                <span class="da da-3"><img src="assets/generals/g230.webp" alt=""></span>
+                <span class="da da-4"><img src="assets/generals/g711.webp" alt=""></span>
+              </div>
+              <span class="desk-visual-caption">魏 · 蜀 · 吴 · 群 · 神</span>
+            </div>
+            <div class="desk-foot"><span><b>${meta.generalCount}</b> 位新将 · <b>${meta.skillCount}</b> 个技能词条</span><span class="desk-go">翻档案 ${icon('arrowRight', 15)}</span></div>
+          </a>
+          <a class="desk-card desk-quiz" href="#/quiz">
+            <div class="desk-top"><span class="desk-index">03 / DRILL</span><span class="desk-icon">${icon('quiz', 22)}</span></div>
+            <h3>自测演练</h3>
+            <p>8 题一轮，三套模式。答完立即看解析，把“好像看过”变成“真的答对”。</p>
+            <div class="desk-visual" aria-hidden="true">
+              <div class="desk-quiz-lines">
+                <span class="dql"><i>A</i><b></b></span>
+                <span class="dql dql-correct"><i>B</i><b></b><em>${icon('check', 13)}</em></span>
+                <span class="dql"><i>C</i><b></b></span>
+                <span class="dql"><i>D</i><b></b></span>
+              </div>
+              <span class="desk-visual-caption">即时解析 · 错题回看</span>
+            </div>
+            <div class="desk-foot"><span><b>${meta.questionCount}</b> 道固定题 + 动态题</span><span class="desk-go">开始自测 ${icon('arrowRight', 15)}</span></div>
+          </a>
+        </div>
+      </section>
+
+      <section class="home-tool-promo" aria-labelledby="toolPromoTitle">
+        <div class="htp-seal" aria-hidden="true">${icon('compass', 32, 1.5)}</div>
+        <div class="htp-copy">
+          <span class="kicker">OFFLINE TOOLBOX · 离线工具</span>
+          <h2 id="toolPromoTitle">把裴秀的十六州，装进离线工具。</h2>
+          <p>${DATA.peixiu ? `${DATA.peixiu.cells.length} 州地图、${DATA.peixiu.rewards.length} 条城市技能已收在本机：选州、改起点、标记已取内容，即刻重算最优路线；还有十六州方位图、规则数值百科、49 条机制概念与 8 种游戏模式规则，网络不稳也能查。` : '离线工具数据尚未打包。'}</p>
+        </div>
+        <div class="htp-actions"><a class="btn btn-primary" href="#/tools">打开研习工具 ${icon('arrowRight', 17)}</a><small>裴秀十六州 / 规则数值百科 / 游戏模式 / 资料来源</small></div>
+      </section>
+
+      <section class="home-lower" aria-label="每日记忆与研习进度">
+        <article class="anchor-card">
+          <div class="anchor-top">
+            <div class="anchor-tag"><span class="anchor-dot"></span>今日一诀 · 记牌锚点 <b>${pad2(anchorIndex + 1)} / ${pad2(ANCHORS.length)}</b></div>
+            <div class="anchor-controls">
+              <button type="button" class="circle-btn" data-action="anchor-prev" aria-label="上一个记忆锚点">${icon('chevronLeft', 18)}</button>
+              <button type="button" class="circle-btn" data-action="anchor-next" aria-label="下一个记忆锚点">${icon('chevronRight', 18)}</button>
+            </div>
+          </div>
+          <div class="anchor-body">
+            <div class="anchor-copy">
+              <h2>${anchor.title}</h2>
+              <p>${anchor.text}</p>
+            </div>
+            <div class="anchor-visual">${anchor.visual}</div>
+          </div>
+          <div class="anchor-foot">
+            <div class="anchor-dots" aria-hidden="true">${ANCHORS.map((_, i) => `<span class="anchor-dot ${i === anchorIndex ? 'is-active' : ''}"></span>`).join('')}</div>
+            <a class="text-link" href="#/cards" data-card-view="matrix" data-card-category="${anchor.category}" data-card-group="${anchor.group}" data-card-search="${esc(anchor.search)}" data-reset-filters="1">去牌阵里核对 ${icon('arrowRight', 15)}</a>
+          </div>
+        </article>
+
+        <aside class="study-card" aria-labelledby="studyTitle">
+          <div class="study-head">
+            <div><span class="kicker">MY STUDIO</span><h3 id="studyTitle">我的研习册</h3></div>
+            <div class="progress-orb" style="--p:${pct * 3.6}deg" aria-label="已读进度 ${pct}%"><span><b>${pct}%</b><small>已读过</small></span></div>
+          </div>
+          <div class="study-metrics">
+            <div class="metric"><span>已识牌名</span><b>${study.viewedCards.length}<small>/ ${cards.length}</small></b></div>
+            <div class="metric"><span>已读武将</span><b>${study.viewedGenerals.length}<small>/ ${GENERALS.length}</small></b></div>
+            <div class="metric"><span>已掌握武将</span><b>${study.masteredGenerals.length}<small>/ ${GENERALS.length}</small></b></div>
+            <div class="metric"><span>自测正确率</span><b>${accuracyText}</b>${accuracySub}</div>
+          </div>
+          <div class="tasks-box">
+            <div class="tasks-head"><span>今日研习 · 三件小事</span><b>${doneCount} / 3</b></div>
+            <a class="task-row ${study.daily.matrix ? 'is-done' : ''}" href="#/cards" data-card-view="matrix" data-reset-filters="1">
+              <span class="task-check">${icon('check', 12, 2.4)}</span><span class="task-label">看一遍花色点数牌阵</span><span class="task-go">${icon('arrowUpRight', 14)}</span>
+            </a>
+            <a class="task-row ${study.daily.general ? 'is-done' : ''}" href="#/general/${today.id}">
+              <span class="task-check">${icon('check', 12, 2.4)}</span><span class="task-label">读一位武将 · ${esc(today.name)}</span><span class="task-go">${icon('arrowUpRight', 14)}</span>
+            </a>
+            <button type="button" class="task-row ${study.daily.quiz ? 'is-done' : ''}" data-action="home-quiz">
+              <span class="task-check">${icon('check', 12, 2.4)}</span><span class="task-label">完成一轮 8 题自测</span><span class="task-go">${icon('arrowUpRight', 14)}</span>
+            </button>
+          </div>
+        </aside>
+      </section>
+    </div>`;
+  }
+
+  // ───────────────────────────── 牌堆图谱：筛选、图鉴、牌阵、统计 ─────────────────────────────
+
+  function groupLabelOf(card) { return groups[card.group].label; }
+  function toneOf(card) { return groups[card.group].tone; }
+  function cardMatches(card, term) {
+    if (!term) return true;
+    const hay = [card.name, card.glyph, groupLabelOf(card), card.category === 'basic' ? '基本牌' : card.category === 'trick' ? '锦囊牌' : '装备牌', card.tags.join(' '), card.memory].join(' ').toLowerCase();
+    return term.split(/\s+/).every((part) => hay.includes(part));
+  }
+  function getFilteredCards({ withSearch = true } = {}) {
+    const term = withSearch ? state.cardSearch.trim().toLowerCase() : '';
+    return cards.filter((c) => {
+      if (state.cardCategory !== 'all' && c.category !== state.cardCategory) return false;
+      if (state.cardGroup !== 'all') {
+        if (state.cardGroup === 'horse') { if (!c.group.startsWith('horse')) return false; }
+        else if (c.group !== state.cardGroup) return false;
+      }
+      if (term && !cardMatches(c, term)) return false;
+      return true;
+    });
+  }
+  function getVisibleDeck() {
+    const allowed = new Set(getFilteredCards({ withSearch: false }).map((c) => c.id));
+    return deck.filter((d) => allowed.has(d.cardId));
+  }
+  function suitCountSummary(card) {
+    const st = CARD_STATS.get(card.id);
+    return SUIT_ORDER.filter((s) => st.suits[s] > 0).map((s) => `<span class="suit-count ${SUIT_META[s].color}" aria-label="${SUIT_META[s].label} ${st.suits[s]} 张"><i>${SUIT_META[s].glyph}</i>${st.suits[s]}</span>`).join('');
+  }
+  function cardTileInner(card, large = false) {
+    const seen = has(study.viewedCards, card.id);
+    return `<span class="tile-top"><span class="tile-group">${esc(groupLabelOf(card))}</span><span class="tile-count">×${card.count}</span></span>
+      <span class="tile-art" aria-hidden="true"><img class="tile-art-img" src="${card.art}" alt=""></span>
+      <span class="tile-main"><span class="tile-name">${esc(card.name)}</span><span class="tile-suits">${suitCountSummary(card)}</span></span>
+      <span class="tile-foot"><span class="tile-tags">${card.tags.slice(0, 2).map(esc).join(' · ')}</span>${!large && seen ? '<span class="tile-seen">已阅</span>' : `<span class="tile-arrow">${icon('arrowUpRight', large ? 18 : 15)}</span>`}</span>`;
+  }
+  function renderCardTile(card) {
+    const seen = has(study.viewedCards, card.id);
+    return `<a class="card-tile tone-${toneOf(card)} ${seen ? 'is-seen' : ''}" href="#/card/${card.id}" aria-label="${esc(card.name)}，${esc(groupLabelOf(card))}，共 ${card.count} 张">
+      ${cardTileInner(card)}
+    </a>`;
+  }
+  function renderCategoryFilters() {
+    const chips = CATEGORY_FILTERS.map((f) => {
+      const count = f.key === 'all' ? deck.length : DECK_STATS.byCategory[f.key];
+      const names = f.key === 'all' ? cards.length : cards.filter((c) => c.category === f.key).length;
+      return `<button type="button" class="chip ${state.cardCategory === f.key ? 'is-active' : ''}" data-action="set-card-category" data-value="${f.key}" aria-pressed="${state.cardCategory === f.key}">${f.label}<span class="chip-count">${names}种 / ${count}张</span></button>`;
+    }).join('');
+    const sub = SUB_FILTERS[state.cardCategory];
+    const subHtml = sub ? `<div class="chip-set sub" role="group" aria-label="细分牌类">${sub.map((f) => {
+      const c = GROUP_FILTER_COUNTS[state.cardCategory][f.key];
+      return `<button type="button" class="chip ${state.cardGroup === f.key ? 'is-active' : ''}" data-action="set-card-group" data-value="${f.key}" aria-pressed="${state.cardGroup === f.key}">${f.label}<span class="chip-count">${c.names}种 / ${c.total}张</span></button>`;
+    }).join('')}</div>` : '';
+    return `<div class="card-filters"><div class="chip-set" role="group" aria-label="牌类筛选">${chips}</div>${subHtml}</div>`;
+  }
+  function renderCardResults() {
+    if (state.cardView === 'stats') return renderCardStats();
+    if (state.cardView === 'matrix') return renderCategoryFilters() + renderCardMatrix();
+    return renderCategoryFilters() + renderCardGrid();
+  }
+  function renderCardGrid() {
+    const list = getFilteredCards();
+    const total = list.reduce((sum, c) => sum + c.count, 0);
+    const filtered = state.cardCategory !== 'all' || state.cardGroup !== 'all' || state.cardSearch.trim();
+    const metaHtml = `<div class="results-meta"><p><b>${list.length}</b> 种牌名 <span class="dot-sep">·</span> 共 <b>${total}</b> 张${state.cardSearch.trim() ? ` <span class="search-term">含“${esc(state.cardSearch.trim())}”</span>` : ''}</p>${filtered ? `<button type="button" class="quiet-btn" data-action="reset-card-filters">${icon('rotate', 14)} 清空筛选</button>` : ''}</div>`;
+    if (!list.length) return metaHtml + emptyState('没有找到符合条件的牌', '换一个关键词，或者清空筛选看看完整的 160 张牌。', 'reset-card-filters', '清空筛选');
+    return metaHtml + `<div class="card-grid">${list.map(renderCardTile).join('')}</div>`;
+  }
+
+  function renderCardMatrix() {
+    const visible = getVisibleDeck();
+    const term = state.cardSearch.trim().toLowerCase();
+    const grouped = new Map();
+    for (const d of deck) {
+      const key = `${d.suit}|${d.rank}`;
+      if (!grouped.has(key)) grouped.set(key, new Map());
+      const slot = grouped.get(key);
+      slot.set(d.name, (slot.get(d.name) || 0) + 1);
+    }
+    const allowed = new Set(visible.map((d) => d.name));
+    const rowTotals = Object.fromEntries(RANKS.map((r) => [r, visible.filter((d) => d.rank === r).length]));
+    const suitTotals = Object.fromEntries(SUIT_ORDER.map((s) => [s, visible.filter((d) => d.suit === s).length]));
+    const rows = RANKS.map((rank) => {
+      const cells = SUIT_ORDER.map((suit) => {
+        const slot = grouped.get(`${suit}|${rank}`) || new Map();
+        const chips = [...slot.entries()].filter(([name]) => allowed.has(name)).map(([name, count]) => {
+          const card = CARD_BY_NAME.get(name);
+          const match = !term || cardMatches(card, term);
+          return `<a class="matrix-chip tone-${toneOf(card)} ${term ? (match ? 'is-match' : 'is-dim') : ''}" href="#/card/${card.id}" title="${esc(name)} ×${count}">${esc(name)}${count > 1 ? `<em>×${count}</em>` : ''}</a>`;
+        }).join('');
+        return `<div class="matrix-slot ${chips ? '' : 'is-empty'}" role="cell">${chips}</div>`;
+      }).join('');
+      return `<div class="matrix-row" role="row"><div class="matrix-rank ${rowTotals[rank] > 12 ? 'is-rich' : ''}" role="rowheader"><b>${rank}</b><span>${rowTotals[rank]} 张</span></div>${cells}</div>`;
+    }).join('');
+    const headers = SUIT_ORDER.map((s) => {
+      const sm = SUIT_META[s];
+      return `<div class="matrix-suit-head ${sm.color}" role="columnheader"><i>${sm.glyph}</i>${sm.label}<small>${suitTotals[s]} 张</small></div>`;
+    }).join('');
+    return `<div class="matrix-card">
+      <div class="matrix-head">
+        <div><h3>十三点 × 四花色 · 牌阵</h3><p>横着看点数，竖着看花色；行首是这一行在牌堆里的张数。单击任意牌名查看规则。</p></div>
+        <span class="matrix-count">当前显示 <b>${visible.length}</b> 张 / 160 张${term ? ' · 搜索仅高亮' : ''}</span>
+      </div>
+      <div class="matrix-scroll" tabindex="0" aria-label="军争牌堆花色点数牌阵，可横向滚动">
+        <div class="matrix-board" role="table" aria-label="经典军争牌堆牌阵">
+          <div class="matrix-toprow" role="row"><div class="matrix-corner" role="columnheader">点数</div>${headers}</div>
+          ${rows}
+        </div>
+      </div>
+      <div class="matrix-foot">
+        <div class="matrix-legend" aria-label="牌类颜色图例">
+          <span class="legend-item tone-cinnabar"><i class="legend-dot"></i>基本牌</span>
+          <span class="legend-item tone-jade"><i class="legend-dot"></i>普通锦囊</span>
+          <span class="legend-item tone-amber"><i class="legend-dot"></i>延时锦囊</span>
+          <span class="legend-item tone-bronze"><i class="legend-dot"></i>武器</span>
+          <span class="legend-item tone-slate"><i class="legend-dot"></i>防具</span>
+          <span class="legend-item tone-sage"><i class="legend-dot"></i>防御坐骑</span>
+          <span class="legend-item tone-plum"><i class="legend-dot"></i>进攻坐骑</span>
+        </div>
+        <span class="matrix-note">${icon('spark', 14)} 先记 2 与 Q 各有 14 张，再记各花色的特殊位置。</span>
+      </div>
+    </div>`;
+  }
+
+  function renderCardStats() {
+    const total = deck.length;
+    const cats = ['basic', 'trick', 'equip'].map((key) => {
+      const names = cards.filter((c) => c.category === key);
+      const detail = key === 'basic' ? '杀 44 · 闪 24 · 桃 12 · 酒 5' : key === 'trick' ? `普通锦囊 ${DECK_STATS.byCategory.trick - 7} · 延时锦囊 7` : `武器 12 · 防具 6 · 坐骑 7`;
+      return { key, count: DECK_STATS.byCategory[key], pct: (DECK_STATS.byCategory[key] / total) * 100, names: names.length, detail };
+    });
+    let cumulative = 0;
+    const donutStops = cats.map((c) => { const start = cumulative; cumulative += c.pct; return `${CATEGORY_META[c.key].color} ${start.toFixed(3)}% ${cumulative.toFixed(3)}%`; }).join(', ');
+    const topNames = cards.map((c) => ({ name: c.name, count: c.count, category: c.category })).sort((a, b) => b.count - a.count).slice(0, 10);
+    const maxCount = topNames[0].count;
+    const donutLegend = cats.map((c) => `<div class="dl-item" style="--c:${CATEGORY_META[c.key].color}">
+      <span class="dl-dot"></span><span class="dl-name"><b>${CATEGORY_META[c.key].label}</b><small>${c.names} 种牌名 · ${c.detail}</small></span><span class="dl-val">${c.count}</span>
+      <span class="dl-bar"><i style="width:${c.pct}%"></i></span>
+    </div>`).join('');
+    const hbars = topNames.map((c) => `<div class="hbar-row" style="--c:${CATEGORY_META[c.category].color}"><span class="hbar-label">${esc(c.name)}</span><span class="hbar-track"><i class="hbar-fill" style="width:${(c.count / maxCount) * 100}%"></i></span><span class="hbar-val">${c.count} 张</span></div>`).join('');
+    const suitRows = SUIT_ORDER.map((s) => {
+      const sm = SUIT_META[s];
+      const sc = DECK_STATS.suitCategory[s];
+      return `<div class="suit-row"><span class="suit-badge ${sm.color}"><i>${sm.glyph}</i>${sm.label}</span><span class="suit-stack" aria-label="${sm.label}：基本${sc.basic}、锦囊${sc.trick}、装备${sc.equip}">
+        <span style="width:${(sc.basic / 40) * 100}%;background:${CATEGORY_META.basic.color}"></span><span style="width:${(sc.trick / 40) * 100}%;background:${CATEGORY_META.trick.color}"></span><span style="width:${(sc.equip / 40) * 100}%;background:${CATEGORY_META.equip.color}"></span>
+      </span><span class="total">${DECK_STATS.bySuit[s]} 张</span></div>`;
+    }).join('');
+    const maxRank = Math.max(...RANKS.map((r) => DECK_STATS.byRank[r]));
+    const rankBars = RANKS.map((r) => {
+      const count = DECK_STATS.byRank[r];
+      return `<div class="rank-col ${count > 12 ? 'is-special' : ''}"><span class="rank-num">${count}</span><span class="rank-bar" style="height:${(count / maxRank) * 100}%"></span><span class="rank-label">${r}</span></div>`;
+    }).join('');
+    return `<div class="stats-layout">
+      <section class="stat-panel" aria-labelledby="overviewTitle">
+        <div class="panel-title"><div><h3 id="overviewTitle">结构总览</h3><p>160 张 = 基本牌 + 锦囊牌 + 装备牌</p></div><span class="panel-tag">17 : 10 : 5</span></div>
+        <div class="donut-wrap">
+          <div class="donut" style="background:conic-gradient(${donutStops})" role="img" aria-label="基本牌85张，占53.1%；锦囊牌50张，占31.3%；装备牌25张，占15.6%"><div class="donut-hole"><b>${total}</b><span>张军争牌</span></div></div>
+          <div class="donut-legend">${donutLegend}</div>
+        </div>
+      </section>
+      <section class="stat-panel" aria-labelledby="topTitle">
+        <div class="panel-title"><div><h3 id="topTitle">牌名数量 Top 10</h3><p>条形长度以数量最多的普通【杀】为基准</p></div><span class="panel-tag">${topNames.length} 项</span></div>
+        <div class="hbar-list">${hbars}</div>
+      </section>
+      <section class="stat-panel wide" aria-labelledby="shapeTitle">
+        <div class="panel-title"><div><h3 id="shapeTitle">花色与点数，长什么样？</h3><p>四个花色各 40 张；点数不是平均分布，2 和 Q 各有 14 张。</p></div></div>
+        <div class="shape-grid">
+          <div><h4 class="mini-heading">四花色 = 各 40 张 <small>色条按大类拆分</small></h4><div class="suit-dist">${suitRows}</div>
+            <div class="shape-legend"><span><i style="background:${CATEGORY_META.basic.color}"></i>基本牌</span><span><i style="background:${CATEGORY_META.trick.color}"></i>锦囊牌</span><span><i style="background:${CATEGORY_META.equip.color}"></i>装备牌</span></div>
+          </div>
+          <div><h4 class="mini-heading">点数分布 <small>2 与 Q 是“多出来”的两行</small></h4><div class="rank-chart" role="img" aria-label="点数分布：2和Q各14张，其余点数各12张">${rankBars}</div></div>
+        </div>
+      </section>
+      <section class="stat-panel wide" aria-labelledby="factsTitle">
+        <div class="panel-title"><div><h3 id="factsTitle">四个好用的结构锚点</h3><p>先记住这些，再回到牌阵里逐格核对。</p></div></div>
+        <div class="quick-facts">
+          <div class="fact-tile"><b>40 × 4</b><span>红桃、方片、梅花、黑桃各 40 张；红色与黑色也各 80 张。</span></div>
+          <div class="fact-tile"><b>85 / 50 / 25</b><span>基本牌 85 张，锦囊牌 50 张，装备牌 25 张。</span></div>
+          <div class="fact-tile"><b>20 / 30</b><span>锦囊牌里红色 20 张、黑色 30 张，黑色占六成。</span></div>
+          <div class="fact-tile"><b>12 / 6 / 7</b><span>装备里武器 12 张、防具 6 张、坐骑 7 张（+1 四匹，-1 三匹）。</span></div>
+        </div>
+      </section>
+    </div>`;
+  }
+
+  function renderCardsPage() {
+    const view = state.cardView;
+    const tabs = [
+      { key: 'grid', label: '图鉴', icon: 'cards' },
+      { key: 'matrix', label: '牌阵', icon: 'grid' },
+      { key: 'stats', label: '统计', icon: 'stats' }
+    ];
+    return `<div class="page container cards-page">
+      <section class="page-head">
+        <div><span class="kicker">CARD ATLAS · 经典军争</span><h1>牌堆图谱</h1><p>160 张牌，43 种牌名。先用图鉴认牌名与规则，再到牌阵里把花色点数摆清楚，最后用统计把整副牌收进记忆。新牌面采用<strong>「杀略 · 主题绘卷」</strong>：用已收录的官方武将 / 皮肤原画重新设计成收藏卡，牌名、张数与规则不变。</p></div>
+        <div class="page-head-aside"><div class="page-stamp"><b>160</b><span>军争牌</span></div></div>
+      </section>
+      <section class="overview-bar" aria-label="牌堆概览">
+        <div class="overview-main">
+          <div class="overview-total"><b>160</b><span>张 · 经典军争</span></div>
+          <div class="overview-mix">
+            <div class="mix-bar" role="img" aria-label="基本牌85张，锦囊牌50张，装备牌25张"><span class="mix-basic"></span><span class="mix-trick"></span><span class="mix-equip"></span></div>
+            <div class="mix-legend"><span><i style="background:${CATEGORY_META.basic.color}"></i>基本牌 <b>85</b></span><span><i style="background:${CATEGORY_META.trick.color}"></i>锦囊牌 <b>50</b></span><span><i style="background:${CATEGORY_META.equip.color}"></i>装备牌 <b>25</b></span></div>
+          </div>
+        </div>
+        <div class="overview-suits">
+          ${SUIT_ORDER.map((s) => `<span class="suit-mini ${SUIT_META[s].color}"><i>${SUIT_META[s].glyph}</i>${SUIT_META[s].label}<b>${DECK_STATS.bySuit[s]}</b></span>`).join('')}
+        </div>
+      </section>
+      <div class="cards-toolbar">
+        <div class="segmented" role="tablist" aria-label="牌堆图谱查看方式">
+          ${tabs.map((t) => `<button type="button" class="seg-btn ${view === t.key ? 'is-active' : ''}" role="tab" aria-selected="${view === t.key}" data-action="set-card-view" data-view="${t.key}">${icon(t.icon, 17)}${t.label}</button>`).join('')}
+        </div>
+        <div class="toolbar-right">
+          ${view !== 'stats' ? `<div class="search-box">${icon('search', 17)}<input id="cardSearch" type="search" value="${esc(state.cardSearch)}" placeholder="搜牌名或关键词，如：酒 / 判定" autocomplete="off" aria-label="搜索卡牌"><button type="button" id="cardSearchClear" class="search-clear" data-action="clear-card-search" aria-label="清空搜索" ${state.cardSearch ? '' : 'hidden'}>${icon('close', 14)}</button></div>` : '<span class="toolbar-note">统计页展示整副牌 · 不受筛选影响</span>'}
+        </div>
+      </div>
+      <p class="card-art-note">${icon('info', 14)}<span>牌面为「杀略 · 主题绘卷」重制设计：插画取自本应用已收录的官方武将 / 皮肤原画，<strong>并非游戏内原版牌面</strong>；牌名、张数、花色点数与规则仍按经典军争 160 张牌表。</span></p>
+      <div id="cardResults">${renderCardResults()}</div>
+    </div>`;
+  }
+
+  function emptyState(title, text, action = '', actionLabel = '') {
+    const letter = title.includes('武将') ? '将' : '空';
+    return `<div class="empty-state"><div class="empty-seal" aria-hidden="true">${letter}</div><h3>${esc(title)}</h3><p>${esc(text)}</p>${action ? `<button type="button" class="btn btn-outline btn-small" data-action="${action}">${esc(actionLabel || '重新开始')}</button>` : ''}</div>`;
+  }
+
+  // ───────────────────────────── 卡牌详情 ─────────────────────────────
+
+  function groupedRankChips(ranks) {
+    const counts = {};
+    ranks.forEach((r) => { counts[r] = (counts[r] || 0) + 1; });
+    return RANKS.filter((r) => counts[r]).map((r) => `<span class="rank-chip">${r}${counts[r] > 1 ? `<em>×${counts[r]}</em>` : ''}</span>`).join('');
+  }
+
+  function renderCardDetail(card) {
+    const group = groups[card.group];
+    const st = CARD_STATS.get(card.id);
+    const mastered = has(study.masteredCards, card.id);
+    const i = cards.findIndex((c) => c.id === card.id);
+    const prev = cards[(i - 1 + cards.length) % cards.length];
+    const next = cards[(i + 1) % cards.length];
+    const distRows = SUIT_ORDER.filter((s) => st.suits[s] > 0).map((s) => {
+      const sm = SUIT_META[s];
+      return `<div class="dist-row"><div class="dist-suit ${sm.color}"><span class="suit-glyph">${sm.glyph}</span><b>${sm.label}</b><small>${st.suits[s]} 张</small></div><div class="dist-ranks">${groupedRankChips(st.bySuit[s])}</div></div>`;
+    }).join('');
+    const extraFact = typeof card.range === 'number' ? `<div class="equip-fact">${icon('target', 16)} 武器攻击范围 <b>${card.range}</b></div>` : card.distance ? `<div class="equip-fact">${icon('rotate', 16)} 距离效果 <b>${card.distance > 0 ? '其他角色计算与你的距离 +1' : '你计算与其他角色的距离 -1'}</b></div>` : '';
+    return `<div class="page container detail-page card-detail-page">
+      <div class="detail-topline">
+        <a class="back-link" href="#/cards">${icon('arrowLeft', 17)} 返回牌堆图谱</a>
+        <a class="quiet-btn" href="#/cards" data-card-view="matrix" data-card-category="all" data-card-group="all" data-card-search="${esc(card.name)}" data-reset-filters="1">${icon('grid', 15)} 在牌阵中定位</a>
+      </div>
+      <div class="card-detail-layout">
+        <aside class="card-detail-aside">
+          <div class="card-tile card-tile-large tone-${toneOf(card)}" aria-label="${esc(card.name)}的牌名卡片">${cardTileInner(card, true)}</div>
+          <div class="detail-actions"><button type="button" class="btn ${mastered ? 'btn-gold is-mastered' : 'btn-primary'}" data-action="toggle-mastered-card" data-id="${card.id}">${icon(mastered ? 'check' : 'book', 17)} ${mastered ? '已熟记 · 点击取消' : '标记为已熟记'}</button></div>
+          <p class="aside-note">${mastered ? '这张牌已收入你的熟记清单，首页的已掌握统计会同步更新。' : '看完规则与位置后，点一下标记，帮助自己追踪进度。'}</p>
+          <p class="aside-art-note">${icon('spark', 13)} 主题绘卷牌面：插画取自本应用收录的官方武将 / 皮肤原画，并非游戏内原版牌面。</p>
+        </aside>
+        <section class="card-detail-content">
+          <span class="kicker">${esc(group.label)} · 牌名档案 ${pad2(i + 1)} / ${pad2(cards.length)}</span>
+          <div class="cd-title-row"><h1>${esc(card.name)}</h1><span class="cd-count">×${card.count}</span></div>
+          <div class="tag-row"><span class="tag tag-tone tone-${toneOf(card)}">${esc(group.label)}</span>${card.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+          <div class="rule-block"><span class="block-label">规则说明</span><p>${esc(card.desc)}</p></div>
+          <section class="dist-block" aria-labelledby="distTitle">
+            <h2 id="distTitle">${icon('layers', 22)} 牌堆里的位置</h2>
+            <div class="dist-list">${distRows}</div>
+            ${extraFact}
+          </section>
+          <section class="keypoint-block" aria-labelledby="keypointsTitle">
+            <h2 id="keypointsTitle">${icon('book', 22)} 结算要点</h2>
+            <ol class="keypoint-list">${card.keyPoints.map((p) => `<li>${esc(p)}</li>`).join('')}</ol>
+          </section>
+          <div class="memory-banner"><span class="memory-label">一句记住</span><p>${esc(card.memory)}</p></div>
+        </section>
+      </div>
+      <nav class="detail-pager" aria-label="相邻卡牌">
+        <a class="pager-link prev" href="#/card/${prev.id}"><small>${icon('arrowLeft', 14)} 上一张牌</small><b>${esc(prev.name)}</b></a>
+        <a class="pager-link next" href="#/card/${next.id}"><small>下一张牌 ${icon('arrowRight', 14)}</small><b>${esc(next.name)}</b></a>
+      </nav>
+    </div>`;
+  }
+
+  // ───────────────────────────── 武将档案：列表、筛选、导入个人库 ─────────────────────────────
+
+  const GENERAL_FACTION_FILTERS = [{ key: 'all', label: '全部' }, ...Object.entries(factions).map(([key, f]) => ({ key, label: f.label, full: f.full }))];
+  const YEAR_FILTERS = [{ key: 'all', label: '全部年份' }, ...Object.keys(meta.yearCounts).sort().map((year) => ({ key: year, label: year }))];
+  const SCOPE_FILTERS = [{ key: 'all', label: '全部' }, { key: 'note', label: '有笔记' }, { key: 'mastered', label: '已掌握' }, { key: 'custom', label: '我的自建' }];
+
+  function generalNote(generalId) { return study.notes[`g:${generalId}`] || ''; }
+  function skillNote(generalId, skillName) { return study.notes[`s:${generalId}::${skillName}`] || ''; }
+  function noteCountFor(g) {
+    let count = generalNote(g.id).trim() ? 1 : 0;
+    for (const s of g.skills) if (skillNote(g.id, s.name).trim()) count += 1;
+    return count;
+  }
+  function totalNotes() { return Object.values(study.notes).filter((v) => String(v).trim()).length; }
+  function familyCounts() {
+    const counts = new Map();
+    GENERALS.forEach((g) => { if (g.family !== '我的自建') counts.set(g.family, (counts.get(g.family) || 0) + 1); });
+    return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'zh-Hans-CN'));
+  }
+  function getFilteredGenerals() {
+    const term = state.generalSearch.trim().toLowerCase();
+    return GENERALS.filter((g) => {
+      if (state.generalFaction !== 'all' && g.faction !== state.generalFaction) return false;
+      if (state.generalYear !== 'all' && String(g.year) !== state.generalYear) return false;
+      if (state.generalFamily !== 'all' && g.family !== state.generalFamily) return false;
+      if (state.generalRole !== 'all' && !(g.roles || []).includes(state.generalRole)) return false;
+      if (state.generalScope === 'note' && noteCountFor(g) === 0) return false;
+      if (state.generalScope === 'mastered' && !has(study.masteredGenerals, g.id)) return false;
+      if (state.generalScope === 'custom' && !g.custom) return false;
+      if (term) {
+        const noteText = [generalNote(g.id), ...g.skills.map((s) => skillNote(g.id, s.name))].join(' ');
+        const hay = [g.name, g.honor, g.tagline, g.summary, g.pack, g.family, g.quality, g.year, (g.roles || []).join(' '), g.bio, g.quote, ...g.skills.flatMap((s) => [s.name, s.kind, s.timing, s.tags.join(' '), s.rule, ...(s.mechanics || [])]), noteText].join(' ').toLowerCase();
+        if (!term.split(/\s+/).every((part) => hay.includes(part))) return false;
+      }
+      return true;
+    });
+  }
+  function renderGeneralTile(g) {
+    const f = factions[g.faction];
+    const mastered = has(study.masteredGenerals, g.id);
+    const notes = noteCountFor(g);
+    return `<a class="general-tile faction-${g.faction} ${mastered ? 'is-mastered' : ''}" href="#/general/${g.id}" aria-label="${esc(g.name)}，${esc(f.full)}，${g.hp} 点体力，${g.year} 年首发${g.custom ? '，我的自建' : ''}，技能：${g.skills.map((s) => esc(s.name)).join('、')}">
+      <img class="gt-art" src="${g.art}" alt="${esc(g.name)}原画">
+      <span class="gt-shade" aria-hidden="true"></span>
+      <span class="gt-top"><span class="faction-badge">${f.label}</span><span class="gt-top-right"><span class="year-badge">${g.year}</span>${g.custom ? '<span class="tier-badge tier-custom">自建</span>' : ''}</span></span>
+      <span class="gt-flags">${mastered ? `<span class="gt-flag mastered-flag">${icon('check', 11, 2.3)} 已掌握</span>` : ''}${notes ? `<span class="gt-flag note-flag">${icon('note', 11)} ${notes}</span>` : ''}</span>
+      <span class="gt-bottom">
+        <span class="gt-name-row"><strong class="gt-name">${esc(g.name)}</strong><span class="gt-hp" aria-label="体力上限 ${g.hp}">${'<i></i>'.repeat(Math.min(g.hp, 12))}</span></span>
+        <span class="gt-tagline">${esc(g.tagline)}</span>
+        <span class="gt-skills">${g.skills.slice(0, 4).map((s) => `<span>${esc(s.name)}</span>`).join('')}${g.skills.length > 4 ? `<span>+${g.skills.length - 4}</span>` : ''}</span>
+      </span>
+    </a>`;
+  }
+  function renderGeneralFilters() {
+    const factionCounts = { all: GENERALS.length };
+    GENERALS.forEach((g) => { factionCounts[g.faction] = (factionCounts[g.faction] || 0) + 1; });
+    const yearCounts = { all: GENERALS.length };
+    GENERALS.forEach((g) => { yearCounts[g.year] = (yearCounts[g.year] || 0) + 1; });
+    const scopeCounts = { all: GENERALS.length, note: GENERALS.filter((g) => noteCountFor(g) > 0).length, mastered: GENERALS.filter((g) => has(study.masteredGenerals, g.id)).length, custom: GENERALS.filter((g) => g.custom).length };
+    const famCounts = familyCounts();
+    const families = famCounts.map(([name, count]) => `<option value="${esc(name)}" ${state.generalFamily === name ? 'selected' : ''}>${esc(name)}（${count}）</option>`).join('');
+    const roleCounts = new Map();
+    GENERALS.forEach((g) => (g.roles || []).forEach((r) => roleCounts.set(r, (roleCounts.get(r) || 0) + 1)));
+    const roles = [...roleCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'zh-Hans-CN')).map(([name, count]) => `<option value="${esc(name)}" ${state.generalRole === name ? 'selected' : ''}>${esc(name)}（${count}）</option>`).join('');
+    const customCount = GENERALS.filter((g) => g.custom).length;
+    return `<div class="general-filters-new">
+      <div class="filter-row"><span class="filter-label">势力</span><div class="chip-set" role="group" aria-label="按势力筛选">${GENERAL_FACTION_FILTERS.map((f) => `<button type="button" class="chip ${state.generalFaction === f.key ? 'is-active' : ''}" data-action="set-general-faction" data-value="${f.key}" aria-pressed="${state.generalFaction === f.key}">${f.label}<span class="chip-count">${factionCounts[f.key] || 0}</span></button>`).join('')}</div></div>
+      <div class="filter-row"><span class="filter-label">首发</span><div class="chip-set" role="group" aria-label="按首发年份筛选">${YEAR_FILTERS.map((y) => `<button type="button" class="chip ${state.generalYear === y.key ? 'is-active' : ''}" data-action="set-general-year" data-value="${y.key}" aria-pressed="${state.generalYear === y.key}">${y.label}<span class="chip-count">${yearCounts[y.key] || 0}</span></button>`).join('')}</div></div>
+      <div class="filter-row"><span class="filter-label">筛选</span><span class="filter-label filter-label-inline">系列</span><div class="select-wrap">${icon('filter', 14)}<select id="generalFamily" class="select-box" aria-label="按系列筛选"><option value="all">全部系列</option>${families}<option value="我的自建" ${state.generalFamily === '我的自建' ? 'selected' : ''}>我的自建（${customCount}）</option></select></div><span class="filter-label filter-label-inline">定位</span><div class="select-wrap">${icon('filter', 14)}<select id="generalRole" class="select-box" aria-label="按经典定位筛选"><option value="all">全部定位</option>${roles}</select></div></div>
+      <div class="filter-row"><span class="filter-label">我的</span><div class="chip-set sub" role="group" aria-label="按学习范围筛选">${SCOPE_FILTERS.map((s) => `<button type="button" class="chip ${state.generalScope === s.key ? 'is-active' : ''}" data-action="set-general-scope" data-value="${s.key}" aria-pressed="${state.generalScope === s.key}">${s.label}<span class="chip-count">${scopeCounts[s.key] || 0}</span></button>`).join('')}</div></div>
+    </div>`;
+  }
+  function renderGeneralResults() {
+    const list = getFilteredGenerals();
+    const visible = list.slice(0, state.generalLimit);
+    const skillCount = list.reduce((sum, g) => sum + g.skills.length, 0);
+    const filtered = state.generalFaction !== 'all' || state.generalYear !== 'all' || state.generalFamily !== 'all' || state.generalRole !== 'all' || state.generalScope !== 'all' || state.generalSearch.trim();
+    const metaHtml = `<div class="results-meta"><p><b>${list.length}</b> 位武将 <span class="dot-sep">·</span> <b>${skillCount}</b> 个技能词条${state.generalSearch.trim() ? ` <span class="search-term">含“${esc(state.generalSearch.trim())}”</span>` : ''}${list.length > visible.length ? ` <span class="dot-sep">·</span> 当前显示 ${visible.length}` : ''}</p>${filtered ? `<button type="button" class="quiet-btn" data-action="reset-general-filters">${icon('rotate', 14)} 清空筛选</button>` : ''}</div>`;
+    if (!list.length) {
+      const text = state.generalScope === 'custom' && !GENERALS.some((g) => g.custom) ? '还没有自建武将。点右上角“新建武将”或“导入 / 备份”，把你的研究加进来。' : '换一个技能名、称号、势力、年份、系列或定位；也可以试试只搜你自己的笔记。';
+      return metaHtml + emptyState('没有找到符合条件的武将', text, 'reset-general-filters', '清空筛选');
+    }
+    return metaHtml + `<div class="general-grid">${visible.map(renderGeneralTile).join('')}</div>` + (list.length > visible.length ? `<div class="load-more-wrap"><button type="button" class="btn btn-outline" data-action="load-more-generals">加载更多 <span>还有 ${list.length - visible.length} 位</span></button></div>` : '');
+  }
+  function renderGeneralsPage() {
+    const customCount = GENERALS.filter((g) => g.custom).length;
+    const yearSpans = Object.keys(meta.yearCounts).sort().map((year) => `<span><b>${meta.yearCounts[year]}</b> ${year}</span>`).join('');
+    return `<div class="page container generals-page">
+      <section class="page-head generals-head">
+        <div><span class="kicker">GENERAL ARCHIVE · 2017–2026 十年武将</span><h1>武将档案</h1><p>近十年 <strong>${meta.generalCount}</strong> 位已上线武将、<strong>${meta.skillCount}</strong> 个技能词条：从一将成名、神话再临、界限突破、文德武备、璀璨星河，到谋、门阀士族、魔、神、SP、祈福、江山如故与界系列。读原文、查机制词典、看皮肤，再写下你自己的理解与使用心得。</p></div>
+        <div class="page-head-aside generals-head-actions"><button type="button" class="btn btn-primary btn-small" data-action="open-workshop" data-mode="manual">${icon('plus', 16)} 新建武将</button><button type="button" class="btn btn-outline btn-small" data-action="open-workshop" data-mode="import">${icon('upload', 16)} 导入 / 备份</button></div>
+      </section>
+      <div class="library-strip" aria-label="武将库概览">
+        <div class="library-strip-main">${yearSpans}<span><b>${meta.skinImageCount}</b> 张额外皮肤</span></div>
+        <div class="library-strip-mine"><span>${icon('note', 14)} 我的笔记 <b>${totalNotes()}</b> 条</span><span>${icon('plus', 14)} 我的自建 <b>${customCount}</b> 位</span></div>
+      </div>
+      <div class="generals-toolbar">
+        <div id="generalFilters">${renderGeneralFilters()}</div>
+        <div class="search-box general-search-box">${icon('search', 17)}<input id="generalSearch" type="search" value="${esc(state.generalSearch)}" placeholder="搜武将、技能、系列或笔记…" autocomplete="off" aria-label="搜索武将、技能或笔记"><button type="button" id="generalSearchClear" class="search-clear" data-action="clear-general-search" aria-label="清空搜索" ${state.generalSearch ? '' : 'hidden'}>${icon('close', 14)}</button></div>
+      </div>
+      <div id="generalResults">${renderGeneralResults()}</div>
+    </div>`;
+  }
+
+  // ───────────────────────────── 武将详情：原文、机制词典、皮肤、个人笔记 ─────────────────────────────
+
+  function renderSkillCard(g, skill, index) {
+    const note = skillNote(g.id, skill.name);
+    const mechItems = (skill.mechanics || []).map((name) => mechanics.find((m) => m.name === name)).filter(Boolean);
+    const mechBox = mechItems.length ? `<details class="mechanic-box"><summary>${icon('book', 15)} 关键词小词典 <span>${mechItems.length} 个</span><small>点击展开</small></summary><dl>${mechItems.map((m) => `<div><dt>${esc(m.name)}</dt><dd>${esc(m.explain)}</dd></div>`).join('')}</dl></details>` : '';
+    const strategyBox = skill.strategy ? `<div class="skill-strategy"><span>${g.custom ? '我的策略提示（自建）' : '官方策略提示'}</span><p>${esc(skill.strategy)}</p></div>` : '';
+    const textareaId = `skillNote-${g.id}-${index + 1}`;
+    return `<article class="skill-card" id="skill-${index + 1}">
+      <div class="skill-head">
+        <span class="skill-number">${pad2(index + 1)}</span>
+        <div class="skill-title-wrap">
+          <div class="skill-title-line"><h3>${esc(skill.name)}</h3><span class="kind-badge">${esc(skill.kind)}</span></div>
+          <div class="skill-sub"><span class="skill-timing">${icon('clock', 14)} ${esc(skill.timing)}</span>${skill.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+        </div>
+      </div>
+      <div class="skill-rule"><span class="rule-label">技能原文</span><p>${esc(skill.rule)}</p></div>
+      ${strategyBox}
+      ${mechBox}
+      <div class="skill-note-block">
+        <label for="${textareaId}" class="note-label"><span>${icon('note', 14)} 我的理解</span><small>写下发动时机、代价、配合或踩过的坑</small></label>
+        <textarea id="${textareaId}" class="note-textarea skill-note-input" data-note-skill="${g.id}" data-skill-index="${index}" rows="2" placeholder="例：我什么时候会发动【${esc(skill.name)}】？它最怕什么？和哪些牌 / 技能配合最好？">${esc(note)}</textarea>
+      </div>
+    </article>`;
+  }
+
+  function galleryFor(g) {
+    return [{ name: '经典原画', file: g.art, isDefault: true }, ...g.skins.map((s) => ({ name: s.name, file: s.file, isDefault: false }))];
+  }
+  function renderSkinGallery(g) {
+    const items = galleryFor(g);
+    return `<section class="skins-section" id="skinsSection" aria-labelledby="skinsTitle">
+      <div class="section-head section-head-row"><div><span class="kicker">SKINS & ORIGINAL ART</span><h2 id="skinsTitle">皮肤与原画 <small>${items.length} 张</small></h2><p>${g.skins.length ? `经典原画 + ${g.skins.length} 张本地皮肤图。点击任意一张可放大查看。` : '这位武将目前以经典原画展示，暂无已收录的额外皮肤；自定义武将可在编辑面板补充皮肤。'}</p></div>${g.custom ? `<button type="button" class="btn btn-outline btn-small" data-action="open-workshop" data-mode="edit" data-id="${g.id}">${icon('image', 15)} 补充图片 / 编辑</button>` : ''}</div>
+      <div class="skin-grid">${items.map((item, i) => `<button type="button" class="skin-card ${item.isDefault ? 'is-default' : ''}" data-action="open-skin" data-general="${g.id}" data-index="${i}" aria-label="放大查看 ${esc(item.name)}"><span class="skin-img-wrap"><img src="${esc(item.file)}" alt="${esc(g.name)} · ${esc(item.name)}" loading="lazy"></span><span class="skin-caption"><b>${esc(item.name)}</b><small>${item.isDefault ? '经典原画' : '皮肤'}</small></span></button>`).join('')}</div>
+    </section>`;
+  }
+
+  function renderGeneralDetail(g) {
+    const f = factions[g.faction];
+    const mastered = has(study.masteredGenerals, g.id);
+    const prev = GENERALS[(g.index - 1 + GENERALS.length) % GENERALS.length];
+    const next = GENERALS[(g.index + 1) % GENERALS.length];
+    const noteCount = noteCountFor(g);
+    const mechNames = [...new Set(g.skills.flatMap((s) => s.mechanics || []))].slice(0, 6);
+    const summaryText = g.summary || g.tagline;
+    const bioShort = g.bio.length > 95 ? g.bio.slice(0, 95).replace(/[，。；、“”‘’\s]+$/, '') + '…' : g.bio;
+    const quoteText = String(g.quote || '').trim();
+    const hasQuote = /[\u4e00-\u9fffA-Za-z0-9]/.test(quoteText);
+    return `<div class="page container detail-page general-detail ${g.custom ? 'is-custom' : ''}">
+      <div class="detail-topline">
+        <a class="back-link" href="#/generals">${icon('arrowLeft', 17)} 返回武将档案</a>
+        <span class="detail-counter">${pad2(g.index + 1)} / ${pad2(GENERALS.length)} · ${g.custom ? '我的自建' : esc(g.pack)}</span>
+      </div>
+      <section class="general-hero" style="--faction-color:${f.color}" aria-labelledby="generalTitle">
+        <div class="gh-art"><img src="${esc(g.art)}" alt="${esc(g.name)}${g.custom ? '自建' : '官方'}原画"></div>
+        <div class="gh-body">
+          <div class="gh-badges"><span class="gh-faction"><i>${f.label}</i>${f.full}</span><span class="gh-series">${esc(g.pack)}</span><span class="gh-tier">${esc(g.quality)}</span>${g.custom ? '<span class="gh-series gh-custom">我的自建</span>' : `<span class="gh-series">${g.year} 首发</span>`}</div>
+          <h1 id="generalTitle">${esc(g.name)}</h1>
+          ${g.honor ? `<span class="gh-honor">称号 · ${esc(g.honor)}</span>` : ''}
+          <p class="gh-tagline">${esc(g.tagline)}</p>
+          <div class="gh-facts"><span>体力上限 <b>${g.hp}</b></span><span>${esc(g.gender)}</span><span>${g.custom ? '自建武将' : `${esc(g.releaseDate)} 上线`}</span></div>
+          ${(g.roles || []).length ? `<div class="gh-roles"><span>经典定位</span>${g.roles.map((r) => `<b>${esc(r)}</b>`).join('')}</div>` : ''}
+          ${summaryText && summaryText !== g.tagline ? `<p class="gh-summary">${esc(summaryText)}</p>` : ''}
+          <div class="gh-keywords"><span class="gh-keyword-main">${g.skills.map((s) => esc(s.name)).join(' · ')}</span>${mechNames.map((m) => `<span># ${esc(m)}</span>`).join('')}</div>
+          <div class="gh-actions">
+            <button type="button" class="btn ${mastered ? 'btn-gold is-mastered' : 'btn-gold'}" data-action="toggle-mastered-general" data-id="${g.id}">${icon(mastered ? 'check' : 'book', 17)} ${mastered ? `已掌握 ${esc(g.name)}` : '标记为已掌握'}</button>
+            <a class="btn btn-ghost-light" href="#notesSection" data-scroll-target="notesSection">写我的心得 ${icon('arrowRight', 16)}</a>
+            ${g.sourceId === 606 ? `<a class="btn btn-ghost-light" href="#/tools">${icon('map', 16)} 十六州路线工具</a>` : ''}
+            ${g.custom ? `<button type="button" class="btn btn-ghost-light" data-action="open-workshop" data-mode="edit" data-id="${g.id}">${icon('edit', 15)} 编辑</button><button type="button" class="btn btn-ghost-light btn-danger-ghost" data-action="delete-custom-general" data-id="${g.id}">${icon('trash', 15)} 删除</button>` : ''}
+          </div>
+        </div>
+        <span class="gh-watermark" aria-hidden="true">${f.label}</span>
+      </section>
+
+      <div class="general-detail-grid">
+        <div class="general-main">
+          <section class="guide-panel" aria-labelledby="guideTitle">
+            <div class="guide-head"><span class="kicker">${g.custom ? 'MY STUDY GUIDE' : 'START HERE'}</span><h2 id="guideTitle">先看这里：上手速览</h2></div>
+            ${summaryText !== g.tagline ? `<div class="guide-official"><span>${g.custom ? '我的定位' : '官方定位 / 评语'}</span><p>${esc(summaryText)}</p></div>` : ''}
+            <ul class="guide-list">${(g.guide || []).map((line) => `<li>${icon('check', 14, 2.2)}<span>${esc(line)}</span></li>`).join('')}</ul>
+            <p class="guide-disclaimer">${g.custom ? '这是按你提供的技能原文整理的自建武将。' : '速览由技能原文自动摘录，只帮你定位“何时、几次、哪些关键词”，不是高阶实战结论。真正的取舍与配合，请读原文后写在“我的理解”里。'}</p>
+          </section>
+
+          <section class="skills-section" id="skillsSection" aria-labelledby="skillsTitle">
+            <div class="section-head"><span class="kicker">SKILL TEXT & MY NOTES</span><h2 id="skillsTitle">技能原文与我的理解</h2><p>每个技能都保留官方原文；关键词可以点开查解释。下方文本框是只属于你的笔记，自动保存在本机。</p></div>
+            ${g.skills.map((s, i) => renderSkillCard(g, s, i)).join('')}
+          </section>
+
+          <section class="my-notes-panel" id="notesSection" aria-labelledby="notesTitle">
+            <div class="section-head"><span class="kicker">MY UNDERSTANDING</span><h2 id="notesTitle">我的理解与使用心得</h2><p>写下你怎么用这位武将：适合什么位置、核心连招、克制关系、什么时候不该选……</p></div>
+            <textarea id="generalNote" class="note-textarea general-note-input" data-note-general="${g.id}" rows="6" placeholder="例：\n• 什么时候选他 / 她最合适？\n• 我最常用的连招或开局思路是什么？\n• 被哪些牌 / 武将克制？我怕什么？\n• 有哪些容易犯的错？">${esc(generalNote(g.id))}</textarea>
+            <div class="note-meta"><span id="noteSaveStatus" class="note-save-status">${icon('check', 13)} 自动保存到本机</span><span class="note-count"><b>${g.skills.length}</b> 段技能理解 · <span id="generalNoteCount">${generalNote(g.id).length}</span> 字总体心得</span></div>
+          </section>
+        </div>
+
+        <aside class="general-aside">
+          <div class="side-panel">
+            <span class="kicker">PROFILE</span><h3>档案与出处</h3><p class="profile-bio-preview">${esc(bioShort)}</p>${g.bio.length > 95 ? `<details class="profile-bio-more"><summary>展开人物小传</summary><p>${esc(g.bio)}</p></details>` : ''}
+            ${hasQuote ? `<blockquote class="gh-quote">“${esc(quoteText)}”<small>经典阵亡台词</small></blockquote>` : ''}
+            <dl>
+              <div><dt>扩展 / 系列</dt><dd>${esc(g.pack)}</dd></div>
+              <div><dt>上线日期</dt><dd>${g.custom ? '自建记录 · ' + esc(g.releaseDate) : esc(g.releaseDate)}</dd></div>
+              <div><dt>品质</dt><dd>${esc(g.quality)}</dd></div>
+              <div><dt>体力 / 性别</dt><dd>${g.hp} / ${esc(g.gender)}</dd></div>
+              <div><dt>原画署名</dt><dd>${esc(g.artist)}</dd></div>
+              <div><dt>来源</dt><dd>${g.custom ? '我的自建武将' : '2017–2026 已上线武将库'}</dd></div>
+            </dl>
+            ${g.custom ? '' : `<div class="external-links"><span>在线延伸阅读（需联网）</span><a href="https://wiki.biligame.com/sgsol/${encodeURIComponent(g.wikiTitle || g.name)}" target="_blank" rel="noopener noreferrer">BWIKI 武将页 ${icon('arrowUpRight', 13)}</a></div>`}
+          </div>
+          <div class="side-panel skill-index-panel">
+            <span class="kicker">ON THIS PAGE</span><h3>技能速查</h3>
+            ${g.skills.map((s, i) => `<a class="skill-index-row" href="#skill-${i + 1}" data-scroll-target="skill-${i + 1}"><span><b>${esc(s.name)}</b><small>${esc(s.timing)}</small></span><span class="skill-index-mark" data-skill-mark="${i}">${skillNote(g.id, s.name).trim() ? `<em>${icon('note', 12)} 有笔记</em>` : icon('arrowRight', 14)}</span></a>`).join('')}
+            <div class="skill-index-foot">${icon('note', 14)} 已记录 <b data-note-count="${g.id}">${noteCount}</b> 条个人笔记</div>
+          </div>
+        </aside>
+      </div>
+
+      ${renderSkinGallery(g)}
+
+      <nav class="detail-pager" aria-label="相邻武将">
+        <a class="pager-link prev" href="#/general/${prev.id}"><small>${icon('arrowLeft', 14)} 上一位 · ${factions[prev.faction].label}</small><b>${esc(prev.name)} <span>· ${esc(prev.tagline)}</span></b></a>
+        <a class="pager-link next" href="#/general/${next.id}"><small>下一位 · ${factions[next.faction].label} ${icon('arrowRight', 14)}</small><b>${esc(next.name)} <span>· ${esc(next.tagline)}</span></b></a>
+      </nav>
+    </div>`;
+  }
+
+  // ───────────────────────────── 自测演练 ─────────────────────────────
+
+  function renderQuizLanding() {
+    const modeIcons = { cards: 'cards', skills: 'spark', mixed: 'target' };
+    const overall = overallStats();
+    const modeCards = MODES.map((mode) => {
+      const st = study.quizStats[mode];
+      const acc = st.answered ? `${Math.round((st.correct / st.answered) * 100)}%` : '—';
+      return `<article class="mode-card mode-${mode} ${mode === 'mixed' ? 'is-recommended' : ''}">
+        <div class="mode-top"><span class="mode-icon">${icon(modeIcons[mode], 24)}</span>${mode === 'mixed' ? '<span class="mode-badge">推荐先做</span>' : ''}</div>
+        <h3>${MODE_META[mode].label}</h3>
+        <p>${MODE_META[mode].desc}</p>
+        <div class="mode-chips"><span>8 题</span><span>约 4 分钟</span><span>即时解析</span></div>
+        <div class="mode-history"><span>正确率 <b>${acc}</b></span><span>最佳 <b>${st.best ? `${st.best}/8` : '—'}</b></span><span>已答 <b>${st.answered}</b></span></div>
+        <button type="button" class="btn ${mode === 'mixed' ? 'btn-primary' : 'btn-outline'}" data-action="start-quiz" data-mode="${mode}">开始${MODE_META[mode].label} ${icon('arrowRight', 16)}</button>
+      </article>`;
+    }).join('');
+    return `<div class="page container quiz-page">
+      <section class="page-head">
+        <div><span class="kicker">QUIZ & DRILL · 自测演练</span><h1>把看过的，变成答得出的。</h1><p>每轮 8 题，答完立即看解析。题库由 ${meta.questionCount} 道固定牌堆题 + 按当前 ${GENERALS.length} 位武将库实时生成的技能归属 / 原文识别题组成；你自建并导入技能的武将也会进入题池。</p></div>
+        <div class="page-head-aside"><div class="page-stamp"><b>8</b><span>题一轮</span></div></div>
+      </section>
+      <div class="quiz-modes">${modeCards}</div>
+      <div class="quiz-info-grid">
+        <section class="quiz-info-card">
+          <span class="kicker">YOUR RECORD</span><h3>我的自测记录</h3>
+          <div class="record-grid">
+            <div class="record-item"><span>累计作答</span><b>${overall.answered}</b><small>题</small></div>
+            <div class="record-item"><span>累计答对</span><b>${overall.correct}</b><small>题</small></div>
+            <div class="record-item"><span>整体正确率</span><b>${overall.accuracy === null ? '—' : overall.accuracy + '%'}</b></div>
+            <div class="record-item"><span>完成轮数</span><b>${overall.sessions}</b><small>轮</small></div>
+          </div>
+          <p class="record-note">${overall.answered ? (overall.accuracy >= 80 ? '手感不错。可以回去读一读错题里的技能原文，把你自己的理解补进笔记。' : '正确率会随着练习上涨。每道错题都先回到原文，再展开关键词词典看一遍。') : '还没有记录？先做一轮综合演练，系统会自动记下正确率与最佳成绩。'}</p>
+        </section>
+        <section class="quiz-info-card quiz-how">
+          <span class="kicker">HOW IT WORKS</span><h3>怎么练更有效</h3>
+          <ol>
+            <li><b>先认牌阵，再做卡牌题。</b>卡牌题多来自花色、点数与数量的对应关系。</li>
+            <li><b>技能题先想“时机 + 代价”。</b>看到技能名，先在心里补全：什么时候、弃什么、得到什么。</li>
+            <li><b>错题别只记答案。</b>回到对应武将页，展开关键词词典，把技能原文和你的理解对照读一遍。</li>
+          </ol>
+        </section>
+      </div>
+    </div>`;
+  }
+
+  function renderQuizActive(s) {
+    const q = s.questions[s.index];
+    const answer = s.answers[s.index];
+    const letters = ['A', 'B', 'C', 'D'];
+    const score = s.answers.filter((a) => a && a.correct).length;
+    const progress = Math.round(((s.index + (answer ? 1 : 0)) / s.questions.length) * 100);
+    const options = q.options.map((text, i) => {
+      let cls = '';
+      let mark = '';
+      if (answer) {
+        if (i === q.answer) { cls = 'is-correct'; mark = icon('check', 19, 2.2); }
+        else if (i === answer.choice) { cls = 'is-wrong'; mark = icon('close', 19, 2.2); }
+        else cls = 'is-muted';
+      }
+      return `<button type="button" class="quiz-option ${cls}" data-action="answer-quiz" data-choice="${i}" ${answer ? 'disabled' : ''}><span class="quiz-letter">${letters[i]}</span><span class="quiz-option-text">${esc(text).replace(/\n/g, '<br>')}</span><span class="quiz-mark">${mark}</span></button>`;
+    }).join('');
+    const wrongChoice = answer && !answer.correct ? answer.choice : null;
+    const feedback = answer ? `<div class="quiz-feedback ${answer.correct ? 'is-correct' : 'is-wrong'}" role="status">
+      <div class="qf-title"><span class="qf-icon">${icon(answer.correct ? 'check' : 'close', 20, 2.2)}</span><div><b>${answer.correct ? '答对了，这一分拿下。' : '差一点，把这条规则收进错题本。'}</b><small>${answer.correct ? '思路正确，继续下一题。' : `正确答案是 ${letters[q.answer]}：${esc(q.options[q.answer])}`}</small></div></div>
+      <p>${esc(q.explain)}</p>
+      ${wrongChoice !== null ? `<div class="qf-answer"><span>你选了 ${letters[wrongChoice]}</span><span>正确 ${letters[q.answer]}</span></div>` : ''}
+    </div>
+    <div class="quiz-feedback-actions"><button type="button" class="btn btn-primary" data-action="next-quiz" id="nextQuizBtn">${s.index === s.questions.length - 1 ? '查看本轮成绩' : '下一题'} ${icon('arrowRight', 17)}</button></div>` : '';
+    return `<div class="quiz-shell container">
+      <div class="quiz-topbar">
+        <button type="button" class="quiet-btn" data-action="leave-quiz">${icon('arrowLeft', 15)} 退出本轮</button>
+        <div class="quiz-progress-label"><span class="quiz-mode-dot"></span>${MODE_META[s.mode].label} <i></i> 第 <b>${s.index + 1}</b> / ${s.questions.length} 题</div>
+        <span class="quiz-live-score">已答对 <b>${score}</b> 题</span>
+      </div>
+      <div class="quiz-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress}" aria-label="本轮答题进度"><i style="width:${progress}%"></i></div>
+      <div class="quiz-dots" aria-hidden="true">${s.questions.map((_, i) => { const a = s.answers[i]; return `<span class="qd ${a ? (a.correct ? 'is-correct' : 'is-wrong') : ''} ${i === s.index ? 'is-current' : ''}"></span>`; }).join('')}</div>
+      <article class="quiz-card" aria-labelledby="quizPrompt">
+        <div class="quiz-card-head">
+          <span class="q-domain ${q.domain === 'cards' ? 'is-cards' : 'is-skills'}">${icon(q.domain === 'cards' ? 'cards' : 'spark', 15)} ${q.domain === 'cards' ? '牌堆识记' : '武将技能'}</span>
+          <span class="q-topic">${esc(q.topic)}</span>
+          <span class="q-index">Q${pad2(s.index + 1)}</span>
+        </div>
+        <h1 class="quiz-prompt" id="quizPrompt">${esc(q.prompt).replace(/\n/g, '<br>')}</h1>
+        <div class="quiz-options" role="group" aria-label="选项">${options}</div>
+        ${feedback}
+      </article>
+      <p class="quiz-tip">${icon('info', 14)} 选择后立即判定，不能修改；本轮进度不会因中途离开而清零。</p>
+    </div>`;
+  }
+
+  function renderQuizResults(s) {
+    const letters = ['A', 'B', 'C', 'D'];
+    const score = s.score;
+    const pct = Math.round((score / s.questions.length) * 100);
+    const wrong = s.questions.map((q, i) => ({ q, a: s.answers[i], i })).filter((x) => x.a && !x.a.correct);
+    const headline = pct >= 88 ? '这一轮，稳稳拿下。' : pct >= 63 ? '已经摸到门道了。' : '再认一轮，就熟了。';
+    const summary = pct >= 88 ? '识牌读将的节奏都在点上。换一个模式，或者去挑战综合演练。' : pct >= 63 ? '大方向已经对了，把错题里的细节再抠一遍，下一轮会更稳。' : '别急，错题回看比分数更重要。读一遍解析，再开一轮就会不一样。';
+    const wrongHtml = wrong.length ? `<section class="quiz-review" aria-labelledby="reviewTitle"><div class="review-head"><div><span class="kicker">REVIEW</span><h2 id="reviewTitle">错题回看 <small>${wrong.length} 题</small></h2></div><p>先读解析，再回到武将或牌堆里核对原文。</p></div>
+      ${wrong.map(({ q, a, i }) => `<article class="review-card">
+        <div class="review-top"><span class="q-domain ${q.domain === 'cards' ? 'is-cards' : 'is-skills'}">${icon(q.domain === 'cards' ? 'cards' : 'spark', 14)} ${q.domain === 'cards' ? '牌堆识记' : '武将技能'}</span><span class="q-topic">${esc(q.topic)}</span><span class="q-index">第 ${i + 1} 题</span></div>
+        <h3>${esc(q.prompt).replace(/\n/g, '<br>')}</h3>
+        <div class="review-answers"><p class="your-wrong"><span>你的答案</span>${letters[a.choice]} · ${esc(q.options[a.choice])}</p><p class="right-answer"><span>正确答案</span>${letters[q.answer]} · ${esc(q.options[q.answer])}</p></div>
+        <p class="review-explain">${icon('book', 16)} ${esc(q.explain)}</p>
+      </article>`).join('')}
+    </section>` : `<div class="perfect-banner"><span class="perfect-seal">${icon('check', 28, 2.2)}</span><div><b>全对！这一轮没有错题。</b><p>可以换一种模式，或者去武将档案里挑一位近十年武将，读原文、写心得。</p></div></div>`;
+    return `<div class="page container quiz-results">
+      <section class="result-hero" style="--p:${pct * 3.6}deg">
+        <div class="result-ring"><div class="result-ring-inner"><b>${score}<small>/${s.questions.length}</small></b><span>本轮答对</span></div></div>
+        <div class="result-copy">
+          <span class="kicker">ROUND COMPLETE · ${MODE_META[s.mode].label.toUpperCase()}</span>
+          <h1>${headline}</h1>
+          <p>${summary}</p>
+          <div class="result-stats"><span>正确率 <b>${pct}%</b></span><span>最佳成绩 <b>${study.quizStats[s.mode].best}/8</b></span><span>累计完成 <b>${study.quizStats[s.mode].sessions} 轮</b></span></div>
+          <div class="result-actions"><button type="button" class="btn btn-primary" data-action="restart-quiz">再来一轮 ${icon('rotate', 16)}</button><button type="button" class="btn btn-outline" data-action="leave-quiz">换一种模式</button><a class="btn btn-text" href="#/home">回到首页 ${icon('arrowRight', 15)}</a></div>
+        </div>
+      </section>
+      ${wrongHtml}
+      ${wrong.length ? `<div class="result-bottom-actions"><button type="button" class="btn btn-primary" data-action="restart-quiz">再练一轮 ${icon('rotate', 16)}</button><button type="button" class="btn btn-outline" data-action="leave-quiz">换一种模式</button></div>` : ''}
+    </div>`;
+  }
+
+  function renderQuizPage() {
+    const s = state.quizSession;
+    if (!s) return renderQuizLanding();
+    if (s.completed) return renderQuizResults(s);
+    return renderQuizActive(s);
+  }
+
+  function renderNotFound() {
+    return `<div class="page container"><div class="empty-state notfound-state"><div class="empty-seal">路</div><h1>这条研习路还没铺好</h1><p>地址里的页面不存在。回到首页，或者从牌堆图谱继续。</p><div class="notfound-actions"><a class="btn btn-primary" href="#/home">回到首页</a><a class="btn btn-outline" href="#/cards">打开牌堆图谱</a></div></div></div>`;
+  }
+
+  // ───────────────────────────── 个人笔记、备份、导入与武将工坊 ─────────────────────────────
+
+  function autoGrowTextarea(el) {
+    if (!(el instanceof HTMLTextAreaElement)) return;
+    el.style.height = 'auto';
+    el.style.height = Math.min(Math.max(el.scrollHeight + 2, 54), 560) + 'px';
+  }
+  function syncNoteStatus(ok) {
+    const el = document.getElementById('noteSaveStatus');
+    if (!el) return;
+    el.classList.toggle('is-error', !ok);
+    el.innerHTML = ok ? `${icon('check', 13)} 已保存到本机` : `${icon('info', 13)} ${esc(lastSaveError || '保存失败')}`;
+  }
+  function setStudyNote(key, value) {
+    const text = String(value).slice(0, 20000);
+    if (text.trim()) study.notes[key] = text;
+    else delete study.notes[key];
+    const ok = saveStudy();
+    syncNoteStatus(ok);
+    return ok;
+  }
+  function updateNoteUiForTextarea(target) {
+    const owner = target.dataset.noteGeneral || target.dataset.noteSkill;
+    if (owner) {
+      const gg = GENERAL_BY_ID.get(owner);
+      if (gg) {
+        const foot = document.querySelector(`[data-note-count="${gg.id}"]`);
+        if (foot) foot.textContent = String(noteCountFor(gg));
+      }
+    }
+    if (target.dataset.noteGeneral) {
+      const countEl = document.getElementById('generalNoteCount');
+      if (countEl) countEl.textContent = String(target.value.length);
+    }
+    if (target.dataset.noteSkill) {
+      const g = GENERAL_BY_ID.get(target.dataset.noteSkill);
+      const idx = Number(target.dataset.skillIndex);
+      if (g && g.skills[idx]) {
+        const status = document.getElementById('noteSaveStatus');
+        if (status) {
+          status.classList.toggle('is-error', !!lastSaveError);
+          status.innerHTML = lastSaveError ? `${icon('info', 13)} ${esc(lastSaveError)}` : `${icon('check', 13)} 自动保存到本机`;
+        }
+        const key = `s:${g.id}::${g.skills[idx].name}`;
+        const note = study.notes[key] ? study.notes[key].trim() : '';
+        const row = target.closest('.skill-card')?.querySelector('.note-saving-hint');
+        if (row) row.textContent = note ? '已保存' : '';
+        target.closest('.skill-note-block')?.classList.toggle('has-note', !!note);
+        const mark = document.querySelector(`.skill-index-mark[data-skill-mark="${idx}"]`);
+        if (mark) mark.innerHTML = note ? `<em>${icon('note', 12)} 有笔记</em>` : icon('arrowRight', 14);
+      }
+    }
+  }
+
+  function downloadBlob(filename, text, type = 'application/json') {
+    const blob = new Blob([text], { type: type + ';charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename; a.style.display = 'none';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+  function backupPayload() {
+    return {
+      format: 'shalue-sgs-backup', version: 2, exportedAt: new Date().toISOString(),
+      app: '杀略 · 三国杀OL研习台',
+      notes: study.notes,
+      customGenerals: study.customGenerals
+    };
+  }
+  function downloadBackup() {
+    downloadBlob(`杀略-武将库备份-${todayKey()}.json`, JSON.stringify(backupPayload(), null, 2));
+    showToast('已导出备份：自建武将 + 全部个人笔记');
+  }
+  function makeExampleGeneral() {
+    return {
+      id: 'my-example-general', name: '试作·云间客', faction: '群', hp: 4, gender: '男', quality: '自建',
+      releaseDate: todayKey(), series: '我的自建', tagline: '把牌堆变成自己的手牌',
+      summary: '示例定位：先把手牌转化成下一张牌，再用摸牌补回节奏。替换成你自己的理解即可。',
+      bio: '这是一位用于演示 JSON 导入格式的自建武将，可以随意修改、删除。',
+      skills: [{
+        name: '听雨', kind: '主动技', timing: '出牌阶段限一次', tags: ['过牌', '转化'],
+        rule: '出牌阶段限一次，你可以弃置一张手牌，然后摸两张牌。',
+        strategy: '示例策略提示（可选）：手牌较少时发动，收益更直观。'
+      }],
+      skins: [],
+      notes: '我的心得：这是通过 JSON 导入的示例条目，导入后可以直接在详情页继续编辑。'
+    };
+  }
+  function parseImportPayload(text) {
+    let obj;
+    try { obj = JSON.parse(String(text || '').trim()); }
+    catch (err) { throw new Error('不是合法的 JSON：' + err.message); }
+    if (Array.isArray(obj)) return { list: obj, notes: {}, backup: false };
+    if (obj && typeof obj === 'object' && Array.isArray(obj.customGenerals)) return { list: obj.customGenerals, notes: obj.notes && typeof obj.notes === 'object' ? obj.notes : {}, backup: true };
+    if (obj && typeof obj === 'object' && Array.isArray(obj.generals)) return { list: obj.generals, notes: obj.notes && typeof obj.notes === 'object' ? obj.notes : {}, backup: false };
+    if (obj && typeof obj === 'object' && obj.name) return { list: [obj], notes: {}, backup: false };
+    throw new Error('JSON 需要是单个武将对象、武将数组，或带有 customGenerals / generals 的备份对象');
+  }
+  function importLibraryPayload(payload, { replaceExisting = true } = {}) {
+    if (!Array.isArray(payload.list)) throw new Error('武将列表格式无效');
+    if (!payload.list.length && !Object.keys(payload.notes || {}).length) throw new Error('没有可导入的武将或笔记条目');
+    if (payload.list.length > 300) throw new Error('一次最多导入 300 位武将');
+    const snapshot = JSON.stringify({ customGenerals: study.customGenerals, notes: study.notes });
+    const beforeNotes = JSON.parse(snapshot);
+    const result = { added: 0, updated: 0, renamed: 0, notesMerged: 0, errors: [] };
+    const seen = new Set();
+    payload.list.forEach((raw, i) => {
+      try {
+        const g = normalizeCustomGeneral(raw);
+        const wanted = g.id || '';
+        const existingIdx = wanted ? study.customGenerals.findIndex((x) => x.id === wanted) : -1;
+        const builtinConflict = BUILTIN_GENERALS.some((x) => x.id === wanted);
+        if (existingIdx >= 0 && replaceExisting) {
+          g.id = wanted; study.customGenerals[existingIdx] = g; result.updated += 1;
+        } else {
+          if (!wanted || builtinConflict || existingIdx >= 0 || seen.has(wanted)) {
+            g.id = newCustomId([...customIds(), ...seen]);
+            if (wanted) result.renamed += 1;
+          } else g.id = wanted;
+          study.customGenerals.push(g); result.added += 1;
+        }
+        seen.add(g.id);
+        if (raw && typeof raw.notes === 'string' && raw.notes.trim()) {
+          study.notes[`g:${g.id}`] = raw.notes.slice(0, 20000);
+        }
+      } catch (err) { result.errors.push(`第 ${i + 1} 条：${err.message}`); }
+    });
+    for (const [k, v] of Object.entries(payload.notes || {})) {
+      if (/^(g|s):/.test(k) && typeof v === 'string' && v.trim()) {
+        study.notes[k] = v.slice(0, 20000); result.notesMerged += 1;
+      }
+    }
+    if (result.added || result.updated || result.notesMerged) {
+      if (!saveStudy()) {
+        study.customGenerals = beforeNotes.customGenerals; study.notes = beforeNotes.notes;
+        rebuildLibrary(); saveStudy();
+        throw new Error(lastSaveError || '写入本地存储失败，已撤销本次导入');
+      }
+      if (result.added || result.updated) rebuildLibrary();
+    }
+    return result;
+  }
+
+  let workshopDraft = { art: '', portraitName: '', skins: [] };
+  let lightboxState = null;
+  function rememberModalTrigger() {
+    if (!modalRoot.innerHTML && document.activeElement && typeof document.activeElement.focus === 'function') lastModalTrigger = document.activeElement;
+  }
+  function focusModalCard() {
+    const card = modalRoot.querySelector('.modal-card');
+    if (card) card.focus({ preventScroll: true });
+  }
+  function openWorkshop(mode = 'import', editId = null) {
+    const edit = editId ? GENERAL_BY_ID.get(editId) : null;
+    if (editId && (!edit || !edit.custom)) { showToast('内置武将不可直接编辑；可以在“新建武将”里复制其结构建立自建武将。'); return; }
+    rememberModalTrigger();
+    workshopDraft = {
+      art: edit ? edit.art : '',
+      portraitName: edit ? '当前经典原画' : '未选择（将使用文字占位原画）',
+      skins: edit ? edit.skins.map((s) => ({ name: s.name, image: s.file })).filter((s) => normalizeImageRef(s.image) && !s.image.startsWith('assets/')) : []
+    };
+    renderWorkshopModal(mode === 'manual' || mode === 'edit' ? 'manual' : 'import', editId);
+  }
+  function renderWorkshopModal(mode, editId = null) {
+    if (!modalRoot.innerHTML) rememberModalTrigger();
+    modalRoot.innerHTML = `<div class="modal-backdrop">
+      <div class="modal-card workshop-card" role="dialog" aria-modal="true" aria-labelledby="workshopTitle" tabindex="-1">
+        <button type="button" class="modal-close" data-action="close-modal" aria-label="关闭武将工坊">${icon('close', 20)}</button>
+        <span class="kicker">MY GENERAL LIBRARY</span>
+        <h2 id="workshopTitle">武将工坊</h2>
+        <p class="modal-lead">导入自己的武将 JSON，或手动新建一位。内置的 ${meta.generalCount} 位近十年已上线武将不会被覆盖；自建武将、图片与笔记都保存到当前浏览器，并可随备份迁移。</p>
+        <div class="workshop-tabs" role="tablist" aria-label="武将工坊功能">
+          <button type="button" class="workshop-tab ${mode === 'import' ? 'is-active' : ''}" role="tab" aria-selected="${mode === 'import'}" data-action="workshop-tab" data-mode="import">${icon('upload', 16)} 导入 / 备份</button>
+          <button type="button" class="workshop-tab ${mode === 'manual' ? 'is-active' : ''}" role="tab" aria-selected="${mode === 'manual'}" data-action="workshop-tab" data-mode="manual" ${editId ? `data-edit-id="${esc(editId)}"` : ''}>${icon('edit', 16)} ${editId ? '编辑自建武将' : '手动新建武将'}</button>
+        </div>
+        <div id="workshopBody">${mode === 'manual' ? renderManualWorkshop(editId) : renderImportWorkshop()}</div>
+      </div>
+    </div>`;
+    document.body.classList.add('modal-open');
+    focusModalCard();
+  }
+  function renderImportWorkshop() {
+    const customCount = (study.customGenerals || []).length;
+    return `<div class="import-layout">
+      <section class="workshop-panel">
+        <div class="workshop-panel-head"><h3>粘贴 JSON 或选择文件</h3><span class="workshop-pill">当前自建 ${customCount} 位</span></div>
+        <p class="workshop-hint">支持单个武将对象、武将数组，或本应用导出的备份。导入的条目会进入“我的自建”；同 id 的自建条目默认覆盖更新，与内置 / 其他已有 id 冲突时会自动重新编号。</p>
+        <div class="workshop-file-row"><label class="btn btn-outline btn-small file-btn">${icon('upload', 15)} 选择 JSON 文件<input type="file" id="importFile" accept=".json,application/json" hidden></label><button type="button" class="btn btn-outline btn-small" data-action="fill-import-template">${icon('book', 15)} 填入示例模板</button><span id="importFileInfo" class="file-info">未选择文件</span></div>
+        <textarea id="importText" class="workshop-textarea" rows="11" spellcheck="false" placeholder="在这里粘贴 JSON…&#10;&#10;可以点“填入示例模板”看一份最小可用的武将数据。"></textarea>
+        <div class="workshop-row"><label class="checkbox-label"><input type="checkbox" id="importReplace" checked> 同 id 的已有自建武将用新内容覆盖（恢复备份时建议勾选）</label></div>
+        <div class="workshop-actions"><button type="button" class="btn btn-primary" data-action="run-import">${icon('plus', 16)} 导入到我的武将库</button><button type="button" class="btn btn-outline" data-action="download-backup">${icon('download', 16)} 导出备份（含笔记）</button></div>
+      </section>
+      <aside class="workshop-aside">
+        <h3>JSON 字段速查</h3>
+        <p><b>必填：</b><code>name</code> 武将名、<code>faction</code>（魏 / 蜀 / 吴 / 群 / 神，或 wei/shu/wu/qun/shen）、<code>hp</code> 体力上限、<code>skills[]</code>（至少 1 个技能）。每个技能至少有 <code>name</code> 与 <code>rule</code> 技能原文。</p>
+        <p><b>可选：</b><code>id</code>、<code>quality</code>、<code>releaseDate</code>、<code>tagline</code>、<code>summary</code>、<code>bio</code>、<code>portrait</code>（图片地址或 data URL）、<code>skins[{name,image}]</code>、<code>notes</code> 初始总体心得。</p>
+        <p>技能还可带 <code>kind</code>、<code>timing</code>、<code>tags</code>（数组或“过牌、伤害”）与 <code>strategy</code>。完整的字段说明与示例见项目里的 <code>docs/导入格式.md</code>。</p>
+        <p class="source-line">备份包含：所有自建武将（含原画 / 皮肤 data URL 与技能）+ 全部个人笔记。内置武将数据不放进备份；恢复时也不会被改动。</p>
+      </aside>
+    </div>`;
+  }
+  function skillRowHtml(s = {}) {
+    const tags = Array.isArray(s.tags) ? s.tags.join('、') : (s.tags || '');
+    return `<div class="skill-edit-row">
+      <div class="skill-edit-top"><span class="skill-edit-tag">技能</span><input data-skill-field="name" class="skill-name-input" value="${esc(s.name || '')}" placeholder="技能名（必填）" aria-label="技能名"><button type="button" class="icon-btn skill-remove-btn" data-action="remove-skill-row" aria-label="移除这个技能" title="移除这个技能">${icon('close', 15)}</button></div>
+      <div class="form-grid form-grid-3"><label>类型<input data-skill-field="kind" value="${esc(s.kind || '主动技')}" placeholder="主动技 / 锁定技…"></label><label>时机<input data-skill-field="timing" value="${esc(s.timing || '按技能原文')}" placeholder="出牌阶段限一次…"></label><label>标签<input data-skill-field="tags" value="${esc(tags)}" placeholder="过牌、伤害"></label></div>
+      <label>技能原文（必填）<textarea data-skill-field="rule" rows="2" placeholder="粘贴或按自己的理解写下完整技能效果；离线也能用。">${esc(s.rule || '')}</textarea></label>
+      <label>策略提示（可选）<input data-skill-field="strategy" value="${esc(s.strategy || '')}" placeholder="你的使用技巧，或转述官方玩法提示"></label>
+    </div>`;
+  }
+  function renderManualWorkshop(editId = null) {
+    const g = editId ? GENERAL_BY_ID.get(editId) : null;
+    const isEdit = !!(g && g.custom);
+    const v = (obj, key, fallback = '') => esc(obj && obj[key] !== undefined && obj[key] !== null ? obj[key] : fallback);
+    const factionOptions = Object.entries(factions).map(([key, f]) => `<option value="${key}" ${((g && g.faction === key) || (!g && key === 'qun')) ? 'selected' : ''}>${f.label} · ${f.full}</option>`).join('');
+    const body = `<form id="manualGeneralForm" class="manual-form" autocomplete="off">
+      <input type="hidden" id="manualEditId" value="${isEdit ? esc(g.id) : ''}">
+      <div class="form-grid form-grid-4">
+        <label>武将名 *<input id="manualName" value="${v(g, 'name')}" maxlength="40" placeholder="例如：族陆昙" required></label>
+        <label>势力 *<select id="manualFaction">${factionOptions}</select></label>
+        <label>体力上限 *<input id="manualHp" type="number" min="1" max="30" value="${v(g, 'hp', 4)}" required></label>
+        <label>性别<select id="manualGender"><option value="男" ${(!g || g.gender === '男') ? 'selected' : ''}>男</option><option value="女" ${(g && g.gender === '女') ? 'selected' : ''}>女</option></select></label>
+      </div>
+      <div class="form-grid form-grid-3">
+        <label>品质<input id="manualQuality" value="${v(g, 'quality', '自建')}" placeholder="自建 / 稀有 / 史诗 / 传说 / 限定"></label>
+        <label>首发日期<input id="manualReleaseDate" type="date" value="${v(g, 'releaseDate', todayKey())}"></label>
+        <label>扩展 / 系列<input id="manualSeries" value="${v(g, 'series', '我的自建')}" placeholder="我的自建"></label>
+      </div>
+      <label>一句话定位<input id="manualTagline" value="${v(g, 'tagline')}" maxlength="80" placeholder="例如：弃牌越多，摸牌越猛"></label>
+      <label>玩法提示 / 总体概要<textarea id="manualSummary" rows="2" placeholder="你希望先记住的定位、使用方式或官方玩法提示。">${v(g, 'summary')}</textarea></label>
+      <label>人物小传（可选）<textarea id="manualBio" rows="2" placeholder="可选：历史背景、设计梗或你的一句话介绍。">${v(g, 'bio')}</textarea></label>
+      <div class="manual-images">
+        <div class="image-field"><label>经典原画（可选）</label><input type="file" id="manualPortrait" accept="image/png,image/jpeg,image/webp,image/gif"><div class="file-info" id="manualPortraitInfo">${esc(workshopDraft.portraitName || '未选择（将使用文字占位原画）')}</div><img id="manualPortraitPreview" class="image-preview" src="${esc(workshopDraft.art)}" alt="经典原画预览" ${workshopDraft.art ? '' : 'hidden'}></div>
+        <div class="image-field"><label>额外皮肤（可多选图片）</label><input type="file" id="manualSkins" accept="image/png,image/jpeg,image/webp,image/gif" multiple><div class="file-info" id="manualSkinsInfo">${workshopDraft.skins.length ? `已添加 ${workshopDraft.skins.length} 张` : '未选择'}</div><div id="manualSkinsPreview" class="skins-preview">${renderDraftSkins()}</div></div>
+      </div>
+      <p class="workshop-hint workshop-hint-small">图片会先在浏览器内压缩（最长边 900px / WebP）再保存到本机；仅支持 PNG、JPEG、WebP、GIF。文件名将作为皮肤默认名称，最多 24 张。</p>
+      <div class="skill-editor-head"><h3>技能（至少 1 个）</h3><button type="button" class="btn btn-outline btn-small" data-action="add-skill-row">${icon('plus', 15)} 添加技能</button></div>
+      <div id="skillRows">${(isEdit ? g.skills : [{}]).map(skillRowHtml).join('')}</div>
+      <div class="workshop-actions"><button type="submit" class="btn btn-primary">${isEdit ? '保存修改' : '创建并加入我的武将库'}</button><button type="button" class="btn btn-outline" data-action="close-modal">取消</button></div>
+    </form>`;
+    return body;
+  }
+  function renderDraftSkins() {
+    if (!workshopDraft.skins.length) return '<span class="skins-empty">还没有额外皮肤</span>';
+    return workshopDraft.skins.map((s, i) => `<span class="draft-skin"><img src="${esc(s.image)}" alt=""><span>${esc(s.name)}</span><button type="button" data-action="remove-draft-skin" data-index="${i}" aria-label="移除皮肤 ${esc(s.name)}">${icon('close', 11)}</button></span>`).join('');
+  }
+  function refreshDraftSkinsUi() {
+    const preview = document.getElementById('manualSkinsPreview');
+    const info = document.getElementById('manualSkinsInfo');
+    if (preview) preview.innerHTML = renderDraftSkins();
+    if (info) info.textContent = workshopDraft.skins.length ? `已添加 ${workshopDraft.skins.length} 张` : '未选择';
+  }
+  function compressImageFile(file, maxWidth = 900, quality = 0.8) {
+    return new Promise((resolve, reject) => {
+      if (!/^image\/(png|jpeg|webp|gif)$/i.test(file.type || '')) { reject(new Error('仅支持 PNG、JPEG、WebP、GIF 图片')); return; }
+      if (file.size > 12 * 1024 * 1024) { reject(new Error('单张图片请小于 12 MB')); return; }
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('读取图片失败'));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error('无法解码这张图片'));
+        img.onload = () => {
+          let w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+          if (!w || !h) { reject(new Error('图片没有有效尺寸')); return; }
+          if (w > maxWidth) { h = Math.round(h * maxWidth / w); w = maxWidth; }
+          const canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h;
+          const ctx = canvas.getContext('2d'); ctx.drawImage(img, 0, 0, w, h);
+          let data = canvas.toDataURL('image/webp', quality);
+          if (!data.startsWith('data:image/webp')) data = canvas.toDataURL('image/jpeg', quality + 0.02);
+          if (data.length > 650000) data = canvas.toDataURL('image/webp', 0.64);
+          resolve({ data, baseName: String(file.name || '我的武将').replace(/\.[^.]+$/, '') || '我的武将' });
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+  function handleImportClick(action, el) {
+    if (action === 'fill-import-template') {
+      const ta = document.getElementById('importText');
+      if (ta) { ta.value = JSON.stringify(makeExampleGeneral(), null, 2); ta.focus(); showToast('已填入示例模板，可直接导入或先改成你的武将'); }
+    } else if (action === 'run-import') {
+      const ta = document.getElementById('importText');
+      if (!ta || !ta.value.trim()) { showToast('请先粘贴 JSON，或选择 / 填入一个 JSON 文件'); ta?.focus(); return; }
+      try {
+        const payload = parseImportPayload(ta.value);
+        const replace = !!document.getElementById('importReplace')?.checked;
+        const res = importLibraryPayload(payload, { replaceExisting: replace });
+        if (!res.added && !res.updated && !res.notesMerged) throw new Error(res.errors.join('；') || '没有导入任何有效条目');
+        closeModal();
+        state.generalLimit = Math.max(24, state.generalLimit);
+        if (currentRoute().name === 'general' || currentRoute().name === 'generals') rerenderPreserve(); else renderApp({ preserveScroll: true });
+        let msg = res.added || res.updated ? `已导入：新增 ${res.added}、更新 ${res.updated}` : `已合并个人笔记 ${res.notesMerged} 条`;
+        if (res.renamed) msg += `，重编号 ${res.renamed}`;
+        if (res.notesMerged && (res.added || res.updated)) msg += `，合并笔记 ${res.notesMerged} 条`;
+        if (res.errors.length) msg += `；${res.errors.length} 条跳过（${res.errors[0]}）`;
+        showToast(msg);
+      } catch (err) { showToast(`导入失败：${err.message}`); }
+    }
+  }
+  function updateManualSubmit(event) {
+    event.preventDefault();
+    const form = event.target;
+    if (!(form instanceof HTMLFormElement) || form.id !== 'manualGeneralForm') return;
+    const val = (id) => String(document.getElementById(id)?.value || '').trim();
+    const oldId = val('manualEditId');
+    const oldG = oldId ? GENERAL_BY_ID.get(oldId) : null;
+    const skills = [...form.querySelectorAll('#skillRows .skill-edit-row')].map((row) => {
+      const f = (k) => row.querySelector(`[data-skill-field="${k}"]`)?.value.trim() || '';
+      return { name: f('name'), kind: f('kind') || '主动技', timing: f('timing') || '按技能原文', tags: f('tags'), rule: f('rule'), strategy: f('strategy') };
+    });
+    const raw = {
+      id: oldId, name: val('manualName'), faction: val('manualFaction'), hp: Number(val('manualHp') || 4), gender: val('manualGender'),
+      quality: val('manualQuality') || '自建', releaseDate: val('manualReleaseDate'), series: val('manualSeries') || '我的自建',
+      tagline: val('manualTagline') || val('manualSummary') || '我的自建武将', summary: val('manualSummary') || val('manualTagline') || '',
+      bio: val('manualBio'), artist: oldG ? oldG.artist : '用户新建', art: workshopDraft.art || '',
+      skins: workshopDraft.skins.map((s) => ({ name: s.name, image: s.image })), skills
+    };
+    const snapshot = JSON.stringify({ customGenerals: study.customGenerals, notes: study.notes });
+    try {
+      const g = normalizeCustomGeneral(raw);
+      if (!g.id) g.id = oldId || newCustomId(customIds());
+      const idx = oldId ? study.customGenerals.findIndex((x) => x.id === oldId) : -1;
+      if (idx >= 0) study.customGenerals[idx] = g; else study.customGenerals.push(g);
+      if (!saveStudy()) {
+        const prev = JSON.parse(snapshot); study.customGenerals = prev.customGenerals; study.notes = prev.notes;
+        rebuildLibrary(); saveStudy(); throw new Error(lastSaveError || '保存失败');
+      }
+      rebuildLibrary();
+      const newId = g.id;
+      closeModal();
+      if (currentRoute().name === 'general' || currentRoute().name === 'generals') rerenderPreserve(); else renderApp({ preserveScroll: true });
+      showToast(oldId ? `已保存「${g.name}」的修改` : `已创建「${g.name}」并加入我的武将库`);
+      if (!oldId) {
+        // 新建完成后直接打开新武将档案，方便继续补笔记或导入
+        const target = `#/general/${newId}`;
+        if (location.hash !== target) location.hash = target;
+      }
+    } catch (err) { showToast(`保存失败：${err.message}`); }
+  }
+  function openLightbox(generalId, index) {
+    const g = GENERAL_BY_ID.get(generalId);
+    if (!g) return;
+    const items = galleryFor(g);
+    const i = ((Number(index) || 0) % items.length + items.length) % items.length;
+    lightboxState = { generalId, index: i };
+    rememberModalTrigger();
+    modalRoot.innerHTML = `<div class="modal-backdrop lightbox-backdrop">
+      <div class="modal-card lightbox-card" role="dialog" aria-modal="true" aria-label="${esc(g.name)} ${esc(items[i].name)}" tabindex="-1">
+        <button type="button" class="modal-close lightbox-close" data-action="close-modal" aria-label="关闭大图">${icon('close', 22)}</button>
+        <div class="lightbox-stage"><img src="${esc(items[i].file)}" alt="${esc(g.name)} · ${esc(items[i].name)}"></div>
+        <div class="lightbox-foot"><div><span class="kicker">${items[i].isDefault ? 'CLASSIC ORIGINAL ART' : 'SKIN GALLERY'} · ${i + 1} / ${items.length}</span><h3>${esc(g.name)} <span>· ${esc(items[i].name)}</span></h3></div>${items.length > 1 ? `<div class="lightbox-nav"><button type="button" class="circle-btn" data-action="skin-prev" aria-label="上一张">${icon('chevronLeft', 18)}</button><button type="button" class="circle-btn" data-action="skin-next" aria-label="下一张">${icon('chevronRight', 18)}</button></div>` : ''}</div>
+      </div>
+    </div>`;
+    document.body.classList.add('modal-open');
+    focusModalCard();
+  }
+  function stepLightbox(delta) {
+    if (!lightboxState) return;
+    const g = GENERAL_BY_ID.get(lightboxState.generalId);
+    if (!g) return;
+    const count = galleryFor(g).length;
+    openLightbox(g.id, (lightboxState.index + delta + count) % count);
+  }
+  // ───────────────────────────── 研习工具：裴秀十六州 · 机制词典 · 资料索引 ─────────────────────────────
+
+  const PX_ACTIONS = [
+    { dir: 1, suit: '♥', suitName: '红桃', moveName: '向左', diamond: 0 },
+    { dir: 2, suit: '♦', suitName: '方片', moveName: '向上', diamond: 1 },
+    { dir: 3, suit: '♠', suitName: '黑桃', moveName: '向右', diamond: 0 },
+    { dir: 4, suit: '♣', suitName: '梅花', moveName: '向下', diamond: 0 }
+  ];
+  const pxRouteCache = new Map();
+
+  function pxCoord(c) {
+    if (!(c >= 11)) return 0;
+    const row = Math.floor(c / 10), col = c % 10;
+    if (row < 1 || row > 5 || col < 1 || col > 5) return 0;
+    return 5 * (row - 1) + col;
+  }
+  function pxNorm(c, cellSet) {
+    if (c <= 0) return c;
+    if (cellSet.has(c)) return c;
+    const x = pxCoord(c);
+    if (x > 0 && cellSet.has(x)) return x;
+    return c > 25 ? (x || c) : c;
+  }
+  function pxDirectionText(dir) { return dir === 1 ? '左' : dir === 2 ? '上' : dir === 3 ? '右' : dir === 4 ? '下' : '?'; }
+  function pxEffectLabel(sp) {
+    if (!sp) return '';
+    if (sp.effectId === 1) return `抽牌${sp.param1 || 0}`;
+    if (sp.effectId === 2) return `回血${sp.param1 || 0}`;
+    if (sp.effectId === 3) return `向${pxDirectionText(sp.param1)}移动${sp.param2 || 0}`;
+    return '特殊格';
+  }
+  function pxPrepare(cellId) {
+    const px = DATA.peixiu;
+    if (!px || !Array.isArray(px.cells) || !px.cells.length) return null;
+    const base = px.cells.find((c) => c.cellID === Number(cellId)) || px.cells[0];
+    const ui = state.peixiu;
+    if (ui.mapId !== base.cellID) { ui.mapId = base.cellID; ui.start = null; ui.removed = []; }
+    const cellSet = new Set(base.cells);
+    if (!ui.start || !cellSet.has(ui.start)) ui.start = pxNorm(base.preCell, cellSet);
+    if (!cellSet.has(ui.start)) ui.start = base.cells[0];
+    const removed = new Set(ui.removed);
+    const specialCells = base.specialCells.map((s) => ({ ...s, cellId: pxNorm(s.cellId, cellSet) })).filter((s) => cellSet.has(s.cellId) && !removed.has(s.cellId));
+    const rewards = base.rewards.map((r) => ({ ...r, cellId: r.cellId === 26 ? 26 : pxNorm(r.cellId, cellSet) })).filter((r) => r.cellId === 26 || (cellSet.has(r.cellId) && !removed.has(r.cellId)));
+    return { ...base, cellSet, start: ui.start, specialCells, rewards };
+  }
+  function pxRawStep(pos, dir) {
+    const row = Math.floor((pos - 1) / 5), col = (pos - 1) % 5;
+    if (dir === 1 && col > 0) return pos - 1;
+    if (dir === 3 && col < 4) return pos + 1;
+    if (dir === 2 && row > 0) return pos - 5;
+    if (dir === 4 && row < 4) return pos + 5;
+    return 0;
+  }
+  function pxNextCell(pos, dir, map) { const n = pxRawStep(pos, dir); return n > 0 && map.cellSet.has(n) ? n : 0; }
+  function pxSimulateAction(start, action, map, targetIndex) {
+    let pos = start;
+    const path = [start];
+    let collectedMask = 0;
+    const collectedCells = [];
+    let deferredMove = null;
+    const collect = (cell) => {
+      const bit = targetIndex.get(cell);
+      if (bit === undefined) return;
+      const flag = 1 << bit;
+      if ((collectedMask & flag) === 0) collectedCells.push(cell);
+      collectedMask |= flag;
+    };
+    for (let guard = 0; guard < 30; guard += 1) {
+      const moved = pxNextCell(pos, action.dir, map);
+      if (!moved) break;
+      pos = moved; path.push(pos); collect(pos);
+      const sp = map.specialCells.find((s) => s.cellId === pos);
+      if (!deferredMove && sp && sp.effectId === 3) deferredMove = { dir: sp.param1, count: sp.param2 || 0, cell: pos };
+    }
+    const slideEnd = pos;
+    if (deferredMove) {
+      for (let i = 0; i < deferredMove.count; i += 1) {
+        const forced = pxNextCell(pos, deferredMove.dir, map);
+        if (!forced) break;
+        pos = forced; path.push(pos); collect(pos);
+      }
+    }
+    return { end: pos, path, slideEnd, deferredMoves: deferredMove ? [deferredMove] : [], collectedMask, collectedCells };
+  }
+  function pxSolveRoute(map) {
+    const start = map.start;
+    const targets = [...new Set(map.specialCells.map((s) => s.cellId).filter((c) => c > 0 && map.cellSet.has(c) && c !== start))];
+    const targetIndex = new Map(targets.map((c, i) => [c, i]));
+    const fullMask = targets.length ? (1 << targets.length) - 1 : 0;
+    if (!start || !map.cellSet.has(start)) return { found: false, reason: '未找到有效起点' };
+    const zero = { pos: start, mask: 0, steps: 0, diamonds: 0, counts: { 红桃: 0, 方片: 0, 黑桃: 0, 梅花: 0 }, actions: [], path: [start], targetOrderList: [] };
+    if (!targets.length) return { found: true, start, targets, targetOrder: new Map(), ...zero };
+    const queue = [zero];
+    const best = new Map([[`${start}|0`, { steps: 0, diamonds: 0 }]]);
+    while (queue.length) {
+      queue.sort((a, b) => a.steps - b.steps || a.diamonds - b.diamonds);
+      const cur = queue.shift();
+      const saved = best.get(`${cur.pos}|${cur.mask}`);
+      if (!saved || saved.steps !== cur.steps || saved.diamonds !== cur.diamonds) continue;
+      if (cur.mask === fullMask) {
+        return { found: true, start, targets, targetOrder: new Map(cur.targetOrderList.map((c, i) => [c, i + 1])), ...cur };
+      }
+      for (const action of PX_ACTIONS) {
+        const r = pxSimulateAction(cur.pos, action, map, targetIndex);
+        if (r.path.length <= 1) continue;
+        const fresh = r.collectedCells.filter((c) => (cur.mask & (1 << targetIndex.get(c))) === 0);
+        const next = {
+          pos: r.end, mask: cur.mask | r.collectedMask, steps: cur.steps + 1, diamonds: cur.diamonds + action.diamond,
+          counts: { ...cur.counts, [action.suitName]: cur.counts[action.suitName] + 1 },
+          actions: [...cur.actions, { ...action, from: cur.pos, to: r.end, path: r.path, slideEnd: r.slideEnd, deferredMoves: r.deferredMoves, collected: fresh }],
+          path: [...cur.path, ...r.path.slice(1)], targetOrderList: [...cur.targetOrderList, ...fresh]
+        };
+        const key = `${next.pos}|${next.mask}`;
+        const old = best.get(key);
+        if (!old || next.steps < old.steps || (next.steps === old.steps && next.diamonds < old.diamonds)) {
+          best.set(key, { steps: next.steps, diamonds: next.diamonds }); queue.push(next);
+        }
+      }
+    }
+    return { found: false, start, targets, reason: '无法遍历全部内容格' };
+  }
+  function pxGetRoute(map) {
+    const key = [map.cellID, map.start, ...(state.peixiu.removed || []).slice().sort((a, b) => a - b)].join('|');
+    if (!pxRouteCache.has(key)) pxRouteCache.set(key, pxSolveRoute(map));
+    return pxRouteCache.get(key);
+  }
+  function renderPeixiuGeography(mapId) {
+    const cm = DATA.chinaMap;
+    if (!cm || !Array.isArray(cm.states)) return '';
+    const active = Number(mapId);
+    const vb = (cm.viewBox || '0 0 900 642').split(/\s+/);
+    const vw = vb[2], vh = vb[3];
+    const paths = cm.provinces.map((p) => `<path data-province="${esc(p.name)}" d="${p.d}"></path>`).join('');
+    const inset = cm.inset ? `<div class="px-geo-inset-wrap" aria-label="南海诸岛插图"><svg class="px-geo-inset" viewBox="${esc(cm.inset.viewBox)}" role="img" aria-label="南海诸岛位置插图"><g class="px-geo-inset-provinces">${cm.inset.paths.filter((p) => p.kind !== 'boundary').map((p) => `<path d="${p.d}"></path>`).join('')}</g><g class="px-geo-inset-boundary">${cm.inset.paths.filter((p) => p.kind === 'boundary').map((p) => `<path d="${p.d}"></path>`).join('')}</g></svg><span class="px-geo-inset-label">${esc(cm.inset.label)}</span></div>` : '';
+    const pins = cm.states.map((s) => `<button type="button" class="px-geo-pin ${s.cellID === active ? 'is-active' : ''}" style="left:${s.xp}%;top:${s.yp}%" data-action="peixiu-geo" data-map="${s.cellID}" aria-label="${esc(`${s.name}，${s.modern}`)}" title="${esc(`${s.name} · ${s.modern}`)}">${s.cellID}</button>`).join('');
+    const list = cm.states.map((s) => `<button type="button" class="px-geo-item ${s.cellID === active ? 'is-active' : ''}" data-action="peixiu-geo" data-map="${s.cellID}" aria-pressed="${s.cellID === active}"><span class="px-geo-no">${pad2(s.cellID)}</span><span class="px-geo-copy"><b>${esc(s.name)}<small>${esc(s.modern)}</small></b><em>${esc(s.desc)}</em></span></button>`).join('');
+    return `<div class="px-geo-block" id="pxGeo">
+      <div class="px-geo-head"><span class="kicker">WHERE ARE THE SIXTEEN PROVINCES · 今日方位</span><h3>十六州 · 放在今天的中国地图上看</h3><p>十六个州名沿用游戏里的地图；把汉晋时期州域的大致中心标在今天的中国轮廓上，帮助你建立方位感。底图与点位都是<strong>示意</strong>：不是精确历史疆界，也不是行政区划图。</p></div>
+      <div class="px-geo-stage">
+        <div class="px-geo-map" style="aspect-ratio:${vw} / ${vh}" aria-label="中国地图示意图，标出十六州大致位置">
+          <span class="px-geo-watermark">十六州方位示意 · 非历史疆界图</span>
+          <div class="px-geo-compass" aria-hidden="true"><span>N</span><i></i></div>
+          <svg class="px-geo-main" viewBox="${esc(cm.viewBox)}" role="img" aria-label="高细节简化的中国省级轮廓；十六州编号点位覆盖其上"><g class="px-geo-provinces">${paths}</g></svg>
+          <div class="px-geo-pins">${pins}</div>
+        </div>
+        ${inset}
+      </div>
+      <div class="px-geo-list">${list}</div>
+      <p class="px-geo-note">${icon('info', 14)}<span>点击编号或下方州名可切换上方的裴秀地图；地图上的编号对应列表编号。历史州域跨现代省界、治所与辖境历代有变迁，本图只帮助建立“大致在今天的哪里”的直观印象；现代位置取州域中心附近的主要参照城市。底图轮廓：${esc(cm.meta.sourceLabel)}（公开省级边界，精细简化绘制；右下角为南海诸岛示意插图）。</span></p>
+    </div>`;
+  }
+
+  function renderPeixiuTool() {
+    const px = DATA.peixiu;
+    if (!px || !Array.isArray(px.cells) || !px.cells.length) {
+      return `<section class="tool-section px-tool" id="peixiuTool" aria-labelledby="pxTitle"><div class="section-head"><span class="kicker">PEIXIU MAP</span><h2 id="pxTitle">裴秀 · 十六州路线规划器</h2></div><p class="px-empty">离线地图数据没有加载成功，请重新运行 <code>node tools/build-data.mjs</code>。</p></section>`;
+    }
+    const map = pxPrepare(state.peixiu.mapId);
+    const route = pxGetRoute(map);
+    const rewardById = new Map(px.rewards.map((r) => [r.id, r]));
+    const specialByCell = new Map(map.specialCells.map((s) => [s.cellId, s]));
+    const rewardAt = (cellId) => { const link = map.rewards.find((x) => x.cellId === cellId); return link ? rewardById.get(link.rewardId) : null; };
+    const orderMap = route.found ? route.targetOrder : new Map();
+    const removedSet = new Set(state.peixiu.removed || []);
+    const states = [...px.cells].sort((a, b) => a.name.localeCompare(b.name, 'zh-Hans-CN'));
+    const stateButtons = states.map((s) => `<button type="button" class="px-state-btn ${s.cellID === map.cellID ? 'is-active' : ''}" data-action="peixiu-state" data-map="${s.cellID}" aria-pressed="${s.cellID === map.cellID}"><b>${esc(s.name)}</b><small>${s.specialCells.length} 处内容</small></button>`).join('');
+
+    const boardCells = Array.from({ length: 25 }, (_, i) => {
+      const cell = i + 1;
+      const active = map.cellSet.has(cell);
+      if (!active) return `<span class="px-cell is-empty" aria-hidden="true"><i>${cell}</i></span>`;
+      const sp = specialByCell.get(cell);
+      const rw = rewardAt(cell);
+      const isStart = map.start === cell;
+      const isTaken = removedSet.has(cell);
+      const orderNo = orderMap.get(cell);
+      const label = `${cell} 格${rw ? `，${rw.name}` : ''}${sp ? `，${pxEffectLabel(sp)}` : ''}${isStart ? '，当前起点' : ''}`;
+      return `<button type="button" class="px-cell is-active ${isStart ? 'is-start' : ''} ${sp ? 'has-special' : ''} ${isTaken ? 'is-taken' : ''}" data-action="peixiu-cell" data-cell="${cell}" aria-label="${esc(label)}，点击设为起点${sp ? '并取走该格内容' : ''}">
+        <i class="px-cell-num">${cell}</i>${isStart ? '<span class="px-cell-start">起</span>' : ''}${orderNo ? `<span class="px-cell-order" title="路线收集顺序">${orderNo}</span>` : ''}
+        <span class="px-cell-name">${esc(rw?.name || (sp ? pxEffectLabel(sp) : (isTaken ? '已取' : '通路')))}</span>
+        ${sp ? `<span class="px-cell-fx">${esc(pxEffectLabel(sp))}</span>` : isTaken ? '<span class="px-cell-fx">内容已取走</span>' : ''}
+      </button>`;
+    }).join('');
+
+    let summaryHtml;
+    if (route.found) {
+      const collected = (route.actions || []).reduce((n, a) => n + (a.collected ? a.collected.length : 0), 0);
+      summaryHtml = `<div class="px-summary">
+        <div class="px-metrics"><div><span>总步数</span><b>${route.steps}</b></div><div><span>方片数</span><b>${route.diamonds}</b></div><div><span>内容格</span><b>${collected} / ${route.targets.length}</b></div></div>
+        <div class="px-suit-counts">${Object.entries(route.counts).map(([suit, n]) => `<span><b>${suit}</b> ${n}</span>`).join('')}</div>
+        ${route.targets.length === 0 ? '<p class="px-note">当前已无内容格，0 步即可完成。</p>' : ''}
+      </div>`;
+    } else {
+      summaryHtml = `<div class="px-error"><b>${esc(route.reason || '未找到可行路线')}</b><small>可以换一个州，或重置已取内容后再试。</small></div>`;
+    }
+
+    const stepsHtml = route.found && route.actions.length
+      ? `<ol class="px-steps">${route.actions.map((a, i) => `<li><span class="px-step-no">${pad2(i + 1)}</span><span class="px-step-suit">${a.suit}</span><span class="px-step-move">${a.suitName} · ${a.moveName}</span><span class="px-step-path">${a.path.map((c) => esc(String(c))).join(' → ')}</span></li>`).join('')}</ol>`
+      : `<p class="px-empty">${route.found ? '当前无需出牌移动。' : '先解决上面的路线提示，或重置地图。'}</p>`;
+
+    const entries = map.rewards.filter((r) => r.cellId >= 1 && r.cellId <= 25).map((r) => ({ cell: r.cellId, info: rewardById.get(r.rewardId), order: orderMap.get(r.cellId) || 0 })).filter((x) => x.order > 0).sort((a, b) => a.order - b.order);
+    const skillsHtml = entries.length
+      ? `<div class="px-skill-grid">${entries.map((e) => `<article class="px-skill-card"><span class="px-skill-order">${e.order}</span><div><h4>${esc(e.info?.name || '城市技能')}<small>第 ${e.cell} 格</small></h4><p>${esc(e.info?.desc || '暂无描述')}</p></div></article>`).join('')}</div>`
+      : `<p class="px-empty">当前路线没有已收集的城市技能。点击内容格会把那格从地图内容中取走；点“重置地图”恢复。</p>`;
+    const finalLink = map.rewards.find((r) => r.cellId === 26);
+    const finalReward = finalLink ? rewardById.get(finalLink.rewardId) : null;
+
+    return `<section class="tool-section px-tool" id="peixiuTool" aria-labelledby="pxTitle">
+      <div class="section-head"><span class="kicker">PEIXIU MAP · OFFLINE SOLVER</span><h2 id="pxTitle">裴秀 · 十六州路线规划器</h2><p>选择一幅州图、调整起点或取走已收集的内容格，应用会在本机重算“遍历所有内容格”的最短出牌路线。规则来自官方地图配置；不需要连接任何网站。</p></div>
+      <div class="px-state-picker" role="group" aria-label="选择州">${stateButtons}</div>
+      <div class="px-layout">
+        <div class="px-board-wrap">
+          <div class="px-board-head"><div><b>${esc(map.name)}</b><span>当前起点：第 ${map.start} 格 · 剩余内容格 ${map.specialCells.length} 个</span></div><button type="button" class="btn btn-outline btn-small" data-action="peixiu-reset">${icon('rotate', 14)} 重置地图</button></div>
+          <div class="px-board" role="group" aria-label="${esc(map.name)}地图，5×5 格">${boardCells}</div>
+          <div class="px-legend"><span><i class="px-legend-start">起</i>起点</span><span><i class="px-legend-order">1</i>收集顺序</span><span><i class="px-legend-fx">抽牌 1</i>特殊格</span><span>暗格不可行走；亮格可点击设为起点</span></div>
+          <p class="px-hint">点击亮起的格子可以更改起点；如果该格是内容格（特殊格），会同时取走它的效果与城市技能并重算路线。重置后恢复初始状态。</p>
+        </div>
+        <aside class="px-result">
+          <div class="px-result-head"><span class="kicker">OPTIMAL ROUTE</span><h3>最优路线</h3></div>
+          ${summaryHtml}
+          <h4 class="px-subtitle">出牌步骤</h4>
+          ${stepsHtml}
+          <div class="px-route-legend"><span>♥ 向左</span><span>♦ 向上（计方片数）</span><span>♠ 向右</span><span>♣ 向下</span></div>
+        </aside>
+      </div>
+      ${renderPeixiuGeography(map.cellID)}
+      <div class="px-city-results"><div class="px-result-head"><span class="kicker">CITY SKILLS IN ROUTE ORDER</span><h3>按路线顺序获得的城市技能</h3></div>${skillsHtml}${finalReward ? `<p class="px-final-reward">${icon('spark', 15)} 整幅地图完成奖励：<b>${esc(finalReward.name)}</b> · ${esc(finalReward.desc)}</p>` : ''}</div>
+      <p class="px-credit">地图与城市技能：官方 <code>cha_spellextend.sgs</code> / <code>PXcell</code> · <code>PXreward</code>（${esc(px.meta.updatedAt)} 快照）。玩法呈现参考社区工具 <a href="https://peixiu.hmty.top/" target="_blank" rel="noopener noreferrer">peixiu.hmty.top ${icon('arrowUpRight', 12)}</a>；路线求解为本应用独立实现的离线代码。仅供个人学习。</p>
+    </section>`;
+  }
+
+  function filteredMechanics() {
+    const term = state.glossarySearch.trim().toLowerCase();
+    return mechanics.filter((m) => !term || (m.name + ' ' + m.explain).toLowerCase().includes(term));
+  }
+  function renderGlossaryList() {
+    const list = filteredMechanics();
+    if (!list.length) return '<p class="px-empty">没有找到匹配的机制关键词。试试“拼点”“入魔”或清空搜索。</p>';
+    return `<div class="glossary-grid">${list.map((m) => `<article class="glossary-card"><h3>${esc(m.name)}</h3><p>${esc(m.explain)}</p></article>`).join('')}</div>`;
+  }
+  function renderNumberGroups() {
+    const rules = DATA.rules;
+    if (!rules) return '';
+    return `<div class="num-groups">${rules.values.map((group) => `<section class="num-group"><div class="num-group-head"><span class="num-group-icon">${icon(group.icon, 20)}</span><h4>${esc(group.group)}</h4></div><div class="num-items">${group.items.map((item) => `<article class="num-item ${item.wide ? 'is-wide' : ''}"><span class="num-item-label">${esc(item.label)}</span><b class="num-item-value">${esc(item.value)}</b><p>${esc(item.note)}</p></article>`).join('')}</div></section>`).join('')}</div>`;
+  }
+  function renderWeaponRangeTable() {
+    const weapons = cards.filter((c) => c.group === 'weapon').sort((a, b) => a.range - b.range || a.name.localeCompare(b.name, 'zh-Hans-CN'));
+    const byRange = new Map();
+    weapons.forEach((w) => { if (!byRange.has(w.range)) byRange.set(w.range, []); byRange.get(w.range).push(w.name); });
+    const rows = [...byRange.entries()].sort((a, b) => a[0] - b[0]).map(([range, names]) => `<tr><td><b>${range}</b></td><td>${names.map(esc).join('、')}</td></tr>`).join('');
+    return `<div class="weapon-table-wrap"><table class="weapon-table"><thead><tr><th>攻击范围</th><th>本版军争牌堆中的武器</th></tr></thead><tbody>${rows}</tbody></table></div><p class="num-table-note">未装备武器时基础攻击范围 1；武器的攻击范围打印在武器牌面上。进攻坐骑令你到他人的距离 −1，防御坐骑令他人到你的距离 +1；不是同一概念。</p>`;
+  }
+  function statBar(label, count, total, suffix = '位') {
+    const pct = total ? Math.round(count / total * 100) : 0;
+    return `<div class="gstat-bar"><span>${esc(label)}</span><div class="gstat-track"><i style="width:${pct}%"></i></div><b>${count}<small>${suffix}</small></b></div>`;
+  }
+  function renderGeneralStatsPanel() {
+    const total = GENERALS.length || 1;
+    const hpCounts = new Map(); const skillCounts = new Map(); const genderCounts = new Map(); const roleCounts = new Map();
+    let sumHp = 0, sumSkills = 0, withSkins = 0, roleCoverage = 0;
+    GENERALS.forEach((g) => {
+      hpCounts.set(g.hp, (hpCounts.get(g.hp) || 0) + 1); skillCounts.set(g.skills.length, (skillCounts.get(g.skills.length) || 0) + 1);
+      genderCounts.set(g.gender, (genderCounts.get(g.gender) || 0) + 1); sumHp += g.hp; sumSkills += g.skills.length;
+      if (g.skins.length) withSkins += 1;
+      if ((g.roles || []).length) roleCoverage += 1;
+      (g.roles || []).forEach((r) => roleCounts.set(r, (roleCounts.get(r) || 0) + 1));
+    });
+    const hpBars = [...hpCounts.entries()].sort((a, b) => a[0] - b[0]).map(([hp, n]) => statBar(`${hp} 点体力`, n, total)).join('');
+    const skillBars = [...skillCounts.entries()].sort((a, b) => a[0] - b[0]).map(([k, n]) => statBar(`${k} 个技能`, n, total)).join('');
+    const roleLine = [...roleCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'zh-Hans-CN')).slice(0, 12).map(([r, n]) => `<span><b>${esc(r)}</b>${n}</span>`).join('');
+    const genderLine = [...genderCounts.entries()].sort((a, b) => b[1] - a[1]).map(([k, n]) => `<span><b>${esc(k)}</b>${n}</span>`).join('');
+    return `<div class="gstat-top"><div><span>当前武将库</span><b>${GENERALS.length}</b><small>${GENERALS.length > BUILTIN_GENERALS.length ? `内置 ${BUILTIN_GENERALS.length} + 自建 ${GENERALS.length - BUILTIN_GENERALS.length}` : `内置 ${BUILTIN_GENERALS.length} 位`}</small></div><div><span>平均体力</span><b>${(sumHp / total).toFixed(2)}</b><small>体力上限</small></div><div><span>平均技能数</span><b>${(sumSkills / total).toFixed(2)}</b><small>个 / 将</small></div><div><span>有额外皮肤</span><b>${withSkins}</b><small>/ ${GENERALS.length} 位</small></div></div>
+      <div class="gstat-panels"><div class="gstat-panel"><h5>体力上限分布</h5>${hpBars}</div><div class="gstat-panel"><h5>技能数量分布</h5>${skillBars}</div></div>
+      <div class="gstat-lines"><div><span>性别</span>${genderLine}</div><div><span>经典定位</span>${roleLine}<small>一人可多定位；仅统计有 BWIKI 定位的 ${roleCoverage} 位</small></div></div>`;
+  }
+  function renderConceptList() {
+    const src = DATA.concepts;
+    if (!src) return '';
+    const term = state.conceptSearch.trim().toLowerCase();
+    const group = state.conceptGroup;
+    const list = src.concepts.filter((c) => (group === 'all' || c.group === group) && (!term || (c.name + ' ' + c.explain + ' ' + c.group).toLowerCase().includes(term)));
+    if (!list.length) return '<p class="px-empty">没有找到匹配的概念。试试“锁定技”“拼点”“转换技”，或清空搜索。</p>';
+    return `<div class="concept-grid">${list.map((c) => `<article class="concept-card"><div class="concept-card-head"><h4>${esc(c.name)}</h4><span class="concept-group-tag">${esc(c.group)}</span></div><p>${esc(c.explain)}</p><a class="concept-src" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${esc(c.source)} ${icon('arrowUpRight', 12)}</a></article>`).join('')}</div>`;
+  }
+  function renderKnowledgeSection() {
+    const src = DATA.concepts;
+    if (!DATA.rules || !src) return '';
+    const groups = ['all', ...src.groups];
+    const groupChips = groups.map((group) => {
+      const count = group === 'all' ? src.concepts.length : src.concepts.filter((c) => c.group === group).length;
+      return `<button type="button" class="chip ${state.conceptGroup === group ? 'is-active' : ''}" data-action="set-concept-group" data-value="${esc(group)}" aria-pressed="${state.conceptGroup === group}">${group === 'all' ? '全部' : esc(group)}<span class="chip-count">${count}</span></button>`;
+    }).join('');
+    return `<section class="tool-section knowledge-section" id="knowledge" aria-labelledby="knowledgeTitle">
+      <div class="section-head"><span class="kicker">RULES &amp; NUMBERS · OFFLINE ENCYCLOPEDIA</span><h2 id="knowledgeTitle">武将机制与数值百科</h2><p>把散落在牌面、技能描述与规则里的“数值”和“术语”做成随时能查的离线速查：核心数值、武器范围、当前武将库的数值分布，以及 BWIKI 社区整理的技能标签、定位与结算概念 49 条。</p></div>
+      <div class="knowledge-block"><div class="knowledge-subhead"><span class="num-group-icon">${icon('stats', 20)}</span><div><h3>核心数值速查</h3><p>通用基础规则的数字与界限；具体技能 / 模式可改写。</p></div></div>${renderNumberGroups()}</div>
+      <div class="knowledge-block"><div class="knowledge-subhead"><span class="num-group-icon">${icon('cards', 20)}</span><div><h3>武器攻击范围速查</h3><p>直接取自本应用军争牌堆的 12 种武器牌。</p></div></div>${renderWeaponRangeTable()}</div>
+      <div class="knowledge-block"><div class="knowledge-subhead"><span class="num-group-icon">${icon('generals', 20)}</span><div><h3>当前武将库 · 基础数值分布 <small>随自建导入实时更新</small></h3><p>不只看个别武将：从 ${GENERALS.length} 位武将的体力、技能数与定位分布，感受这个武将库的结构。</p></div></div><div class="gstat-wrap">${renderGeneralStatsPanel()}</div></div>
+      <div class="knowledge-block concept-block" id="concepts"><div class="section-head-row"><div class="knowledge-subhead"><span class="num-group-icon">${icon('book', 20)}</span><div><h3>机制与定位概念 <small>${src.concepts.length} 条 · BWIKI 社区整理</small></h3><p>技能标签、定位词与操作 / 国战术语。与上方 31 条官方 <code>spellnotes</code> 互为补充；属于社区整理，不是官方规则手册。点击条目下的原页链接可联网对照。</p></div></div><div class="search-box concept-search-box">${icon('search', 17)}<input id="conceptSearch" type="search" value="${esc(state.conceptSearch)}" placeholder="搜概念，例如：限定技、拼点…" autocomplete="off" aria-label="搜索机制与定位概念"></div></div>
+        <div class="chip-set concept-groups" role="group" aria-label="按概念分组筛选">${groupChips}</div>
+        <div id="conceptList">${renderConceptList()}</div>
+      </div>
+    </section>`;
+  }
+  function renderModePanel(mode) {
+    const rules = DATA.rules;
+    if (!rules || !mode) return '';
+    const byId = new Map(rules.sources.map((s) => [s.id, s]));
+    const cites = (mode.sourceIds || []).map((id) => {
+      const s = byId.get(id); if (!s) return '';
+      return s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)} ${icon('arrowUpRight', 12)}</a>` : `<span class="mode-cite-chip">${esc(s.label)}</span>`;
+    }).join('');
+    return `<article class="mode-detail mode-${esc(mode.id)}">
+      <div class="mode-detail-head"><span class="mode-detail-icon">${icon(mode.icon, 28)}</span><div class="mode-detail-title"><span class="mode-badge-text">${esc(mode.badge)}</span><h3>${esc(mode.name)}</h3><small>${esc(mode.subtitle)}</small></div></div>
+      <p class="mode-intro">${esc(mode.intro)}</p>
+      <ul class="mode-rule-list">${mode.rules.map((line) => `<li>${icon('check', 13, 2.2)}<span>${esc(line)}</span></li>`).join('')}</ul>
+      <div class="mode-cite"><span>依据</span>${cites}${mode.id === 'danqi' || mode.id === 'doudizhu' ? '<em>规则随活动 / 赛季更新，以游戏内当前说明为准</em>' : ''}</div>
+    </article>`;
+  }
+  function renderModesSection() {
+    const rules = DATA.rules;
+    if (!rules) return '';
+    const active = rules.modes.find((m) => m.id === state.modeTab) || rules.modes[0];
+    const tabs = rules.modes.map((m) => `<button type="button" class="mode-tab-btn ${m.id === active.id ? 'is-active' : ''}" data-action="set-mode-tab" data-mode="${m.id}" role="tab" aria-selected="${m.id === active.id}">${icon(m.icon, 17)}<span><b>${esc(m.name)}</b><small>${esc(m.subtitle)}</small></span></button>`).join('');
+    const sources = rules.sources.map((s) => `<li><b>${esc(s.label)}</b>${s.url ? ` <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">打开 ${icon('arrowUpRight', 12)}</a>` : ''}<span>${esc(s.note)}</span></li>`).join('');
+    return `<section class="tool-section modes-section" id="modes" aria-labelledby="modesTitle">
+      <div class="section-head"><span class="kicker">GAME MODES · RULE CHEATSHEET</span><h2 id="modesTitle">游戏模式规则速查 <small>${rules.modes.length} 种</small></h2><p>从官方模式介绍与官方公告 / 社区攻略整理：人数、阵营、胜负、关键数值和容易记错的版本调整。先选模式，再看要点；最后仍以游戏内当前规则和当季将池 / 活动页为准。</p></div>
+      <div class="mode-tabs" role="tablist" aria-label="选择游戏模式">${tabs}</div>
+      <div id="modePanel">${renderModePanel(active)}</div>
+      <details class="mode-source-index"><summary>规则出处、公告日期与核对（${esc(rules.meta.updatedAt)}）· 带 ↗ 的链接需要联网</summary><ul>${sources}</ul></details>
+      <p class="mode-note">${icon('info', 14)}<span>数值与规则为帮助记忆的摘要，不是完整结算手册；将池、技能改动、赛季细则、活动玩法会更新，请以游戏内当前说明与官方公告为准。斗地主“共苦”已于 2025-09-22 删除，本页采用的是现行“队友阵亡自动摸 1 张牌”。</span></p>
+    </section>`;
+  }
+
+  function renderToolsPage() {
+    const pxCount = DATA.peixiu ? DATA.peixiu.cells.length : 0;
+    const modeCount = DATA.rules ? DATA.rules.modes.length : 0;
+    const conceptCount = DATA.concepts ? DATA.concepts.concepts.length : 0;
+    const valueCount = DATA.rules ? DATA.rules.values.reduce((n, g) => n + g.items.length, 0) : 0;
+    return `<div class="page container tools-page">
+      <section class="page-head">
+        <div><span class="kicker">TOOLBOX &amp; OFFLINE REFERENCE · 研习工具</span><h1>工具与资料，收进本机。</h1><p>这里放着不依赖外站也能用的研习工具与离线资料：<strong>裴秀十六州路线规划器</strong>、${valueCount} 条数值速查、${conceptCount} 条机制概念、${mechanics.length} 条官方机制词典、${modeCount} 种游戏模式规则，以及数据来源索引。外站打不开时，工具和知识点仍然在这里。</p></div>
+        <div class="page-head-aside"><div class="page-stamp"><b>${pxCount || '—'}</b><span>州地图</span></div></div>
+      </section>
+      <nav class="tools-jump-nav" aria-label="工具页目录">
+        <a href="#peixiuTool" data-scroll-target="peixiuTool">${icon('map', 15)} 裴秀十六州</a>
+        <a href="#pxGeo" data-scroll-target="pxGeo">${icon('compass', 15)} 今日方位图</a>
+        <a href="#glossary" data-scroll-target="glossary">${icon('book', 15)} 官方机制词典</a>
+        <a href="#knowledge" data-scroll-target="knowledge">${icon('stats', 15)} 数值与概念百科</a>
+        <a href="#modes" data-scroll-target="modes">${icon('target', 15)} 模式规则</a>
+        <a href="#resources" data-scroll-target="resources">${icon('info', 15)} 资料来源</a>
+      </nav>
+      ${renderPeixiuTool()}
+      <section class="tool-section glossary-section" id="glossary" aria-labelledby="glossaryTitle">
+        <div class="section-head-row"><div class="section-head"><span class="kicker">MECHANICS GLOSSARY · OFFLINE</span><h2 id="glossaryTitle">官方机制词典 · 离线速查 <small>${mechanics.length} 条</small></h2><p>来自 OL 客户端 <code>cha_spell.sgs</code> 的 <code>spellnotes</code>，已清洗为纯文本。技能卡中出现的机制也会自动挂到对应释义。下面的“机制与定位概念”是补充的社区整理素材。</p></div><div class="search-box glossary-search-box">${icon('search', 17)}<input id="glossarySearch" type="search" value="${esc(state.glossarySearch)}" placeholder="搜机制，例如：入魔、拼点…" autocomplete="off" aria-label="搜索机制词典"></div></div>
+        <div id="glossaryList">${renderGlossaryList()}</div>
+      </section>
+      ${renderKnowledgeSection()}
+      ${renderModesSection()}
+      <section class="tool-section resources-section" id="resources" aria-labelledby="resourcesTitle">
+        <div class="section-head"><span class="kicker">SOURCES &amp; FURTHER READING</span><h2 id="resourcesTitle">资料来源与在线参考</h2><p>离线数据与在线延伸阅读分开列出：下载包内的内容无需联网；下面带 ↗ 的链接需要联网才能打开。</p></div>
+        <div class="resource-grid">
+          <article class="resource-card"><span class="resource-tag">离线 · 官方静态配置</span><h3>游戏原文与地图数据的根</h3><p><code>character.sgs</code>、<code>cha_spell.sgs</code>、<code>list2.sgs</code> 与 <code>cha_spellextend.sgs</code> 是名册、技能原文、皮肤编号和裴秀地图的原始公开配置；应用只保存核对日的整理结果，不依赖联网读取。</p><p class="resource-meta">核对日 ${esc(meta.updatedAt)} · 抓取与字段说明见项目 docs/数据来源.md</p></article>
+          <article class="resource-card"><span class="resource-tag">离线 · BWIKI 字段</span><h3>三国杀OL BWIKI</h3><p>2017–2026 上线日期、武将包、经典品质，以及称号、经典定位、经典画师、形象故事、阵亡台词等字段，来自逐页抓取的 BWIKI 武将页；机制与定位概念 49 条来自 BWIKI 的概念分类页面。原文与字段保真清洗后写入 data-src/ 下的 JSON。</p><a class="text-link" href="https://wiki.biligame.com/sgsol/" target="_blank" rel="noopener noreferrer">打开 BWIKI · 三国杀OL ${icon('arrowUpRight', 14)}</a></article>
+          <article class="resource-card"><span class="resource-tag">规则与数值 · 官方公告 + 社区补注</span><h3>游戏模式与数值来源</h3><p>模式规则以三国杀OL官网《模式介绍》与官方公告为主：斗地主（2023-05-19、2025-09-22）、单骑无双（2024-07-29 维护公告）、国战（2018-11-06 基础规则 / 2019-04-19 鏖战）等；单骑部分细节参考 2024-12 社区攻略并在卡片内标注。每个模式卡片底部逐条列出依据与核对日期。</p><a class="text-link" href="https://www.sanguosha.com/mode" target="_blank" rel="noopener noreferrer">打开官方模式介绍 ${icon('arrowUpRight', 14)}</a></article>
+          <article class="resource-card"><span class="resource-tag">离线重实现 · 灵感来源</span><h3>裴秀 · 十六州路线</h3><p>社区工具 peixiu.hmty.top 的玩法呈现给了我们很大帮助。本应用没有整站复制它，而是读取官方 <code>PXcell</code> / <code>PXreward</code> 数据，独立实现了离线路线搜索、状态切换与内容格取走逻辑；原站可作对照与补充阅读。方位图的轮廓来自公开的 DataV.GeoAtlas 省级边界数据（简化示意）。</p><a class="text-link" href="https://peixiu.hmty.top/" target="_blank" rel="noopener noreferrer">打开 peixiu.hmty.top ${icon('arrowUpRight', 14)}</a></article>
+        </div>
+        <p class="resource-note">${icon('info', 15)} 尊重作者与版权：外部网站仅作为参考与链接来源；离线内容取自官方公开静态配置及社区公开 wiki 元数据，仅供个人学习。若需转载、公开分发或商业使用，请先取得相关权利人 / 站点的许可。</p>
+      </section>
+    </div>`;
+  }
+  // ───────────────────────────── 总渲染与事件 ─────────────────────────────
+
+  function viewForRoute(r) {
+    switch (r.name) {
+      case 'home': return renderHome();
+      case 'cards': return renderCardsPage();
+      case 'card': { const card = CARD_BY_ID.get(r.id); return card ? renderCardDetail(card) : renderNotFound(); }
+      case 'generals': return renderGeneralsPage();
+      case 'general': { const g = GENERAL_VIEW.get(r.id); return g ? renderGeneralDetail(g) : renderNotFound(); }
+      case 'tools': return renderToolsPage();
+      case 'quiz': return renderQuizPage();
+      default: return renderNotFound();
+    }
+  }
+
+  let lastRouteName = null;
+  function renderApp({ preserveScroll = false, scrollTop = false } = {}) {
+    ensureDaily();
+    const r = currentRoute();
+    // 完成一轮后如果离开自测页，再回来时展示模式选择，而不是上一轮的旧成绩；未完成的进度仍会保留。
+    if (r.name === 'quiz' && lastRouteName !== 'quiz' && state.quizSession && state.quizSession.completed) state.quizSession = null;
+    lastRouteName = r.name;
+    const previousScroll = window.scrollY || 0;
+    if (r.name === 'card' && CARD_BY_ID.has(r.id)) {
+      if (addUnique(study.viewedCards, r.id)) saveStudy();
+      study.lastVisited = { type: 'card', id: r.id };
+      saveStudy();
+    } else if (r.name === 'general' && GENERAL_VIEW.has(r.id)) {
+      if (addUnique(study.viewedGenerals, r.id)) saveStudy();
+      study.lastVisited = { type: 'general', id: r.id };
+      markDaily('general');
+      saveStudy();
+    } else if (r.name === 'cards' && state.cardView === 'matrix') {
+      markDaily('matrix');
+    }
+    const body = viewForRoute(r);
+    app.innerHTML = `${renderHeader(r)}<main id="main" class="main" tabindex="-1">${body}</main>${renderFooter()}`;
+    app.querySelectorAll('textarea.note-textarea').forEach(autoGrowTextarea);
+    if (r.name === 'home') document.title = '杀略 · 三国杀OL研习台';
+    else if (r.name === 'cards') document.title = '牌堆图谱 · 杀略';
+    else if (r.name === 'card') { const c = CARD_BY_ID.get(r.id); document.title = `${c ? c.name : '卡牌'} · 牌堆图谱 · 杀略`; }
+    else if (r.name === 'generals') document.title = '武将档案 · 杀略';
+    else if (r.name === 'general') { const g = GENERAL_VIEW.get(r.id); document.title = `${g ? g.name : '武将'} · 武将档案 · 杀略`; }
+    else if (r.name === 'tools') document.title = '研习工具 · 杀略';
+    else if (r.name === 'quiz') document.title = '自测演练 · 杀略';
+    else document.title = '未找到页面 · 杀略';
+    if (scrollTop) window.scrollTo(0, 0);
+    else if (preserveScroll) window.scrollTo(0, previousScroll);
+  }
+
+  function rerenderPreserve() { renderApp({ preserveScroll: true }); }
+  function rerenderTop() { renderApp({ scrollTop: true }); }
+
+  function updateCardResultsDom() {
+    const target = document.getElementById('cardResults');
+    if (target) target.innerHTML = renderCardResults();
+  }
+  function updateGeneralResultsDom() {
+    const target = document.getElementById('generalResults');
+    if (target) target.innerHTML = renderGeneralResults();
+  }
+
+  // 事件委托：点击
+  app.addEventListener('click', (event) => {
+    const target = event.target instanceof Element ? event.target : null;
+    if (!target) return;
+
+    // 带视图切换的导航链接（例如：去牌阵里核对、打开图鉴）
+    const linkWithView = target.closest('a[data-card-view]');
+    if (linkWithView) {
+      state.cardView = ['grid', 'matrix', 'stats'].includes(linkWithView.dataset.cardView) ? linkWithView.dataset.cardView : 'grid';
+      if (linkWithView.dataset.resetFilters === '1') {
+        state.cardCategory = 'all'; state.cardGroup = 'all'; state.cardSearch = '';
+      }
+      if (linkWithView.dataset.cardCategory) state.cardCategory = linkWithView.dataset.cardCategory;
+      if (linkWithView.dataset.cardGroup) state.cardGroup = linkWithView.dataset.cardGroup;
+      if (linkWithView.dataset.cardSearch !== undefined) state.cardSearch = linkWithView.dataset.cardSearch;
+      if (currentRoute().name === 'cards') {
+        event.preventDefault();
+        rerenderTop();
+      }
+      return;
+    }
+
+    const scrollLink = target.closest('[data-scroll-target]');
+    if (scrollLink) {
+      event.preventDefault();
+      const el = document.getElementById(scrollLink.dataset.scrollTarget);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+
+    const actionEl = target.closest('[data-action]');
+    if (!actionEl) return;
+    const action = actionEl.dataset.action;
+    switch (action) {
+      case 'open-about': openAbout(); break;
+      case 'close-modal': closeModal(); break;
+      case 'home-cta': doHomeAction(nextHomeAction().type); break;
+      case 'home-quiz': startQuiz('mixed'); break;
+      case 'anchor-prev': study.anchorIndex = (study.anchorIndex - 1 + ANCHORS.length) % ANCHORS.length; saveStudy(); rerenderPreserve(); break;
+      case 'anchor-next': study.anchorIndex = (study.anchorIndex + 1) % ANCHORS.length; saveStudy(); rerenderPreserve(); break;
+      case 'set-card-view': state.cardView = actionEl.dataset.view || 'grid'; rerenderPreserve(); break;
+      case 'set-card-category': state.cardCategory = actionEl.dataset.value || 'all'; state.cardGroup = 'all'; rerenderPreserve(); break;
+      case 'set-card-group': state.cardGroup = actionEl.dataset.value || 'all'; rerenderPreserve(); break;
+      case 'reset-card-filters': state.cardCategory = 'all'; state.cardGroup = 'all'; state.cardSearch = ''; rerenderPreserve(); break;
+      case 'clear-card-search': {
+        state.cardSearch = '';
+        const input = document.getElementById('cardSearch');
+        if (input) { input.value = ''; input.focus({ preventScroll: true }); }
+        const clear = document.getElementById('cardSearchClear');
+        if (clear) clear.hidden = true;
+        updateCardResultsDom();
+        break;
+      }
+      case 'set-general-faction': state.generalFaction = actionEl.dataset.value || 'all'; state.generalLimit = 24; rerenderPreserve(); break;
+      case 'set-general-year': state.generalYear = actionEl.dataset.value || 'all'; state.generalLimit = 24; rerenderPreserve(); break;
+      case 'set-general-scope': state.generalScope = actionEl.dataset.value || 'all'; state.generalLimit = 24; rerenderPreserve(); break;
+      case 'peixiu-state': state.peixiu = { mapId: Number(actionEl.dataset.map), start: null, removed: [] }; rerenderPreserve(); break;
+      case 'peixiu-geo': state.peixiu = { mapId: Number(actionEl.dataset.map), start: null, removed: [] }; rerenderPreserve(); window.setTimeout(() => { const el = document.getElementById('peixiuTool'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 0); break;
+      case 'set-concept-group': state.conceptGroup = actionEl.dataset.value || 'all'; rerenderPreserve(); break;
+      case 'set-mode-tab': state.modeTab = actionEl.dataset.mode || 'identity'; rerenderPreserve(); break;
+      case 'peixiu-reset': state.peixiu.start = null; state.peixiu.removed = []; rerenderPreserve(); break;
+      case 'peixiu-cell': {
+        const cell = Number(actionEl.dataset.cell);
+        const map = pxPrepare(state.peixiu.mapId);
+        if (!map || !map.cellSet.has(cell)) break;
+        state.peixiu.start = cell;
+        if (map.specialCells.some((s) => s.cellId === cell) && !state.peixiu.removed.includes(cell)) state.peixiu.removed.push(cell);
+        rerenderPreserve();
+        break;
+      }
+      case 'load-more-generals': state.generalLimit += 24; updateGeneralResultsDom(); break;
+      case 'reset-general-filters': state.generalFaction = 'all'; state.generalYear = 'all'; state.generalFamily = 'all'; state.generalRole = 'all'; state.generalScope = 'all'; state.generalSearch = ''; state.generalLimit = 24; rerenderPreserve(); break;
+      case 'clear-general-search': {
+        state.generalSearch = '';
+        state.generalLimit = 24;
+        const input = document.getElementById('generalSearch');
+        if (input) { input.value = ''; input.focus({ preventScroll: true }); }
+        const clear = document.getElementById('generalSearchClear');
+        if (clear) clear.hidden = true;
+        updateGeneralResultsDom();
+        break;
+      }
+      case 'toggle-mastered-card': {
+        const id = actionEl.dataset.id; const c = CARD_BY_ID.get(id); if (!c) break;
+        const now = toggleInList(study.masteredCards, id); saveStudy(); rerenderPreserve(); showToast(now ? `已熟记「${c.name}」` : `已取消「${c.name}」的熟记标记`); break;
+      }
+      case 'toggle-mastered-general': {
+        const id = actionEl.dataset.id; const g = GENERAL_VIEW.get(id); if (!g) break;
+        const now = toggleInList(study.masteredGenerals, id); saveStudy(); rerenderPreserve(); showToast(now ? `已掌握「${g.name}」` : `已取消「${g.name}」的掌握标记`); break;
+      }
+      case 'open-workshop': openWorkshop(actionEl.dataset.mode || 'import', actionEl.dataset.id || null); break;
+      case 'open-skin': openLightbox(actionEl.dataset.general, Number(actionEl.dataset.index)); break;
+      case 'delete-custom-general': {
+        const id = actionEl.dataset.id; const g = GENERAL_VIEW.get(id);
+        if (!g || !g.custom) break;
+        if (!window.confirm(`确定删除自建武将「${g.name}」吗？\n它的总体心得、技能笔记、自建图片与原画都会一并从本机删除，且无法恢复。`)) break;
+        study.customGenerals = study.customGenerals.filter((x) => x.id !== id);
+        Object.keys(study.notes).forEach((k) => { if (k === `g:${id}` || k.startsWith(`s:${id}::`)) delete study.notes[k]; });
+        study.viewedGenerals = study.viewedGenerals.filter((x) => x !== id);
+        study.masteredGenerals = study.masteredGenerals.filter((x) => x !== id);
+        if (study.lastVisited && study.lastVisited.type === 'general' && study.lastVisited.id === id) study.lastVisited = null;
+        rebuildLibrary(); saveStudy();
+        state.generalLimit = 24;
+        showToast(`已删除「${g.name}」`);
+        if (currentRoute().name === 'general') navigate('#/generals'); else rerenderPreserve();
+        break;
+      }
+      case 'start-quiz': startQuiz(actionEl.dataset.mode || 'mixed'); break;
+      case 'answer-quiz': answerQuiz(Number(actionEl.dataset.choice)); break;
+      case 'next-quiz': nextQuiz(); break;
+      case 'restart-quiz': if (state.quizSession) startQuiz(state.quizSession.mode); break;
+      case 'leave-quiz': state.quizSession = null; rerenderTop(); break;
+      default: break;
+    }
+  });
+
+  // 输入：搜索局部刷新；笔记实时保存、自动增高
+  app.addEventListener('input', (event) => {
+    const target = event.target;
+    if (target instanceof HTMLTextAreaElement) {
+      if (target.dataset.noteGeneral) {
+        setStudyNote(`g:${target.dataset.noteGeneral}`, target.value);
+        updateNoteUiForTextarea(target);
+        autoGrowTextarea(target);
+        return;
+      }
+      if (target.dataset.noteSkill) {
+        const g = GENERAL_BY_ID.get(target.dataset.noteSkill);
+        const idx = Number(target.dataset.skillIndex);
+        if (g && g.skills[idx]) {
+          setStudyNote(`s:${g.id}::${g.skills[idx].name}`, target.value);
+          updateNoteUiForTextarea(target);
+          autoGrowTextarea(target);
+        }
+        return;
+      }
+      return;
+    }
+    if (!(target instanceof HTMLInputElement)) return;
+    if (target.id === 'cardSearch') {
+      state.cardSearch = target.value;
+      const clear = document.getElementById('cardSearchClear');
+      if (clear) clear.hidden = !target.value;
+      updateCardResultsDom();
+    } else if (target.id === 'generalSearch') {
+      state.generalSearch = target.value;
+      state.generalLimit = 24;
+      const clear = document.getElementById('generalSearchClear');
+      if (clear) clear.hidden = !target.value;
+      updateGeneralResultsDom();
+    } else if (target.id === 'glossarySearch') {
+      state.glossarySearch = target.value;
+      const list = document.getElementById('glossaryList');
+      if (list) list.innerHTML = renderGlossaryList();
+    } else if (target.id === 'conceptSearch') {
+      state.conceptSearch = target.value;
+      const list = document.getElementById('conceptList');
+      if (list) list.innerHTML = renderConceptList();
+    }
+  });
+  app.addEventListener('change', (event) => {
+    const target = event.target;
+    if (target instanceof HTMLSelectElement && target.id === 'generalFamily') {
+      state.generalFamily = target.value || 'all'; state.generalLimit = 24; rerenderPreserve();
+    } else if (target instanceof HTMLSelectElement && target.id === 'generalRole') {
+      state.generalRole = target.value || 'all'; state.generalLimit = 24; rerenderPreserve();
+    }
+  });
+
+  // 搜索框内按 Esc 清空
+  app.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      const input = event.target;
+      if (input instanceof HTMLInputElement && input.id === 'cardSearch' && input.value) {
+        state.cardSearch = ''; input.value = ''; const clear = document.getElementById('cardSearchClear'); if (clear) clear.hidden = true; updateCardResultsDom();
+      } else if (input instanceof HTMLInputElement && input.id === 'generalSearch' && input.value) {
+        state.generalSearch = ''; state.generalLimit = 24; input.value = ''; const clear = document.getElementById('generalSearchClear'); if (clear) clear.hidden = true; updateGeneralResultsDom();
+      }
+    }
+  });
+
+  // 弹窗：数据说明、武将工坊、皮肤大图；关闭与焦点循环
+  modalRoot.addEventListener('click', (event) => {
+    const target = event.target instanceof Element ? event.target : null;
+    if (!target) return;
+    if (target.matches('.modal-backdrop') || target.closest('[data-action="close-modal"]')) { closeModal(); return; }
+    const actionEl = target.closest('[data-action]');
+    if (!actionEl) return;
+    const action = actionEl.dataset.action;
+    if (action === 'workshop-tab') {
+      const editId = actionEl.dataset.editId || document.getElementById('manualEditId')?.value || null;
+      const mode = actionEl.dataset.mode === 'manual' ? 'manual' : 'import';
+      renderWorkshopModal(mode, mode === 'manual' ? editId : null);
+    } else if (action === 'fill-import-template' || action === 'run-import') {
+      handleImportClick(action, actionEl);
+    } else if (action === 'download-backup') {
+      downloadBackup();
+    } else if (action === 'add-skill-row') {
+      const wrap = document.getElementById('skillRows');
+      if (wrap) { wrap.insertAdjacentHTML('beforeend', skillRowHtml({})); wrap.lastElementChild?.querySelector('input')?.focus(); }
+    } else if (action === 'remove-skill-row') {
+      const rows = modalRoot.querySelectorAll('#skillRows .skill-edit-row');
+      if (rows.length <= 1) { showToast('至少保留一个技能'); return; }
+      actionEl.closest('.skill-edit-row')?.remove();
+    } else if (action === 'remove-draft-skin') {
+      const i = Number(actionEl.dataset.index);
+      if (Number.isInteger(i) && i >= 0) { workshopDraft.skins.splice(i, 1); refreshDraftSkinsUi(); }
+    } else if (action === 'skin-prev') {
+      stepLightbox(-1);
+    } else if (action === 'skin-next') {
+      stepLightbox(1);
+    }
+  });
+  modalRoot.addEventListener('submit', updateManualSubmit);
+  modalRoot.addEventListener('change', async (event) => {
+    const t = event.target;
+    if (!(t instanceof HTMLInputElement)) return;
+    if (t.id === 'importFile') {
+      const file = t.files && t.files[0]; if (!file) return;
+      if (file.size > 20 * 1024 * 1024) { showToast('JSON 文件过大（最多 20 MB）；可以把图片改成链接或分批导入'); t.value = ''; return; }
+      try {
+        const text = await file.text();
+        const ta = document.getElementById('importText'); if (ta) ta.value = text;
+        const info = document.getElementById('importFileInfo'); if (info) info.textContent = `已读取 ${file.name} · ${(file.size / 1024).toFixed(1)} KB`;
+      } catch (err) { showToast('读取文件失败：' + err.message); }
+    } else if (t.id === 'manualPortrait') {
+      const file = t.files && t.files[0]; if (!file) return;
+      try {
+        const res = await compressImageFile(file, 900, 0.8);
+        workshopDraft.art = res.data; workshopDraft.portraitName = `${file.name}（已压缩保存）`;
+        const info = document.getElementById('manualPortraitInfo'); if (info) info.textContent = workshopDraft.portraitName;
+        const img = document.getElementById('manualPortraitPreview'); if (img) { img.src = res.data; img.hidden = false; }
+        showToast('经典原画已压缩并放入草稿；提交表单后保存');
+      } catch (err) { showToast('原画处理失败：' + err.message); t.value = ''; }
+    } else if (t.id === 'manualSkins') {
+      const files = [...(t.files || [])]; if (!files.length) return;
+      const remain = 24 - workshopDraft.skins.length;
+      if (remain <= 0) { showToast('最多添加 24 张皮肤'); t.value = ''; return; }
+      let added = 0;
+      for (const file of files.slice(0, remain)) {
+        try { const res = await compressImageFile(file, 900, 0.8); workshopDraft.skins.push({ name: res.baseName, image: res.data }); added += 1; }
+        catch (err) { showToast(`「${file.name}」未添加：${err.message}`); }
+      }
+      refreshDraftSkinsUi(); t.value = '';
+      if (added) showToast(`已添加 ${added} 张皮肤到草稿；提交表单后保存`);
+      if (files.length > remain) showToast('皮肤已达上限，只保留了前 24 张');
+    }
+  });
+  document.addEventListener('keydown', (event) => {
+    if (!modalRoot.innerHTML) return;
+    if (lightboxState && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) { event.preventDefault(); stepLightbox(event.key === 'ArrowLeft' ? -1 : 1); return; }
+    if (event.key === 'Escape') { event.preventDefault(); closeModal(); return; }
+    if (event.key === 'Tab') {
+      const focusables = [...modalRoot.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')].filter((el) => !el.disabled && el.offsetParent !== null);
+      if (!focusables.length) return;
+      const first = focusables[0], last = focusables[focusables.length - 1];
+      const active = document.activeElement;
+      if (!focusables.includes(active)) { event.preventDefault(); (event.shiftKey ? last : first).focus(); }
+      else if (event.shiftKey && active === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && active === last) { event.preventDefault(); first.focus(); }
+    }
+  });
+
+  window.addEventListener('hashchange', () => { closeModal(); renderApp({ scrollTop: true }); });
+
+  // 初次进入：没有 hash 时落在首页
+  rebuildLibrary();
+  ensureDaily();
+  renderApp();
+})();

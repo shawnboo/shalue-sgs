@@ -1,0 +1,361 @@
+{
+  "meta": {
+    "title": "机制与定位概念",
+    "count": 49,
+    "source": "三国杀OL BWIKI · Category:概念（49 个概念页，逐页读取 wikitext）",
+    "sourceUrl": "https://wiki.biligame.com/sgsol/技能概念介绍",
+    "updatedAt": "2026-12-20",
+    "note": "这些是 BWIKI 社区对技能标签、技能 / 武将定位与结算术语的整理，不是官方规则手册；个别词条带社区评价色彩（如“全能”的释义）。已去除模板 / HTML 展示文本，保留语义。与 OL 配置的 31 条 spellnotes 互为补充。"
+  },
+  "groups": [
+    "技能类型与标签",
+    "技能与武将定位词",
+    "操作与结算术语",
+    "国战专属术语"
+  ],
+  "concepts": [
+    {
+      "name": "锁定技",
+      "group": "技能类型与标签",
+      "explain": "技能的标签之一。在国战模式下，有技能拥有“锁定技”标签的武将牌可以于其出牌阶段内明置。 请注意：带有“锁定技”标签的技能不一定强制发动，不带有“锁定技”标签的技能未必不强制发动。锁定技在优先级计算上，完全没有任何特权。",
+      "url": "https://wiki.biligame.com/sgsol/%E9%94%81%E5%AE%9A%E6%8A%80",
+      "source": "三国杀OL BWIKI · 概念页（社区整理）"
+    },
+    {
+      "name": "副将技",
+      "group": "技能类型与标签",
+      "explain": "此武将牌作为副将才能发动的技能",
+      "url": "https://wiki.biligame.com/sgsol/%E5%89%AF%E5%B0%86%E6%8A%80",
+      "source": "三国杀OL BWIKI · 概念页（社区整理）"
+    },
+    {
+      "name": "觉醒技",
+      "group": "技能类型与标签",
+      "explain": "技能的标签之一。当符合觉醒条件时，玩家必须“觉醒”。带有此标签的技能视为附带一个“锁定技”标签和一个“限定技”标签。",
+      "url": "https://wiki.biligame.com/sgsol/%E8%A7%89%E9%86%92%E6%8A%80",
+      "source": "三国杀OL BWIKI · 概念页（社区整理）"
+    },
+    {
+      "name": "限定技",
+      "group": "技能类型与标签",
+      "explain": "技能的标签之一。带有此标签的技能于一局游戏内仅能发动一次。",
+      "url": "https://wiki.biligame.com/sgsol/%E9%99%90%E5%AE%9A%E6%8A%80",
+      "source": "三国杀OL BWIKI · 概念页（社区整理）"
+    },
+    {
+      "name": "衍生技",
+      "group": "技能类型与标签",
+      "explain": "不为官方术语。指武将技能所带来的额外技能，一般需要达到一定的条件就可以拥有。",
+      "url": "https://wiki.biligame.com/sgsol/%E8%A1%8D%E7%94%9F%E6%8A%80",
+      "source": "三国杀OL BWIKI · 概念页（社区整理）"
+    },
+    {
+      "name": "势力技",
+      "group": "技能类型与标签",
+      "explain": "技能的标签之一。是双势力身份武将独有的技能类别，武将根据势力状态获得对应势力的技能（类似国战的主将技和副将技）。",
+      "url": "https://wiki.biligame.com/sgsol/%E5%8A%BF%E5%8A%9B%E6%8A%80",
+      "source": "三国杀OL BWIKI · 概念页（社区整理）"
+    },
+    {
+      "name": "主公技",
+      "group": "技能类型与标签",
+      "explain": "技能的标签之一。带有此标签的技能只有在该角色的身份为主公时才能拥有。若该角色在游戏开始时没有此技能，则不受此限制。",
+      "url": "https://wiki.biligame.com/sgsol/%E4%B8%BB%E5%85%AC%E6%8A%80",
+      "source": "三国杀OL BWIKI · 概念页（社区整理）"
+    },
+    {
+      "name": "阵法技",
+      "group": "技能类型与标签",
+      "explain": "存活角色多于3人时锁定发动的技能，且拥有阵法技的角色拥有“阵法召唤”（出牌阶段限一次，由拥有阵法技的角色发起，可以形成阵法技所需的队列或围攻情况的武将牌均暗置的与你势力相同的其他角色可以响应“阵法召唤”，明置一张武将牌。）",
+      "url": "https://wiki.biligame.com/sgsol/%E9%98%B5%E6%B3%95%E6%8A%80",
+      "source": "三国杀OL BWIKI · 概念页（社区整理）"
+    },
+    {
+      "name": "主将技",
+      "group": "技能类型与标签",
+      "explain": "此武将牌作为主将才能发动的技能",
+      "url": "https://wiki.biligame.com/sgsol/%E4%B8%BB%E5%B0%86%E6%8A%80",
+      "source": "三国杀OL BWIKI · 概念页（社区整理）"
+    },
+    {
+      "name": "转换技",
+      "group": "技能类型与标签",
+      "explain": "技能的标签之一。该技能拥有“阳”“阴”两个状态。游戏开始时，该技能处于“阳”状态。转换技发动后，技能会自动切换到另一种形态，不把阴技能发动就不能使用阳技能，反之亦然。",
+      "url": "https://wiki.biligame.com/sgsol/%E8%BD%AC%E6%8D%A2%E6%8A%80",
+      "source": "三国杀OL BWIKI · 概念页（社区整理）"
+    },
+    {
+      "name": "宗族技",
+      "group": "技能类型与标签",
+      "explain": "技能的标签之一。属于同一宗族的族武将拥有相同的宗族技。请注意，属于“同一宗族”的武将由史实决定，与是否拥有宗族技无关，例如荀族武将可以通过宗族技将锦囊牌交给没有宗族技的荀彧。同族角色包括自己。",
+      "url": "https://wiki.biligame.com/sgsol/%E5%AE%97%E6%97%8F%E6%8A%80",
+      "source": "三国杀OL BWIKI · 概念页（社区整理）"
+    },
+    {
+      "name": "爆发",
+      "group": "技能与武将定位词",
+      "explain": "技能以大过牌，或大伤害为主",
+      "url": "https://wiki.biligame.com/sgsol/%E7%88%86%E5%8F%91",
+      "source": "三国杀OL BWIKI · 概念页（社区整理）"
+    },
+    {
+      "name": "保护",
+      "group": "技能与武将定位词",
+      "explain": "技能以防止其他角色对你队友的控制和攻击",
+      "url": "https://wiki.biligame.com/sgsol/%E4%BF%9D%E6%8A%A4",
+      "source": "三国杀OL BWIKI · 概念页（社区整理）"
+    },
+    {
+      "name": "负面",
+      "group": "技能与武将定位词",
+      "explain": "技能包含负面效果",
+      "url": "https://wiki.biligame.com/sgsol/%E8%B4%9F%E9%9D%A2",
+      "source": "三国杀OL BWIKI · 概念页（社区整理）"
+    },
+    {
+      "name": "卖血",
+      "group": "技能与武将定位词",
+      "explain": "技能效果包含“受到伤害”而带来的收益",
+      "url": "https://wiki.biligame.com/sgsol/%E5%8D%96%E8%A1%80",
+      "source": "三国杀OL BWIKI · 概念页（社区整理）"
+    },
+    {
+      "name": "辅助",
+      "group": "技能与武将定位词",
+      "explain": "技能效果以对队友有利为主",
+      "url": "https://wiki.biligame.com/sgsol/%E8%BE%85%E5%8A%A9",
+      "source": "三国杀OL BWIKI · 概念页（社区整理）"
+    },
+    {
+      "name": "控制",
+      "group": "技能与武将定位词",
+      "explain": "技能效果以破坏对面手牌和装备区结构为主",
+      "url": "https://wiki.biligame.com/sgsol/%E6%8E%A7%E5%88%B6",
+      "source": "三国杀OL BWIKI · 概念页（社区整理）"
+    },
+    {
+      "name": "防御",
+      "group": "技能与武将定位词",
+      "explain": "技能以防止其他角色对你的控制和攻击",
+      "url": "https://wiki.biligame.com/sgsol/%E9%98%B2%E5%BE%A1",
+      "source": "三国杀OL BWIKI · 概念页（社区整理）"
+    },
+    {
+      "name": "攻击",
+      "group": "技能与武将定位词",
+      "explain": "技能效果以“造成伤害”为主",
+      "url": "https://wiki.biligame.com/sgsol/%E6%94%BB%E5%87%BB",
+      "source": "三国杀OL BWIKI · 概念页（社区整理）"
+    },
+    {
+      "name": "改判",
+      "group": "技能与武将定位词",
+      "explain": "技能效果以“改变判定牌”为主",
+      "url": "https://wiki.biligame.com/sgsol/%E6%94%B9%E5%88%A4",
+      "source": "三国杀OL BWIKI · 概念页（社区整理）"
+    },
+    {
+      "name": "全能",
+      "group": "技能与武将定位词",
+      "explain": "YYDS",
+      "url": "https://wiki.biligame.com/sgsol/%E5%85%A8%E8%83%BD",
+      "source": "三国杀OL BWIKI · 概念页（社区整理）"
+    },
+    {
+      "name": "屯牌",
+      "group": "技能与武将定位词",
+      "explain": "技能效果以增加手牌上限为主",
+      "url": "https://wiki.biligame.com/sgsol/%E5%B1%AF%E7%89%8C",
+      "source": "三国杀OL BWIKI · 概念页（社区整理）"
+    },
+    {
+      "name": "回血",
+      "group": "技能与武将定位词",
+      "explain": "技能效果以主动回复体力为主",
+      "url": "https://wiki.biligame.com/sgsol/%E5%9B%9E%E8%A1%80",
+      "source": "三国杀OL BWIKI · 概念页（社区整理）"
+    },
+    {
+      "name": "换牌",
+      "group": "技能与武将定位词",
+      "explain": "技能效果为失去牌的代价换取获得牌的效果",
+      "url": "https://wiki.biligame.com/sgsol/%E6%8D%A2%E7%89%8C",
+      "source": "三国杀OL BWIKI · 概念页（社区整理）"
+    },
+    {
+      "name": "过牌",
+      "group": "技能与武将定位词",
+      "explain": "技能效果以获得牌为主",
+      "url": "https://wiki.biligame.com/sgsol/%E8%BF%87%E7%89%8C",
+      "source": "三国杀OL BWIKI · 概念页（社区整理）"
+    },
+    {
+      "name": "生存",
+      "group": "技能与武将定位词",
+      "explain": "拥有较强的生存能力（一般体现为拥有主动回复体力的能力或高体力值）",
+      "url": "https://wiki.biligame.com/sgsol/%E7%94%9F%E5%AD%98",
+      "source": "三国杀OL BWIKI · 概念页（社区整理）"
+    },
+    {
+      "name": "发育",
+      "group": "技能与武将定位词",
+      "explain": "武将需通过多回合累积能提升综合能力",
+      "url": "https://wiki.biligame.com/sgsol/%E5%8F%91%E8%82%B2",
+      "source": "三国杀OL BWIKI · 概念页（社区整理）"
+    },
+    {
+      "name": "续航",
+      "group": "技能与武将定位词",
+      "explain": "武将能长期过牌（包括其他角色的回合），提供续航能力",
+      "url": "https://wiki.biligame.com/sgsol/%E7%BB%AD%E8%88%AA",
+      "source": "三国杀OL BWIKI · 概念页（社区整理）"
+    },
+    {
+      "name": "中性",
+      "group": "技能与武将定位词",
+      "explain": "技能无明显的正面与负面效果",
+      "url": "https://wiki.biligame.com/sgsol/%E4%B8%AD%E6%80%A7",
+      "source": "三国杀OL BWIKI · 概念页（社区整理）"
+    },
+    {
+      "name": "隐匿",
+      "group": "操作与结算术语",
+      "explain": "在游戏开始时，改为对外亮出“隐匿牌”作为武将牌。 “隐匿”状态下的武将没有体力值（血量显示为一个面具），性别为男。 当在“隐匿”状态下扣减体力时，防止之并亮出真正的武将牌，称为“登场”。 回合开始时，若你处于“隐匿”状态，你“登场”。",
+      "url": "https://wiki.biligame.com/sgsol/%E9%9A%90%E5%8C%BF",
+      "source": "三国杀OL BWIKI · 概念页（社区整理）"
+    },
+    {
+      "name": "翻面",
+      "group": "操作与结算术语",
+      "explain": "将武将牌翻一个面（从正面翻至背面或从背面翻至正面），武将牌已经背面朝上的角色于其回合开始前翻回正面，然后跳过该回合。",
+      "url": "https://wiki.biligame.com/sgsol/%E7%BF%BB%E9%9D%A2",
+      "source": "三国杀OL BWIKI · 概念页（社区整理）"
+    },
+    {
+      "name": "拼点",
+      "group": "操作与结算术语",
+      "explain": "参与拼点的角色都需要有手牌，拼点双方各将一张手牌扣置于处理区中，然后同时翻至正面朝上，比较点数大小，其中点数较大的角色为“赢”，其他角色则为“没赢”，若点数一样则双方都为“没赢”，最后将这两张牌置入弃牌堆。",
+      "url": "https://wiki.biligame.com/sgsol/%E6%8B%BC%E7%82%B9",
+      "source": "三国杀OL BWIKI · 概念页（社区整理）"
+    },
+    {
+      "name": "横置",
+      "group": "操作与结算术语",
+      "explain": "即将一名角色进入“连环状态”，将武将牌横放，在国战中则是“横置一名角色副将的武将牌”。",
+      "url": "https://wiki.biligame.com/sgsol/%E6%A8%AA%E7%BD%AE",
+      "source": "三国杀OL BWIKI · 概念页（社区整理）"
+    },
+    {
+      "name": "复原",
+      "group": "操作与结算术语",
+      "explain": "复原武将牌：将武将牌恢复至正面朝上，然后解除“连环状态”。 复原技能：将该技能恢复至游戏开始前的状态（若有记录则清除技能的记录）。",
+      "url": "https://wiki.biligame.com/sgsol/%E5%A4%8D%E5%8E%9F",
+      "source": "三国杀OL BWIKI · 概念页（社区整理）"
+    },
+    {
+      "name": "伤害牌",
+      "group": "操作与结算术语",
+      "explain": "【杀】或伤害类锦囊牌",
+      "url": "https://wiki.biligame.com/sgsol/%E4%BC%A4%E5%AE%B3%E7%89%8C",
+      "source": "三国杀OL BWIKI · 概念页（社区整理）"
+    },
+    {
+      "name": "亮出",
+      "group": "操作与结算术语",
+      "explain": "将对应的牌翻至正面朝上，令所有角色观看，然后将此牌置入弃牌堆",
+      "url": "https://wiki.biligame.com/sgsol/%E4%BA%AE%E5%87%BA",
+      "source": "三国杀OL BWIKI · 概念页（社区整理）"
+    },
+    {
+      "name": "议事",
+      "group": "操作与结算术语",
+      "explain": "参与议事的角色都需要有手牌，所有参与议事的角色同时展示一张手牌，该手牌的颜色称为“意见”，每名参与议事的角色所展示的牌的颜色即为自己的意见。比较意见为红色和意见为黑色的数量。若红色多于黑色，则议事结果为红色；若黑色多于红色，则议事结果为黑色；若红色与黑色相等，则议事无结果。",
+      "url": "https://wiki.biligame.com/sgsol/%E8%AE%AE%E4%BA%8B",
+      "source": "三国杀OL BWIKI · 概念页（社区整理）"
+    },
+    {
+      "name": "入魔",
+      "group": "操作与结算术语",
+      "explain": "当你“入魔”后，若你未于本轮造成过伤害，你于此轮结束时失去1点体力。",
+      "url": "https://wiki.biligame.com/sgsol/%E5%85%A5%E9%AD%94",
+      "source": "三国杀OL BWIKI · 概念页（社区整理）"
+    },
+    {
+      "name": "重铸",
+      "group": "操作与结算术语",
+      "explain": "将这些牌置入弃牌堆，然后摸等量张牌。",
+      "url": "https://wiki.biligame.com/sgsol/%E9%87%8D%E9%93%B8",
+      "source": "三国杀OL BWIKI · 概念页（社区整理）"
+    },
+    {
+      "name": "重置",
+      "group": "操作与结算术语",
+      "explain": "重置武将牌：与“横置”相反，将武将牌从横放重新变成竖放，即使一名角色脱离“连环状态”。 重置技能：将技能的状态恢复至与游戏开始时相同",
+      "url": "https://wiki.biligame.com/sgsol/%E9%87%8D%E7%BD%AE",
+      "source": "三国杀OL BWIKI · 概念页（社区整理）"
+    },
+    {
+      "name": "展示",
+      "group": "操作与结算术语",
+      "explain": "将对应的牌翻至正面朝上，令所有角色观看，然后将此牌回归原位（例如展示牌堆顶的牌就会放回牌堆顶）",
+      "url": "https://wiki.biligame.com/sgsol/%E5%B1%95%E7%A4%BA",
+      "source": "三国杀OL BWIKI · 概念页（社区整理）"
+    },
+    {
+      "name": "军令",
+      "group": "国战专属术语",
+      "explain": "发起执行军令的角色随机在6个军令中抽取2个，然后在2个军令中选择1个令目标执行。 军令包含以下6个： 1.本回合不能使用或打出手牌且所有非锁定技失效。 2.失去1点体力。 3.摸一张牌，然后交给你两张牌。 4.对你指定的一名角色造成1点伤害。 5.将武将牌叠置且本回合回复体力时，取消之。 6.保留一张手牌和一张装备区里的牌，然后弃置其余的牌。",
+      "url": "https://wiki.biligame.com/sgsol/%E5%86%9B%E4%BB%A4",
+      "source": "三国杀OL BWIKI · 概念页（社区整理）"
+    },
+    {
+      "name": "暗置",
+      "group": "国战专属术语",
+      "explain": "国战武将牌背面朝上的情况，即这张武将牌未知（暗置的武将牌没有技能，在对应时机发动技能时须明置武将，暗置武将可以选择是否发动锁定技，但无法使用没有发动时机的状态技明置武将）；将正面朝上的武将牌翻至背面。",
+      "url": "https://wiki.biligame.com/sgsol/%E6%9A%97%E7%BD%AE",
+      "source": "三国杀OL BWIKI · 概念页（社区整理）"
+    },
+    {
+      "name": "叠置",
+      "group": "国战专属术语",
+      "explain": "与“翻面”同效果，国战中“翻面”的代替，将武将牌翻转效果改为将副将放置于主将上方，若你的武将牌已叠置，则改为平置之。",
+      "url": "https://wiki.biligame.com/sgsol/%E5%8F%A0%E7%BD%AE",
+      "source": "三国杀OL BWIKI · 概念页（社区整理）"
+    },
+    {
+      "name": "平置",
+      "group": "国战专属术语",
+      "explain": "令武将牌解除叠置状态。",
+      "url": "https://wiki.biligame.com/sgsol/%E5%B9%B3%E7%BD%AE",
+      "source": "三国杀OL BWIKI · 概念页（社区整理）"
+    },
+    {
+      "name": "明置",
+      "group": "国战专属术语",
+      "explain": "国战武将牌背面朝上的情况，即这张武将牌已知；将背面朝上的武将牌翻至正面。",
+      "url": "https://wiki.biligame.com/sgsol/%E6%98%8E%E7%BD%AE",
+      "source": "三国杀OL BWIKI · 概念页（社区整理）"
+    },
+    {
+      "name": "队列",
+      "group": "国战专属术语",
+      "explain": "连续相邻的若干名（至少2名）势力相同的角色称为处于同一“队列”。",
+      "url": "https://wiki.biligame.com/sgsol/%E9%98%9F%E5%88%97",
+      "source": "三国杀OL BWIKI · 概念页（社区整理）"
+    },
+    {
+      "name": "围攻",
+      "group": "国战专属术语",
+      "explain": "一名角色的上家与下家势力相同且与该角色不同，则该角色是此围攻关系中的被围攻角色，其上家和下家为此围攻关系中的围攻角色（一名角色可以处于多个围攻关系中）。",
+      "url": "https://wiki.biligame.com/sgsol/%E5%9B%B4%E6%94%BB",
+      "source": "三国杀OL BWIKI · 概念页（社区整理）"
+    },
+    {
+      "name": "易位",
+      "group": "国战专属术语",
+      "explain": "发起武将易位后，若目标角色选择执行，则易位双方交换对应武将。 一名角色只能对相同势力的其他角色发起武将易位。 易位武将不会影响你的体力上限，也不会获得珠联壁合、阴阳鱼标记。 易位武将不会移除武将牌上的牌，如“田”等，也不会影响技能状态。",
+      "url": "https://wiki.biligame.com/sgsol/%E6%98%93%E4%BD%8D",
+      "source": "三国杀OL BWIKI · 概念页（社区整理）"
+    }
+  ]
+}

@@ -1,0 +1,247 @@
+// 合并并校验 data-src/*.json，生成浏览器可直接加载的 js/data.js。
+// 运行：node tools/build-data.mjs
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const readJSON = (name) => JSON.parse(fs.readFileSync(path.join(root, 'data-src', name), 'utf8'));
+const cardsSrc = readJSON('cards.json');
+const generalsSrc = readJSON('generals.json');
+const quizzesSrc = readJSON('quizzes.json');
+const peixiuSrc = readJSON('peixiu.json');
+const rulesSrc = readJSON('rules.json');
+const conceptsSrc = readJSON('concepts.json');
+const chinaMapSrc = readJSON('china-map.json');
+
+const SUITS = ['heart', 'diamond', 'club', 'spade'];
+const RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+const CATEGORY_ORDER = ['basic', 'trick', 'equip'];
+
+const fail = (message) => { throw new Error(`[数据校验失败] ${message}`); };
+const assert = (condition, message) => { if (!condition) fail(message); };
+const assetExists = (rel) => fs.existsSync(path.join(root, ...rel.split('/')));
+
+// ---------- 卡牌与牌堆 ----------
+assert(cardsSrc.cards.length === 43, `牌名数量应为 43，实际 ${cardsSrc.cards.length}`);
+const cardByName = new Map();
+for (const card of cardsSrc.cards) {
+  assert(card.id && card.name && card.glyph, `卡牌缺少基础字段：${JSON.stringify(card)}`);
+  assert(!cardByName.has(card.name), `卡名重复：${card.name}`);
+  cardByName.set(card.name, card);
+  assert(cardsSrc.groups[card.group], `${card.name} 的 group 不存在：${card.group}`);
+  assert(cardsSrc.groups[card.group].category === card.category, `${card.name} 的 category 与 group 不一致`);
+  assert(Number.isInteger(card.count) && card.count > 0, `${card.name} 的 count 无效`);
+  assert(Array.isArray(card.keyPoints) && card.keyPoints.length >= 2, `${card.name} 缺少记忆要点`);
+  assert(card.memory && card.desc, `${card.name} 缺少描述或记忆句`);
+  const art = `assets/cards/${card.id}.webp`;
+  assert(assetExists(art), `${card.name} 缺少牌面原画 ${art}`);
+  card.art = `assets/cards/${card.id}.webp`;
+}
+const deck = [];
+for (const rank of RANKS) {
+  const row = cardsSrc.deckRows[rank];
+  assert(row, `牌阵缺少点数行 ${rank}`);
+  for (const suit of SUITS) {
+    const names = (row[suit] || '').split(',').map((s) => s.trim()).filter(Boolean);
+    for (const name of names) {
+      const card = cardByName.get(name);
+      assert(card, `牌阵里的牌名不存在：${name}（${rank}/${suit}）`);
+      deck.push({ suit, rank, name, cardId: card.id });
+    }
+  }
+}
+assert(deck.length === 160, `牌堆应为 160 张，实际 ${deck.length}`);
+const actualCounts = new Map();
+const bySuit = Object.fromEntries(SUITS.map((s) => [s, 0]));
+const byRank = Object.fromEntries(RANKS.map((r) => [r, 0]));
+const byCategory = Object.fromEntries(CATEGORY_ORDER.map((c) => [c, 0]));
+for (const d of deck) {
+  actualCounts.set(d.name, (actualCounts.get(d.name) || 0) + 1);
+  bySuit[d.suit] += 1;
+  byRank[d.rank] += 1;
+  byCategory[cardByName.get(d.name).category] += 1;
+}
+for (const card of cardsSrc.cards) {
+  assert((actualCounts.get(card.name) || 0) === card.count, `${card.name} 的 count=${card.count}，牌阵中实际 ${actualCounts.get(card.name) || 0}`);
+}
+for (const suit of SUITS) assert(bySuit[suit] === 40, `${suit} 花色应 40 张，实际 ${bySuit[suit]}`);
+for (const rank of RANKS) assert(byRank[rank] === (rank === '2' || rank === 'Q' ? 14 : 12), `点数 ${rank} 数量异常：${byRank[rank]}`);
+assert(byCategory.basic === 85 && byCategory.trick === 50 && byCategory.equip === 25, `大类数量异常：${JSON.stringify(byCategory)}`);
+
+// ---------- 武将（近十年已上线武将库） ----------
+const EXPECTED_GENERALS = 396;
+assert(generalsSrc.generals.length === EXPECTED_GENERALS, `武将应为 ${EXPECTED_GENERALS} 位，实际 ${generalsSrc.generals.length}`);
+const generalIds = new Set();
+const generalNames = new Set();
+let skillCount = 0;
+const skillNames = new Set();
+const generals = generalsSrc.generals;
+const yearCount = new Map();
+for (const g of generals) {
+  assert(g.id && g.name && g.tagline && g.summary && g.bio, `武将基础信息缺失：${g.id}`);
+  assert(!generalIds.has(g.id), `武将 id 重复：${g.id}`);
+  generalIds.add(g.id);
+  assert(!generalNames.has(g.name), `武将名重复：${g.name}`);
+  generalNames.add(g.name);
+  assert(generalsSrc.factions[g.faction], `${g.name} 的势力不存在：${g.faction}`);
+  assert(Number.isInteger(g.hp) && g.hp > 0, `${g.name} 的体力无效`);
+  assert(g.releaseDate && /^\d{4}-\d{2}-\d{2}$/.test(g.releaseDate), `${g.name} 的 releaseDate 无效`);
+  assert(g.releaseDate >= generalsSrc.meta.dateFrom && g.releaseDate <= generalsSrc.meta.dateTo, `${g.name} 上线日期超出范围：${g.releaseDate}`);
+  assert(Number(g.releaseDate.slice(0, 4)) === g.year, `${g.name} 的 year 与 releaseDate 不一致`);
+  assert(g.quality && g.pack && g.family, `${g.name} 缺少品质或扩展系列`);
+  assert(Array.isArray(g.roles), `${g.name} 的 roles 不是数组`);
+  assert(typeof g.honor === 'string' && typeof g.quote === 'string' && g.wikiTitle, `${g.name} 缺少社区元数据字段`);
+  assert(g.artist, `${g.name} 缺少画师署名（可用“未署名”）`);
+  yearCount.set(g.year, (yearCount.get(g.year) || 0) + 1);
+  assert(assetExists(g.art), `${g.name} 缺少原画 ${g.art}`);
+  assert(Array.isArray(g.skills) && g.skills.length > 0, `${g.name} 没有技能`);
+  assert(Array.isArray(g.guide) && g.guide.length >= 2, `${g.name} 缺少上手速览`);
+  for (const s of g.skills) {
+    assert(s.id && s.name && s.kind && s.timing && s.rule, `${g.name}/${s.name || '?'} 字段不全`);
+    assert(Array.isArray(s.tags) && s.tags.length > 0, `${g.name}/${s.name} 缺少标签`);
+    assert(Array.isArray(s.mechanics), `${g.name}/${s.name} 的 mechanics 不是数组`);
+    skillNames.add(s.name);
+    skillCount += 1;
+  }
+  assert(Array.isArray(g.skins), `${g.name} 的 skins 不是数组`);
+  for (const skin of g.skins) {
+    assert(skin.id && skin.name && skin.file, `${g.name} 的皮肤字段不全`);
+    assert(assetExists(skin.file), `${g.name} 缺少皮肤图 ${skin.file}`);
+  }
+}
+assert(skillCount === 842, `技能词条应为 842，实际 ${skillCount}`);
+assert(generalsSrc.mechanics.length >= 20, `机制词典条目过少：${generalsSrc.mechanics.length}`);
+assert(new Set(generalsSrc.mechanics.map((x) => x.name)).size === generalsSrc.mechanics.length, '机制词典名称重复');
+for (const g of generals) for (const s of g.skills) for (const m of s.mechanics) {
+  assert(generalsSrc.mechanics.some((x) => x.name === m), `${g.name}/${s.name} 引用了未知机制 ${m}`);
+}
+assert([...yearCount.keys()].sort().join(',') === '2017,2018,2019,2020,2021,2022,2023,2024,2025,2026', `年份覆盖异常：${[...yearCount.keys()]}`);
+assert(generals.filter((g) => g.skins.length > 0).length === 319, '有额外皮肤的武将数应为 319');
+assert(generals.reduce((n, g) => n + g.skins.length, 0) === 857, '额外皮肤图应为 857 张');
+
+// ---------- 裴秀十六州地图（来自官方 cha_spellextend.sgs 的 PXcell / PXreward） ----------
+assert(peixiuSrc.cells.length === 16, `裴秀地图应有 16 州，实际 ${peixiuSrc.cells.length}`);
+assert(peixiuSrc.rewards.length === 80, `裴秀城市技能应有 80 条，实际 ${peixiuSrc.rewards.length}`);
+assert(new Set(peixiuSrc.cells.map((c) => c.cellID)).size === 16, '裴秀州 cellID 重复');
+assert(new Set(peixiuSrc.rewards.map((r) => r.id)).size === 80, '裴秀奖励 id 重复');
+const pxRewardIds = new Set(peixiuSrc.rewards.map((r) => r.id));
+for (const c of peixiuSrc.cells) {
+  assert(c.name && Array.isArray(c.cells) && c.cells.length > 0, `裴秀州字段缺失：${c.cellID}`);
+  assert(c.cells.every((n) => Number.isInteger(n) && n >= 1 && n <= 25), `${c.name} 的格子越界`);
+  assert(c.cells.includes(c.preCell), `${c.name} 的初始格 ${c.preCell} 不在州内`);
+  assert(Array.isArray(c.specialCells) && c.specialCells.length >= 3, `${c.name} 特殊格缺失`);
+  for (const s of c.specialCells) {
+    assert(s.cellId >= 1 && s.cellId <= 25 && [1, 2, 3].includes(s.effectId), `${c.name} 特殊格无效`);
+  }
+  for (const r of c.rewards) {
+    assert((r.cellId === 26 || c.cells.includes(r.cellId)) && pxRewardIds.has(r.rewardId), `${c.name} 的奖励引用无效`);
+  }
+}
+for (const r of peixiuSrc.rewards) assert(r.name && r.desc, `裴秀城市技能 ${r.id} 缺少名称或效果`);
+
+// ---------- 规则 / 数值百科、社区概念与十六州方位图 ----------
+assert(Array.isArray(rulesSrc.values) && rulesSrc.values.length >= 4, '数值百科分组不足');
+for (const group of rulesSrc.values) {
+  assert(group.group && group.icon && Array.isArray(group.items) && group.items.length > 0, `数值百科分组无效：${group.group}`);
+  for (const item of group.items) assert(item.label && item.value && item.note, `数值百科条目缺少字段：${group.group}/${item.label}`);
+}
+assert(Array.isArray(rulesSrc.modes) && rulesSrc.modes.length === 8, `模式规则应为 8 条，实际 ${rulesSrc.modes && rulesSrc.modes.length}`);
+assert(new Set(rulesSrc.modes.map((m) => m.id)).size === 8, '模式 id 重复');
+const modeSourceIds = new Set(rulesSrc.sources.map((s) => s.id));
+for (const m of rulesSrc.modes) {
+  assert(m.name && m.badge && m.subtitle && m.intro && Array.isArray(m.rules) && m.rules.length >= 2, `模式字段不全：${m.id}`);
+  assert(Array.isArray(m.sourceIds) && m.sourceIds.length > 0 && m.sourceIds.every((id) => modeSourceIds.has(id)), `${m.name} 的来源 id 无效`);
+}
+for (const id of ['identity', 'ranked', 'doudizhu', 'danqi', 'guozhan', 'joy', 'tongshuai', 'shanhétu']) assert(rulesSrc.modes.some((m) => m.id === id), `缺少模式规则 ${id}`);
+for (const s of rulesSrc.sources) assert(s.id && s.label && typeof s.note === 'string' && (typeof s.url === 'string'), `模式来源字段无效：${s.id}`);
+assert(conceptsSrc.concepts.length === 49 && conceptsSrc.groups.length === 4, `机制概念应为 49 条 / 4 类，实际 ${conceptsSrc.concepts.length}`);
+assert(new Set(conceptsSrc.concepts.map((c) => c.name)).size === 49, '机制概念名称重复');
+for (const c of conceptsSrc.concepts) {
+  assert(c.name && c.group && c.explain && c.url && c.source, `机制概念字段不全：${c.name}`);
+  assert(conceptsSrc.groups.includes(c.group), `${c.name} 的分组无效`);
+}
+const [cmW, cmH] = (chinaMapSrc.viewBox || '').split(/\s+/).slice(2).map(Number);
+assert(chinaMapSrc.provinces.length === 34 && chinaMapSrc.provinces.every((p) => p.name && p.d && p.d.length > 30), `中国示意图数据异常：${chinaMapSrc.provinces.length} 多边形`);
+assert(chinaMapSrc.states.length === 16, `十六州方位点数量异常：${chinaMapSrc.states.length}`);
+assert(cmW === 900 && cmH === 642, `方位图画布尺寸应为 900×642，实际 ${cmW}×${cmH}`);
+assert(chinaMapSrc.inset && chinaMapSrc.inset.viewBox === '0 0 170 214' && chinaMapSrc.inset.paths.some((p) => p.kind === 'boundary') && chinaMapSrc.inset.paths.length >= 10, '方位图缺少南海诸岛插图数据');
+for (const s of chinaMapSrc.states) {
+  const px = peixiuSrc.cells.find((c) => c.cellID === s.cellID);
+  assert(px && px.name === s.name, `十六州方位图与裴秀地图不一致：${s.name}`);
+  assert(s.modern && s.desc && s.x >= 0 && s.x <= cmW && s.y >= 0 && s.y <= cmH, `十六州方位点异常：${s.name}`);
+  assert(Math.abs(s.xp - s.x / cmW * 100) < 0.1 && Math.abs(s.yp - s.y / cmH * 100) < 0.1, `${s.name} 的百分比坐标与 x/y 不一致`);
+}
+
+// ---------- 固定题库（卡牌识记；技能题由运行时按当前武将库生成） ----------
+const questions = [];
+const allQuestionIds = new Set();
+const addQuestions = (list, label) => {
+  assert(Array.isArray(list), `题库 ${label} 不是数组`);
+  for (const q of list) {
+    assert(q.id && q.prompt && q.explain && q.topic, `题库 ${label} 缺字段：${JSON.stringify(q).slice(0, 80)}`);
+    assert(q.domain === 'cards' || q.domain === 'skills', `${q.id} 的 domain 无效`);
+    assert(!allQuestionIds.has(q.id), `题目 id 重复：${q.id}`);
+    allQuestionIds.add(q.id);
+    assert(Array.isArray(q.options) && q.options.length === 4, `${q.id} 应有 4 个选项`);
+    assert(new Set(q.options).size === 4, `${q.id} 选项有重复`);
+    assert(q.answer >= 0 && q.answer < 4, `${q.id} 答案下标无效`);
+    assert(q.options.every((o) => typeof o === 'string' && o.trim()), `${q.id} 有空选项`);
+    questions.push({ ...q });
+  }
+};
+addQuestions(quizzesSrc.card, 'card');
+addQuestions(quizzesSrc.skill || [], 'skill');
+assert(questions.filter((q) => q.domain === 'cards').length >= 24, '卡牌固定题不足 24 道');
+
+// ---------- 写出浏览器数据 ----------
+const data = {
+  meta: {
+    title: '杀略 · 三国杀OL研习台',
+    updatedAt: generalsSrc.meta.updatedAt,
+    deckName: cardsSrc.meta.deckName,
+    deckShortName: cardsSrc.meta.deckShortName,
+    deckTotal: deck.length,
+    deckUniqueNames: cardsSrc.cards.length,
+    deckScopeNote: cardsSrc.meta.scopeNote,
+    generalCount: generals.length,
+    skillCount,
+    uniqueSkillCount: skillNames.size,
+    skinImageCount: generals.reduce((sum, g) => sum + g.skins.length, 0),
+    withSkins: generals.filter((g) => g.skins.length > 0).length,
+    recentWithSkins: generals.filter((g) => g.skins.length > 0).length,
+    questionCount: questions.length,
+    libraryTitle: generalsSrc.meta.libraryTitle,
+    dateFrom: generalsSrc.meta.dateFrom,
+    dateTo: generalsSrc.meta.dateTo,
+    sourceNote: generalsSrc.meta.sourceNote,
+    scopeNote: generalsSrc.meta.scopeNote,
+    excludedCount: generalsSrc.meta.excluded.length,
+    yearCounts: Object.fromEntries(yearCount)
+  },
+  groups: cardsSrc.groups,
+  cards: cardsSrc.cards,
+  deck,
+  factions: generalsSrc.factions,
+  mechanics: generalsSrc.mechanics,
+  generals,
+  questions,
+  peixiu: peixiuSrc,
+  rules: rulesSrc,
+  concepts: conceptsSrc,
+  chinaMap: chinaMapSrc
+};
+const output = [
+  '/* 本文件由 tools/build-data.mjs 从 data-src/*.json 自动生成，请勿直接手改。 */',
+  `window.SGS_DATA = ${JSON.stringify(data, null, 2)};`,
+  ''
+].join('\n');
+fs.writeFileSync(path.join(root, 'js', 'data.js'), output, 'utf8');
+
+console.log(`✓ 牌堆 ${deck.length} 张 / ${cardsSrc.cards.length} 种牌名；大类 ${JSON.stringify(byCategory)}；43 张牌面原画齐全`);
+console.log(`✓ 武将 ${generals.length} 位 / ${skillCount} 个技能词条（不重复技能名 ${skillNames.size} 个）`);
+console.log(`✓ 年份分布 ${JSON.stringify(Object.fromEntries([...yearCount].sort()))}；额外皮肤 ${generals.reduce((sum, g) => sum + g.skins.length, 0)} 张（${generals.filter((g) => g.skins.length > 0).length} 位有）`);
+console.log(`✓ 机制词典 ${generalsSrc.mechanics.length} 条；固定题库 ${questions.length} 道（${questions.filter((q) => q.domain === 'cards').length} 卡牌 / ${questions.filter((q) => q.domain === 'skills').length} 技能）；技能归属与原文题运行时生成`);
+console.log(`✓ 裴秀十六州地图 ${peixiuSrc.cells.length} 州 / ${peixiuSrc.rewards.length} 条城市技能（官方 PXcell / PXreward）`);
+console.log(`✓ 规则数值百科 ${rulesSrc.values.reduce((n, g) => n + g.items.length, 0)} 条数值 / ${rulesSrc.modes.length} 个模式；社区概念 ${conceptsSrc.concepts.length} 条；方位图 ${chinaMapSrc.provinces.length} 个省级轮廓 + ${chinaMapSrc.inset.paths.length} 个插图要素 / ${chinaMapSrc.states.length} 个点位`);
+console.log(`✓ 已写出 ${path.relative(root, path.join(root, 'js', 'data.js'))}（${(Buffer.byteLength(output) / 1024).toFixed(1)} KB）`);

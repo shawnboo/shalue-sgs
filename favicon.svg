@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b84335"/>
+      <stop offset="1" stop-color="#81261e"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="58" height="58" rx="14" fill="url(#g)"/>
+  <rect x="8.5" y="8.5" width="47" height="47" rx="9" fill="none" stroke="#f8e6c9" stroke-opacity=".4" stroke-width="1.5"/>
+  <text x="32" y="45" text-anchor="middle" font-size="37" font-family="KaiTi, STKaiti, serif" font-weight="700" fill="#fff4de">杀</text>
+</svg>
