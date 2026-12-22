@@ -1285,11 +1285,24 @@
 
   // ───────────────────────────── 武将详情：原文、机制词典、皮肤、个人笔记 ─────────────────────────────
 
+  function renderSkillReferences(g, references) {
+    if (!Array.isArray(references) || !references.length) return '';
+    const items = references.map((ref) => {
+      const sameGeneral = ref.ownerId && ref.ownerId === g.id;
+      const origin = ref.ownerId
+        ? (sameGeneral ? `<span class="skill-ref-origin is-same">${icon('generals', 12)} 同将技能</span>` : `<a class="skill-ref-owner" href="#/general/${esc(ref.ownerId)}">${icon('generals', 12)} 见 ${esc(ref.ownerName)}</a>`)
+        : `<span class="skill-ref-origin">${icon('book', 12)} 经典技能 · 官方配置</span>`;
+      return `<div class="skill-ref-item"><div class="skill-ref-head"><b>${esc(ref.name)}</b>${origin}</div><p>${esc(ref.rule)}</p></div>`;
+    }).join('');
+    return `<section class="skill-refs" aria-label="技能中提到的技能"><div class="skill-refs-head">${icon('layers', 14)}<strong>技能中提到的技能</strong><span class="skill-refs-count">${references.length} 个</span><small>官方配置原文，随技能一并速查</small></div><div class="skill-refs-list">${items}</div></section>`;
+  }
+
   function renderSkillCard(g, skill, index) {
     const note = skillNote(g.id, skill.name);
     const mechItems = (skill.mechanics || []).map((name) => mechanics.find((m) => m.name === name)).filter(Boolean);
     const mechBox = mechItems.length ? `<details class="mechanic-box"><summary>${icon('book', 15)} 关键词小词典 <span>${mechItems.length} 个</span><small>点击展开</small></summary><dl>${mechItems.map((m) => `<div><dt>${esc(m.name)}</dt><dd>${esc(m.explain)}</dd></div>`).join('')}</dl></details>` : '';
     const strategyBox = skill.strategy ? `<div class="skill-strategy"><span>${g.custom ? '我的策略提示（自建）' : '官方策略提示'}</span><p>${esc(skill.strategy)}</p></div>` : '';
+    const refsBox = renderSkillReferences(g, skill.references);
     const textareaId = `skillNote-${g.id}-${index + 1}`;
     return `<article class="skill-card" id="skill-${index + 1}">
       <div class="skill-head">
@@ -1300,6 +1313,7 @@
         </div>
       </div>
       <div class="skill-rule"><span class="rule-label">技能原文</span><p>${esc(skill.rule)}</p></div>
+      ${refsBox}
       ${strategyBox}
       ${mechBox}
       <div class="skill-note-block">
@@ -1367,7 +1381,7 @@
           </section>
 
           <section class="skills-section" id="skillsSection" aria-labelledby="skillsTitle">
-            <div class="section-head"><span class="kicker">SKILL TEXT & MY NOTES</span><h2 id="skillsTitle">技能原文与我的理解</h2><p>每个技能都保留官方原文；关键词可以点开查解释。下方文本框是只属于你的笔记，自动保存在本机。</p></div>
+            <div class="section-head"><span class="kicker">SKILL TEXT & MY NOTES</span><h2 id="skillsTitle">技能原文与我的理解</h2><p>每个技能都保留官方原文；关键词可以点开查解释，原文里提到的其他技能会在下方附上对应原文（如“兴棹”提到的“恂恂”）。下方文本框是只属于你的笔记，自动保存在本机。</p></div>
             ${g.skills.map((s, i) => renderSkillCard(g, s, i)).join('')}
           </section>
 

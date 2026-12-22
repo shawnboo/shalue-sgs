@@ -2109,7 +2109,8 @@ window.SGS_DATA = {
           ],
           "rule": "当你一次获得至少两张手牌或失去至少两张牌后，你可以令一名其他角色摸一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 289,
@@ -2124,7 +2125,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段限X次（X为存活反贼数），你可以令一名装备区里有牌的角色摸一张牌并选择一项： 1.你弃置其装备区里一张牌； 2.其获得其装备区里的所有牌并受到1点伤害。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -2207,7 +2209,8 @@ window.SGS_DATA = {
           ],
           "rule": "当你受到1点伤害后，你可以将一张牌置于你的武将牌上，称为“锋”。准备阶段，你移去所有“锋”，摸两倍数量的牌，你本回合使用【杀】的限制次数+X（X为你本回合移去“锋”的数量）。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -2289,9 +2292,19 @@ window.SGS_DATA = {
             "过牌",
             "伤害"
           ],
-          "rule": "当你使用【杀】造成伤害或受到【杀】的伤害后，你获得与伤害值等量枚“梅影”标记。你可以移除1枚“梅影”发动“ 龙胆 ”并摸一张牌。",
+          "rule": "当你使用【杀】造成伤害或受到【杀】的伤害后，你获得与伤害值等量枚“梅影”标记。你可以移除1枚“梅影”发动“龙胆”并摸一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 37,
+              "name": "龙胆",
+              "rule": "你可以将一张【杀】当【闪】、【闪】当【杀】使用或打出。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            }
+          ]
         },
         {
           "id": 299,
@@ -2305,7 +2318,8 @@ window.SGS_DATA = {
           ],
           "rule": "限定技，准备阶段，你可以移除所有“梅影”，从五张蜀势力武将牌中选择一张替换你的武将牌，并将体力上限调整为本局累计移除的“梅影”数（至少为2，至多为8），然后回复1点体力。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -2399,7 +2413,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段开始时，你可以交给一名其他角色所有手牌，然后其展示任意张手牌，你选择获得其： 1.以此法展示的牌； 2.未以此法展示的手牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 362,
@@ -2411,7 +2426,8 @@ window.SGS_DATA = {
           ],
           "rule": "结束阶段，你可以选择一名角色，当其于你下回合开始前受到大于1点的伤害时，你防止之并跳过下回合摸牌阶段。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -2496,7 +2512,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段，每名角色限一次，你可以交给一名其他角色一张手牌令之视为【杀】。当其使用此【杀】后，你摸一张牌，若造成伤害，你改为摸两张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -2562,7 +2579,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段限一次，你可以弃置一张手牌令一名其他角色随机使用牌堆中一张武器牌，然后其选择一项： 1.对你指定的一名角色使用【杀】； 2.你将其装备区的武器交给一名角色。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 366,
@@ -2573,9 +2591,27 @@ window.SGS_DATA = {
             "伤害",
             "形态"
           ],
-          "rule": "觉醒技，准备阶段，若你本局“连计”中使用的【杀】造成过伤害，你失去“连计”并获得“ 矜功 ”。",
+          "rule": "觉醒技，准备阶段，若你本局“连计”中使用的【杀】造成过伤害，你失去“连计”并获得“矜功”。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 367,
+              "name": "矜功",
+              "rule": "出牌阶段限一次，你可以将一张【杀】或装备牌当三张随机锦囊牌中的一张使用。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            },
+            {
+              "id": 365,
+              "name": "连计",
+              "rule": "出牌阶段限一次，你可以弃置一张手牌令一名其他角色随机使用牌堆中一张武器牌，然后其选择一项： 1.对你指定的一名角色使用【杀】； 2.你将其装备区的武器交给一名角色。",
+              "ownerId": "g372",
+              "ownerName": "王允",
+              "via": "quote"
+            }
+          ]
         }
       ],
       "skins": [
@@ -2636,7 +2672,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "普通锦囊牌"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 358,
@@ -2650,7 +2687,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段结束时，你可以令手牌数不等于体力值的一名角色弃置一张手牌或摸一张牌。然后若其手牌数等于体力值，你摸一张牌，且可以交给其一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -2742,7 +2780,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "攻击范围"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3242,
@@ -2752,9 +2791,43 @@ window.SGS_DATA = {
           "tags": [
             "技能"
           ],
-          "rule": "锁定技，若你装备区里牌的花色数大于等于以下值，你视为拥有：1.“ 短兵 ”；2.“ 英姿 ”；3.“ 奋威 ”；4.“ 澜疆 ”。",
+          "rule": "锁定技，若你装备区里牌的花色数大于等于以下值，你视为拥有：1.“短兵”；2.“英姿”；3.“奋威”；4.“澜疆”。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 979,
+              "name": "短兵",
+              "rule": "你使用【杀】可以多指定一名距离为1的角色为目标。你对距离为1的角色使用【杀】需两张【闪】才能抵消。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            },
+            {
+              "id": 712,
+              "name": "英姿",
+              "rule": "锁定技，摸牌阶段，你多摸一张牌。你的手牌上限为你的体力上限。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            },
+            {
+              "id": 708,
+              "name": "奋威",
+              "rule": "限定技，当一张锦囊牌指定多个目标后，你可以令此牌对任意个目标无效。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            },
+            {
+              "id": 3072,
+              "name": "澜疆",
+              "rule": "结束阶段，你可以令所有手牌数大于等于你的角色依次选择是否令你摸一张牌。选择完成后，你可以对手牌数等于你的其中一名角色造成1点伤害，然后令手牌数小于你的其中一名角色摸一张牌。",
+              "ownerId": "g356",
+              "ownerName": "吾彦",
+              "via": "official-link"
+            }
+          ]
         }
       ],
       "skins": [
@@ -2834,7 +2907,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "判定"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 376,
@@ -2847,7 +2921,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，游戏开始时，你选择一名其他角色，在本局中： •当其受到伤害后，你受到等量伤害； •当其回复体力后，你回复等量体力。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 377,
@@ -2865,6 +2940,16 @@ window.SGS_DATA = {
           "mechanics": [
             "判定",
             "区域"
+          ],
+          "references": [
+            {
+              "id": 376,
+              "name": "先辅",
+              "rule": "锁定技，游戏开始时，你选择一名其他角色，在本局中： •当其受到伤害后，你受到等量伤害； •当其回复体力后，你回复等量体力。",
+              "ownerId": "g375",
+              "ownerName": "戏志才",
+              "via": "quote"
+            }
           ]
         }
       ],
@@ -2968,7 +3053,8 @@ window.SGS_DATA = {
           ],
           "rule": "当你成为锦囊牌的目标后，你可以交给一名其他角色任意张手牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 379,
@@ -2983,7 +3069,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "拼点"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -3057,7 +3144,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "距离"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 375,
@@ -3069,7 +3157,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，若你的手牌数为全场唯一最多，你造成或受到的伤害值+1。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -3154,7 +3243,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "手牌上限"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 776,
@@ -3169,7 +3259,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "手牌上限"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -3266,7 +3357,8 @@ window.SGS_DATA = {
           ],
           "rule": "每名角色出牌阶段限一次，其可以选择一张牌，将之交给你，然后你可以将此牌置于牌堆顶或牌堆底，你与其各从另一端摸一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 781,
@@ -3278,7 +3370,8 @@ window.SGS_DATA = {
           ],
           "rule": "每名男性角色的结束阶段，若牌堆剩余牌数小于等于你体力值的十倍，你可以依次对其使用牌堆中所有【杀】（不能超过游戏人数），然后洗牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -3386,7 +3479,8 @@ window.SGS_DATA = {
           ],
           "rule": "当你成为【杀】的目标后，你可以声明一种非装备牌的牌名（每种牌名限一次），令使用者选择一项： 1.弃置一张你声明的牌，并获得你一张牌； 2.令此【杀】对你无效。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 783,
@@ -3398,7 +3492,8 @@ window.SGS_DATA = {
           ],
           "rule": "结束阶段，你可以摸X张牌（X为手牌数小于体力值的角色数），然后展示等量手牌，从你选择的一名角色开始依次获得其中一张。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -3503,7 +3598,8 @@ window.SGS_DATA = {
           "mechanics": [
             "普通锦囊牌",
             "距离"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 779,
@@ -3515,7 +3611,8 @@ window.SGS_DATA = {
           ],
           "rule": "结束阶段，你可以令一名其他角色获得牌堆中一张红桃基本牌，然后若你上回合对其发动过本技能，其失去1点体力。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -3620,7 +3717,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "拼点"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 791,
@@ -3634,7 +3732,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "拼点"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 790,
@@ -3648,7 +3747,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "攻击范围"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -3742,7 +3842,8 @@ window.SGS_DATA = {
           ],
           "rule": "当你受到伤害/回复体力后，若没有角色处于濒死状态，你可以令伤害来源/一名其他角色执行一项： 1.失去1点体力，随机使用一张装备牌； 2.回复1点体力，弃置一张装备牌。 若其使用或弃置的牌为梅花牌，你摸一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 785,
@@ -3752,9 +3853,43 @@ window.SGS_DATA = {
           "tags": [
             "技能"
           ],
-          "rule": "当你死亡时，你可以令一名角色随机获得以下一个技能：“ 和弦 ”“ 柔弦 ”“ 烈弦 ”“ 激弦 ”。然后直到其下回合开始，其不能成为其他角色使用梅花牌的目标。",
+          "rule": "当你死亡时，你可以令一名角色随机获得以下一个技能：“和弦”“柔弦”“烈弦”“激弦”。然后直到其下回合开始，其不能成为其他角色使用梅花牌的目标。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 789,
+              "name": "和弦",
+              "rule": "当你回复体力后，若没有角色处于濒死状态，你可以令一名其他角色回复1点体力，弃置一张装备牌。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            },
+            {
+              "id": 788,
+              "name": "柔弦",
+              "rule": "当你受到伤害后，若没有角色处于濒死状态，你可以令伤害来源回复1点体力，弃置一张装备牌。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            },
+            {
+              "id": 787,
+              "name": "烈弦",
+              "rule": "当你回复体力后，若没有角色处于濒死状态，你可以令一名其他角色失去1点体力，随机使用一张装备牌。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            },
+            {
+              "id": 786,
+              "name": "激弦",
+              "rule": "当你受到伤害后，若没有角色处于濒死状态，你可以令伤害来源失去1点体力，随机使用一张装备牌。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            }
+          ]
         }
       ],
       "skins": [
@@ -3832,7 +3967,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "手牌上限"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 796,
@@ -3844,7 +3980,8 @@ window.SGS_DATA = {
           ],
           "rule": "摸牌阶段结束后，你可以用任意张牌替换等量张“书”，然后若你的“书”包含四种花色，你将所有“书”交给任意名其他角色。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -3922,7 +4059,8 @@ window.SGS_DATA = {
           ],
           "rule": "每轮限一次，你可以视为使用一张【杀】或【闪】。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 799,
@@ -3934,7 +4072,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段开始时，你可以摸两张牌，若如此做，本阶段结束时，你与手牌数最少的角色交换手牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -4011,7 +4150,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段开始时，你可以令一名其他角色交给你一张牌，然后你本回合使用的与此牌同名的牌不能被其他角色响应。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 798,
@@ -4023,7 +4163,8 @@ window.SGS_DATA = {
           ],
           "rule": "结束阶段，若你未跳过本回合的出牌阶段且于此阶段未使用牌指定过其他角色为目标，你可以摸与全场势力数等量张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -4113,7 +4254,8 @@ window.SGS_DATA = {
           ],
           "rule": "转换技： 阳：当你成为其他角色使用【杀】的目标后，你可以与其各摸一张牌，然后其本回合不能再对你使用牌。 阴：当你使用【杀】指定一名角色为目标后，你可以获得其一张牌，然后你本回合不能再对其使用牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -4184,7 +4326,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段限一次，你可以弃置一张牌，然后选择一项：1.令一名手牌数大于你的角色交给你一张牌；2.令一名装备区里牌数大于你的角色弃置一张装备区里的牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 803,
@@ -4196,7 +4339,17 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，当你首次对一名角色发动“飞军”时，你摸两张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 802,
+              "name": "飞军",
+              "rule": "出牌阶段限一次，你可以弃置一张牌，然后选择一项：1.令一名手牌数大于你的角色交给你一张牌；2.令一名装备区里牌数大于你的角色弃置一张装备区里的牌。",
+              "ownerId": "g401",
+              "ownerName": "王平",
+              "via": "quote"
+            }
+          ]
         }
       ],
       "skins": [
@@ -4275,7 +4428,8 @@ window.SGS_DATA = {
           ],
           "rule": "弃牌阶段结束时，你可以选择一项： 1.令至多X名角色各摸一张牌； 2.对任意名体力值之和为X的角色各造成1点伤害。（X为你本阶段弃置的牌数）",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 808,
@@ -4290,7 +4444,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "攻击范围"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 809,
@@ -4302,7 +4457,8 @@ window.SGS_DATA = {
           ],
           "rule": "主公技，其他吴势力角色出牌阶段限一次，当其使用【杀】后，其可以令你获得之，然后你可以令其摸一张牌且此回合使用【杀】的限制次数+1。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -4368,7 +4524,8 @@ window.SGS_DATA = {
           ],
           "rule": "游戏开始时，你摸两张牌，然后将你的一张手牌置于你的武将牌上，称为“任”。结束阶段，你可以用手牌替换“任”。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 813,
@@ -4384,7 +4541,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "攻击范围"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -4456,7 +4614,8 @@ window.SGS_DATA = {
           ],
           "rule": "回合开始前，你可以令一名没有“傀”标记的其他角色获得“傀”。每轮开始时，体力值最少且没有“傀”的一名其他角色获得“傀”。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 393,
@@ -4469,7 +4628,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，当有“傀”的角色受到伤害后，你摸一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 394,
@@ -4481,9 +4641,27 @@ window.SGS_DATA = {
             "牌差",
             "形态"
           ],
-          "rule": "觉醒技，准备阶段，若你因“骨疽”获得的牌数大于等于7，你增加1点体力上限并回复1点体力，然后令所有没有“傀”的其他角色获得“傀”，最后你失去“骨疽”，获得“ 蚕食 ”。",
+          "rule": "觉醒技，准备阶段，若你因“骨疽”获得的牌数大于等于7，你增加1点体力上限并回复1点体力，然后令所有没有“傀”的其他角色获得“傀”，最后你失去“骨疽”，获得“蚕食”。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 395,
+              "name": "蚕食",
+              "rule": "当有“傀”的角色使用基本牌或普通锦囊牌指定你为唯一目标时，你可以取消之，然后其移除“傀”。 当你使用基本牌或普通锦囊牌仅指定唯一目标时，你可以额外指定任意名有“傀”的角色为目标，然后其移除“傀”。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            },
+            {
+              "id": 393,
+              "name": "骨疽",
+              "rule": "锁定技，当有“傀”的角色受到伤害后，你摸一张牌。",
+              "ownerId": "g377",
+              "ownerName": "卑弥呼",
+              "via": "quote"
+            }
+          ]
         }
       ],
       "skins": [
@@ -4569,7 +4747,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "距离"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 833,
@@ -4584,7 +4763,8 @@ window.SGS_DATA = {
           "mechanics": [
             "手牌上限",
             "连环状态"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -4644,7 +4824,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，当你受到或造成1点伤害后，你获得1枚“军略”标记。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 835,
@@ -4660,6 +4841,16 @@ window.SGS_DATA = {
           "mechanics": [
             "连环状态",
             "区域"
+          ],
+          "references": [
+            {
+              "id": 834,
+              "name": "军略",
+              "rule": "锁定技，当你受到或造成1点伤害后，你获得1枚“军略”标记。",
+              "ownerId": "g221",
+              "ownerName": "神陆逊",
+              "via": "quote"
+            }
           ]
         },
         {
@@ -4676,6 +4867,16 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "连环状态"
+          ],
+          "references": [
+            {
+              "id": 834,
+              "name": "军略",
+              "rule": "锁定技，当你受到或造成1点伤害后，你获得1枚“军略”标记。",
+              "ownerId": "g221",
+              "ownerName": "神陆逊",
+              "via": "quote"
+            }
           ]
         }
       ],
@@ -4754,7 +4955,8 @@ window.SGS_DATA = {
           ],
           "rule": "当其他角色响应你使用的牌时，你可以令其获得此牌，其本回合不能使用或打出此牌，然后你获得其响应时使用或打出的牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 794,
@@ -4769,6 +4971,16 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "场上"
+          ],
+          "references": [
+            {
+              "id": 793,
+              "name": "复难",
+              "rule": "当其他角色响应你使用的牌时，你可以令其获得此牌，其本回合不能使用或打出此牌，然后你获得其响应时使用或打出的牌。",
+              "ownerId": "g394",
+              "ownerName": "薛综",
+              "via": "quote"
+            }
           ]
         }
       ],
@@ -4851,6 +5063,16 @@ window.SGS_DATA = {
           "mechanics": [
             "视为未发动",
             "距离"
+          ],
+          "references": [
+            {
+              "id": 3797,
+              "name": "镇南",
+              "rule": "限定技，准备阶段，你可弃置2张牌，视为使用一张由你指定任意目标的【南蛮入侵】。然后若你对指定目标： •造成了伤害，其随机弃置一张牌； •未造成伤害，你本回合对其使用牌无次数限制。",
+              "ownerId": "g351",
+              "ownerName": "鲍三娘",
+              "via": "quote"
+            }
           ]
         },
         {
@@ -4867,7 +5089,8 @@ window.SGS_DATA = {
           ],
           "rule": "限定技，准备阶段，你可弃置2张牌，视为使用一张由你指定任意目标的【南蛮入侵】。然后若你对指定目标： •造成了伤害，其随机弃置一张牌； •未造成伤害，你本回合对其使用牌无次数限制。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3798,
@@ -4877,9 +5100,27 @@ window.SGS_DATA = {
           "tags": [
             "限定"
           ],
-          "rule": "限定技，当你进入濒死状态时，你可令一名其他角色选择一项： 1.其失去所有技能获得“ 征南 ”； 2.其获得“ 镇南 ”。",
+          "rule": "限定技，当你进入濒死状态时，你可令一名其他角色选择一项： 1.其失去所有技能获得“征南”； 2.其获得“镇南”。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 278,
+              "name": "征南",
+              "rule": "当其他角色死亡后，你可以摸三张牌，然后获得“武圣”“当先”“制蛮”中的一个。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            },
+            {
+              "id": 3797,
+              "name": "镇南",
+              "rule": "限定技，准备阶段，你可弃置2张牌，视为使用一张由你指定任意目标的【南蛮入侵】。然后若你对指定目标： •造成了伤害，其随机弃置一张牌； •未造成伤害，你本回合对其使用牌无次数限制。",
+              "ownerId": "g351",
+              "ownerName": "鲍三娘",
+              "via": "official-link"
+            }
+          ]
         }
       ],
       "skins": [
@@ -4946,7 +5187,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，游戏开始时，你获得3枚“橘”标记。当有“橘”的角色受到伤害时，防止此伤害并移除1枚“橘”。有“橘”的角色摸牌阶段多摸一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 806,
@@ -4958,7 +5200,8 @@ window.SGS_DATA = {
           ],
           "rule": "若你没有“橘”，你可以跳过摸牌阶段并获得1枚“橘”。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 805,
@@ -4970,7 +5213,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段开始时，你可以失去1点体力或移除1枚“橘”，然后令一名其他角色获得1枚“橘”。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -5056,7 +5300,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "距离"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 815,
@@ -5068,7 +5313,8 @@ window.SGS_DATA = {
           ],
           "rule": "当你每回合首次使用一种类型的牌后，你可以将之置于牌堆顶，然后摸一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 816,
@@ -5080,7 +5326,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，当你摸牌时，你改为从牌堆底摸牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -5170,7 +5417,17 @@ window.SGS_DATA = {
           ],
           "rule": "当每回合首次有牌移出/移入游戏后，你可以与一名其他角色各摸/弃置一张牌，然后你可以令其中一名手牌数为X的角色回复1点体力（X为“箜声”牌数）。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 3178,
+              "name": "箜声",
+              "rule": "准备阶段，你可以将任意张牌置于你的武将牌上。结束阶段，你获得“箜声”牌中的非装备牌，然后令一名角色使用剩余“箜声”牌并失去1点体力。",
+              "ownerId": "g411",
+              "ownerName": "周妃",
+              "via": "quote"
+            }
+          ]
         },
         {
           "id": 3178,
@@ -5182,7 +5439,8 @@ window.SGS_DATA = {
           ],
           "rule": "准备阶段，你可以将任意张牌置于你的武将牌上。结束阶段，你获得“箜声”牌中的非装备牌，然后令一名角色使用剩余“箜声”牌并失去1点体力。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -5277,7 +5535,25 @@ window.SGS_DATA = {
           ],
           "rule": "每回合限一次，当你使用【杀】或伤害锦囊牌时，你可以猜测其中一个目标的手牌中是否有基本牌、锦囊牌或装备牌，若至少猜对：1项，本回合你下次对其伤害+1；2项，此牌不计入次数，你摸两张牌；3项，你获得“奸雄”“行殇”直到你下回合开始。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 717,
+              "name": "奸雄",
+              "rule": "当你受到伤害后，你可以摸一张牌，并获得造成此伤害的牌。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            },
+            {
+              "id": 105,
+              "name": "行殇",
+              "rule": "当其他角色死亡时，你可以获得其所有牌。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            }
+          ]
         },
         {
           "id": 3965,
@@ -5289,7 +5565,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，准备阶段和结束阶段，你随机观看手牌数不是全场唯一最多的一名其他角色的手牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -5360,7 +5637,8 @@ window.SGS_DATA = {
           ],
           "rule": "结束阶段，你可以选择一名其他角色，本回合结束时和其下回合结束时，其将手牌调整至与你手牌数相同（至多摸至五张）。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -5457,7 +5735,8 @@ window.SGS_DATA = {
           "mechanics": [
             "普通锦囊牌",
             "距离"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -5522,7 +5801,8 @@ window.SGS_DATA = {
           ],
           "rule": "当你成为其他角色使用牌的目标后，你可以令手牌数最少的一名角色摸一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 811,
@@ -5536,7 +5816,8 @@ window.SGS_DATA = {
           ],
           "rule": "转换技： 阳：出牌阶段限一次，你可以交给手牌数最多的其他角色一张牌，并对其造成1点伤害。若其因此死亡，你可以令一名角色将手牌摸至四张。 阴：当其他角色对你造成伤害后，你可以观看其手牌，并交给其一张牌。当前回合结束阶段，若其未失去此牌，你将手牌摸至四张。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -5614,7 +5895,33 @@ window.SGS_DATA = {
           ],
           "rule": "首回合开始时，你依次令两名其他角色获得“龙印”“凤印”标记。出牌阶段限一次（你的第一回合外），或当有“龙印”或“凤印”的角色死亡时，你可以转移“龙印”“凤印”。 “龙印”视为拥有“火计”；“凤印”视为拥有“连环”；皆有时，可以弃置“龙印”“凤印”发动“业炎”。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 3260,
+              "name": "火计",
+              "rule": "你可以将一张红色牌当【火攻】使用。 你的【火攻】改为令目标展示随机手牌，你弃置与展示牌颜色相同的牌以造成伤害。",
+              "ownerId": "g454",
+              "ownerName": "界卧龙诸葛亮",
+              "via": "quote"
+            },
+            {
+              "id": 910,
+              "name": "连环",
+              "rule": "你可以将一张梅花牌当【铁索连环】使用或重铸。你使用【铁索连环】可以多指定一个目标。",
+              "ownerId": "g455",
+              "ownerName": "界庞统",
+              "via": "quote"
+            },
+            {
+              "id": 306,
+              "name": "业炎",
+              "rule": "限定技，出牌阶段，你可以选择至多三名角色，对其造成共计至多3点火焰伤害。若你将对一名角色分配至少2点伤害，你须先弃置四张花色各不相同的手牌并失去3点体力。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "quote"
+            }
+          ]
         },
         {
           "id": 845,
@@ -5629,7 +5936,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "连环状态"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 846,
@@ -5641,7 +5949,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，当你受到属性伤害或锦囊牌造成的伤害时，若你没有“龙印”“凤印”且装备区里没有防具牌，你防止此伤害。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -5716,7 +6025,8 @@ window.SGS_DATA = {
           ],
           "rule": "结束阶段，你可以观看牌堆顶三张牌，然后你每满足一项条件，便获得其中一张牌，将剩余牌以任意顺序置于牌堆顶（1.本回合造成过伤害；2.本回合未弃置过牌；3.手牌数全场最少）。若均不满足，你与一名其他角色失去1点体力。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 819,
@@ -5728,7 +6038,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，当你每回合首次成为其他角色【杀】或【决斗】的目标后，若其手牌数大于等于你，此牌对你无效。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -5810,11 +6121,12 @@ window.SGS_DATA = {
             "伤害",
             "牌差"
           ],
-          "rule": "游戏开始时，你获得3枚“暴戾”标记(标记上限为3)。出牌阶段，你可以交给一名其他角色1枚“暴戾”标记，你对其造成的伤害+1，且其出牌阶段开始时移除“暴戾”标记并随机执行一项： 1.受到1点火焰伤害且本回合不能使用【杀】指定你为目标； 2.失去1点体力且本回合手牌上限-1； 3.你随机获得其一张手牌和一张装备区里的牌。",
+          "rule": "游戏开始时，你获得3枚“暴戾”标记（标记上限为3）。出牌阶段，你可以交给一名其他角色1枚“暴戾”标记，你对其造成的伤害+1，且其出牌阶段开始时移除“暴戾”标记并随机执行一项： 1.受到1点火焰伤害且本回合不能使用【杀】指定你为目标； 2.失去1点体力且本回合手牌上限-1； 3.你随机获得其一张手牌和一张装备区里的牌。",
           "strategy": "",
           "mechanics": [
             "手牌上限"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3447,
@@ -5826,7 +6138,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，当其他角色进入濒死状态时，你获得1枚“暴戾”标记，然后若其需要超过一张【桃】或【酒】救回，你获得使其进入此濒死状态的牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -5908,7 +6221,8 @@ window.SGS_DATA = {
           "mechanics": [
             "判定",
             "距离"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 831,
@@ -5921,7 +6235,8 @@ window.SGS_DATA = {
           ],
           "rule": "当你成为锦囊牌的目标时，若此牌的目标数大于1，你可以交给其中一名目标角色一张牌，然后摸一张牌，若你给出的牌是装备牌，改为摸两张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -6009,7 +6324,8 @@ window.SGS_DATA = {
             "延时锦囊牌",
             "连环状态",
             "拼点"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 823,
@@ -6020,11 +6336,21 @@ window.SGS_DATA = {
             "过牌",
             "次数/距离"
           ],
-          "rule": "出牌阶段限一次，你可以废除一个装备栏并于本回合获得对应效果： •武器栏，使用【杀】的限制次数+3； •防具栏，摸三张牌且手牌上限+3； •坐骑栏，使用牌无距离限制； •宝物栏，获得“ 集智 ”。",
+          "rule": "出牌阶段限一次，你可以废除一个装备栏并于本回合获得对应效果： •武器栏，使用【杀】的限制次数+3； •防具栏，摸三张牌且手牌上限+3； •坐骑栏，使用牌无距离限制； •宝物栏，获得“集智”。",
           "strategy": "",
           "mechanics": [
             "手牌上限",
             "距离"
+          ],
+          "references": [
+            {
+              "id": 870,
+              "name": "集智",
+              "rule": "当你使用非转化锦囊牌时，你可以摸一张牌，若此牌是基本牌，你可以弃置此牌令你本回合手牌上限+1。",
+              "ownerId": "g441",
+              "ownerName": "界黄月英",
+              "via": "official-link"
+            }
           ]
         },
         {
@@ -6035,9 +6361,27 @@ window.SGS_DATA = {
           "tags": [
             "形态"
           ],
-          "rule": "觉醒技，准备阶段，若你的装备栏均被废除或体力值为1，你减少1点体力上限，将手牌摸至体力上限，失去“决堰”并获得“ 怀柔 ”。",
+          "rule": "觉醒技，准备阶段，若你的装备栏均被废除或体力值为1，你减少1点体力上限，将手牌摸至体力上限，失去“决堰”并获得“怀柔”。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 825,
+              "name": "怀柔",
+              "rule": "出牌阶段，你可以重铸装备牌。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            },
+            {
+              "id": 823,
+              "name": "决堰",
+              "rule": "出牌阶段限一次，你可以废除一个装备栏并于本回合获得对应效果： •武器栏，使用【杀】的限制次数+3； •防具栏，摸三张牌且手牌上限+3； •坐骑栏，使用牌无距离限制； •宝物栏，获得“集智”。",
+              "ownerId": "g414",
+              "ownerName": "陆抗",
+              "via": "quote"
+            }
+          ]
         }
       ],
       "skins": [
@@ -6100,8 +6444,8 @@ window.SGS_DATA = {
       "pack": "璀璨星河·虎贲",
       "family": "璀璨星河",
       "series": "璀璨星河·虎贲",
-      "tagline": "让自己保持在受伤状态可以避免自己变成\"白板\"。",
-      "summary": "让自己保持在受伤状态可以避免自己变成\"白板\"。",
+      "tagline": "让自己保持在受伤状态可以避免自己变成“白板”。",
+      "summary": "让自己保持在受伤状态可以避免自己变成“白板”。",
       "bio": "魏利城（今江苏赣[gàn]榆西）人。魏文帝黄初中利城郡反，推唐咨为主。后为魏军击破，遂亡至吴，官至左将军，封侯、持节。后助诸葛诞拒魏，兵败被俘。为安抚吴国军民，魏主拜唐咨为安远将军。",
       "artist": "NOVART",
       "skills": [
@@ -6114,10 +6458,20 @@ window.SGS_DATA = {
             "过牌",
             "拆牌"
           ],
-          "rule": "锁定技，若全场已受伤角色数大于等于： •1，你视为拥有“ 恂恂 ”； •2，当你使用装备牌时，你摸一张牌； •3，你跳过弃牌阶段。",
+          "rule": "锁定技，若全场已受伤角色数大于等于： •1，你视为拥有“恂恂”； •2，当你使用装备牌时，你摸一张牌； •3，你跳过弃牌阶段。",
           "strategy": "",
           "mechanics": [
             "已受伤"
+          ],
+          "references": [
+            {
+              "id": 725,
+              "name": "恂恂",
+              "rule": "摸牌阶段开始时，你可以观看牌堆顶的四张牌，然后将其中两张牌置于牌堆顶，将剩余牌置于牌堆底。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            }
           ]
         }
       ],
@@ -6196,7 +6550,8 @@ window.SGS_DATA = {
           ],
           "rule": "每回合限三次，当你于出牌阶段使用牌连续指定同一名角色为目标时，你可以摸一张牌，然后你可以将此牌交给该角色。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -6275,7 +6630,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，游戏开始时，你指定一名其他角色，在本局中，当你对其造成伤害或其回复体力后，你摸一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 860,
@@ -6287,7 +6643,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段限一次，你可以令一名其他角色摸一张牌，然后其可以使用此牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -6355,7 +6712,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "场上"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -6419,7 +6777,8 @@ window.SGS_DATA = {
           "mechanics": [
             "判定",
             "区域"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 857,
@@ -6431,7 +6790,17 @@ window.SGS_DATA = {
           ],
           "rule": "限定技，出牌阶段，你可以选择一名角色，你每发动过一次“掠命”，其便随机使用牌堆中的一张不同副类型的装备牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 856,
+              "name": "掠命",
+              "rule": "出牌阶段限一次，你选择一名装备区里牌数少于你的其他角色，令其选择一个点数，然后你判定，若其选择的点数与判定牌点数： •相同，你对其造成2点伤害； •不同，你随机获得其区域里的一张牌。",
+              "ownerId": "g419",
+              "ownerName": "张济",
+              "via": "quote"
+            }
+          ]
         }
       ],
       "skins": [
@@ -6498,7 +6867,8 @@ window.SGS_DATA = {
           ],
           "rule": "准备阶段，你可以对一名体力值小于等于你的其他角色造成0~2点随机伤害。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 855,
@@ -6510,7 +6880,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段限一次，当你使用的锦囊牌置入弃牌堆时，你可以减少1点体力上限获得之。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -6581,7 +6952,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，当你的牌因弃置置入弃牌堆后，你根据花色获得1枚对应标记： •黑桃“紫微”；•梅花“后土”； •红桃“玉清”；•方片“勾陈”（每种至多1枚）。 游戏开始时，你获得以上四种标记。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3448,
@@ -6593,7 +6965,17 @@ window.SGS_DATA = {
           ],
           "rule": "准备阶段或结束阶段，你可以观看牌堆顶的X张牌（X为你“法箓”的标记数），然后将这些牌以任意顺序置于牌堆顶或牌堆底。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 865,
+              "name": "法箓",
+              "rule": "锁定技，当你的牌因弃置置入弃牌堆后，你根据花色获得1枚对应标记： •黑桃“紫微”；•梅花“后土”； •红桃“玉清”；•方片“勾陈”（每种至多1枚）。 游戏开始时，你获得以上四种标记。",
+              "ownerId": "g425",
+              "ownerName": "张琪瑛",
+              "via": "quote"
+            }
+          ]
         },
         {
           "id": 3446,
@@ -6610,7 +6992,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "判定"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -6684,7 +7067,8 @@ window.SGS_DATA = {
           "mechanics": [
             "距离",
             "区域"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 864,
@@ -6696,7 +7080,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段限一次，当你对一名其他角色连续使用两张牌后，你可以将一张手牌当【顺手牵羊】对其使用（须合法）。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -6763,7 +7148,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，当你受到伤害时，若造成伤害的牌： •为红色，伤害来源摸一张牌； •不为红色，你摸一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3159,
@@ -6775,7 +7161,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段限两次，你可以令一名其他角色视为对你使用一张【决斗】。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -6834,7 +7221,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段限一次，你可以弃置任意张牌，然后摸等量张牌，若你以此法弃置了所有手牌，你额外摸一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3047,
@@ -6847,7 +7235,8 @@ window.SGS_DATA = {
           ],
           "rule": "主公技，其他吴势力角色于其回合内回复体力时，若其体力值大于等于你，则其可以改为令你回复1点体力，然后其摸一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -6951,7 +7340,8 @@ window.SGS_DATA = {
           "mechanics": [
             "手牌上限",
             "判定"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 46,
@@ -6963,7 +7353,8 @@ window.SGS_DATA = {
           ],
           "rule": "你可以将一张黑色手牌当【闪】使用或打出。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -7077,7 +7468,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段限一次，你可以弃置一张牌令一名男性角色视为对另一名男性角色使用一张【决斗】（不能被【无懈可击】抵消）。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 876,
@@ -7089,7 +7481,8 @@ window.SGS_DATA = {
           ],
           "rule": "结束阶段，若你没有手牌，你可以摸两张牌，否则你可以摸一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -7171,7 +7564,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "距离"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -7252,7 +7646,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "距离"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 870,
@@ -7267,7 +7662,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "手牌上限"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -7349,7 +7745,8 @@ window.SGS_DATA = {
           ],
           "rule": "当你失去装备区里的一张牌后，你可以摸两张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 874,
@@ -7363,7 +7760,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段限一次，你可以选择一名男性角色，弃置一张手牌或将一张装备牌置入其装备区，然后你与其中体力值较大的角色摸一张牌，体力值较小的角色回复1点体力。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -7458,7 +7856,8 @@ window.SGS_DATA = {
           ],
           "rule": "游戏开始时，你随机获得三张武将牌作为“化身”牌，然后展示其中一张，获得此“化身”牌上的一个技能，且性别和势力视为与之相同。回合开始时和回合结束后，你可以选择一项： 1.替换展示的“化身”牌及因此获得的技能； 2.移去至多两张“化身”牌并获得等量新的“化身”牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 888,
@@ -7471,7 +7870,17 @@ window.SGS_DATA = {
           ],
           "rule": "当你受到1点伤害后，你可以获得一张新的“化身”牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 881,
+              "name": "化身",
+              "rule": "游戏开始时，你随机获得三张武将牌作为“化身”牌，然后展示其中一张，获得此“化身”牌上的一个技能，且性别和势力视为与之相同。回合开始时和回合结束后，你可以选择一项： 1.替换展示的“化身”牌及因此获得的技能； 2.移去至多两张“化身”牌并获得等量新的“化身”牌。",
+              "ownerId": "g447",
+              "ownerName": "界左慈",
+              "via": "quote"
+            }
+          ]
         }
       ],
       "skins": [
@@ -7516,7 +7925,7 @@ window.SGS_DATA = {
       "series": "界限突破·风包",
       "tagline": "控制其他角色的判定牌，依靠【闪】和【闪电】杀死脆弱的武将。没有【闪】时很脆弱，会成为敌人优先控制的目标。",
       "summary": "控制其他角色的判定牌，依靠【闪】和【闪电】杀死脆弱的武将。没有【闪】时很脆弱，会成为敌人优先控制的目标。",
-      "bio": "巨鹿人，黄巾起义军首领，太平道创始人。张角早年信奉黄老学说，对在汉代十分流行的谶[chèn]纬之学也深有研究，对民间医术 、巫术也很熟悉。",
+      "bio": "巨鹿人，黄巾起义军首领，太平道创始人。张角早年信奉黄老学说，对在汉代十分流行的谶[chèn]纬之学也深有研究，对民间医术、巫术也很熟悉。",
       "artist": "青骑士",
       "skills": [
         {
@@ -7533,7 +7942,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "判定"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 883,
@@ -7548,7 +7958,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "判定"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3048,
@@ -7560,7 +7971,8 @@ window.SGS_DATA = {
           ],
           "rule": "主公技，其他群势力角色的出牌阶段限一次，其可以交给你一张【闪】或黑桃手牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -7643,10 +8055,20 @@ window.SGS_DATA = {
             "过牌",
             "拆牌"
           ],
-          "rule": "每回合限一次，你可以扣置一张手牌当任意基本牌或普通锦囊牌使用或打出。其他角色可以同时质疑并翻开此牌： •若为假，此牌作废，质疑者摸一张牌； •若为真，质疑者获得“ 缠怨 ”，然后弃置一张牌或失去1点体力。",
+          "rule": "每回合限一次，你可以扣置一张手牌当任意基本牌或普通锦囊牌使用或打出。其他角色可以同时质疑并翻开此牌： •若为假，此牌作废，质疑者摸一张牌； •若为真，质疑者获得“缠怨”，然后弃置一张牌或失去1点体力。",
           "strategy": "",
           "mechanics": [
             "普通锦囊牌"
+          ],
+          "references": [
+            {
+              "id": 885,
+              "name": "缠怨",
+              "rule": "锁定技，你不能质疑“蛊惑”牌。若你的体力值小于等于1，你的其他技能失效。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            }
           ]
         }
       ],
@@ -7711,7 +8133,8 @@ window.SGS_DATA = {
           ],
           "rule": "准备阶段，你可以观看牌堆顶的五张牌（存活角色数小于4时改为三张），然后将之以任意顺序置于牌堆顶或牌堆底。若皆置于牌堆底，结束阶段你可以再次发动本技能。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 36,
@@ -7723,7 +8146,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，若你没有手牌，你不能成为【杀】或【决斗】的目标。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -7807,7 +8231,8 @@ window.SGS_DATA = {
           ],
           "rule": "当你于出牌阶段使用牌后，你可以摸一张牌，若如此做，当你本阶段使用下一张牌后，你不能以此法摸牌且须弃置一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 890,
@@ -7819,7 +8244,17 @@ window.SGS_DATA = {
           ],
           "rule": "当其他角色于其回合内使用第二张牌后，你可以弃置一张牌，令其于本回合获得“誉虚”。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 889,
+              "name": "誉虚",
+              "rule": "当你于出牌阶段使用牌后，你可以摸一张牌，若如此做，当你本阶段使用下一张牌后，你不能以此法摸牌且须弃置一张牌。",
+              "ownerId": "g427",
+              "ownerName": "许靖",
+              "via": "quote"
+            }
+          ]
         }
       ],
       "skins": [
@@ -7877,7 +8312,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，当你成为一名角色使用【杀】的目标后，除非其弃置一张基本牌，否则令此【杀】对你无效。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 893,
@@ -7889,7 +8325,8 @@ window.SGS_DATA = {
           ],
           "rule": "你可以跳过出牌阶段，然后弃牌阶段开始时，你可以弃置一张手牌并令一名其他角色执行一个额外的回合。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 894,
@@ -7900,9 +8337,27 @@ window.SGS_DATA = {
             "回复",
             "形态"
           ],
-          "rule": "主公技，觉醒技，准备阶段，若你是全场体力值最小的角色，你增加1点体力上限，回复至3点体力，然后获得“ 激将 ”“ 思蜀 ”。",
+          "rule": "主公技，觉醒技，准备阶段，若你是全场体力值最小的角色，你增加1点体力上限，回复至3点体力，然后获得“激将”“思蜀”。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 3045,
+              "name": "激将",
+              "rule": "主公技，其他蜀势力角色可以在你需要时代替你使用或打出【杀】（视为由你使用或打出）；每回合限一次，其他蜀势力角色于其回合外使用、打出或替你使用或打出【杀】时，其可以令你摸一张牌。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            },
+            {
+              "id": 895,
+              "name": "思蜀",
+              "rule": "出牌阶段开始时，你可以指定一名角色，令其本局【乐不思蜀】判定效果反转。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            }
+          ]
         }
       ],
       "skins": [
@@ -7972,7 +8427,8 @@ window.SGS_DATA = {
           ],
           "rule": "你可以将两张花色相同的手牌当【万箭齐发】使用。你使用【万箭齐发】可以少选一个目标。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3046,
@@ -7986,7 +8442,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "手牌上限"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -8051,7 +8508,8 @@ window.SGS_DATA = {
           "mechanics": [
             "普通锦囊牌",
             "场上"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -8090,8 +8548,8 @@ window.SGS_DATA = {
       "pack": "神话再临·雷包",
       "family": "神话再临",
       "series": "神话再临·雷包",
-      "tagline": "要特别注意通过积攒\"荣\"，达成对场面的控制",
-      "summary": "要特别注意通过积攒\"荣\"，达成对场面的控制",
+      "tagline": "要特别注意通过积攒“荣”，达成对场面的控制",
+      "summary": "要特别注意通过积攒“荣”，达成对场面的控制",
       "bio": "毌[guàn]丘俭，字仲恭，武威太守毌丘兴之子。毌丘兴去世后，毌丘俭袭封高阳乡侯，并担任平原侯文学一职。魏明帝曹叡即位后，拜尚书郎、羽林监，迁洛阳典农。劝说魏明帝停建皇宫工程，拜荆州刺史。青龙三年（235年），迁度辽将军、幽州刺史。景初二年（238年），跟从司马懿攻灭辽东公孙渊；正始年间，两次攻打高句丽，攻破丸都城，几亡其国。迁镇南将军、豫州刺史，转扬州都督，击退吴国诸葛恪进犯，军功累累。效忠魏国王室，感念魏明帝厚恩。正元二年（255年），司马师废黜魏帝曹芳后，联合文钦起兵勤王，成为“淮南三叛”[王凌、毌丘俭、诸葛诞]之一，可惜准备不足，兵败身亡。",
       "artist": "凝聚永恒",
       "skills": [
@@ -8105,7 +8563,8 @@ window.SGS_DATA = {
           ],
           "rule": "当你使用【杀】或伤害锦囊牌时，你可以选择其中一个手牌数大于等于你的目标角色，将其一张牌置于你的武将牌上，称为“荣”。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 828,
@@ -8115,9 +8574,19 @@ window.SGS_DATA = {
           "tags": [
             "形态"
           ],
-          "rule": "觉醒技，准备阶段，若“荣”的数量大于等于3，你用任意手牌替换等量的“荣”，减少1点体力上限并获得“ 清侧 ”。",
+          "rule": "觉醒技，准备阶段，若“荣”的数量大于等于3，你用任意手牌替换等量的“荣”，减少1点体力上限并获得“清侧”。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 829,
+              "name": "清侧",
+              "rule": "出牌阶段，若场上有牌，你可以获得一张“荣”并弃置一张手牌，然后弃置场上一张牌。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            }
+          ]
         }
       ],
       "skins": [
@@ -8176,7 +8645,8 @@ window.SGS_DATA = {
           ],
           "rule": "每回合限一次，当你获得牌后，若你有与这些牌同名的手牌，你可以展示之并弃置获得的同名牌，然后摸弃牌数两倍的牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 899,
@@ -8189,7 +8659,8 @@ window.SGS_DATA = {
           ],
           "rule": "限定技，当你进入濒死状态时，你可以令每名其他角色各交给你一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 900,
@@ -8203,7 +8674,8 @@ window.SGS_DATA = {
           ],
           "rule": "限定技，结束阶段，若你没有手牌，你可以观看牌堆顶的四张牌，然后获得其中的非基本牌，并使用其中的基本牌（不能使用则弃置）。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -8256,7 +8728,8 @@ window.SGS_DATA = {
           ],
           "rule": "当你使用【决斗】或红色【杀】指定目标后，或成为【决斗】或红色【杀】的目标后，你可以摸一张牌。每回合首次【决斗】或红色【杀】因弃置进入弃牌堆后，你可以失去1点体力获得之。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3202,
@@ -8267,9 +8740,27 @@ window.SGS_DATA = {
             "回复",
             "形态"
           ],
-          "rule": "觉醒技，准备阶段，若你的体力值为1，你减少1点体力上限并获得“ 英姿 ”“ 英魂 ”，本回合结束阶段，你摸两张牌或回复1点体力。",
+          "rule": "觉醒技，准备阶段，若你的体力值为1，你减少1点体力上限并获得“英姿”“英魂”，本回合结束阶段，你摸两张牌或回复1点体力。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 712,
+              "name": "英姿",
+              "rule": "锁定技，摸牌阶段，你多摸一张牌。你的手牌上限为你的体力上限。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            },
+            {
+              "id": 108,
+              "name": "英魂",
+              "rule": "准备阶段，若你已受伤，你可以选择一名其他角色并选择一项： 1.令其摸X张牌，然后弃置一张牌； 2.令其摸一张牌，然后弃置X张牌。（X为你已损失体力值）",
+              "ownerId": "g458",
+              "ownerName": "界孙坚",
+              "via": "official-link"
+            }
+          ]
         },
         {
           "id": 897,
@@ -8284,7 +8775,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "拼点"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -8387,7 +8879,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段限一次，你可以展示一名其他角色一张手牌，然后你可以选择你的一张牌，你与其交换这两张牌，交换前的牌点数小的角色摸一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 902,
@@ -8398,11 +8891,21 @@ window.SGS_DATA = {
             "回复",
             "限定"
           ],
-          "rule": "限定技，当其他角色死亡时，若你已受伤，你可以回复1点体力；若你未受伤，你可以增加1点体力上限。若如此做，你获得“ 展骥 ”。",
+          "rule": "限定技，当其他角色死亡时，若你已受伤，你可以回复1点体力；若你未受伤，你可以增加1点体力上限。若如此做，你获得“展骥”。",
           "strategy": "",
           "mechanics": [
             "已受伤",
             "未受伤"
+          ],
+          "references": [
+            {
+              "id": 903,
+              "name": "展骥",
+              "rule": "锁定技，当你于出牌阶段内非因本技能而摸牌后，你摸一张牌。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            }
           ]
         }
       ],
@@ -8459,7 +8962,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "攻击范围"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -8537,7 +9041,8 @@ window.SGS_DATA = {
             "判定",
             "翻面",
             "距离"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 905,
@@ -8553,7 +9058,8 @@ window.SGS_DATA = {
             "翻面",
             "场上",
             "移动"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -8614,7 +9120,8 @@ window.SGS_DATA = {
           ],
           "rule": "当你于出牌阶段对其他角色造成伤害后，若其技能未因本技能失效，你可以令其武将牌上的一个技能于下回合结束前失效，然后结束出牌阶段。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 924,
@@ -8630,7 +9137,8 @@ window.SGS_DATA = {
             "攻击范围",
             "手牌上限",
             "已受伤"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -8694,7 +9202,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "手牌上限"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 922,
@@ -8709,7 +9218,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "手牌上限"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -8766,7 +9276,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "重铸"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 911,
@@ -8779,9 +9290,35 @@ window.SGS_DATA = {
             "拆牌",
             "限定"
           ],
-          "rule": "限定技，当你处于濒死状态时，你可以：弃置所有牌，复原你的武将牌，摸三张牌，回复至3点体力，然后获得“ 八阵 ”“ 火计 ”“ 看破 ”中的一个。",
+          "rule": "限定技，当你处于濒死状态时，你可以：弃置所有牌，复原你的武将牌，摸三张牌，回复至3点体力，然后获得“八阵”“火计”“看破”中的一个。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 96,
+              "name": "八阵",
+              "rule": "锁定技，若你的装备区里没有防具牌，你视为装备着【八卦阵】。",
+              "ownerId": "g454",
+              "ownerName": "界卧龙诸葛亮",
+              "via": "official-link"
+            },
+            {
+              "id": 3260,
+              "name": "火计",
+              "rule": "你可以将一张红色牌当【火攻】使用。 你的【火攻】改为令目标展示随机手牌，你弃置与展示牌颜色相同的牌以造成伤害。",
+              "ownerId": "g454",
+              "ownerName": "界卧龙诸葛亮",
+              "via": "official-link"
+            },
+            {
+              "id": 3261,
+              "name": "看破",
+              "rule": "你可以将一张黑色牌当【无懈可击】使用。 你的【无懈可击】不能被响应。",
+              "ownerId": "g454",
+              "ownerName": "界卧龙诸葛亮",
+              "via": "official-link"
+            }
+          ]
         }
       ],
       "skins": [
@@ -8841,7 +9378,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，当其他角色对你造成伤害后，其在你下回合出牌阶段开始时失去至1点体力，然后此阶段结束时其回复以此法失去的体力。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 913,
@@ -8854,7 +9392,8 @@ window.SGS_DATA = {
           ],
           "rule": "限定技，出牌阶段，你可以将装备区里任意张牌置于一名其他角色的武将牌上。当其造成伤害时，其移除一张“赠刀”牌令此伤害+1。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -8907,7 +9446,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，若你的装备区里没有防具牌，你视为装备着【八卦阵】。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3260,
@@ -8921,7 +9461,8 @@ window.SGS_DATA = {
           ],
           "rule": "你可以将一张红色牌当【火攻】使用。 你的【火攻】改为令目标展示随机手牌，你弃置与展示牌颜色相同的牌以造成伤害。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3261,
@@ -8933,7 +9474,8 @@ window.SGS_DATA = {
           ],
           "rule": "你可以将一张黑色牌当【无懈可击】使用。 你的【无懈可击】不能被响应。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 908,
@@ -8947,7 +9489,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "手牌上限"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -9025,7 +9568,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，其他角色对你造成的伤害，和你对其他角色造成的伤害均视为失去体力。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 1186,
@@ -9037,7 +9581,8 @@ window.SGS_DATA = {
           ],
           "rule": "回合结束后，你可以令一名角色将手牌摸至X张（X为其体力上限且至多为5）。其下回合开始时，若其手牌数全场最多，其此回合使用牌不能指定其他角色为目标。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -9097,7 +9642,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段开始时，你可以弃置手中一张非基本牌，令所有其他角色选择一项： 1.弃置一张牌； 2.本回合不能使用或打出牌。 若如此做，结束阶段，若你于本回合出牌阶段造成过伤害，你获得牌堆中一张【杀】或伤害锦囊牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -9160,7 +9706,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "距离"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 925,
@@ -9175,7 +9722,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "距离"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -9257,7 +9805,8 @@ window.SGS_DATA = {
           "mechanics": [
             "拼点",
             "区域"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 1190,
@@ -9271,7 +9820,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段限一次，你可以交给一名角色一张手牌，然后当其于其下回合出牌阶段对一名角色首次造成伤害后，你摸一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -9333,7 +9883,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "手牌上限"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 946,
@@ -9345,7 +9896,17 @@ window.SGS_DATA = {
           ],
           "rule": "当你受到伤害后，你可以摸随机1~2张牌且令下次“严教”亮出的牌数+X（X为你已损失体力值，至多亮出十张）。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 945,
+              "name": "严教",
+              "rule": "出牌阶段限一次，你可以令一名其他角色亮出牌堆顶4张牌并将之分成点数之和相等的两组，你与其各获得其中一组，若剩余牌数大于1，你本回合手牌上限-1。",
+              "ownerId": "g466",
+              "ownerName": "张昌蒲",
+              "via": "quote"
+            }
+          ]
         }
       ],
       "skins": [
@@ -9443,7 +10004,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "距离"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 937,
@@ -9455,7 +10017,8 @@ window.SGS_DATA = {
           ],
           "rule": "当你使用【杀】指定目标后，你可以弃置其一张牌，若弃置的牌是： •基本牌，其获得此【杀】； •非基本牌，其不能抵消此【杀】，你本回合使用【杀】的限制次数+1。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -9510,7 +10073,8 @@ window.SGS_DATA = {
           ],
           "rule": "当一名角色死亡时，你可以令其选择其武将牌上的一个技能（限定技、觉醒技、主公技和包含隐匿的技能除外），你失去上次以此法获得的技能，然后获得此技能。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 956,
@@ -9527,7 +10091,8 @@ window.SGS_DATA = {
           "mechanics": [
             "延时锦囊牌",
             "判定"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -9591,7 +10156,8 @@ window.SGS_DATA = {
           ],
           "rule": "当你受到伤害时，你可以弃置一张红桃牌防止之并选择一项，令一名其他角色： 1.受到伤害来源的1点伤害并摸X张牌（X为其已损失体力值且至多为5）； 2.失去1点体力并获得你弃置的牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 926,
@@ -9606,7 +10172,8 @@ window.SGS_DATA = {
           "mechanics": [
             "手牌上限",
             "判定"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 958,
@@ -9623,7 +10190,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "判定"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -9709,7 +10277,17 @@ window.SGS_DATA = {
           ],
           "rule": "你可以将一张黑桃手牌当【酒】使用。你使用【酒】无次数限制。当你使用【酒】【杀】造成伤害后，本回合“崩坏”失效。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 111,
+              "name": "崩坏",
+              "rule": "锁定技，结束阶段，若你不是体力值最小的角色，你失去1点体力或减少1点体力上限。",
+              "ownerId": "g470",
+              "ownerName": "界董卓",
+              "via": "quote"
+            }
+          ]
         },
         {
           "id": 110,
@@ -9721,7 +10299,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，你对女性角色使用的【杀】和女性角色对你使用的【杀】均需使用两张【闪】才能抵消。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 111,
@@ -9733,7 +10312,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，结束阶段，若你不是体力值最小的角色，你失去1点体力或减少1点体力上限。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 950,
@@ -9750,7 +10330,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "判定"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -9807,7 +10388,8 @@ window.SGS_DATA = {
           ],
           "rule": "结束阶段，你可以令一名其他角色弃置你一张手牌，若不为： •【杀】，你获得其一张牌； •黑色牌，你摸一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 954,
@@ -9819,7 +10401,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段，你可以弃置任意张黑色牌，然后摸等量张牌。你本阶段以此法弃置的总牌数不能大于你的体力上限。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -9884,7 +10467,8 @@ window.SGS_DATA = {
           ],
           "rule": "当其他角色获得你的手牌后，若你的手牌数小于体力值，你可以摸一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 952,
@@ -9899,7 +10483,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "视为未发动"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -9969,7 +10554,8 @@ window.SGS_DATA = {
           "mechanics": [
             "拼点",
             "距离"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 938,
@@ -9984,7 +10570,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "拼点"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -10053,7 +10640,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "已受伤"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 931,
@@ -10066,7 +10654,8 @@ window.SGS_DATA = {
           ],
           "rule": "限定技，结束阶段，你可以失去任意点体力，你每以此法失去1点体力，便令一名其他角色获得“烈”标记。当有“烈”的角色受到伤害时，其移除“烈”并防止此伤害。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -10127,7 +10716,8 @@ window.SGS_DATA = {
           ],
           "rule": "每名角色限一次，当你对其他角色造成伤害时，你可以防止此伤害，令其交给你一张点数最大的牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 965,
@@ -10141,7 +10731,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段开始时，你可以亮出牌堆顶三张牌，然后你可以弃置任意张手牌，获得任意张亮出的牌（你弃置牌的点数之和不得小于你获得牌的点数之和）。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 967,
@@ -10154,7 +10745,17 @@ window.SGS_DATA = {
           ],
           "rule": "觉醒技，准备阶段，若你以“募兵”累计获得了至少六张【杀】、伤害锦囊牌和武器牌，你回复1点体力或摸两张牌，并修改“募兵”。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 965,
+              "name": "募兵",
+              "rule": "出牌阶段开始时，你可以亮出牌堆顶三张牌，然后你可以弃置任意张手牌，获得任意张亮出的牌（你弃置牌的点数之和不得小于你获得牌的点数之和）。",
+              "ownerId": "g474",
+              "ownerName": "SP张辽",
+              "via": "quote"
+            }
+          ]
         }
       ],
       "skins": [
@@ -10213,7 +10814,8 @@ window.SGS_DATA = {
           ],
           "rule": "摸牌阶段结束时，你可以令一名其他角色摸两张牌，然后你与其之中手牌数大于体力上限的角色弃置两张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 915,
@@ -10229,7 +10831,8 @@ window.SGS_DATA = {
           "mechanics": [
             "普通锦囊牌",
             "距离"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -10294,7 +10897,8 @@ window.SGS_DATA = {
           "mechanics": [
             "判定",
             "距离"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 942,
@@ -10308,7 +10912,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段限一次，你可以摸一张牌，然后将一张手牌置于一名没有“箓”的其他角色的武将牌上，称为“箓”，其不能使用和打出与“箓”类型相同的牌。当其受到伤害或于弃牌阶段弃置至少两张与“箓”类型相同的牌后，将“箓”置入弃牌堆。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -10371,7 +10976,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "手牌上限"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 7005,
@@ -10384,7 +10990,8 @@ window.SGS_DATA = {
           ],
           "rule": "每回合限一次，当你对其他角色造成伤害时，你可以失去1点体力，令此伤害+X（X为其体力值减本次伤害值），造成伤害后，其回复X点体力。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 7007,
@@ -10398,7 +11005,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，结束阶段，你回复所有体力，将手牌摸至体力上限。出牌阶段开始时，你失去以此法回复的体力，弃置你以此法获得的手牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 7006,
@@ -10410,7 +11018,8 @@ window.SGS_DATA = {
           ],
           "rule": "主公技，其他晋势力角色的出牌阶段限一次，其可以交给你一张【杀】或伤害锦囊牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -10490,7 +11099,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "攻击范围"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 7014,
@@ -10503,7 +11113,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段开始时，你可以令你的手牌本阶段对所有角色可见，然后当你于本阶段失去任意花色的最后一张手牌时（每种花色限一次），你摸一张牌或弃置一名其他角色一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 7013,
@@ -10515,7 +11126,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段限一次，你可以展示一名其他角色一张手牌，其当前手牌区内与此牌类型不同的牌均视为【杀】直到其回合结束。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 7015,
@@ -10529,7 +11141,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "攻击范围"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -10596,7 +11209,8 @@ window.SGS_DATA = {
           ],
           "rule": "隐匿。锁定技，你获得牌堆或弃牌堆中的一张宝物牌，然后选择是否使用之。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 7002,
@@ -10609,7 +11223,8 @@ window.SGS_DATA = {
           ],
           "rule": "每回合限一次，当其他角色于其出牌阶段弃置手牌后，你可以令其获得其中的一张牌，你获得剩余牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 7003,
@@ -10624,7 +11239,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "拼点"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -10688,9 +11304,27 @@ window.SGS_DATA = {
           "tags": [
             "伤害"
           ],
-          "rule": "游戏开始时，你获得4枚“爵”标记；结束阶段，你本回合每造成1点伤害，你便获得1枚“爵”。 摸牌阶段开始时，你可以移除1枚“爵”发动“ 突袭 ”； 其他角色的结束阶段，你可以移除1枚“爵”发动“ 骁果 ”。",
+          "rule": "游戏开始时，你获得4枚“爵”标记；结束阶段，你本回合每造成1点伤害，你便获得1枚“爵”。 摸牌阶段开始时，你可以移除1枚“爵”发动“突袭”； 其他角色的结束阶段，你可以移除1枚“爵”发动“骁果”。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 722,
+              "name": "突袭",
+              "rule": "摸牌阶段，你可以少摸任意张牌并获得等量其他角色的各一张手牌。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            },
+            {
+              "id": 2100,
+              "name": "骁果",
+              "rule": "其他角色的结束阶段，你可以弃置一张基本牌，令其选择一项： 1.弃置一张装备牌，你摸一张牌； 2.你对其造成1点伤害。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            }
+          ]
         }
       ],
       "skins": [
@@ -10749,7 +11383,8 @@ window.SGS_DATA = {
           ],
           "rule": "隐匿。当你于其他角色的回合登场后，你可以获得其一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 7009,
@@ -10761,7 +11396,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，出牌阶段，牌堆顶X张牌始终对你可见（X为你的体力上限）。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 7011,
@@ -10774,7 +11410,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段，当你首次使用或打出一种花色的手牌时，你可以从牌堆顶的X张牌中选择获得一张花色不同的牌，并将剩余牌以任意顺序置于牌堆顶。出牌阶段，你至多能使用X张非装备手牌。（X为你的体力上限）",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 7010,
@@ -10787,7 +11424,8 @@ window.SGS_DATA = {
           ],
           "rule": "限定技，出牌阶段，你可以观看牌堆顶的牌并使用之，重复至不能使用（使用【杀】有次数限制）。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -10846,7 +11484,8 @@ window.SGS_DATA = {
           ],
           "rule": "隐匿。锁定技，当你于其他角色的回合登场时，你本回合防止你受到的伤害。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 7021,
@@ -10858,7 +11497,8 @@ window.SGS_DATA = {
           ],
           "rule": "摸牌阶段，你可以改为观看牌堆顶的X张牌（X为牌堆中牌数的个位数），获得其中的一半（向下取整），然后将剩余牌置入牌堆底。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 7022,
@@ -10873,7 +11513,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "距离"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -10937,7 +11578,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "视为未发动"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 7019,
@@ -10947,9 +11589,27 @@ window.SGS_DATA = {
           "tags": [
             "形态"
           ],
-          "rule": "觉醒技，准备阶段，若你本局发动过至少3次“三陈”，你减少1点体力上限，并获得“ 破竹 ”。",
+          "rule": "觉醒技，准备阶段，若你本局发动过至少3次“三陈”，你减少1点体力上限，并获得“破竹”。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 7020,
+              "name": "破竹",
+              "rule": "你可以将一张手牌当【出其不意】使用，若此牌未造成伤害，本回合本技能失效。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            },
+            {
+              "id": 7018,
+              "name": "三陈",
+              "rule": "出牌阶段限一次，你可以令一名角色摸三张牌，然后弃置三张牌。若其以此法弃置的牌类型均不同，其摸一张牌，本技能视为未发动且本回合不能指定其为目标。",
+              "ownerId": "g7006",
+              "ownerName": "杜预",
+              "via": "quote"
+            }
+          ]
         }
       ],
       "skins": [
@@ -11021,7 +11681,17 @@ window.SGS_DATA = {
           ],
           "rule": "隐匿。当你于其他角色的回合登场后，若其有手牌，你可以对其发动“宴戏”。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 7017,
+              "name": "宴戏",
+              "rule": "出牌阶段限一次，你可以令一名其他角色的随机一张手牌与牌堆顶的两张牌混合，你猜测来自其手牌的牌： •若猜对，你获得全部三张牌； •若猜错，你获得选中的牌。 你以此法获得的牌本回合不计入手牌上限。",
+              "ownerId": "g7005",
+              "ownerName": "王元姬",
+              "via": "quote"
+            }
+          ]
         },
         {
           "id": 7017,
@@ -11036,7 +11706,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "手牌上限"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -11101,7 +11772,7 @@ window.SGS_DATA = {
       "series": "璀璨星河·四弼",
       "tagline": "可以辅助队友进行输出或给队友补牌，闭境对敌人有一定威慑能力。",
       "summary": "可以辅助队友进行输出或给队友补牌，闭境对敌人有一定威慑能力。",
-      "bio": "吕凯，字季平，永昌郡不韦县（今云南保山金鸡）人 ，三国时期蜀汉官员。初任永昌郡五官掾功曹。章武三年（223年），建宁太守雍闿反叛，投降吴国，吴国任雍闿为永昌太守，吕凯闭境抗拒雍闿。建兴三年（225年），丞相诸葛亮南征，表奏吕凯功劳，任命他为云南太守，封阳迁亭侯。吕凯还未上任，便被叛乱的少数民族杀害。",
+      "bio": "吕凯，字季平，永昌郡不韦县（今云南保山金鸡）人，三国时期蜀汉官员。初任永昌郡五官掾功曹。章武三年（223年），建宁太守雍闿反叛，投降吴国，吴国任雍闿为永昌太守，吕凯闭境抗拒雍闿。建兴三年（225年），丞相诸葛亮南征，表奏吕凯功劳，任命他为云南太守，封阳迁亭侯。吕凯还未上任，便被叛乱的少数民族杀害。",
       "artist": "大佬荣",
       "skills": [
         {
@@ -11117,7 +11788,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "距离"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 944,
@@ -11129,7 +11801,8 @@ window.SGS_DATA = {
           ],
           "rule": "结束阶段，你可以将一张手牌标记为“闭境”。若你于回合外失去“闭境”牌，当前回合角色弃牌阶段开始时，其须弃置两张牌。准备阶段，你弃置手中的“闭境”牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -11185,7 +11858,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "普通锦囊牌"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 969,
@@ -11198,7 +11872,17 @@ window.SGS_DATA = {
           ],
           "rule": "限定技，当一名角色进入濒死状态时，若其体力上限大于等于你，你可以令其回复至3点体力，复原其装备栏，令其将手牌摸至6-X张（X为以此法复原的装备栏数）。若其是你，你复原“游龙”使用过的牌名。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 968,
+              "name": "游龙",
+              "rule": "转换技，每轮各限一次，你可以废除你装备区里的一个装备栏，视为使用一张未以此法使用过的： 阳：普通锦囊牌； 阴：基本牌。",
+              "ownerId": "g475",
+              "ownerName": "卧龙凤雏",
+              "via": "quote"
+            }
+          ]
         }
       ],
       "skins": [
@@ -11269,7 +11953,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段开始时，你可以选择一项：1.严格递增；2.严格递减。当你本回合使用牌时，若你本阶段使用过的所有牌的点数满足此项，你摸一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 964,
@@ -11282,7 +11967,8 @@ window.SGS_DATA = {
           ],
           "rule": "每回合限一次，当你于回合外使用或打出的牌置入弃牌堆时，你可以将之交给一名手牌比你多的角色。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -11338,7 +12024,8 @@ window.SGS_DATA = {
           "mechanics": [
             "判定",
             "距离"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 960,
@@ -11348,9 +12035,19 @@ window.SGS_DATA = {
           "tags": [
             "形态"
           ],
-          "rule": "觉醒技，准备阶段，若“田”的数量大于等于3，你减少1点体力上限，然后获得“ 急袭 ”，你于本回合结束后执行一个额外回合。",
+          "rule": "觉醒技，准备阶段，若“田”的数量大于等于3，你减少1点体力上限，然后获得“急袭”，你于本回合结束后执行一个额外回合。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 139,
+              "name": "急袭",
+              "rule": "你可以将一张“田”当【顺手牵羊】使用。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            }
+          ]
         }
       ],
       "skins": [
@@ -11422,7 +12119,8 @@ window.SGS_DATA = {
           ],
           "rule": "每回合限一次，每名角色出牌阶段结束时，若其本回合使用过至少两张牌且这些牌花色均相同，你可以弃置一张牌，令其摸两张牌并执行一个额外的出牌阶段。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 962,
@@ -11436,7 +12134,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "攻击范围"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -11493,7 +12192,8 @@ window.SGS_DATA = {
           "mechanics": [
             "手牌上限",
             "距离"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 971,
@@ -11505,7 +12205,17 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，当受到“流矢”效果影响的角色于弃牌阶段弃牌后，你摸等量张牌并移除其“流矢”效果。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 970,
+              "name": "流矢",
+              "rule": "出牌阶段，你可以将一张红桃牌置于牌堆顶，视为对一名角色使用一张无距离和次数限制的【杀】，若此【杀】造成伤害，其手牌上限-1。",
+              "ownerId": "g476",
+              "ownerName": "曹性",
+              "via": "quote"
+            }
+          ]
         }
       ],
       "skins": [
@@ -11552,7 +12262,7 @@ window.SGS_DATA = {
       "series": "文德武备·理",
       "tagline": "没有珠的时候需要队友配合获得珠。",
       "summary": "没有珠的时候需要队友配合获得珠。",
-      "bio": "原董卓帐下武将，任虎贲中郎将，吕布的同乡，主动请命为董卓说服吕布来降。诸侯联军伐董卓之际，李肃协同华雄镇守汜水关，为华雄出谋划策，击败缺粮的孙坚军 。后王允、吕布策划诛杀董卓，拉拢李肃同谋，李肃因久不升迁，心怀不满，与吕布一拍即合，共同谋杀了董卓，后成为吕布的部将。",
+      "bio": "原董卓帐下武将，任虎贲中郎将，吕布的同乡，主动请命为董卓说服吕布来降。诸侯联军伐董卓之际，李肃协同华雄镇守汜水关，为华雄出谋划策，击败缺粮的孙坚军。后王允、吕布策划诛杀董卓，拉拢李肃同谋，李肃因久不升迁，心怀不满，与吕布一拍即合，共同谋杀了董卓，后成为吕布的部将。",
       "artist": "青岛君恒",
       "skills": [
         {
@@ -11566,7 +12276,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，在你的回合外，当其他角色对你造成伤害时，若你： •没有“珠”，你防止此伤害并摸一张牌，然后将一张牌置于你的武将牌上，称为“珠”； •有“珠”，其获得“珠”。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 7029,
@@ -11580,7 +12291,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "攻击范围"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -11645,7 +12357,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "判定"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 7031,
@@ -11657,7 +12370,17 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，当其他角色对你造成伤害或受到你的伤害后，你对其发动“才望”的“弃置”修改为“获得”直到你的回合开始。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 7030,
+              "name": "才望",
+              "rule": "当你使用/打出牌响应其他角色使用的牌，或其他角色使用/打出牌响应你使用的牌后，若牌的颜色相同，你可以弃置其一张牌。 你可以将： •最后一张手牌当【闪】使用或打出； •最后一张装备区里的牌当【无懈可击】使用； •最后一张判定区的牌当【杀】使用或打出。",
+              "ownerId": "g7011",
+              "ownerName": "司马伷",
+              "via": "quote"
+            }
+          ]
         }
       ],
       "skins": [
@@ -11714,7 +12437,8 @@ window.SGS_DATA = {
           "mechanics": [
             "普通锦囊牌",
             "距离"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -11774,7 +12498,8 @@ window.SGS_DATA = {
           ],
           "rule": "隐匿。锁定技，当你登场时，你令一名角色将手牌调整至体力值（至多摸至五张）。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 7025,
@@ -11788,7 +12513,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "普通锦囊牌"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 7026,
@@ -11800,7 +12526,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，结束阶段，若你于上回合结束至今未扣减过体力，你摸两张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -11874,7 +12601,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "距离"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -11936,7 +12664,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "判定"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 974,
@@ -11950,7 +12679,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "距离"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [],
@@ -11997,7 +12727,8 @@ window.SGS_DATA = {
           ],
           "rule": "每名角色限一次，当一名角色受到伤害后，若其体力值： •大于等于你，你可以令其失去1点体力； •小于等于你，你可以令其回复1点体力。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 976,
@@ -12010,7 +12741,8 @@ window.SGS_DATA = {
           ],
           "rule": "当你需要使用或打出基本牌时，你可以弃置X张颜色相同的牌（X为你本轮发动本技能的次数），然后摸一张牌，视为你使用或打出此基本牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -12071,7 +12803,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段限一次，你可以观看一名其他角色的手牌，并可以将其中一张手牌与牌堆顶五张牌中的一张交换，若如此做，你弃置其手牌中三张花色相同的牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 988,
@@ -12081,9 +12814,19 @@ window.SGS_DATA = {
           "tags": [
             "伤害"
           ],
-          "rule": "当你受到伤害后，你可以选择一项： 1.令伤害来源的非锁定技失效直到其下个回合开始； 2.对一名其他角色执行“ 观虚 ”的效果。",
+          "rule": "当你受到伤害后，你可以选择一项： 1.令伤害来源的非锁定技失效直到其下个回合开始； 2.对一名其他角色执行“观虚”的效果。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 987,
+              "name": "观虚",
+              "rule": "出牌阶段限一次，你可以观看一名其他角色的手牌，并可以将其中一张手牌与牌堆顶五张牌中的一张交换，若如此做，你弃置其手牌中三张花色相同的牌。",
+              "ownerId": "g481",
+              "ownerName": "黄承彦",
+              "via": "official-link"
+            }
+          ]
         }
       ],
       "skins": [
@@ -12142,7 +12885,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，【南蛮入侵】对你无效。当其他角色使用的【南蛮入侵】结算结束后，你获得之。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 114,
@@ -12158,7 +12902,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "拼点"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 984,
@@ -12173,7 +12918,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "距离"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -12233,7 +12979,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段开始时，你可以从随机三个“出牌阶段限一次”的技能中选择一个获得直到本阶段结束；其他角色的出牌阶段限一次，其可以失去1点体力，令你从随机三个“出牌阶段限一次”的技能中选择一个，其获得之直到此阶段结束。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 990,
@@ -12248,7 +12995,8 @@ window.SGS_DATA = {
           "mechanics": [
             "普通锦囊牌",
             "手牌上限"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -12315,7 +13063,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "判定"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 977,
@@ -12332,7 +13081,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "攻击范围"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -12394,7 +13144,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段限一次，你可将一张手牌当【杀】或【决斗】使用。若受到此牌伤害的角色未在你的下回合开始前对你造成过伤害，你的下个摸牌阶段摸牌数+2。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -12449,7 +13200,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "攻击范围"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 986,
@@ -12460,9 +13212,19 @@ window.SGS_DATA = {
             "回复",
             "形态"
           ],
-          "rule": "觉醒技，准备阶段或结束阶段，若你没有手牌，你回复1点体力或摸两张牌，然后减少1点体力上限，获得“ 观星 ”。",
+          "rule": "觉醒技，准备阶段或结束阶段，若你没有手牌，你回复1点体力或摸两张牌，然后减少1点体力上限，获得“观星”。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 869,
+              "name": "观星",
+              "rule": "准备阶段，你可以观看牌堆顶的五张牌（存活角色数小于4时改为三张），然后将之以任意顺序置于牌堆顶或牌堆底。若皆置于牌堆底，结束阶段你可以再次发动本技能。",
+              "ownerId": "g440",
+              "ownerName": "界诸葛亮",
+              "via": "official-link"
+            }
+          ]
         }
       ],
       "skins": [
@@ -12527,7 +13289,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，【南蛮入侵】对你无效。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 9010,
@@ -12540,7 +13303,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段限一次，你可以将所有手牌当【南蛮入侵】使用。当一名角色受到【南蛮入侵】的伤害后，你摸一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 9011,
@@ -12553,7 +13317,8 @@ window.SGS_DATA = {
           ],
           "rule": "每回合限一次，当你对其他角色/其他角色对你使用牌指定唯一目标后，若此牌不是你本回合对其/其对你使用的第一张牌，你可以弃置一张牌获得此牌/令此牌对你无效。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 9012,
@@ -12565,9 +13330,27 @@ window.SGS_DATA = {
             "牌差",
             "形态"
           ],
-          "rule": "觉醒技，准备阶段，若你因“蛮嗣”累计获得的牌数大于7，你增加1点体力上限并回复1点体力，且可以选择一名男性角色，你与其获得技能“ 系力 ”，然后你失去“蛮嗣”。",
+          "rule": "觉醒技，准备阶段，若你因“蛮嗣”累计获得的牌数大于7，你增加1点体力上限并回复1点体力，且可以选择一名男性角色，你与其获得技能“系力”，然后你失去“蛮嗣”。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 9013,
+              "name": "系力",
+              "rule": "每回合限一次，当其他拥有本技能的角色在其回合内对没有本技能的角色造成伤害时，你可以弃置一张牌令此伤害+1，然后你与其各摸两张牌。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            },
+            {
+              "id": 9010,
+              "name": "蛮嗣",
+              "rule": "出牌阶段限一次，你可以将所有手牌当【南蛮入侵】使用。当一名角色受到【南蛮入侵】的伤害后，你摸一张牌。",
+              "ownerId": "g436",
+              "ownerName": "花鬘",
+              "via": "quote"
+            }
+          ]
         }
       ],
       "skins": [
@@ -12647,7 +13430,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "普通锦囊牌"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 9004,
@@ -12660,7 +13444,8 @@ window.SGS_DATA = {
           ],
           "rule": "当其他角色对你造成伤害后，你可以弃置你或其两张牌，然后你与其手牌较少的角色摸两张牌并于此回合不能使用牌指定你为目标。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -12716,7 +13501,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，当一名角色造成伤害后，若此伤害是本轮首次造成伤害，你摸一张牌，若其为你，你对受到伤害的角色造成1点伤害。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 9014,
@@ -12726,9 +13512,19 @@ window.SGS_DATA = {
           "tags": [
             "拆牌"
           ],
-          "rule": "准备阶段，若没有角色有“义子”标记，你可以令一名其他角色获得1枚“义子”标记，否则你可以弃置一张牌转移“义子”标记。有“义子”标记的角色视为拥有“ 叛弑 ”。",
+          "rule": "准备阶段，若没有角色有“义子”标记，你可以令一名其他角色获得1枚“义子”标记，否则你可以弃置一张牌转移“义子”标记。有“义子”标记的角色视为拥有“叛弑”。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 9016,
+              "name": "叛弑",
+              "rule": "锁定技，准备阶段，你交给有“慈孝”的角色一张手牌。你于出牌阶段使用的【杀】对其造成的伤害+1且使用【杀】对其造成伤害后结束出牌阶段。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            }
+          ]
         }
       ],
       "skins": [
@@ -12782,7 +13578,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，若你于弃牌阶段弃置了手牌，直到你的下回合开始，其他角色不能使用与这些牌花色相同的牌指定你为目标。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 9001,
@@ -12796,7 +13593,8 @@ window.SGS_DATA = {
           ],
           "rule": "限定技，出牌阶段结束时，你可以跳过弃牌阶段并翻至背面，选择两名手牌数不同的其他角色，其中手牌少的角色获得另一名角色一张牌并获得“丰”，另一名角色获得“歉”。 有“丰”的角色摸牌阶段摸牌数+1，有“歉”的角色摸牌阶段摸牌数-1。 当有“丰”或“歉”的角色死亡时，或每轮开始时，你可以转移“丰”“歉”。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -12856,7 +13654,8 @@ window.SGS_DATA = {
           ],
           "rule": "摸牌阶段，你可以改为将手牌摸至体力上限（至多摸至五张），然后交给一名其他角色至少一张手牌，若你首次以此法交出牌或交出的牌数大于上次以此法交出的牌数，你增加1点体力上限并回复1点体力。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 9018,
@@ -12869,7 +13668,8 @@ window.SGS_DATA = {
           ],
           "rule": "结束阶段，你可以选择一名其他角色，然后直到你的下回合开始，当其造成伤害或回复体力时，若其体力上限小于你，你减少1点体力上限，然后此伤害值或回复值+1。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -12922,7 +13722,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，你不能成为黑色锦囊牌的目标。你防止回合内受到的伤害并摸所防止伤害值两倍数量的牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 9019,
@@ -12934,7 +13735,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，在你的回合内：只有你和处于濒死状态的角色才能使用【桃】；任意角色的濒死结算中，除你和濒死角色外的其他角色的非锁定技失效。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3190,
@@ -12950,7 +13752,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "距离"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -13025,7 +13828,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "普通锦囊牌"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3033,
@@ -13038,7 +13842,8 @@ window.SGS_DATA = {
           ],
           "rule": "摸牌阶段开始时，你可以改为展示牌堆顶的一张牌，猜测牌堆顶下一张牌点数大于或小于此牌，然后展示之，若猜对你继续猜测，最后你获得以此法展示的牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3034,
@@ -13048,9 +13853,27 @@ window.SGS_DATA = {
           "tags": [
             "技能"
           ],
-          "rule": "当你死亡时，你可以令一名体力上限大于你的角色选择获得“ 丰姿 ”或“ 吉占 ”。",
+          "rule": "当你死亡时，你可以令一名体力上限大于你的角色选择获得“丰姿”或“吉占”。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 3032,
+              "name": "丰姿",
+              "rule": "出牌阶段限一次，当你使用基本牌或普通锦囊牌时，你可以弃置一张类型相同的手牌令此牌的效果额外结算一次。",
+              "ownerId": "g344",
+              "ownerName": "王荣",
+              "via": "official-link"
+            },
+            {
+              "id": 3033,
+              "name": "吉占",
+              "rule": "摸牌阶段开始时，你可以改为展示牌堆顶的一张牌，猜测牌堆顶下一张牌点数大于或小于此牌，然后展示之，若猜对你继续猜测，最后你获得以此法展示的牌。",
+              "ownerId": "g344",
+              "ownerName": "王荣",
+              "via": "official-link"
+            }
+          ]
         }
       ],
       "skins": [
@@ -13129,7 +13952,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "普通锦囊牌"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3036,
@@ -13141,7 +13965,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段限一次，你可以令两名其他角色交换手牌（两者手牌数之差，且小于等于你的牌数量），若如此做，出牌阶段结束时，你弃置X张牌（X为这两名角色手牌数之差）。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -13209,7 +14034,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "距离"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 933,
@@ -13223,7 +14049,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "攻击范围"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -13278,7 +14105,8 @@ window.SGS_DATA = {
           ],
           "rule": "每回合限一次，当你对其他角色造成伤害，或其他角色对你造成伤害时，你可以防止此伤害，令伤害来源摸两张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3766,
@@ -13291,7 +14119,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，弃牌阶段，你改为以下一项： 1.将所有非本回合获得的手牌分配给其他角色； 2.弃置非本回合获得的手牌，并弃置一名其他角色至多等量张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -13350,7 +14179,8 @@ window.SGS_DATA = {
           ],
           "rule": "当你于回合外使用牌置入弃牌堆时，你可以令一名手牌数小于等于你的其他角色获得之。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3042,
@@ -13363,11 +14193,12 @@ window.SGS_DATA = {
             "牌差",
             "拆牌"
           ],
-          "rule": "其他角色摸牌阶段结束时，若其没有本技能的标记，你可以令其正面朝上交给你一张手牌，其根据此牌类型获得对应标记： •锦囊牌(\"诔\")：进入濒死时，回复至1点体力并摸一张牌； •装备牌(\"赋\")：出牌阶段开始时，弃置一名角色区域里至多两张牌； •基本牌(\"颂\")：使用【杀】指定唯一目标时，多指定至多两个目标。",
+          "rule": "其他角色摸牌阶段结束时，若其没有本技能的标记，你可以令其正面朝上交给你一张手牌，其根据此牌类型获得对应标记： •锦囊牌（“诔”）：进入濒死时，回复至1点体力并摸一张牌； •装备牌（“赋”）：出牌阶段开始时，弃置一名角色区域里至多两张牌； •基本牌（“颂”）：使用【杀】指定唯一目标时，多指定至多两个目标。",
           "strategy": "",
           "mechanics": [
             "区域"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -13441,7 +14272,8 @@ window.SGS_DATA = {
           ],
           "rule": "每回合限一次，当你的牌被其他角色弃置或获得后，你可以从牌堆获得一张同名牌（无同名牌则改为摸一张牌）。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3029,
@@ -13454,7 +14286,8 @@ window.SGS_DATA = {
           ],
           "rule": "每回合限两次，当其他角色对你使用的牌置入弃牌堆时，你可以展示所有手牌，若花色与此牌均不同，你获得此牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -13520,7 +14353,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "连环状态"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3095,
@@ -13537,7 +14371,8 @@ window.SGS_DATA = {
           "mechanics": [
             "距离",
             "区域"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -13605,7 +14440,8 @@ window.SGS_DATA = {
           ],
           "rule": "每回合限一次，当你造成或受到伤害后，你可以摸两张牌，若这两张牌颜色不同，你弃置一张手牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3053,
@@ -13619,7 +14455,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "普通锦囊牌"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -13688,7 +14525,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "伤害牌"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 935,
@@ -13703,7 +14541,8 @@ window.SGS_DATA = {
           ],
           "rule": "限定技，出牌阶段，你可以指定一名其他角色，你本回合防止对其造成的伤害并改为令其回复等量体力，且当你本回合使用牌指定其为目标后，你与其各摸一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -13756,7 +14595,8 @@ window.SGS_DATA = {
           ],
           "rule": "每回合每项限一次，当你成为其他角色使用牌的目标后： 1.若其体力值比你多，你摸三张牌； 2.若其体力值与你相同，你摸两张牌； 3.若其体力值比你少，你摸一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3051,
@@ -13768,7 +14608,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，当你处于濒死状态时，其他角色不能对你使用【桃】。当你死亡时，你令一名其他角色获得“毒逝”。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3052,
@@ -13780,7 +14621,17 @@ window.SGS_DATA = {
           ],
           "rule": "主公技，锁定技，其他群雄角色的回合内，你的“诗怨”改为每回合每项限两次。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 3050,
+              "name": "诗怨",
+              "rule": "每回合每项限一次，当你成为其他角色使用牌的目标后： 1.若其体力值比你多，你摸三张牌； 2.若其体力值与你相同，你摸两张牌； 3.若其体力值比你少，你摸一张牌。",
+              "ownerId": "g487",
+              "ownerName": "刘辩",
+              "via": "quote"
+            }
+          ]
         }
       ],
       "skins": [
@@ -13837,7 +14688,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，【南蛮入侵】对你无效。当其他角色使用【南蛮入侵】指定目标后，你代替其成为此牌的伤害来源。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3066,
@@ -13851,7 +14703,8 @@ window.SGS_DATA = {
           ],
           "rule": "结束阶段，本回合每有一张红色牌置入弃牌堆，你便可以令一名角色选择一项： 1.摸一张牌； 2.令你回复1点体力。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -13916,7 +14769,8 @@ window.SGS_DATA = {
             "攻击范围",
             "判定",
             "距离"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -13981,7 +14835,8 @@ window.SGS_DATA = {
           ],
           "rule": "隐匿。当你于其他角色回合登场时，你可以令一名角色回复1点体力。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3070,
@@ -13993,7 +14848,8 @@ window.SGS_DATA = {
           ],
           "rule": "准备阶段，你可以选择一名其他角色，然后直到你的下回合开始，你获得以下效果（每回合每项限一次）： 1.当你或其手牌数变化后，若与对方手牌数相等，对方摸一张牌； 2.当你或其体力值变化后，若与对方体力值相等，对方摸一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3071,
@@ -14006,7 +14862,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段开始时，你可以选择一项： 1.回复1点体力，然后本阶段结束时弃置两张牌； 2.摸两张牌，然后本阶段结束时失去1点体力。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -14071,7 +14928,8 @@ window.SGS_DATA = {
           ],
           "rule": "弃牌阶段开始时，你可以将任意张手牌暗置于你的武将牌上，称为“旋”（至多五张），直到你下个出牌阶段结束。当你使用牌时，你移去一张“旋”并摸一张牌，若你的手牌不是唯一最多则额外摸X张牌（X为“旋”的数量）。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -14128,7 +14986,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "普通锦囊牌"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3041,
@@ -14140,7 +14999,8 @@ window.SGS_DATA = {
           ],
           "rule": "其他角色非因本技能使用的非转化的【杀】指定你为唯一目标后，若其没有“祸”，你可以令此【杀】对你无效并将之置于其武将牌上，称为“祸”，其下个出牌阶段开始时对你使用此【杀】（须合法且有次数限制，不合法则移去之）。当你对其他角色造成伤害后，你移去其武将牌上的“祸”。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -14219,7 +15079,8 @@ window.SGS_DATA = {
           ],
           "rule": "结束阶段，你可以令所有手牌数大于等于你的角色依次选择是否令你摸一张牌。选择完成后，你可以对手牌数等于你的其中一名角色造成1点伤害，然后令手牌数小于你的其中一名角色摸一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -14274,7 +15135,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "普通锦囊牌"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3068,
@@ -14288,7 +15150,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "普通锦囊牌"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -14350,7 +15213,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "未受伤"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -14407,12 +15271,13 @@ window.SGS_DATA = {
           "tags": [
             "拆牌"
           ],
-          "rule": "游戏开始时，你可以将一张“宝梳”置于你的装备区。 每回合开始时，你可以弃置一张牌，根据此牌类型将一张“宝梳”置于其宝物区（若场上已有则移动到其宝物区）： •基本牌：【 琼梳 】； •锦囊牌：【 犀梳 】； •装备牌：【 金梳 】。 “宝梳”进入非装备区时被销毁。",
+          "rule": "游戏开始时，你可以将一张“宝梳”置于你的装备区。 每回合开始时，你可以弃置一张牌，根据此牌类型将一张“宝梳”置于其宝物区（若场上已有则移动到其宝物区）： •基本牌：【琼梳】； •锦囊牌：【犀梳】； •装备牌：【金梳】。 “宝梳”进入非装备区时被销毁。",
           "strategy": "",
           "mechanics": [
             "场上",
             "移动"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3059,
@@ -14424,7 +15289,8 @@ window.SGS_DATA = {
           ],
           "rule": "每回合限一次，当你或装备区里有“宝梳”的角色的一张牌因弃置置入弃牌堆后，若你能使用此牌，你可以使用之（使用【杀】有次数限制）。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -14485,7 +15351,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "普通锦囊牌"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3075,
@@ -14500,7 +15367,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "距离"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -14558,7 +15426,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "距离"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3080,
@@ -14570,7 +15439,8 @@ window.SGS_DATA = {
           ],
           "rule": "当一名角色跳过摸牌阶段后，你可以选择一名角色，若其手牌数全场最少且没有“辎”，其获得“辎”标记，否则其摸一张牌。 有“辎”的角色于其摸牌阶段结束时移除“辎”，然后执行一个额外的摸牌阶段。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -14630,7 +15500,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，你使用的黑色【杀】无视目标角色防具，其他角色对你使用的黑色【杀】无视你的防具。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3077,
@@ -14643,7 +15514,8 @@ window.SGS_DATA = {
           ],
           "rule": "限定技，你可以视为使用一张伤害为X的【决斗】（X为目标角色本局使用【杀】的数量且至少为1），然后其获得本技能直到其下回合结束。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -14697,7 +15569,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "攻击范围"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3086,
@@ -14710,7 +15583,8 @@ window.SGS_DATA = {
           ],
           "rule": "每名角色的结束阶段，若你于此回合： •造成过伤害，你可以令其摸两张牌； •受到过伤害，你可以令其弃置两张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -14787,12 +15661,13 @@ window.SGS_DATA = {
             "牌差",
             "拆牌"
           ],
-          "rule": "游戏开始时，你获得2枚“变”标记。 你可以弃置一张牌或移除1枚“变”，跳过你的一个阶段(准备阶段和结束阶段除外)，若跳过： •摸牌阶段，你可以获得至多两名角色各一张手牌； •出牌阶段，你可以移动场上的一张牌。 结束阶段，若你的手牌数与之前你每回合结束阶段的手牌数均不相等，你获得1枚“变”。",
+          "rule": "游戏开始时，你获得2枚“变”标记。 你可以弃置一张牌或移除1枚“变”，跳过你的一个阶段（准备阶段和结束阶段除外），若跳过： •摸牌阶段，你可以获得至多两名角色各一张手牌； •出牌阶段，你可以移动场上的一张牌。 结束阶段，若你的手牌数与之前你每回合结束阶段的手牌数均不相等，你获得1枚“变”。",
           "strategy": "",
           "mechanics": [
             "场上",
             "移动"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -14846,7 +15721,8 @@ window.SGS_DATA = {
           ],
           "rule": "每轮开始时，你可以令你本轮以下至多两项数值-1： 1.摸牌阶段摸牌数； 2.出牌阶段使用【杀】的限制次数。 你每选择一项，令一名其他角色本轮的对应项数值+2。本轮选择完成后，你未选择选项的数值+1。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3531,
@@ -14858,7 +15734,17 @@ window.SGS_DATA = {
           ],
           "rule": "准备阶段，你可以令本轮其他丰积角色与你交换对应丰积项效果，若如此做，本技能失效直到有角色死亡。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 3530,
+              "name": "丰积",
+              "rule": "每轮开始时，你可以令你本轮以下至多两项数值-1： 1.摸牌阶段摸牌数； 2.出牌阶段使用【杀】的限制次数。 你每选择一项，令一名其他角色本轮的对应项数值+2。本轮选择完成后，你未选择选项的数值+1。",
+              "ownerId": "g495",
+              "ownerName": "陈登",
+              "via": "rule-text"
+            }
+          ]
         }
       ],
       "skins": [
@@ -14934,7 +15820,8 @@ window.SGS_DATA = {
           "mechanics": [
             "攻击范围",
             "手牌上限"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3082,
@@ -14948,7 +15835,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "重铸"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3083,
@@ -14958,9 +15846,19 @@ window.SGS_DATA = {
           "tags": [
             "形态"
           ],
-          "rule": "觉醒技，回合开始时，若你没有“绥”，你减少1点体力上限并获得“ 卫戍 ”。",
+          "rule": "觉醒技，回合开始时，若你没有“绥”，你减少1点体力上限并获得“卫戍”。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 3084,
+              "name": "卫戍",
+              "rule": "锁定技，你于摸牌阶段外非因本技能摸牌后，你令一名角色摸一张牌；你的牌于弃牌阶段外因弃置置入弃牌堆后，你弃置一名其他角色一张牌。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            }
+          ]
         }
       ],
       "skins": [
@@ -15031,9 +15929,19 @@ window.SGS_DATA = {
             "回复",
             "拆牌"
           ],
-          "rule": "出牌阶段，你可以弃置任意张牌。;出牌阶段，你可以弃置任意张牌执行此项：1.获得“ 叛侵 ”。;出牌阶段，你可以弃置任意张牌依次执行前等量项：1.获得“ 叛侵 ”；2.摸一张牌。;出牌阶段，你可以弃置任意张牌依次执行前等量项：1.获得“ 叛侵 ”；2.摸一张牌；3.回复1点体力。;出牌阶段，你可以弃置任意张牌依次执行前等量项：1.获得“ 叛侵 ”；2.摸一张牌；3.回复1点体力；4.摸两张牌并失去“叛侵”。",
+          "rule": "出牌阶段，你可以弃置任意张牌。;出牌阶段，你可以弃置任意张牌执行此项：1.获得“叛侵”。;出牌阶段，你可以弃置任意张牌依次执行前等量项：1.获得“叛侵”；2.摸一张牌。;出牌阶段，你可以弃置任意张牌依次执行前等量项：1.获得“叛侵”；2.摸一张牌；3.回复1点体力。;出牌阶段，你可以弃置任意张牌依次执行前等量项：1.获得“叛侵”；2.摸一张牌；3.回复1点体力；4.摸两张牌并失去“叛侵”。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 3108,
+              "name": "叛侵",
+              "rule": "出牌和弃牌阶段结束时，你可以将弃牌堆中你本阶段弃置的牌当【南蛮入侵】使用，若此牌目标数大于等于这些牌的数量，你执行并移除“蛮王”的最后一项。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            }
+          ]
         }
       ],
       "skins": [
@@ -15072,7 +15980,7 @@ window.SGS_DATA = {
       "series": "界限突破·山包",
       "tagline": "帮助队友抵御敌人的攻击，死亡时废掉敌人的技能。靠花色点数可以回收牌。",
       "summary": "帮助队友抵御敌人的攻击，死亡时废掉敌人的技能。靠花色点数可以回收牌。",
-      "bio": "名琰，原字昭姬，晋时避司马昭讳，改字文姬，文学家蔡邕[yōng]的女儿，精于天文数理，既博学能文，又善诗赋，兼长辩才与音律。代表作有《胡笳十八拍》《悲愤诗》等 。",
+      "bio": "名琰，原字昭姬，晋时避司马昭讳，改字文姬，文学家蔡邕[yōng]的女儿，精于天文数理，既博学能文，又善诗赋，兼长辩才与音律。代表作有《胡笳十八拍》《悲愤诗》等。",
       "artist": "罔両",
       "skills": [
         {
@@ -15093,7 +16001,8 @@ window.SGS_DATA = {
           "mechanics": [
             "判定",
             "翻面"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3981,
@@ -15105,7 +16014,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，当你死亡时，杀死你的角色失去所有技能。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -15172,7 +16082,8 @@ window.SGS_DATA = {
           ],
           "rule": "其他角色出牌阶段开始时，你可以：弃置X张牌（X为你本轮此前发动过本技能的次数），展示其一张手牌，你秘密猜测其此阶段是否使用同名牌。此阶段结束时，若你猜对，你对其造成1点伤害；若你猜错，你获得此牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3089,
@@ -15186,7 +16097,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，你记录上次对你造成伤害的其他角色。当你对其造成伤害后，你摸一张牌；当其对你造成伤害后，其弃置一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -15259,7 +16171,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "普通锦囊牌"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3064,
@@ -15273,7 +16186,8 @@ window.SGS_DATA = {
           ],
           "rule": "限定技，出牌阶段，你可以令一名角色增加1点体力上限、回复1点体力并摸三张牌，若其为： •忠臣，当主公死亡时与主公交换身份牌； •反贼，当其被主公或忠臣杀死时，主公方获胜。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -15335,7 +16249,8 @@ window.SGS_DATA = {
           ],
           "rule": "你首个回合开始时，选择一名其他角色。在本局中： •当其于其回合外获得牌时，你摸等量张牌（每回合至多三张）； •当其进入濒死状态时，你可以令其回复至1点体力（每轮限一次）； •当其死亡时，你弃置所有牌并失去1点体力。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3105,
@@ -15349,7 +16264,17 @@ window.SGS_DATA = {
           ],
           "rule": "当除“抗歌”角色外的其他角色对你造成伤害时，你可以防止之并选择一种花色，然后你失去X点体力（X为此伤害值），令“抗歌”角色从弃牌堆中随机获得X张此花色的牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 3104,
+              "name": "抗歌",
+              "rule": "你首个回合开始时，选择一名其他角色。在本局中： •当其于其回合外获得牌时，你摸等量张牌（每回合至多三张）； •当其进入濒死状态时，你可以令其回复至1点体力（每轮限一次）； •当其死亡时，你弃置所有牌并失去1点体力。",
+              "ownerId": "g504",
+              "ownerName": "唐姬",
+              "via": "quote"
+            }
+          ]
         }
       ],
       "skins": [
@@ -15420,7 +16345,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌和弃牌阶段各限一次，当你的牌因弃置置入弃牌堆后，你可以从牌堆中获得与弃置牌花色不同的牌各一张。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3092,
@@ -15433,7 +16359,8 @@ window.SGS_DATA = {
           ],
           "rule": "结束阶段，你可以秘密选择一名角色，直到其下个准备阶段，此期间内对其造成过伤害的角色： •若体力值大于其，受到其造成的2点伤害； •若体力值小于等于其，随机弃置两张手牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -15506,7 +16433,8 @@ window.SGS_DATA = {
           ],
           "rule": "当你于回合外使用或打出牌后，你可以令一名有手牌的其他角色选择弃置一张同名牌或受到1点伤害。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3263,
@@ -15519,7 +16447,8 @@ window.SGS_DATA = {
           ],
           "rule": "当你使用【杀】或伤害锦囊牌后，你可以展示一名未受到此牌伤害的目标角色至多三张手牌，若颜色皆相同，你弃置这些牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -15594,7 +16523,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "锻造"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 11004,
@@ -15608,7 +16538,8 @@ window.SGS_DATA = {
           ],
           "rule": "游戏开始时，你获得两张不同副类型的装备牌并置入你的装备区。摸牌阶段，你可以少摸一张牌，声明武器、防具、坐骑或宝物牌中的一种并从牌堆或弃牌堆中获得之。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -15662,7 +16593,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段限一次，你可以观看牌堆底的一张牌，然后交给任意角色。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3102,
@@ -15675,7 +16607,8 @@ window.SGS_DATA = {
           ],
           "rule": "当一名角色进入濒死状态或你交给一名其他角色牌时，你可以令其摸一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -15728,7 +16661,8 @@ window.SGS_DATA = {
           ],
           "rule": "每轮限一次，其他角色的准备阶段，你可以交给其所有手牌。若如此做，当其本回合造成伤害后，若其手牌数大于等于你，你可以摸两张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3098,
@@ -15741,7 +16675,8 @@ window.SGS_DATA = {
           ],
           "rule": "当你受到伤害后，你可以弃置至多三张牌并摸等量张牌，然后你可以弃置伤害来源至多X张牌（X为你以此法弃置的红色牌数）。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -15799,9 +16734,19 @@ window.SGS_DATA = {
           "tags": [
             "牌差"
           ],
-          "rule": "出牌阶段限一次，你可以废除一个装备栏，然后令一名有手牌的其他角色交给你一张手牌，其直到你的下回合开始获得“ 执笏 。",
+          "rule": "出牌阶段限一次，你可以废除一个装备栏，然后令一名有手牌的其他角色交给你一张手牌，其直到你的下回合开始获得“执笏”。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 3110,
+              "name": "执笏",
+              "rule": "锁定技，每回合限两次，当你对其他角色造成伤害后，你摸两张牌。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            }
+          ]
         },
         {
           "id": 3111,
@@ -15814,7 +16759,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，当你废除一个装备栏时，你增加1点体力上限并回复1点体力。当你的所有装备栏首次被废除后，你减少4点体力上限，并令你本局造成的伤害+1。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -15877,7 +16823,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "距离"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -15938,7 +16885,8 @@ window.SGS_DATA = {
           ],
           "rule": "准备阶段或当你每回合首次受到伤害后，你可以选择一项，令一名角色： 1.回复1点体力；2.失去1点体力； 3.弃置两张牌； 4.摸两张牌。 每轮每项每名角色限一次。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3094,
@@ -15950,7 +16898,17 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，当你进入濒死状态时，若“落宠”选项数大于1，你移除其中一项。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 3093,
+              "name": "落宠",
+              "rule": "准备阶段或当你每回合首次受到伤害后，你可以选择一项，令一名角色： 1.回复1点体力；2.失去1点体力； 3.弃置两张牌； 4.摸两张牌。 每轮每项每名角色限一次。",
+              "ownerId": "g500",
+              "ownerName": "滕芳兰",
+              "via": "quote"
+            }
+          ]
         }
       ],
       "skins": [
@@ -16017,7 +16975,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "翻面"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3127,
@@ -16032,7 +16991,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "翻面"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -16096,7 +17056,8 @@ window.SGS_DATA = {
           "mechanics": [
             "攻击范围",
             "拼点"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3128,
@@ -16109,7 +17070,8 @@ window.SGS_DATA = {
           ],
           "rule": "当你受到1点伤害后或死亡时，你可以令一名角色摸X张牌，然后将手牌弃至X张（X为其体力上限且至多为5）。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -16173,7 +17135,8 @@ window.SGS_DATA = {
           "mechanics": [
             "攻击范围",
             "手牌上限"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3155,
@@ -16185,7 +17148,8 @@ window.SGS_DATA = {
           ],
           "rule": "你可以将两张颜色相同的手牌当与本轮以此法使用过的牌牌名不同的基本牌使用。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -16251,7 +17215,8 @@ window.SGS_DATA = {
           ],
           "rule": "若你手牌的数量等于体力值且颜色相同，你可以摸一张牌视为使用一张与本回合以此法使用过的牌牌名不同的基本牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -16305,7 +17270,8 @@ window.SGS_DATA = {
           ],
           "rule": "当你使用【杀】对目标角色造成伤害后，你可以观看其手牌并获得其中一张与此【杀】花色相同的牌。每回合限一次，你可以将一张手牌当【杀】使用。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3120,
@@ -16317,7 +17283,8 @@ window.SGS_DATA = {
           ],
           "rule": "其他角色出牌阶段限一次，当一张【杀】因弃置置入弃牌堆后，你可以获得之。其他角色的结束阶段，若其本回合未使用过【杀】，你下个出牌阶段使用【杀】的限制次数+1。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -16377,7 +17344,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "手牌上限"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3122,
@@ -16390,7 +17358,8 @@ window.SGS_DATA = {
           ],
           "rule": "结束阶段，你可以：弃置一张牌并复原一个装备栏，随机使用一张对应装备牌，然后你可以对一名装备区里牌数小于你的角色造成X点伤害（X为你与其装备区里牌数之差），若如此做，你不能再以此法造成伤害。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -16451,7 +17420,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "普通锦囊牌"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3163,
@@ -16463,7 +17433,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，当你于回合外使用或打出牌响应其他角色的牌时，若两者颜色相同，你增加1点体力上限。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -16518,7 +17489,8 @@ window.SGS_DATA = {
           ],
           "rule": "当你使用【杀】指定目标或成为【杀】的目标后，你可以弃置任意张牌（至多为你的体力上限），若此【杀】结算后对目标角色造成的伤害值为弃牌数，你摸弃牌数两倍的牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3157,
@@ -16531,7 +17503,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段限一次，你可以与至多两名其他有牌的角色同时弃置一张牌，若类型相同，你可以重复此流程。结束阶段，你可以获得其中颜色不同的牌各一张。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3158,
@@ -16543,9 +17516,10 @@ window.SGS_DATA = {
             "形态",
             "限定"
           ],
-          "rule": "限定技，准备阶段，你可以令一名你上个回合结束后(首轮为游戏开始后)对你造成过伤害的其他角色失去武将牌上一个技能（锁定技、觉醒技、限定技除外）。每轮开始时，其视为对你使用X张【杀】（X为其已失去此技能的轮数），若此【杀】造成伤害，其获得以此法失去的技能。",
+          "rule": "限定技，准备阶段，你可以令一名你上个回合结束后（首轮为游戏开始后）对你造成过伤害的其他角色失去武将牌上一个技能（锁定技、觉醒技、限定技除外）。每轮开始时，其视为对你使用X张【杀】（X为其已失去此技能的轮数），若此【杀】造成伤害，其获得以此法失去的技能。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -16606,7 +17580,8 @@ window.SGS_DATA = {
           ],
           "rule": "当你使用【杀】指定目标后或成为【杀】的目标后，你可以弃置使用者一张牌令此【杀】不能被抵消，若你是使用者，此【杀】无次数限制。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3165,
@@ -16623,7 +17598,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "已受伤"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -16685,7 +17661,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "手牌上限"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3193,
@@ -16699,7 +17676,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "手牌上限"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3191,
@@ -16713,7 +17691,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "手牌上限"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -16785,7 +17764,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段限两次，你可以受到1点伤害或弃置一张武器牌，对一名本回合内未以此法指定过的其他角色造成1点伤害。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3187,
@@ -16801,7 +17781,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "场上"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -16870,7 +17851,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "攻击范围"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3100,
@@ -16883,7 +17865,8 @@ window.SGS_DATA = {
           ],
           "rule": "每回合限一次，当你成为其他角色使用的【杀】或伤害锦囊牌的唯一目标时，你可以展示所有手牌并选择一项： 1.你与其各摸一张牌； 2.弃置一种花色的所有手牌，取消此目标。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -16948,7 +17931,8 @@ window.SGS_DATA = {
           ],
           "rule": "每回合限一次，当你造成伤害后，你可以将手牌摸至与体力值相同或将体力回复至与手牌数相同。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3151,
@@ -16958,9 +17942,35 @@ window.SGS_DATA = {
           "tags": [
             "形态"
           ],
-          "rule": "觉醒技，每个回合结束时，若你手牌数与体力值之差大于等于3，你减少1点体力上限并获得“ 背水 ”，将“膂力”改为“你的回合限两次”。",
+          "rule": "觉醒技，每个回合结束时，若你手牌数与体力值之差大于等于3，你减少1点体力上限并获得“背水”，将“膂力”改为“你的回合限两次”。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 3152,
+              "name": "背水",
+              "rule": "觉醒技，准备阶段，若你的手牌数或体力值小于2，你减少1点体力上限并获得“清剿”，将“膂力”改为受到伤害后也可发动。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            },
+            {
+              "id": 3153,
+              "name": "清剿",
+              "rule": "出牌阶段开始时，你可以弃置所有手牌，然后从牌堆或弃牌堆中随机获得八张牌名不同且副类型不同的牌。若如此做，结束阶段，你弃置所有牌。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            },
+            {
+              "id": 3150,
+              "name": "膂力",
+              "rule": "每回合限一次，当你造成伤害后，你可以将手牌摸至与体力值相同或将体力回复至与手牌数相同。",
+              "ownerId": "g517",
+              "ownerName": "文鸯",
+              "via": "quote"
+            }
+          ]
         }
       ],
       "skins": [
@@ -17029,7 +18039,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "手牌上限"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3191,
@@ -17043,7 +18054,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "手牌上限"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -17098,7 +18110,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "普通锦囊牌"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3168,
@@ -17110,7 +18123,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，当你每回合体力值首次变化后，若你手牌中锦囊牌为唯一最多的类型，你展示手牌并摸至与存活角色数相同。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3166,
@@ -17122,7 +18136,8 @@ window.SGS_DATA = {
           ],
           "rule": "宗族技，锁定技，当你每回合首次使用非伤害锦囊牌后，你失去1点体力或一个锁定技令一名同族角色获得此牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -17174,7 +18189,8 @@ window.SGS_DATA = {
           ],
           "rule": "每名角色的准备阶段和结束阶段，你可以声明一种牌的类型并摸3张牌（每种类型限1次），将所有此类型手牌当你本轮未使用过的基本牌使用。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3133,
@@ -17184,9 +18200,27 @@ window.SGS_DATA = {
           "tags": [
             "技能"
           ],
-          "rule": "锁定技，当你发动“笔心”后，移除其描述的前五个字符，若为第三次发动，交换其描述中的两个数字，你失去本技能并获得“ 飞白 ”。",
+          "rule": "锁定技，当你发动“笔心”后，移除其描述的前五个字符，若为第三次发动，交换其描述中的两个数字，你失去本技能并获得“飞白”。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 3134,
+              "name": "飞白",
+              "rule": "转换技，锁定技， 阳：当你的非黑色牌造成伤害时，此伤害值+1； 阴：当你的非红色牌回复体力时，此回复值+1。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            },
+            {
+              "id": 3132,
+              "name": "笔心",
+              "rule": "每名角色的准备阶段和结束阶段，你可以声明一种牌的类型并摸3张牌（每种类型限1次），将所有此类型手牌当你本轮未使用过的基本牌使用。",
+              "ownerId": "g516",
+              "ownerName": "张芝",
+              "via": "quote"
+            }
+          ]
         }
       ],
       "skins": [
@@ -17251,7 +18285,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，回合开始时，你弃置任意张花色不同的牌，随机获得等量吴势力武将的技能。回合结束时，你失去以此法获得的技能，摸等量张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3182,
@@ -17261,9 +18296,35 @@ window.SGS_DATA = {
           "tags": [
             "形态"
           ],
-          "rule": "觉醒技，当你的技能数超过体力上限后，你减少1点体力上限，失去任意个其他技能并获得“ 圣质 ”“ 权道 ”“ 持纲 ”中的前等量个。",
+          "rule": "觉醒技，当你的技能数超过体力上限后，你减少1点体力上限，失去任意个其他技能并获得“圣质”“权道”“持纲”中的前等量个。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 3183,
+              "name": "圣质",
+              "rule": "锁定技，当你发动非锁定技后，你本回合使用的下一张牌无距离和次数限制。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            },
+            {
+              "id": 3184,
+              "name": "权道",
+              "rule": "锁定技，当你使用【杀】或普通锦囊牌时，你将手牌中两者数量弃至相同并摸一张牌。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            },
+            {
+              "id": 3185,
+              "name": "持纲",
+              "rule": "转换技，锁定技， 阳：你的判定阶段改为摸牌阶段； 阴：你的判定阶段改为出牌阶段。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            }
+          ]
         }
       ],
       "skins": [
@@ -17316,7 +18377,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，每回合结束时，若本回合前两张基本牌的使用者： •均不为你，你视为使用本回合第三张使用的基本牌； •仅其中之一为你，你摸一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [],
@@ -17365,7 +18427,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "距离"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -17419,7 +18482,8 @@ window.SGS_DATA = {
           ],
           "rule": "准备阶段，你可以令一名角色交给你一张手牌，然后出牌阶段结束时，你将此牌置于牌堆顶。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3218,
@@ -17433,7 +18497,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "重铸"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -17486,7 +18551,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段限一次，你可以令一名其他角色回复1点体力并视为你对其或其对你使用一张冰【杀】。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3227,
@@ -17501,7 +18567,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "判定"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3228,
@@ -17515,7 +18582,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "判定"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3166,
@@ -17527,7 +18595,8 @@ window.SGS_DATA = {
           ],
           "rule": "宗族技，锁定技，当你每回合首次使用非伤害锦囊牌后，你失去1点体力或一个锁定技令一名同族角色获得此牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -17580,7 +18649,8 @@ window.SGS_DATA = {
           ],
           "rule": "当你使用与本回合上一张使用的牌颜色不同的手牌后，你可以将之置于你的武将牌上，黑色/红色牌称为“灵杉”/“玉树”。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3115,
@@ -17592,7 +18662,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，当一名角色的“灵杉”“玉树”数量变化后，若两者相等或一项为0，你摸一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3116,
@@ -17604,7 +18675,8 @@ window.SGS_DATA = {
           ],
           "rule": "每轮各限一次，你可以将全场所有“灵杉”当【酒】、“玉树”当【桃】使用。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3117,
@@ -17618,7 +18690,8 @@ window.SGS_DATA = {
           ],
           "rule": "限定技，准备阶段，你可以令一名角色获得你武将牌上发动过的一个技能，然后你弃置所有手牌并视为对其使用一张【杀】。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -17683,7 +18756,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，当你使用或打出牌时，你获得此牌点数的“黄”标记，若“黄”的十位数变化，你获得牌堆中一张与变化后十位数点数相同的牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3240,
@@ -17695,7 +18769,8 @@ window.SGS_DATA = {
           ],
           "rule": "准备阶段，若“黄”标记数大于牌堆牌数，你可以移除所有“黄”并获得牌堆中若干张点数和为36的牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3241,
@@ -17707,7 +18782,8 @@ window.SGS_DATA = {
           ],
           "rule": "牌堆洗过牌的回合结束时，你可以对至多三名其他角色各造成X点雷电伤害（X为其手牌中【闪】的数量且至少为1）。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -17758,7 +18834,7 @@ window.SGS_DATA = {
       "series": "璀璨星河·四弼",
       "tagline": "能根据天象效果提供特定增益。",
       "summary": "能根据天象效果提供特定增益。",
-      "bio": "谯[qiáo]周,蜀汉大臣、学者、儒学家、史学家。少读典籍，精研六经，颇晓天文，为蜀地大儒，门下有陈寿、罗宪等学生。诸葛亮担任益州牧时，授劝学从事。诸葛亮死后，不顾朝令，前往奔丧。后主刘禅册立太子时，授太子仆，迁太子家令、光禄大夫。反对姜维北伐，著《仇国论》，力陈北伐之失。炎兴元年（263年），邓艾攻打成都时期，力劝刘禅投降，\"有全国之功\"，投降魏国后，受封阳城亭侯，迁骑都尉。",
+      "bio": "谯[qiáo]周,蜀汉大臣、学者、儒学家、史学家。少读典籍，精研六经，颇晓天文，为蜀地大儒，门下有陈寿、罗宪等学生。诸葛亮担任益州牧时，授劝学从事。诸葛亮死后，不顾朝令，前往奔丧。后主刘禅册立太子时，授太子仆，迁太子家令、光禄大夫。反对姜维北伐，著《仇国论》，力陈北伐之失。炎兴元年（263年），邓艾攻打成都时期，力劝刘禅投降，“有全国之功”，投降魏国后，受封阳城亭侯，迁骑都尉。",
       "artist": "鬼画府",
       "skills": [
         {
@@ -17772,7 +18848,8 @@ window.SGS_DATA = {
           ],
           "rule": "准备阶段与弃牌阶段结束时，你摸一张牌，然后你可以将一张牌置于牌堆顶。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3233,
@@ -17785,7 +18862,8 @@ window.SGS_DATA = {
           ],
           "rule": "结束阶段，你可以亮出牌堆顶三张牌，然后你可以根据其中红色牌数令一名其他角色于其下回合获得以下效果： •3，摸牌阶段额外摸两张牌、出牌阶段使用【杀】的限制次数+1； •2，出牌阶段使用【杀】的限制次数-1、跳过弃牌阶段； •1或0，准备阶段弃置一张手牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -17839,7 +18917,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "攻击范围"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -17949,7 +19028,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "判定"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3224,
@@ -17964,7 +19044,8 @@ window.SGS_DATA = {
           "mechanics": [
             "连环状态",
             "重铸"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3225,
@@ -17976,7 +19057,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，当你进入濒死状态时，你将手牌摸至四张。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3166,
@@ -17988,7 +19070,8 @@ window.SGS_DATA = {
           ],
           "rule": "宗族技，锁定技，当你每回合首次使用非伤害锦囊牌后，你失去1点体力或一个锁定技令一名同族角色获得此牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -18051,7 +19134,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "连环状态"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3257,
@@ -18067,7 +19151,8 @@ window.SGS_DATA = {
             "视为未发动",
             "拼点",
             "距离"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3255,
@@ -18080,7 +19165,8 @@ window.SGS_DATA = {
           ],
           "rule": "宗族技，限定技，你可以将一张牌当【五谷丰登】对任意名其他角色使用。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -18135,7 +19221,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "连环状态"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3259,
@@ -18151,7 +19238,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "拼点"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3255,
@@ -18164,7 +19252,8 @@ window.SGS_DATA = {
           ],
           "rule": "宗族技，限定技，你可以将一张牌当【五谷丰登】对任意名其他角色使用。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -18219,7 +19308,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "手牌上限"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3253,
@@ -18233,7 +19323,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "重铸"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3252,
@@ -18247,7 +19338,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "攻击范围"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -18295,7 +19387,7 @@ window.SGS_DATA = {
       "series": "璀璨星河·天极",
       "tagline": "通过给牌控场并获得可叠加的增益。",
       "summary": "通过给牌控场并获得可叠加的增益。",
-      "bio": "东汉末年至三国时人。有异色，原为吕布将秦宜禄之妻，生子秦朗。后为曹操纳为妾，又生曹林、曹衮[gǔn]、金乡公主。曹操甚爱继子秦朗，曾言\"世有人爱假子如孤者乎\"。",
+      "bio": "东汉末年至三国时人。有异色，原为吕布将秦宜禄之妻，生子秦朗。后为曹操纳为妾，又生曹林、曹衮[gǔn]、金乡公主。曹操甚爱继子秦朗，曾言“世有人爱假子如孤者乎”。",
       "artist": "匠人绘",
       "skills": [
         {
@@ -18310,7 +19402,8 @@ window.SGS_DATA = {
           ],
           "rule": "当其他角色获得你的牌后，若包含： •红色牌，你可以令其回复1点体力； •黑色牌，其下次受到【杀】的伤害+1。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3277,
@@ -18326,7 +19419,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "手牌上限"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -18385,7 +19479,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，回合结束时，你受到1点伤害并执行一个额外的出牌阶段。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3235,
@@ -18401,7 +19496,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "手牌上限"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -18458,7 +19554,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "距离"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3208,
@@ -18472,7 +19569,8 @@ window.SGS_DATA = {
           ],
           "rule": "你使用的【杀】可以多指定至多两个目标，然后展示牌堆顶与目标数等量张牌，秘密将一张手牌与其中一张牌交换，将之分别暗置于目标角色武将牌上直到此【杀】结算结束，其中“骋烈”牌为红色的角色若响应了此【杀】则交给你一张牌，若未响应此【杀】则回复1点体力。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [],
@@ -18521,7 +19619,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "场上"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3216,
@@ -18534,7 +19633,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，当你装备区里的牌进入弃牌堆后，你将之当【闪电】使用或于本阶段结束时与手牌数最少的角色交换手牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -18590,7 +19690,8 @@ window.SGS_DATA = {
           ],
           "rule": "摸牌阶段结束时，你可以弃置一张牌，然后你本回合可以将一张与之颜色不同的牌当【决斗】使用。结束阶段，你获得本回合对你造成过伤害的牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -18647,7 +19748,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "攻击范围"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3237,
@@ -18662,7 +19764,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "距离"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -18718,7 +19821,8 @@ window.SGS_DATA = {
           "mechanics": [
             "已受伤",
             "场上"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3222,
@@ -18730,7 +19834,17 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，当首次被“三恇”的角色失去所有手牌后，你回复1点体力。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 3221,
+              "name": "三恇",
+              "rule": "锁定技，当你每轮首次使用一种类型的牌后，你令一名其他角色交给你至少X张牌，然后获得你使用的牌（X为其满足的项数：1.场上有牌；2.已受伤；3.体力值小于手牌数）。",
+              "ownerId": "g523",
+              "ownerName": "族荀谌",
+              "via": "quote"
+            }
+          ]
         },
         {
           "id": 3166,
@@ -18742,7 +19856,8 @@ window.SGS_DATA = {
           ],
           "rule": "宗族技，锁定技，当你每回合首次使用非伤害锦囊牌后，你失去1点体力或一个锁定技令一名同族角色获得此牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -18794,7 +19909,8 @@ window.SGS_DATA = {
           ],
           "rule": "每轮各限一次，每名角色的准备阶段，若其手牌数为全场最少/最多，你可以令其于本回合下个摸牌/出牌阶段结束后执行一个额外的摸牌/出牌阶段。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3304,
@@ -18806,7 +19922,8 @@ window.SGS_DATA = {
           ],
           "rule": "游戏开始时，你将随机三张坐骑牌置于你的武将牌上。结束阶段，你可以将其中一张牌置于一名其他角色的装备区，然后你获得牌堆中一张方片牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -18861,7 +19978,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "翻面"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -18916,7 +20034,8 @@ window.SGS_DATA = {
           ],
           "rule": "转换技， 阳：你可以将一张黑色牌当【火攻】使用，若此牌造成伤害，你获得本阶段展示过的所有手牌； 阴：你可以将一张黑色牌当【火攻】使用，若此牌未造成伤害，本轮本技能失效。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3275,
@@ -18930,7 +20049,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "攻击范围"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -18985,7 +20105,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段限一次，你可以将手牌调整至与一名角色装备区里的牌数相同，每因此弃置一张牌，便随机获得弃牌堆中另一张类型相同的牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3220,
@@ -18997,7 +20118,8 @@ window.SGS_DATA = {
           ],
           "rule": "每阶段限一次，当你摸牌时，你可以改为获得一名其他角色等量张牌，然后其选择一项： 1.摸等量张牌； 2.你不能再对其发动武将牌上的技能。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [],
@@ -19044,7 +20166,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，当你每回合使用第X张牌时（X为此牌牌名字数），若为【杀】或伤害锦囊牌，此牌伤害+1，否则你摸一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -19109,7 +20232,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "判定"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3495,
@@ -19121,7 +20245,8 @@ window.SGS_DATA = {
           ],
           "rule": "弃牌阶段结束时，你可以将一名角色的体力值或手牌数（每名角色每项限一次）调整至与其上个结束阶段时（若无则改为游戏开始时）相同（至多摸至5张）。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -19189,7 +20314,8 @@ window.SGS_DATA = {
           ],
           "rule": "准备阶段，你可以令一名角色展示一张手牌，然后展示牌堆顶的牌，若展示牌类型/花色/点数/牌名字数中任意项相同且展示牌堆顶牌数小于3，重复此流程，最后你获得以此法展示的牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3903,
@@ -19199,9 +20325,43 @@ window.SGS_DATA = {
           "tags": [
             "过牌"
           ],
-          "rule": "锁定技，结束阶段，你观看牌堆顶的三张牌并选择是否用你的手牌交换之，然后你展示牌堆顶三张牌中的一张，令一名角色根据此牌花色获得技能直到你下次发动此技能： 红桃“ 烈暑 ”； 方片“ 凝雾 ”； 黑桃“ 骤雨 ”； 梅花“ 严霜 ”。",
+          "rule": "锁定技，结束阶段，你观看牌堆顶的三张牌并选择是否用你的手牌交换之，然后你展示牌堆顶三张牌中的一张，令一名角色根据此牌花色获得技能直到你下次发动此技能： 红桃“烈暑”； 方片“凝雾”； 黑桃“骤雨”； 梅花“严霜”。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 3247,
+              "name": "烈暑",
+              "rule": "锁定技，其他角色的结束阶段，若其体力值全场最大，其失去1点体力。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            },
+            {
+              "id": 3248,
+              "name": "凝雾",
+              "rule": "锁定技，当其他角色使用【杀】指定非相邻角色为唯一目标时，其判定，若判定牌点数大于此【杀】，此【杀】无效。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            },
+            {
+              "id": 3249,
+              "name": "骤雨",
+              "rule": "锁定技，防止其他角色造成的火焰伤害。当一名角色受到雷电伤害后，其相邻角色失去1点体力。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            },
+            {
+              "id": 3250,
+              "name": "严霜",
+              "rule": "锁定技，其他角色的结束阶段，若其体力值全场最小，其失去1点体力。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            }
+          ]
         }
       ],
       "skins": [
@@ -19254,7 +20414,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段限一次，你可以令一名其他角色选择一项： 1.你交给其一张牌，视为对其使用一张雷【杀】； 2.交给你与你手牌数等量张牌，视为对你使用一张【酒】。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3297,
@@ -19268,7 +20429,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "视为未发动"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -19331,7 +20493,8 @@ window.SGS_DATA = {
             "手牌上限",
             "距离",
             "重铸"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3191,
@@ -19345,7 +20508,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "手牌上限"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -19399,7 +20563,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段，你可以将一张装备牌置于其他角色的装备区（替换原装备），然后摸一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3317,
@@ -19412,7 +20577,8 @@ window.SGS_DATA = {
           ],
           "rule": "每阶段限一次，当其他角色的至少两张牌因弃置置入弃牌堆后，你可以令其获得其中一张牌，然后你可以获得剩余牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -19467,7 +20633,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "重铸"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [],
@@ -19513,7 +20680,8 @@ window.SGS_DATA = {
           ],
           "rule": "你使用【杀】可以多指定一个目标，其他角色使用【杀】可以多指定你为目标。若你的手牌数为偶数，你摸一张牌令此【杀】对任意目标无效。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3333,
@@ -19524,9 +20692,19 @@ window.SGS_DATA = {
             "回复",
             "形态"
           ],
-          "rule": "觉醒技，每回合结束后，若此回合包括你恰好3名角色成为牌的目标，你回复1点体力并获得“ 偕举 ”。",
+          "rule": "觉醒技，每回合结束后，若此回合包括你恰好3名角色成为牌的目标，你回复1点体力并获得“偕举”。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 3334,
+              "name": "偕举",
+              "rule": "出牌阶段限一次，你可以选择任意名于本回合成为过牌的目标的角色，令其可以各将一张黑色牌当【杀】使用。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            }
+          ]
         }
       ],
       "skins": [
@@ -19577,7 +20755,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段限一次，你可以获得或交给一名其他角色一张手牌，若其手牌数与你相同且本阶段仅因此法变化过，你可以将一张牌当任意基本牌使用。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3340,
@@ -19591,7 +20770,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "重铸"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3297,
@@ -19605,7 +20785,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "视为未发动"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -19660,7 +20841,8 @@ window.SGS_DATA = {
           ],
           "rule": "转换技，出牌阶段限一次， 阳：你可以观看牌堆顶至多四张牌； 阴：你可以观看一名角色至多四张手牌。 然后你可以使用其中一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3267,
@@ -19674,6 +20856,16 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "视为未发动"
+          ],
+          "references": [
+            {
+              "id": 3266,
+              "name": "观骨",
+              "rule": "转换技，出牌阶段限一次， 阳：你可以观看牌堆顶至多四张牌； 阴：你可以观看一名角色至多四张手牌。 然后你可以使用其中一张牌。",
+              "ownerId": "g548",
+              "ownerName": "族钟琰",
+              "via": "quote"
+            }
           ]
         },
         {
@@ -19689,7 +20881,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "连环状态"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -19758,7 +20951,8 @@ window.SGS_DATA = {
           ],
           "rule": "每回合结束时，若与你势力相同的角色此回合执行过以下项，你可以执行另一项： 1.摸一张牌； 2.弃置一名角色一张手牌； 3.视为使用一张【杀】； 4.变更势力。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -19812,7 +21006,8 @@ window.SGS_DATA = {
           ],
           "rule": "转换技，出牌阶段， 阳：你可以弃置两张牌（不能包含你本阶段弃置过的花色），使用其中的【杀】； 阴：你可以摸一张牌。 结束阶段，你可以弃置一张牌令一名其他角色执行当前项。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -19865,7 +21060,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段限两次，你可以与一名手牌数小于等于你的其他角色同时将手牌数调整至至多两张，然后其中手牌数较少的角色视为对另一名角色使用一张【决斗】。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [],
@@ -19912,7 +21108,8 @@ window.SGS_DATA = {
           ],
           "rule": "转换技，限定技， 阳：你可以将一张红色牌当【顺手牵羊】使用； 阴：你可以将一张黑色牌当【过河拆桥】使用。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3299,
@@ -19925,7 +21122,8 @@ window.SGS_DATA = {
           ],
           "rule": "限定技，出牌阶段，你可以选择一名角色： •直到其下回合结束，你使用牌可以多指定其为目标； •其下回合结束时，你可以使用弃牌堆中此回合被使用过的黑桃牌和被抵消过的牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3297,
@@ -19939,7 +21137,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "视为未发动"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -19993,7 +21192,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段限一次，你可以令一名其他角色交给你一张手牌，若其手牌数小于你，其视为对你使用一张【杀】或【决斗】。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3373,
@@ -20005,7 +21205,8 @@ window.SGS_DATA = {
           ],
           "rule": "当你死亡时，你可以弃置杀死你的角色至多X张牌（X为你的牌数）。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [],
@@ -20053,7 +21254,8 @@ window.SGS_DATA = {
           "mechanics": [
             "延时锦囊牌",
             "判定"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 4066,
@@ -20065,7 +21267,8 @@ window.SGS_DATA = {
           ],
           "rule": "当你杀死一名角色时，你可以摸三张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [],
@@ -20114,7 +21317,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "距离"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3374,
@@ -20126,7 +21330,8 @@ window.SGS_DATA = {
           ],
           "rule": "体力值大于你的角色的结束阶段，若其此回合使用过【杀】，你可以将一张黑色牌当【杀】对其使用。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [],
@@ -20172,7 +21377,8 @@ window.SGS_DATA = {
           ],
           "rule": "当你每回合使用第X张牌指定目标后，若不为装备牌，你可以令其中一个目标摸X张牌。（X为此牌牌名字数）",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3321,
@@ -20188,7 +21394,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "视为未发动"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3265,
@@ -20203,7 +21410,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "连环状态"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -20259,7 +21467,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "攻击范围"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3273,
@@ -20272,7 +21481,17 @@ window.SGS_DATA = {
           ],
           "rule": "当你受到伤害后，你可以令一名角色摸一张牌，若其手牌数等于你“刚述”中的任意项，其重复此流程。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 3272,
+              "name": "刚述",
+              "rule": "当你使用非基本牌后，你可以令你以下一项数值+1直到你抵消牌（至多增加至5）： 1.攻击范围； 2.下个摸牌阶段摸牌数； 3.出牌阶段使用【杀】的限制次数。",
+              "ownerId": "g552",
+              "ownerName": "曹羲",
+              "via": "quote"
+            }
+          ]
         }
       ],
       "skins": [
@@ -20330,7 +21549,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "已受伤"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3368,
@@ -20342,7 +21562,8 @@ window.SGS_DATA = {
           ],
           "rule": "当你使用【杀】指定唯一目标时，你可以与其同时选择一项，令此【杀】：伤害值+1/目标数+1/不能被响应。若未杀死角色，你移除此次被选择的项。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -20398,7 +21619,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "普通锦囊牌"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3342,
@@ -20412,7 +21634,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "重铸"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3297,
@@ -20426,7 +21649,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "视为未发动"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -20482,7 +21706,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "距离"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3229,
@@ -20496,7 +21721,8 @@ window.SGS_DATA = {
           ],
           "rule": "你可以将至少两张牌当【杀】使用，然后可以将目标改为等量名角色。若这些牌数大于此牌造成的伤害，你摸一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [],
@@ -20540,10 +21766,20 @@ window.SGS_DATA = {
             "过牌",
             "回复"
           ],
-          "rule": "锁定技，当你使用牌后，若此牌： •花色和类型组合为你首次使用，你记录一张普通锦囊牌；不为你首次使用，你于本轮获得“ 奇策 ”； •牌名以此法记录过，你摸一张牌或回复1点体力。",
+          "rule": "锁定技，当你使用牌后，若此牌： •花色和类型组合为你首次使用，你记录一张普通锦囊牌；不为你首次使用，你于本轮获得“奇策”； •牌名以此法记录过，你摸一张牌或回复1点体力。",
           "strategy": "",
           "mechanics": [
             "普通锦囊牌"
+          ],
+          "references": [
+            {
+              "id": 423,
+              "name": "奇策",
+              "rule": "出牌阶段限一次，你可以将所有手牌当任意普通锦囊牌使用。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            }
           ]
         },
         {
@@ -20556,7 +21792,8 @@ window.SGS_DATA = {
           ],
           "rule": "宗族技，锁定技，当你每回合首次使用非伤害锦囊牌后，你失去1点体力或一个锁定技令一名同族角色获得此牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -20615,7 +21852,8 @@ window.SGS_DATA = {
           "mechanics": [
             "判定",
             "距离"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3366,
@@ -20628,7 +21866,8 @@ window.SGS_DATA = {
           ],
           "rule": "每回合限一次，当一张牌指定目标后，若目标数大于等于你的体力值，你可以令其中一个目标选择一项：1.交给你一张牌；2.令你回复1点体力。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -20687,7 +21926,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "距离"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3356,
@@ -20699,7 +21939,8 @@ window.SGS_DATA = {
           ],
           "rule": "转换技， 阳：农民回合结束后，你可以令地主执行一个额外回合； 阴：农民回合结束后，其可以执行一个额外回合。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -20758,7 +21999,8 @@ window.SGS_DATA = {
           ],
           "rule": "当你失去装备区里的牌后，或一次性失去至少两张牌后，你可以依次弃置至多两名其他角色共计至多两张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -20816,7 +22058,8 @@ window.SGS_DATA = {
           ],
           "rule": "你可以将任意张牌置于牌堆底，视为使用需等量张【闪】抵消的【杀】。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3271,
@@ -20829,7 +22072,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，当你对其他角色造成伤害或受到其他角色的伤害时，若没有造成伤害的实体牌，此伤害+1，否则其将造成伤害的牌于本回合结束时当【借刀】或【过河拆桥】对你使用。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [],
@@ -20877,7 +22121,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "拼点"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 448,
@@ -20892,7 +22137,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "拼点"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -20953,7 +22199,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "拼点"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3395,
@@ -20964,9 +22211,27 @@ window.SGS_DATA = {
             "回复",
             "限定"
           ],
-          "rule": "限定技，结束阶段，若你本回合使用过牌的阶段数： •大于等于体力值，你可以获得“ 困奋 ”； •小于等于体力值，你可以获得“ 诈降 ”。 若如此做，你将手牌数或体力值调整至上限，然后你不能回复体力直到杀死角色。",
+          "rule": "限定技，结束阶段，若你本回合使用过牌的阶段数： •大于等于体力值，你可以获得“困奋”； •小于等于体力值，你可以获得“诈降”。 若如此做，你将手牌数或体力值调整至上限，然后你不能回复体力直到杀死角色。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 256,
+              "name": "困奋",
+              "rule": "结束阶段，你可以失去1点体力，然后摸两张牌。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            },
+            {
+              "id": 711,
+              "name": "诈降",
+              "rule": "锁定技，当你失去1点体力后，你摸三张牌，若在你的出牌阶段，你本回合使用【杀】的限制次数+1、使用红色【杀】无距离限制且不能被抵消。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            }
+          ]
         }
       ],
       "skins": [
@@ -21051,7 +22316,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段各限一次，若你的手牌数为： •奇数，你可以摸三张牌并弃置至少半数手牌（向下取整）； •偶数，你可以弃置至少半数手牌并摸三张牌（向下取整）。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3329,
@@ -21063,7 +22329,8 @@ window.SGS_DATA = {
           ],
           "rule": "每回合各限一次，当你的手牌数变为1后，你可以展示之并摸一张牌，然后令你本回合下次使用点数大于/小于此牌点数的锦囊牌各多结算一次。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -21128,7 +22395,8 @@ window.SGS_DATA = {
           ],
           "rule": "摸牌阶段，你可以多摸X+1张牌（X为装备区里的牌数的一半且向上取整）。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -21180,7 +22448,8 @@ window.SGS_DATA = {
           ],
           "rule": "当你使用【杀】指定目标后，你可以将其至多X张牌移出游戏直到回合结束（X为其体力值）。你使用的【杀】对手牌区与装备区内牌数皆小于等于你的角色造成的伤害+1。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -21244,7 +22513,8 @@ window.SGS_DATA = {
             "手牌上限",
             "距离",
             "重铸"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -21306,7 +22576,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段限一次，你可以交给一名其他角色一张【杀】或装备牌，然后其选择一项： 1.视为对你选择的另一名角色使用一张【杀】，若造成伤害，执行另一项； 2.你与其各摸一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 406,
@@ -21320,7 +22591,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "普通锦囊牌"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -21382,7 +22654,8 @@ window.SGS_DATA = {
           ],
           "rule": "游戏开始时，你摸三张牌，交给一名其他角色至多三张手牌，弃置任意张手牌，然后记录你的手牌数。每回合结束时，若当前回合角色手牌数等于此数值，你可以与其各摸一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3331,
@@ -21395,9 +22668,10 @@ window.SGS_DATA = {
             "牌差",
             "拆牌"
           ],
-          "rule": "锁定技，当你受到其他角色的伤害，或响应其他角色的牌后，你选择一项: 1.摸一张牌并交给其一张牌; 2.其摸一张牌并弃置两张牌。",
+          "rule": "锁定技，当你受到其他角色的伤害，或响应其他角色的牌后，你选择一项：1.摸一张牌并交给其一张牌; 2.其摸一张牌并弃置两张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -21468,7 +22742,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，若你的装备区里没有武器牌，你视为装备着【贯石斧】。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3431,
@@ -21482,7 +22757,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "重铸"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [],
@@ -21531,7 +22807,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "手牌上限"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3191,
@@ -21545,7 +22822,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "手牌上限"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [],
@@ -21576,8 +22854,8 @@ window.SGS_DATA = {
       "pack": "谋·武动乾坤",
       "family": "谋",
       "series": "谋·武动乾坤",
-      "tagline": "关注首张要使用的牌，以及\"威临\"的目标角色。",
-      "summary": "关注首张要使用的牌，以及\"威临\"的目标角色。",
+      "tagline": "关注首张要使用的牌，以及“威临”的目标角色。",
+      "summary": "关注首张要使用的牌，以及“威临”的目标角色。",
       "bio": "字云长，本字长生，并州河东解州人。五虎上将之首，爵至汉寿亭侯，谥曰“壮缪侯”。被奉为“关圣帝君”，崇为“武圣”。",
       "artist": "匠人绘",
       "skills": [
@@ -21591,7 +22869,8 @@ window.SGS_DATA = {
           ],
           "rule": "每回合限一次，你可以将一张牌当【酒】或任意【杀】使用，此牌目标角色与此牌颜色相同的手牌视为【杀】直到回合结束。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3480,
@@ -21607,7 +22886,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "距离"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -21675,7 +22955,8 @@ window.SGS_DATA = {
           "mechanics": [
             "普通锦囊牌",
             "攻击范围"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3420,
@@ -21689,7 +22970,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "攻击范围"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -21748,7 +23030,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段限一次，你可以将任意角色各一张牌置于牌堆顶，视为对其使用一张【五谷丰登】，然后视为对除其外的其他角色使用一张【万箭齐发】。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -21802,7 +23085,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，游戏开始时，你选择一名其他角色。当你首次受到伤害后，你再选择一名其他角色。每回合限一次，当以此法选择的角色获得牌后，你获得其中随机一名角色一张手牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3407,
@@ -21815,7 +23099,8 @@ window.SGS_DATA = {
           ],
           "rule": "你本轮获得的红色牌可当【闪】使用。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -21892,7 +23177,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，你的【酒】视为点数K的【杀】。其他角色不能于你的回合使用【酒】。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3423,
@@ -21909,7 +23195,8 @@ window.SGS_DATA = {
             "手牌上限",
             "拼点",
             "距离"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -21961,9 +23248,10 @@ window.SGS_DATA = {
           "tags": [
             "技能"
           ],
-          "rule": "游戏开始时，将【 思召剑 】置入你的装备区。",
+          "rule": "游戏开始时，将【思召剑】置入你的装备区。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3462,
@@ -21975,7 +23263,8 @@ window.SGS_DATA = {
           ],
           "rule": "其他角色使用牌指定大于一个目标后，你可以弃置一张与此牌颜色相同的牌，令此牌仅对其中一名目标生效两次（对其余目标无效）。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3463,
@@ -21988,7 +23277,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段限一次，你使用【杀】指定目标后，可令所有其他角色均成为此【杀】的目标。然后若此【杀】造成的伤害值： •大于你的手牌数，你摸X张牌（X为此【杀】造成的伤害值且至多为5）； •大于你的体力值，你对相同目标再次使用此【杀】。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3478,
@@ -21998,9 +23288,10 @@ window.SGS_DATA = {
           "tags": [
             "技能"
           ],
-          "rule": "主公技，若你的装备区没有武器牌，其他群雄势力角色失去装备区的牌后，可将【 思召剑 】置入你的装备区。",
+          "rule": "主公技，若你的装备区没有武器牌，其他群雄势力角色失去装备区的牌后，可将【思召剑】置入你的装备区。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -22062,9 +23353,10 @@ window.SGS_DATA = {
           "tags": [
             "过牌"
           ],
-          "rule": "出牌阶段限一次，你可以摸一张牌，然后扣置一张手牌于一名其他角色的武将牌上，称为“趋”。其结束阶段移去“趋”，然后若其本回合使用过与“趋”同类型牌，你摸X张牌(X为其本回合使用牌指定过的目标数且至多为5)。",
+          "rule": "出牌阶段限一次，你可以摸一张牌，然后扣置一张手牌于一名其他角色的武将牌上，称为“趋”。其结束阶段移去“趋”，然后若其本回合使用过与“趋”同类型牌，你摸X张牌（X为其本回合使用牌指定过的目标数且至多为5）。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3477,
@@ -22078,7 +23370,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "距离"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -22135,7 +23428,8 @@ window.SGS_DATA = {
           "mechanics": [
             "普通锦囊牌",
             "重铸"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3400,
@@ -22147,7 +23441,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，当你对其他角色使用的牌生效后，其本回合不能抵消牌；当你抵消牌后，你本回合不能成为牌的目标。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -22200,7 +23495,8 @@ window.SGS_DATA = {
           ],
           "rule": "每轮首位角色回合开始时，你可以令任意名其他角色各获得你一张牌，然后你摸X张牌（X为被获得牌的花色数）。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3411,
@@ -22213,7 +23509,8 @@ window.SGS_DATA = {
           ],
           "rule": "当你的手牌数变为全场最少时，你可以于本回合结束时将手牌调整至与当前回合角色相同（至多摸至五张）。你以此法弃置至少两张牌后，回复1点体力。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3412,
@@ -22225,9 +23522,27 @@ window.SGS_DATA = {
             "牌差",
             "限定"
           ],
-          "rule": "限定技，当你进入濒死状态时，你可以交给一名其他角色任意张牌，若你对其发动过“ 恭节 ”和“ 相胥 ”，你回复等量体力。",
+          "rule": "限定技，当你进入濒死状态时，你可以交给一名其他角色任意张牌，若你对其发动过“恭节”和“相胥”，你回复等量体力。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 3410,
+              "name": "恭节",
+              "rule": "每轮首位角色回合开始时，你可以令任意名其他角色各获得你一张牌，然后你摸X张牌（X为被获得牌的花色数）。",
+              "ownerId": "g596",
+              "ownerName": "曹宇",
+              "via": "official-link"
+            },
+            {
+              "id": 3411,
+              "name": "相胥",
+              "rule": "当你的手牌数变为全场最少时，你可以于本回合结束时将手牌调整至与当前回合角色相同（至多摸至五张）。你以此法弃置至少两张牌后，回复1点体力。",
+              "ownerId": "g596",
+              "ownerName": "曹宇",
+              "via": "official-link"
+            }
+          ]
         }
       ],
       "skins": [],
@@ -22274,7 +23589,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，每轮开始时，你展示一张手牌并摸X张牌（X为此牌牌名字数）。每轮结束时，你弃置展示的手牌，若你本轮使用牌数或上轮以此法摸牌数小于X，你受到1点雷电伤害或失去宗族技。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3323,
@@ -22289,7 +23605,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "连环状态"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3265,
@@ -22304,7 +23621,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "连环状态"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -22371,7 +23689,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "普通锦囊牌"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3483,
@@ -22383,7 +23702,8 @@ window.SGS_DATA = {
           ],
           "rule": "结束阶段，你可选择一名角色，观看其牌名字数最多的手牌和牌堆顶的X张牌，然后你用手牌以任意顺序交换牌堆顶等量牌（X为你本回合使用的牌名字数的最大值）。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3265,
@@ -22398,7 +23718,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "连环状态"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -22454,7 +23775,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "普通锦囊牌"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [],
@@ -22501,7 +23823,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段限一次，你可以展示牌堆顶X张牌（X为你的体力上限），然后可以用任意张手牌交换其中等量张牌，若展示牌点数之和因此增加，你可以用所有手牌交换展示牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -22558,7 +23881,8 @@ window.SGS_DATA = {
           "mechanics": [
             "判定",
             "区域"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3337,
@@ -22574,6 +23898,16 @@ window.SGS_DATA = {
           "mechanics": [
             "伤害牌",
             "距离"
+          ],
+          "references": [
+            {
+              "id": 3336,
+              "name": "嚣翻",
+              "rule": "当你需要使用牌时，你可以观看牌堆底X+1张牌，然后可以使用其中你需要的牌并弃置你前X个区域里的牌：1.判定区；2.装备区；3.手牌区。（X为本回合使用过牌的类型数）。",
+              "ownerId": "g572",
+              "ownerName": "彭羕",
+              "via": "quote"
+            }
           ]
         },
         {
@@ -22586,7 +23920,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，当你摸牌时，你改为从牌堆底摸牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -22641,7 +23976,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "距离"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3363,
@@ -22653,7 +23989,8 @@ window.SGS_DATA = {
           ],
           "rule": "当你使用【杀】指定唯一目标后，你可以弃置你与其之间的角色各一张手牌，然后可以于本回合下个阶段结束时使用其中一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [],
@@ -22698,7 +24035,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段限一次，你选择至多X名有手牌的角色（X为你的体力值），随机展示其各一张手牌，然后你可将这些牌与牌堆或弃牌堆中的火【杀】或雷【杀】交换。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3489,
@@ -22712,7 +24050,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "连环状态"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [],
@@ -22761,7 +24100,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，摸牌阶段开始时，你展示牌堆底三张牌并摸与其中红桃牌数量等量张牌。 当你每回合首次受到伤害时，你展示牌堆底三张牌并弃置其中任意张牌，此伤害-X（X为以此法弃置的红桃牌数）。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3315,
@@ -22776,7 +24116,8 @@ window.SGS_DATA = {
           "mechanics": [
             "手牌上限",
             "已受伤"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -22844,7 +24185,8 @@ window.SGS_DATA = {
           ],
           "rule": "结束阶段，你可以令一名其他角色获得弃牌堆中本回合你使用的至多两张颜色相同的牌，然后其下个结束阶段，你可获得弃牌堆中该回合其使用的至多两张另一种颜色的牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3512,
@@ -22859,7 +24201,17 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，因“联句”获得的牌称为“闾”；当你受到伤害后，你摸一张牌并称为“闾”。 “闾”因弃置进入弃牌堆后，失去此牌的角色获得之。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 3511,
+              "name": "联句",
+              "rule": "结束阶段，你可以令一名其他角色获得弃牌堆中本回合你使用的至多两张颜色相同的牌，然后其下个结束阶段，你可获得弃牌堆中该回合其使用的至多两张另一种颜色的牌。",
+              "ownerId": "g577",
+              "ownerName": "李婉",
+              "via": "quote"
+            }
+          ]
         }
       ],
       "skins": [
@@ -22936,7 +24288,8 @@ window.SGS_DATA = {
           ],
           "rule": "摸牌阶段开始时，你亮出牌堆顶三张牌，然后你可改为获得其中点数小于等于8的牌，若如此做，你可获得一名其他角色随机一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3559,
@@ -22948,7 +24301,8 @@ window.SGS_DATA = {
           ],
           "rule": "弃牌阶段结束时，若你于此阶段内弃置过至少两张黑色牌，你可以选择一名其他角色，其下个出牌阶段使用的牌进入弃牌堆后，你获得之（每阶段限获得三次）。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -23008,7 +24362,8 @@ window.SGS_DATA = {
           ],
           "rule": "摸牌阶段结束时，你可以交给一名其他角色两张牌，令其选择一项： 1.对你指定的另一名角色使用一张【杀】； 2.你观看其手牌并获得其两张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3438,
@@ -23022,7 +24377,8 @@ window.SGS_DATA = {
           ],
           "rule": "当你获得一名其他角色至少两张牌后，你可以令其摸一张牌。 当你受到1点伤害后，你可以令伤害来源选择一项： 1.交给你一张红色手牌； 2.失去1点体力。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -23076,7 +24432,8 @@ window.SGS_DATA = {
           ],
           "rule": "其他角色的回合结束后，若其本回合未对其他角色造成伤害，你可以选择一项；若其本回合未对其他角色使用过牌，你可以选择两项； 1.将其装备区里的一张牌置入你的装备区； 2.摸一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 494,
@@ -23093,7 +24450,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "攻击范围"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -23153,7 +24511,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，游戏开始时，你废除防具栏并获得一个额外的武器栏。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3392,
@@ -23168,7 +24527,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "攻击范围"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3393,
@@ -23184,7 +24544,8 @@ window.SGS_DATA = {
           "mechanics": [
             "攻击范围",
             "距离"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [],
@@ -23230,7 +24591,8 @@ window.SGS_DATA = {
           ],
           "rule": "当你使用非装备牌指定目标后，若你没有基本牌，则你可以摸X张牌（X为此牌指定的目标数）。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3498,
@@ -23248,7 +24610,8 @@ window.SGS_DATA = {
             "攻击范围",
             "判定",
             "距离"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -23308,7 +24671,8 @@ window.SGS_DATA = {
           ],
           "rule": "转换技，锁定技，当你使用， 阳：最左侧的手牌时，你摸一张牌； 阴：最右侧的手牌时，你摸一张牌。 你以此法摸牌后本回合不能整理手牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3352,
@@ -23322,7 +24686,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "普通锦囊牌"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -23377,10 +24742,28 @@ window.SGS_DATA = {
             "牌差",
             "拆牌"
           ],
-          "rule": "每阶段结束时，若你于此阶段获得过至少两张牌，你可摸三张牌，展示三张手牌令一名其他角色选择一张使用，随机弃置另一张牌。若使用牌点数于三张牌中： •最大，其获得“ 飞军 ”至其下个回合结束； •不为最大和最小，其获得“ 潜袭 ”至其下个回合结束； •最小，其手牌上限+2至其下个回合结束。 若其未以此法使用牌，你对其与你各造成1点火焰伤害。",
+          "rule": "每阶段结束时，若你于此阶段获得过至少两张牌，你可摸三张牌，展示三张手牌令一名其他角色选择一张使用，随机弃置另一张牌。若使用牌点数于三张牌中： •最大，其获得“飞军”至其下个回合结束； •不为最大和最小，其获得“潜袭”至其下个回合结束； •最小，其手牌上限+2至其下个回合结束。 若其未以此法使用牌，你对其与你各造成1点火焰伤害。",
           "strategy": "",
           "mechanics": [
             "手牌上限"
+          ],
+          "references": [
+            {
+              "id": 802,
+              "name": "飞军",
+              "rule": "出牌阶段限一次，你可以弃置一张牌，然后选择一项：1.令一名手牌数大于你的角色交给你一张牌；2.令一名装备区里牌数大于你的角色弃置一张装备区里的牌。",
+              "ownerId": "g401",
+              "ownerName": "王平",
+              "via": "official-link"
+            },
+            {
+              "id": 474,
+              "name": "潜袭",
+              "rule": "准备阶段，你可以摸一张牌并弃置一张牌，然后令距离为1的一名角色本回合不能使用或打出与你弃置牌颜色相同的手牌。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            }
           ]
         },
         {
@@ -23396,7 +24779,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "攻击范围"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -23457,7 +24841,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，游戏开始时，你选择群或魏势力加入。你首次进入濒死状态被救回后，更换至另一个势力。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3468,
@@ -23467,11 +24852,29 @@ window.SGS_DATA = {
           "tags": [
             "回复"
           ],
-          "rule": "准备阶段，你可以选择一名其他角色，你与其依次选择不同的一项： 1.摸两张牌；2.回复1点体力；3.复原武将牌。 若你选择的角色与你势力相同，则增加两个选项： 4.手牌上限+1； 5.根据势力获得“ 奸雄 ”或“ 天命 ”直到自己下个回合开始。",
+          "rule": "准备阶段，你可以选择一名其他角色，你与其依次选择不同的一项： 1.摸两张牌；2.回复1点体力；3.复原武将牌。 若你选择的角色与你势力相同，则增加两个选项： 4.手牌上限+1； 5.根据势力获得“奸雄”或“天命”直到自己下个回合开始。",
           "strategy": "",
           "mechanics": [
             "复原武将牌",
             "手牌上限"
+          ],
+          "references": [
+            {
+              "id": 717,
+              "name": "奸雄",
+              "rule": "当你受到伤害后，你可以摸一张牌，并获得造成此伤害的牌。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            },
+            {
+              "id": 604,
+              "name": "天命",
+              "rule": "当你成为【杀】的目标后，你可以：弃置两张牌（不足则全弃），摸两张牌。若全场体力值唯一最大的角色不为你，其可以如此做。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            }
           ]
         }
       ],
@@ -23529,7 +24932,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "手牌上限"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -23585,7 +24989,8 @@ window.SGS_DATA = {
           "mechanics": [
             "手牌上限",
             "区域"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3485,
@@ -23599,7 +25004,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段限一次，你可以废除至多三个装备栏，令一名角色选择等量项： 1.恢复一个被废除的装备栏； 2.回复1点体力； 3.弃置所有手牌，摸四张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -23691,7 +25097,8 @@ window.SGS_DATA = {
           ],
           "rule": "当你受到1点伤害后，你可以亮出牌堆顶四张牌，获得其中任意张点数和小于等于13的牌；若获得的牌点数和恰好为13，你下次发动“称象”多亮出一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3493,
@@ -23707,7 +25114,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "翻面"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -23764,7 +25172,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "重铸"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -23817,7 +25226,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，你即将造成的伤害视为失去体力。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 419,
@@ -23829,7 +25239,8 @@ window.SGS_DATA = {
           ],
           "rule": "当你的手牌数小于X后，你可以将手牌摸至X张。（X为你已损失体力值）",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3481,
@@ -23841,7 +25252,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段限一次，你可与一名其他角色同时选择一种颜色，你与其弃置各自选择颜色的手牌，然后弃置牌较多的角色视为对另一角色使用【决斗】。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -23895,7 +25307,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段限一次，你可以令两名角色交换装备区里的牌。若X大于你已损失的体力值，你须在选择角色时弃置X张牌（X为其装备区里的牌数之差）。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3506,
@@ -23908,7 +25321,8 @@ window.SGS_DATA = {
           ],
           "rule": "当一名角色进入濒死状态时，你可以选择其一张牌，若此牌不为基本牌，则其弃置此牌，然后回复1点体力。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -23962,7 +25376,8 @@ window.SGS_DATA = {
           ],
           "rule": "你使用的非火【杀】可以改为火【杀】使用，此牌结算后，若其造成伤害，你弃置一张牌或失去1体力。你使用的火【杀】可以多指定一个目标。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3616,
@@ -23972,9 +25387,10 @@ window.SGS_DATA = {
           "tags": [
             "拆牌"
           ],
-          "rule": "你或你相邻角色的【杀】因弃置置入弃牌堆后，将之置于你的武将牌上，称为“醇”（至多为9）。当一名角色处于濒死状态时，你可以移去X张“醇”视为其使用一张【酒】(X为本轮以此法使用【酒】的次数)。",
+          "rule": "你或你相邻角色的【杀】因弃置置入弃牌堆后，将之置于你的武将牌上，称为“醇”（至多为9）。当一名角色处于濒死状态时，你可以移去X张“醇”视为其使用一张【酒】（X为本轮以此法使用【酒】的次数）。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -24032,7 +25448,8 @@ window.SGS_DATA = {
           ],
           "rule": "每回合各限一次，你使用【杀】或【决斗】仅指定一名角色为目标后，你可令此牌伤害+1。若此牌未造成伤害，你可令目标角色视为对你使用一张【杀】。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3435,
@@ -24045,7 +25462,8 @@ window.SGS_DATA = {
           ],
           "rule": "你的体力值变化后，若当前体力值大于0且为你首次达到，你可以选择一名角色并选择一项： 1.令其摸X张牌，然后弃置一张牌； 2.令其摸一张牌，然后弃置X张牌。 （X为你已损失体力值且至少为1）",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -24098,7 +25516,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段限一次，你可以执行一项，并于此阶段结束时执行另一项： 1.弃置两张牌，重复至手牌中没有【杀】或伤害锦囊； 2.摸两张牌，重复至手牌中有【杀】或伤害锦囊。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [],
@@ -24145,7 +25564,8 @@ window.SGS_DATA = {
           ],
           "rule": "当你的牌因弃置而置入弃牌堆后，或你上家的牌于每回合首次因弃置而置入弃牌堆后，你可以将其中任意张牌置于牌堆顶。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3422,
@@ -24158,7 +25578,8 @@ window.SGS_DATA = {
           ],
           "rule": "你上家或你的结束阶段，你可以令一名角色摸一张牌并展示之，若为装备牌，其使用之并回复1点体力。若为非装备牌且其体力值不等于你，其失去1点体力。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [],
@@ -24204,7 +25625,8 @@ window.SGS_DATA = {
           ],
           "rule": "游戏开始时你获得3个“贤”标记。你每使用或打出一张花色或类型与前一张相同的牌后，你获得一个“贤”。回合结束时，你可将任意“贤”标记分配给等量角色（每名角色至多拥有5个标记），有“贤”的角色按照“贤”数量从高到低顺序依次使用一张牌，若其不使用，移去其“贤”，你摸等量的牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3520,
@@ -24216,7 +25638,8 @@ window.SGS_DATA = {
           ],
           "rule": "当有“贤”的角色受到非属性伤害时，其他有“贤”的角色同时选择是否失去体力，然后若有角色选择同意，则防止此伤害，同意的角色中体力值最大的角色失去等同于此伤害值的体力。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -24269,7 +25692,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段限两次，你可以与一名其他角色同时选择摸或弃置一张牌。若你与其的手牌数之和因此变化数为： •0，你与其弃置对方一张牌； •2，你与其视为对对方使用一张【杀】。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3525,
@@ -24282,7 +25706,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，当你一回合于摸牌阶段外摸至少两张牌后，你下一次造成的伤害+1； 当你一回合于弃牌阶段外弃置至少两张牌后，你下一次受到的伤害+1。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -24338,7 +25763,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "距离"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3313,
@@ -24352,7 +25778,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "攻击范围"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -24406,7 +25833,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段限一次，你可以令一名本轮未以此法指定过的角色弃置你一张手牌，然后你可以使用弃置的牌，若如此做，你摸一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3297,
@@ -24420,7 +25848,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "视为未发动"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [],
@@ -24472,7 +25901,8 @@ window.SGS_DATA = {
             "区域",
             "场上",
             "移动"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3539,
@@ -24486,7 +25916,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，当你受到伤害后，你摸三张牌，然后弃置X张牌（X为本回合受到过伤害的角色数）。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [],
@@ -24533,7 +25964,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，游戏开始时，你的准备阶段和结束阶段，你书写一册“天书”。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3642,
@@ -24545,7 +25977,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段限一次，你可以将一册未翻开的“天书”交给一名其他角色。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3643,
@@ -24557,7 +25990,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，游戏开始时，你可至多拥有两册“天书”。你的首次濒死结算后，你可至多拥有三册“天书”。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -24609,7 +26043,8 @@ window.SGS_DATA = {
           ],
           "rule": "结束阶段，你可以对一名手牌数小于等于你的其他角色造成1点伤害。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3509,
@@ -24622,7 +26057,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段限一次，你可以将一张锦囊牌置于牌堆顶并令一名有手牌的其他角色选择一项： 1.弃置一张锦囊牌； 2.依次弃置两张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3510,
@@ -24636,7 +26072,8 @@ window.SGS_DATA = {
           ],
           "rule": "限定技，出牌阶段，你可以选择一名其他角色开始，令所有其他角色依次选择一项： 1.弃置任意张牌（须比上家弃置的牌多）； 2.受到你造成的2点火焰伤害。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -24692,7 +26129,8 @@ window.SGS_DATA = {
           "mechanics": [
             "手牌上限",
             "距离"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3550,
@@ -24705,7 +26143,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，你使用【杀】造成伤害或受到【杀】的伤害后，你选择受伤角色至多X张手牌，这些牌视为无次数限制的【杀】，直到其使用非基本牌（X为其已损体力值）。然后若你或其手牌均为【杀】，你摸两张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3551,
@@ -24721,7 +26160,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "场上"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -24784,6 +26224,24 @@ window.SGS_DATA = {
           "mechanics": [
             "手牌上限",
             "距离"
+          ],
+          "references": [
+            {
+              "id": 3514,
+              "name": "凶逆",
+              "rule": "出牌阶段开始时，你可以弃置一张牌，其他每名角色需弃置一张与此牌花色相同的牌，否则受到你的1点伤害。",
+              "ownerId": "g605",
+              "ownerName": "谋董卓",
+              "via": "quote"
+            },
+            {
+              "id": 3515,
+              "name": "封赏",
+              "rule": "出牌阶段限一次，或有角色进入濒死状态时（每回合限一次），你可以将本回合弃牌堆中两张花色相同牌分配给等量角色（每轮每花色的牌限一次）。若你未以此法获得牌，你视为使用一张不计入次数的【酒】。",
+              "ownerId": "g605",
+              "ownerName": "谋董卓",
+              "via": "quote"
+            }
           ]
         },
         {
@@ -24797,7 +26255,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段开始时，你可以弃置一张牌，其他每名角色需弃置一张与此牌花色相同的牌，否则受到你的1点伤害。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3515,
@@ -24812,7 +26271,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段限一次，或有角色进入濒死状态时（每回合限一次），你可以将本回合弃牌堆中两张花色相同牌分配给等量角色（每轮每花色的牌限一次）。若你未以此法获得牌，你视为使用一张不计入次数的【酒】。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3516,
@@ -24822,9 +26282,27 @@ window.SGS_DATA = {
           "tags": [
             "回复"
           ],
-          "rule": "主公技，锁定技，准备阶段，若其他群雄势力角色累计使用黑色牌达到： •3张，你增加1点体力上限并回复1体力； •6张，你获得“ 焚城 ”； •9张，你获得“ 崩坏 ”。",
+          "rule": "主公技，锁定技，准备阶段，若其他群雄势力角色累计使用黑色牌达到： •3张，你增加1点体力上限并回复1体力； •6张，你获得“焚城”； •9张，你获得“崩坏”。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 3510,
+              "name": "焚城",
+              "rule": "限定技，出牌阶段，你可以选择一名其他角色开始，令所有其他角色依次选择一项： 1.弃置任意张牌（须比上家弃置的牌多）； 2.受到你造成的2点火焰伤害。",
+              "ownerId": "g642",
+              "ownerName": "界李儒",
+              "via": "official-link"
+            },
+            {
+              "id": 111,
+              "name": "崩坏",
+              "rule": "锁定技，结束阶段，若你不是体力值最小的角色，你失去1点体力或减少1点体力上限。",
+              "ownerId": "g470",
+              "ownerName": "界董卓",
+              "via": "official-link"
+            }
+          ]
         }
       ],
       "skins": [
@@ -24893,7 +26371,8 @@ window.SGS_DATA = {
           ],
           "rule": "准备阶段或当你受到伤害后，你可以摸两张牌并弃置任意张牌（不能是本轮以此法弃置过的张数），若弃置牌同名，你可以于本回合结束时视为使用之。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -24949,7 +26428,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "距离"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3565,
@@ -24960,9 +26440,27 @@ window.SGS_DATA = {
             "回复",
             "形态"
           ],
-          "rule": "觉醒技，一回合内第二次有角色进入濒死状态后，你失去“西向”，获得“ 逐北 ”，然后将手牌摸至与其体力上限相同、回复体力至与其体力上限相同。",
+          "rule": "觉醒技，一回合内第二次有角色进入濒死状态后，你失去“西向”，获得“逐北”，然后将手牌摸至与其体力上限相同、回复体力至与其体力上限相同。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 3566,
+              "name": "逐北",
+              "rule": "出牌阶段各限一次，你可以令一名其他角色将至少X张牌当【杀】或【决斗】对你使用（X为所有角色本回合已使用过基本牌的次数+1）。 •若你以此法受到伤害，你可以获得伤害牌； •若你未以此法受到伤害，你回复1点体力，然后可以与其交换手牌。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            },
+            {
+              "id": 3564,
+              "name": "西向",
+              "rule": "出牌阶段各限一次，你可以将至少X张牌当一张无距离和次数限制的【杀】或【决斗】使用（X为所有角色本回合已使用过基本牌的次数+1）。此牌结算后，若目标角色体力值大于你的： •手牌数，你摸一张牌； •体力值，你回复1点体力，然后获得其一张牌。",
+              "ownerId": "g661",
+              "ownerName": "SP曹操",
+              "via": "quote"
+            }
+          ]
         }
       ],
       "skins": [
@@ -25041,7 +26539,8 @@ window.SGS_DATA = {
           ],
           "rule": "准备阶段，你可令一名角色将手牌调整为4，其以此法获得的黑色牌造成的伤害+1，其以此法每获得一张红色牌，其下个摸牌阶段摸牌数-1。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [],
@@ -25090,7 +26589,8 @@ window.SGS_DATA = {
           ],
           "rule": "摸牌阶段开始时，若你的“兵”数小于全场存活势力数，则你可以改为将牌堆顶的两张牌置于你的武将牌上，称为“兵”。你可以将“兵”当作【闪】或【杀】使用或打出。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3589,
@@ -25102,7 +26602,17 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，当你发动“集兵”使用或打出“兵”时，若对方是全场体力值最高的角色，你摸一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 3588,
+              "name": "集兵",
+              "rule": "摸牌阶段开始时，若你的“兵”数小于全场存活势力数，则你可以改为将牌堆顶的两张牌置于你的武将牌上，称为“兵”。你可以将“兵”当作【闪】或【杀】使用或打出。",
+              "ownerId": "g669",
+              "ownerName": "马元义",
+              "via": "quote"
+            }
+          ]
         },
         {
           "id": 3590,
@@ -25112,9 +26622,19 @@ window.SGS_DATA = {
           "tags": [
             "形态"
           ],
-          "rule": "觉醒技，准备阶段，若你拥有至少X张“兵”（X为全场势力数），你减少1点体力上限，然后获得技能“ 兵祸 ”。",
+          "rule": "觉醒技，准备阶段，若你拥有至少X张“兵”（X为全场势力数），你减少1点体力上限，然后获得技能“兵祸”。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 3591,
+              "name": "兵祸",
+              "rule": "一名角色的结束阶段，若你本回合发动“集兵”使用或打出过“兵”牌，你可以令一名角色判定，若结果为黑色，你对该角色造成1点雷电伤害。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            }
+          ]
         }
       ],
       "skins": [],
@@ -25159,9 +26679,10 @@ window.SGS_DATA = {
           "tags": [
             "过牌"
           ],
-          "rule": "锁定技，回合开始时，你选择以下一项条件 {0}。 然后此回合结束时，你摸X张牌，若本回合未满足条件，则你删除对应“矜名”选项（X为你上次“矜名”选择的选项序号数）。",
+          "rule": "锁定技，回合开始时，你选择以下一项条件：1.回复过1点体力；2.弃置过两张牌；3.使用过三种类别的牌；4.造成过4点伤害。然后此回合结束时，你摸X张牌，若本回合未满足条件，则你删除对应“矜名”选项（X为你上次“矜名”选择的选项序号数）。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3522,
@@ -25177,6 +26698,16 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "距离"
+          ],
+          "references": [
+            {
+              "id": 3521,
+              "name": "矜名",
+              "rule": "锁定技，回合开始时，你选择以下一项条件：1.回复过1点体力；2.弃置过两张牌；3.使用过三种类别的牌；4.造成过4点伤害。然后此回合结束时，你摸X张牌，若本回合未满足条件，则你删除对应“矜名”选项（X为你上次“矜名”选择的选项序号数）。",
+              "ownerId": "g646",
+              "ownerName": "谋袁术",
+              "via": "quote"
+            }
           ]
         },
         {
@@ -25190,7 +26721,8 @@ window.SGS_DATA = {
           ],
           "rule": "主公技，其他群势力角色的出牌阶段限一次，其可以交给你一张装备牌，视为使用一张【酒】。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -25246,7 +26778,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段开始时或你受到伤害后，你可以选择一项： 1.摸X张牌； 2.令至多X名角色各摸一张牌。 然后以此法获得牌的角色本回合使用的下一张牌不能是这些牌（X为此技能发动次数且至多为4）。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3518,
@@ -25259,7 +26792,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，其他角色回合结束时，若本回合仅有一名角色受到过伤害，此受伤角色须使用本回合进入弃牌堆的一张【杀】，或失去1点体力。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3297,
@@ -25273,7 +26807,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "视为未发动"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -25327,7 +26862,8 @@ window.SGS_DATA = {
           ],
           "rule": "一名角色一次性失去了恰好两张手牌后，你可以与其从牌堆两端各摸一张牌并展示，若花色不同，此技能本回合失效。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3639,
@@ -25339,7 +26875,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，每轮开始时，你摸两张牌。回合开始时，你将“镜花”牌置于牌堆底。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3640,
@@ -25351,7 +26888,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，回合结束时，你摸两张牌。每轮结束时，你将“水月”牌置于牌堆顶。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -25417,7 +26955,8 @@ window.SGS_DATA = {
           ],
           "rule": "限定技，回合开始时，你可选择一名其他角色。本回合你的每个阶段开始时，你可弃置一张牌视为对其使用一张【杀】。其可弃置一张基本牌或武器牌令此【杀】无效。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3635,
@@ -25431,7 +26970,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，你使用【杀】时，若你使用的上一张牌未造成伤害，则你摸一张牌并令此【杀】伤害+1，此【杀】结算后，若仍未造成伤害，你弃置一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -25488,9 +27028,19 @@ window.SGS_DATA = {
             "伤害",
             "限定"
           ],
-          "rule": "限定技，当你响应牌后或受到伤害后，你可以令一名其他角色获得“ 煮酒 ”。",
+          "rule": "限定技，当你响应牌后或受到伤害后，你可以令一名其他角色获得“煮酒”。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 3577,
+              "name": "煮酒",
+              "rule": "你可以将至少X+1张牌当【酒】使用（X为你本回合已使用过【酒】的次数），然后若这些牌不为梅花，此技能本回合失效。",
+              "ownerId": "g664",
+              "ownerName": "SP刘备",
+              "via": "official-link"
+            }
+          ]
         },
         {
           "id": 3577,
@@ -25500,9 +27050,10 @@ window.SGS_DATA = {
           "tags": [
             "转化"
           ],
-          "rule": "你可以将至少X+1张牌当【酒】使用(X为你本回合已使用过【酒】的次数)，然后若这些牌不为梅花，此技能本回合失效。",
+          "rule": "你可以将至少X+1张牌当【酒】使用（X为你本回合已使用过【酒】的次数），然后若这些牌不为梅花，此技能本回合失效。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3578,
@@ -25513,9 +27064,19 @@ window.SGS_DATA = {
             "牌差",
             "拆牌"
           ],
-          "rule": "每回合限一次，一名角色使用【酒】结算结束后，若没有处于濒死的角色，你可以受到1点无来源的雷电伤害，令一名拥有“ 煮酒 ”角色将手牌调整至体力上限(至多摸至5)，然后若该角色不为你，其须将以此法弃置的牌交给你。",
+          "rule": "每回合限一次，一名角色使用【酒】结算结束后，若没有处于濒死的角色，你可以受到1点无来源的雷电伤害，令一名拥有“煮酒”角色将手牌调整至体力上限（至多摸至5），然后若该角色不为你，其须将以此法弃置的牌交给你。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 3577,
+              "name": "煮酒",
+              "rule": "你可以将至少X+1张牌当【酒】使用（X为你本回合已使用过【酒】的次数），然后若这些牌不为梅花，此技能本回合失效。",
+              "ownerId": "g664",
+              "ownerName": "SP刘备",
+              "via": "official-link"
+            }
+          ]
         }
       ],
       "skins": [
@@ -25581,7 +27142,8 @@ window.SGS_DATA = {
           ],
           "rule": "一名角色使用仅指定唯一目标的【决斗】或红色【杀】后，你可对同目标使用一张【杀】或【决斗】，若你以此法使用的牌不为转化牌，你随机获得一张红色牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3587,
@@ -25594,7 +27156,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，你每回合使用的第一张实体【杀】的花色视为方块。若其他角色于其出牌阶段内使用的非黑色【杀】未造成伤害，此牌进入弃牌堆后，你获得之。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [],
@@ -25641,9 +27204,10 @@ window.SGS_DATA = {
             "伤害",
             "拆牌"
           ],
-          "rule": "你的红色牌进入弃牌堆时，将之置于牌堆底。当你受到伤害后，你可以亮出牌堆底至多{0}张连续的红色牌，使用其中的【桃】、【无中生有】与装备牌（可指定其他角色为目标），然后摸等同于其中无法使用的牌数的牌。",
+          "rule": "你的红色牌进入弃牌堆时，将之置于牌堆底。当你受到伤害后，你可以亮出牌堆底至多3张连续的红色牌，使用其中的【桃】、【无中生有】与装备牌（可指定其他角色为目标），然后摸等同于其中无法使用的牌数的牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3544,
@@ -25657,7 +27221,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段，你可以弃置一张牌并亮出牌堆顶的两张牌，然后获得其中一张，此技能失效直到你失去以此法获得的牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -25708,7 +27273,7 @@ window.SGS_DATA = {
       "series": "江山如故",
       "tagline": "能保能控，拥有极强的转化基本牌能力，受到伤害或每轮结束时，可以摸很多牌。",
       "summary": "能保能控，拥有极强的转化基本牌能力，受到伤害或每轮结束时，可以摸很多牌。",
-      "bio": "字子龙，常山真定人。身长八尺，姿颜雄伟，汉末三国时期蜀汉名将，与关羽、张飞并称“燕南三士”。赵云跟随刘备将近三十年，先后参加过博望坡之战、长坂坡之战、江南平定战，独自指挥过入川之战、汉水之战、箕谷之战，都取得了非常好的战果。除了四处征战，赵云还先后以偏将军任桂阳太守，以留营司马留守公安，以翊军将军督江州。除此之外，赵云于平定益州时引霍去病故事劝谏刘备将田宅归还百姓，又于关羽、张飞被害之后劝谏刘备不要伐吴，被后世赞为有大臣局量的儒将，甚至被认为是三国时期的完美人物 。",
+      "bio": "字子龙，常山真定人。身长八尺，姿颜雄伟，汉末三国时期蜀汉名将，与关羽、张飞并称“燕南三士”。赵云跟随刘备将近三十年，先后参加过博望坡之战、长坂坡之战、江南平定战，独自指挥过入川之战、汉水之战、箕谷之战，都取得了非常好的战果。除了四处征战，赵云还先后以偏将军任桂阳太守，以留营司马留守公安，以翊军将军督江州。除此之外，赵云于平定益州时引霍去病故事劝谏刘备将田宅归还百姓，又于关羽、张飞被害之后劝谏刘备不要伐吴，被后世赞为有大臣局量的儒将，甚至被认为是三国时期的完美人物。",
       "artist": "鬼画府",
       "skills": [
         {
@@ -25722,7 +27287,8 @@ window.SGS_DATA = {
           ],
           "rule": "当其他角色于其出牌阶段首次使用【杀】指定目标后，你可以弃置一张牌令此【杀】无效，然后其可以视为对你使用一张【决斗】，你以此法造成伤害后，其本阶段使用的下一张牌不能指定其他角色为目标。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3637,
@@ -25735,7 +27301,8 @@ window.SGS_DATA = {
           ],
           "rule": "你可以将一张非基本手牌当本轮你未使用过的基本牌使用或打出；当你受到伤害后或每轮结束时，你摸X张牌，此技能本轮失效（X为本轮所有角色执行过的回合数且至多为5）。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -25792,7 +27359,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "攻击范围"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3535,
@@ -25807,7 +27375,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "手牌上限"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3536,
@@ -25819,7 +27388,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段限一次，你可以选择任意名角色，其每满足一项便摸一张牌： 1.没有手牌；2.手牌数小于等于你。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -25873,7 +27443,8 @@ window.SGS_DATA = {
           ],
           "rule": "转换技，出牌阶段， 阳：你可以将一张本回合你未使用过的花色的牌当【决斗】使用； 阴：你可以从牌堆中获得一张你本回合使用过的花色的牌，令一名角色视为对你使用一张【决斗】。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [],
@@ -25906,7 +27477,7 @@ window.SGS_DATA = {
       "series": "界一将成名·2012",
       "tagline": "拥有特殊的攻击范围，可以定点打击敌人或辅助队友，可以刷新自己的限定技",
       "summary": "拥有特殊的攻击范围，可以定点打击敌人或辅助队友，可以刷新自己的限定技",
-      "bio": "字义公，长于弓箭、骑术并且膂力过人。历仕孙坚、孙策、孙权三代，随从其征伐四方，功勋卓著，被陈寿盛赞为“江表之虎臣” 。官至昭武将军、冠军太守，加都督称号，封爵石城侯。",
+      "bio": "字义公，长于弓箭、骑术并且膂力过人。历仕孙坚、孙策、孙权三代，随从其征伐四方，功勋卓著，被陈寿盛赞为“江表之虎臣”。官至昭武将军、冠军太守，加都督称号，封爵石城侯。",
       "artist": "君桓文化",
       "skills": [
         {
@@ -25922,7 +27493,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "攻击范围"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3610,
@@ -25939,7 +27511,8 @@ window.SGS_DATA = {
           "mechanics": [
             "视为未发动",
             "攻击范围"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [],
@@ -25988,7 +27561,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，每回合限一次，当你于回合外失去一张牌后，当前回合角色选择一项： 1.随机交给你一张牌； 2.你获得此牌，若为装备牌则改为使用之。 准备阶段，你弃置X张牌（X为此前此技能发动过的次数），并重置此技能发动次数。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3568,
@@ -26000,7 +27574,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段限一次，你可以将两张牌交给一名有装备牌的其他角色，然后获得其装备区里的一张牌；出牌阶段限一次，你可以将一张装备牌置入其他角色的装备区，然后获得其一张手牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [],
@@ -26048,7 +27623,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段限一次，你可以猜测一名其他角色手牌中的基本牌牌名，若你： •有猜对，你回复1点体力； •有猜错，随机获得其一张基本牌； •全部猜对，你将手牌摸至体力值。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3581,
@@ -26062,7 +27638,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，你受到伤害后，来源弃置一张手牌，若为【杀】，你摸一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [],
@@ -26109,7 +27686,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段，你可将任意张牌当一张【决斗】使用（至多为5，且本回合不可重复）。若你以此法对唯一目标造成了伤害，你可摸X张牌，然后你本回合不能再对目标角色发动此技能（X为本回合你使用牌指定其为目标的次数）。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3623,
@@ -26121,7 +27699,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，当你于回合内首次使用所有手牌（仅包含手牌）指定仅一名其他角色为目标时，令其弃置X张牌（X为本回合你使用牌指定其为目标的次数）。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -26178,7 +27757,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "判定"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3572,
@@ -26189,10 +27769,20 @@ window.SGS_DATA = {
             "过牌",
             "牌差"
           ],
-          "rule": "锁定技，其他角色于回合内使用第一张非装备牌后，若此牌与你以\"椒遇\"声明的颜色相同/不同，你交给/获得其一张牌，然后失去牌的角色摸一张牌。你以此法获得的牌不计入手牌上限直到你回合结束。",
+          "rule": "锁定技，其他角色于回合内使用第一张非装备牌后，若此牌与你以“椒遇”声明的颜色相同/不同，你交给/获得其一张牌，然后失去牌的角色摸一张牌。你以此法获得的牌不计入手牌上限直到你回合结束。",
           "strategy": "",
           "mechanics": [
             "手牌上限"
+          ],
+          "references": [
+            {
+              "id": 3571,
+              "name": "椒遇",
+              "rule": "锁定技，每轮开始时，你进行X次判定（X为你空置装备栏数），然后声明一种颜色并获得此颜色的判定牌。 你的下回合结束时，你执行一个额外出牌阶段（你不能使用与声明颜色不同的牌），此阶段其他角色不能使用与你装备区牌颜色相同的牌直到有角色受到伤害时。",
+              "ownerId": "g662",
+              "ownerName": "郭照",
+              "via": "quote"
+            }
           ]
         }
       ],
@@ -26258,7 +27848,8 @@ window.SGS_DATA = {
           "mechanics": [
             "已受伤",
             "拼点"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3595,
@@ -26270,7 +27861,8 @@ window.SGS_DATA = {
           ],
           "rule": "当你成为【杀】或伤害锦囊的目标时，你可以令另一名其他角色选择一项： 1.交给你一张与此牌同类型不同牌名的牌； 2.成为此牌的额外目标。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -26325,7 +27917,8 @@ window.SGS_DATA = {
           ],
           "rule": "你使用【杀】或伤害锦囊牌仅指定唯一目标后，你可选择本回合未执行过的一项： 1.此牌造成伤害+1； 2.获得目标角色一张牌。 然后若此牌结算完成后，未造成伤害，其可对你使用一张【杀】，并执行“复掠”的另一项。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [],
@@ -26375,7 +27968,8 @@ window.SGS_DATA = {
           "mechanics": [
             "翻面",
             "重铸"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3548,
@@ -26391,7 +27985,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "区域"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -26447,7 +28042,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段限X次（X为你的体力上限），你可将手牌调整至与一名其他角色相同，然后摸你弃置牌数的牌。你因此技能获得的牌本回合无次数限制。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3708,
@@ -26459,7 +28055,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，游戏开始时你令你的出牌时间改为15秒。你于回合内使用一张牌后，或其他角色对你使用一张牌后，使用牌的角色随机弃置一张手牌且本轮出牌时间减一秒（至多减至1秒）。每个回合结束时，本回合出牌超时的角色失去1点体力。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -26516,7 +28113,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "手牌上限"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3710,
@@ -26526,10 +28124,28 @@ window.SGS_DATA = {
           "tags": [
             "形态"
           ],
-          "rule": "准备阶段，若你“诡伏”记录数至少为3，你可入魔，获得你“诡伏”记录的技能，并获得“ 骤袭 ”。",
+          "rule": "准备阶段，若你“诡伏”记录数至少为3，你可入魔，获得你“诡伏”记录的技能，并获得“骤袭”。",
           "strategy": "",
           "mechanics": [
             "入魔"
+          ],
+          "references": [
+            {
+              "id": 3711,
+              "name": "骤袭",
+              "rule": "准备阶段，你从三个可造成伤害的技能中选择一个获得至你的下回合开始。受到你伤害的角色于本轮结束时视为对你使用一张【杀】。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            },
+            {
+              "id": 3709,
+              "name": "诡伏",
+              "rule": "每轮开始时或你体力值变化后，你获得一张不计入手牌上限的【闪】。技能或牌造成伤害后，你记录此技能或牌名。你可将因此技能获得的【闪】当做记录的牌名使用（不计入次数限制，每回合每种牌名限一次）。",
+              "ownerId": "g710",
+              "ownerName": "魔司马懿",
+              "via": "quote"
+            }
           ]
         }
       ],
@@ -26584,7 +28200,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段开始时，你可选择一名角色。此阶段其手牌对你可见，且你使用牌指定其他角色为目标后，你可展示“捷悟”角色一张手牌，若： •与使用牌花色相同，你摸一张牌； •本回合因此展示过，你将你与其手牌较多的角色一张手牌置于牌堆顶。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3660,
@@ -26596,7 +28213,17 @@ window.SGS_DATA = {
           ],
           "rule": "结束阶段，你可以依次亮出牌堆顶X张牌，直到亮出了本回合你使用过的牌名（X为本回合你发动“捷悟”次数）。然后你可使用亮出牌，若使用了所有牌，你摸两张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 3659,
+              "name": "捷悟",
+              "rule": "出牌阶段开始时，你可选择一名角色。此阶段其手牌对你可见，且你使用牌指定其他角色为目标后，你可展示“捷悟”角色一张手牌，若： •与使用牌花色相同，你摸一张牌； •本回合因此展示过，你将你与其手牌较多的角色一张手牌置于牌堆顶。",
+              "ownerId": "g694",
+              "ownerName": "族杨修",
+              "via": "quote"
+            }
+          ]
         },
         {
           "id": 3654,
@@ -26608,7 +28235,8 @@ window.SGS_DATA = {
           ],
           "rule": "宗族技，当你每回合首次不因使用、打出或弃置，失去手牌中的【酒】或装备牌后，你可令一名同族角色回复1点体力。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -26668,7 +28296,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段开始时，你可观看牌堆顶两张牌。然后本回合你首次使用每个花色的牌后，展示牌堆顶的牌。若与你使用牌类型或颜色： •相同，你获得展示牌； •均不同，你将一张牌置于牌堆顶。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3653,
@@ -26683,6 +28312,16 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "判定"
+          ],
+          "references": [
+            {
+              "id": 3652,
+              "name": "切议",
+              "rule": "出牌阶段开始时，你可观看牌堆顶两张牌。然后本回合你首次使用每个花色的牌后，展示牌堆顶的牌。若与你使用牌类型或颜色： •相同，你获得展示牌； •均不同，你将一张牌置于牌堆顶。",
+              "ownerId": "g691",
+              "ownerName": "族杨赐",
+              "via": "quote"
+            }
           ]
         },
         {
@@ -26695,7 +28334,8 @@ window.SGS_DATA = {
           ],
           "rule": "宗族技，当你每回合首次不因使用、打出或弃置，失去手牌中的【酒】或装备牌后，你可令一名同族角色回复1点体力。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [],
@@ -26745,7 +28385,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "伤害牌"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3487,
@@ -26761,7 +28402,8 @@ window.SGS_DATA = {
           "mechanics": [
             "手牌上限",
             "区域"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -26816,7 +28458,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，你每回合使用的前X张牌能多指定X个目标。你受到伤害后，你摸X张牌（X为没有手牌的角色数+1）。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3583,
@@ -26828,7 +28471,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段限一次，你可以令一名其他角色随机使用牌堆中一张装备牌，然后视为对其使用一张【杀】。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [],
@@ -26878,7 +28522,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "距离"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3508,
@@ -26894,7 +28539,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "翻面"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [],
@@ -26945,7 +28591,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "判定"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3491,
@@ -26962,6 +28609,16 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "距离"
+          ],
+          "references": [
+            {
+              "id": 401,
+              "name": "落英",
+              "rule": "当其他角色的梅花牌因弃置或判定而置入弃牌堆后，你可以获得其中任意张牌。",
+              "ownerId": "g629",
+              "ownerName": "界曹植",
+              "via": "quote"
+            }
           ]
         }
       ],
@@ -27038,7 +28695,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "重铸"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3684,
@@ -27052,6 +28710,16 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "拼点"
+          ],
+          "references": [
+            {
+              "id": 3683,
+              "name": "间难",
+              "rule": "出牌阶段开始时，你可以摸两张牌。然后此阶段有角色失去所有“间难”牌或所有手牌后，若没有处于濒死的角色，你令一名角色： 1.弃置两张牌； 2.摸两张牌； 3.重铸所有装备牌； 4.将一张锦囊牌置于牌堆顶或失去1点体力。 每回合每项限一次。",
+              "ownerId": "g700",
+              "ownerName": "族杨彪",
+              "via": "quote"
+            }
           ]
         },
         {
@@ -27064,7 +28732,8 @@ window.SGS_DATA = {
           ],
           "rule": "宗族技，当你每回合首次不因使用、打出或弃置，失去手牌中的【酒】或装备牌后，你可令一名同族角色回复1点体力。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [],
@@ -27110,9 +28779,27 @@ window.SGS_DATA = {
             "伤害",
             "转化"
           ],
-          "rule": "你可将两张牌当【杀】使用或打出。你使用的转化【杀】目标角色只能使用颜色相同的手牌响应； 你于出牌阶段使用【杀】造成伤害后，你本回合获得“ 武圣 ”“ 咆哮 ”。",
+          "rule": "你可将两张牌当【杀】使用或打出。你使用的转化【杀】目标角色只能使用颜色相同的手牌响应； 你于出牌阶段使用【杀】造成伤害后，你本回合获得“武圣”“咆哮”。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 878,
+              "name": "武圣",
+              "rule": "你可以将一张红色牌当【杀】使用或打出。你使用的方片【杀】无距离限制。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            },
+            {
+              "id": 939,
+              "name": "咆哮",
+              "rule": "锁定技，你使用【杀】无次数限制。当你使用的【杀】被抵消后，你本回合下一次【杀】造成的伤害+1。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            }
+          ]
         }
       ],
       "skins": [],
@@ -27158,7 +28845,8 @@ window.SGS_DATA = {
           ],
           "rule": "你可以将两张手牌置于武将牌上，称为“饵”，视为使用一张【杀】或【闪】。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3686,
@@ -27174,7 +28862,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "拼点"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -27230,7 +28919,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "延时锦囊牌"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3730,
@@ -27245,7 +28935,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "入魔"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3732,
@@ -27257,7 +28948,8 @@ window.SGS_DATA = {
           ],
           "rule": "若你使用的上一张牌为“炁”，你可以将一张装备牌当指定相邻角色为目标的火【杀】使用；否则，你可以将一张锦囊牌当【决斗】使用。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -27308,7 +29000,8 @@ window.SGS_DATA = {
           ],
           "rule": "每轮开始时，你摸两张牌，然后弃置至多两张牌并选择等量其他角色。其下回合出牌阶段：强制选中一张可用的手牌；每使用一张牌后随机弃一张牌，直到其使用了两张牌后。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3734,
@@ -27323,13 +29016,14 @@ window.SGS_DATA = {
             "次数/距离",
             "形态"
           ],
-          "rule": "准备阶段，你可入魔，令所有角色获得一张单目标伤害牌。 其他角色使用此牌指定唯一目标时，你可弃置一张牌，重新指定牌的目标(无距离限制)。 这些牌： •造成伤害后，你摸一张牌； •未因使用进入弃牌堆后，你获得之。 （准备阶段，若这些牌均离开其手牌区，你再令所有角色获得牌。）",
+          "rule": "准备阶段，你可入魔，令所有角色获得一张单目标伤害牌。 其他角色使用此牌指定唯一目标时，你可弃置一张牌，重新指定牌的目标（无距离限制）。 这些牌： •造成伤害后，你摸一张牌； •未因使用进入弃牌堆后，你获得之。 （准备阶段，若这些牌均离开其手牌区，你再令所有角色获得牌。）",
           "strategy": "",
           "mechanics": [
             "伤害牌",
             "距离",
             "入魔"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -27384,9 +29078,27 @@ window.SGS_DATA = {
           "tags": [
             "技能"
           ],
-          "rule": "你首个回合开始时，你选择获得“ 隐天 ”“ 蔽日 ”中的一个技能，然后可令一名其他角色获得另一个技能。",
+          "rule": "你首个回合开始时，你选择获得“隐天”“蔽日”中的一个技能，然后可令一名其他角色获得另一个技能。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 3689,
+              "name": "隐天",
+              "rule": "锁定技，每回合首次有角色回复体力后，你下次造成的伤害+1（无法叠加）。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            },
+            {
+              "id": 3690,
+              "name": "蔽日",
+              "rule": "锁定技，每回合首次有角色不因摸牌获得牌后，你摸一张牌。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            }
+          ]
         },
         {
           "id": 3688,
@@ -27402,7 +29114,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "连环状态"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [],
@@ -27447,9 +29160,10 @@ window.SGS_DATA = {
           "tags": [
             "拆牌"
           ],
-          "rule": "锁定技，游戏开始时，你将四张【 浑天仪 】洗入牌堆。回合开始时，你将牌堆或弃牌堆中一张【 浑天仪 】置于装备区。",
+          "rule": "锁定技，游戏开始时，你将四张【浑天仪】洗入牌堆。回合开始时，你将牌堆或弃牌堆中一张【浑天仪】置于装备区。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3695,
@@ -27461,7 +29175,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段开始时，你可以令至多X名角色各弃置一张牌，将这些牌置于你的武将牌上，称为“逸”（X为你当前体力值）。若你武将牌上有“逸”，你使用牌指定目标时，记录此牌点数。准备阶段，若记录点数大于“逸”的点数和，你清除记录并获得所有“逸”。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3696,
@@ -27476,7 +29191,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "场上"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -27529,6 +29245,16 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "普通锦囊牌"
+          ],
+          "references": [
+            {
+              "id": 3473,
+              "name": "秘计",
+              "rule": "结束阶段，你可以摸X张牌（X为你已损失的体力值），然后你可以交给其他角色至多X张牌。",
+              "ownerId": "g621",
+              "ownerName": "界王异",
+              "via": "quote"
+            }
           ]
         },
         {
@@ -27542,7 +29268,8 @@ window.SGS_DATA = {
           ],
           "rule": "结束阶段，你可以摸X张牌（X为你已损失的体力值），然后你可以交给其他角色至多X张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -27600,7 +29327,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "普通锦囊牌"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3546,
@@ -27615,7 +29343,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "连环状态"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -27676,7 +29405,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段限一次，你可展示并交给至多两名其他角色各一张牌，这些牌本轮称为“迷落”牌。每轮结束时，你可令其中一名手牌中没有“迷落”牌的角色失去1点体力，或令其中一名手牌中有“迷落”牌的角色回复1点体力。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3699,
@@ -27691,7 +29421,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "普通锦囊牌"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -27755,7 +29486,8 @@ window.SGS_DATA = {
           ],
           "rule": "转换技，出牌阶段， 阳：你可以将一张黑色牌当【过河拆桥】使用； 阴：你可以将一张红色牌当【火攻】使用。 结算后，你可将因此弃置的牌置于牌堆顶。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3751,
@@ -27767,9 +29499,19 @@ window.SGS_DATA = {
             "伤害",
             "牌差"
           ],
-          "rule": "你造成或受到伤害后，你可令一名： •有转换技的角色切换其转换技状态； •无转换技的角色获得出牌阶段各限一次的“ 迁附 ”，直到其失去最后的手牌。 每轮前X次，全场有转换技切换状态后，你摸1张牌(X为你的体力上限)。",
+          "rule": "你造成或受到伤害后，你可令一名： •有转换技的角色切换其转换技状态； •无转换技的角色获得出牌阶段各限一次的“迁附”，直到其失去最后的手牌。 每轮前X次，全场有转换技切换状态后，你摸1张牌（X为你的体力上限）。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 3753,
+              "name": "迁附",
+              "rule": "转换技，出牌阶段各限一次， 阳：你可以将一张黑色牌当【过河拆桥】使用； 阴：你可以将一张红色牌当【火攻】使用。 结算后，你可将因此弃置的牌置于牌堆顶（当你失去最后的手牌后，失去此技能）。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            }
+          ]
         },
         {
           "id": 3752,
@@ -27786,7 +29528,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "伤害牌"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [],
@@ -27833,7 +29576,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "议事"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3677,
@@ -27844,9 +29588,27 @@ window.SGS_DATA = {
             "拆牌",
             "限定"
           ],
-          "rule": "限定技，准备阶段，你可令一名其他角色获得“ 飞扬 ”、“ 跋扈 ”。若如此做，当你死亡时，杀死你的角色弃置所有牌，因此获得技能的角色失去所有技能。",
+          "rule": "限定技，准备阶段，你可令一名其他角色获得“飞扬”、“跋扈”。若如此做，当你死亡时，杀死你的角色弃置所有牌，因此获得技能的角色失去所有技能。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 3679,
+              "name": "飞扬",
+              "rule": "判定阶段开始时，你可以弃置两张牌并弃置判定区里所有牌。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            },
+            {
+              "id": 3680,
+              "name": "跋扈",
+              "rule": "锁定技，准备阶段，你摸一张牌。你出牌阶段使用【杀】的限制次数+1。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            }
+          ]
         },
         {
           "id": 3678,
@@ -27859,7 +29621,8 @@ window.SGS_DATA = {
           ],
           "rule": "主公技，其他群势力角色的回合限一次，当其于摸牌阶段外不因此技能摸牌后，可摸一张牌； 结束阶段，你可以获得所有其他群势力角色各一张手牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [],
@@ -27906,7 +29669,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，一名角色于其出牌阶段外使用的牌置入弃牌堆后，若“谷”数量小于你的体力上限，将其中的非红桃牌置于你的武将牌上，称为“谷”。体力上限与你相同的角色的回合开始时，你用任意张手牌替换等量“谷”。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3533,
@@ -27920,7 +29684,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "距离"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [],
@@ -27969,7 +29734,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "手牌上限"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [],
@@ -28002,7 +29768,7 @@ window.SGS_DATA = {
       "series": "谋·谋定天下",
       "tagline": "拥有超强的观顶与控顶能力；灵活印卡、多刀摸牌无人能及。",
       "summary": "拥有超强的观顶与控顶能力；灵活印卡、多刀摸牌无人能及。",
-      "bio": "字孔明，号卧龙，琅琊阳都人，三国时期汉丞相，中国古代杰出的政治家、军事家、战略家、发明家、文学家。刘备称帝，任命诸葛亮为丞相。刘备伐吴于夷陵之战失败后，永安托孤于诸葛亮。刘禅继位后，封诸葛亮为武乡侯，领益州牧。诸葛亮勤勉谨慎，大小政事必亲自处理，赏罚严明；与东吴联盟，改善和西南各族的关系；实行屯田政策，加强战备。诸葛亮前后五次北伐中原，但未能实现兴复汉室的目标。终因积劳成疾，于建兴十二年病逝于五丈原，享年五十四岁 。后主刘禅追谥为忠武侯，后世常以“武侯”尊称。东晋桓温追封为“武兴王”。",
+      "bio": "字孔明，号卧龙，琅琊阳都人，三国时期汉丞相，中国古代杰出的政治家、军事家、战略家、发明家、文学家。刘备称帝，任命诸葛亮为丞相。刘备伐吴于夷陵之战失败后，永安托孤于诸葛亮。刘禅继位后，封诸葛亮为武乡侯，领益州牧。诸葛亮勤勉谨慎，大小政事必亲自处理，赏罚严明；与东吴联盟，改善和西南各族的关系；实行屯田政策，加强战备。诸葛亮前后五次北伐中原，但未能实现兴复汉室的目标。终因积劳成疾，于建兴十二年病逝于五丈原，享年五十四岁。后主刘禅追谥为忠武侯，后世常以“武侯”尊称。东晋桓温追封为“武兴王”。",
       "artist": "未署名",
       "skills": [
         {
@@ -28017,7 +29783,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段，牌堆顶7张牌对你可见。你的【火攻】结算中，你可观看并选择牌堆顶7张牌中的一张牌代替【火攻】弃牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3745,
@@ -28031,7 +29798,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，你的回合内，有牌不因使用而进入弃牌堆后，你使用下一张牌无次数限制；每回合首次有不为手牌的牌进入弃牌堆后，你摸一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3746,
@@ -28048,6 +29816,16 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "普通锦囊牌"
+          ],
+          "references": [
+            {
+              "id": 3744,
+              "name": "知天",
+              "rule": "出牌阶段，牌堆顶7张牌对你可见。你的【火攻】结算中，你可观看并选择牌堆顶7张牌中的一张牌代替【火攻】弃牌。",
+              "ownerId": "g717",
+              "ownerName": "谋诸葛亮",
+              "via": "quote"
+            }
           ]
         }
       ],
@@ -28113,7 +29891,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "判定"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3748,
@@ -28127,7 +29906,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "手牌上限"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3749,
@@ -28141,7 +29921,8 @@ window.SGS_DATA = {
           ],
           "rule": "限定技，结束阶段，你可失去X点体力，然后交换两名其他角色的体力值（X为两者体力值的差）。每个回合结束时，你摸一张牌并回复1点体力，直到“盟势”一方死亡。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [],
@@ -28187,7 +29968,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "距离"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3663,
@@ -28201,7 +29983,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "距离"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [],
@@ -28247,9 +30030,10 @@ window.SGS_DATA = {
             "伤害",
             "转化"
           ],
-          "rule": "{0}当你受到伤害后，你可将一张牌当【无中生有】{1}使用。当你以此法使用过三种不同牌名的锦囊牌后，此技能于你的结束阶段也可发动。",
+          "rule": "当你受到伤害后，你可将一张牌当【无中生有】使用。当你以此法使用过三种不同牌名的锦囊牌后，此技能于你的结束阶段也可发动。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3844,
@@ -28264,6 +30048,16 @@ window.SGS_DATA = {
           "mechanics": [
             "伤害牌",
             "重铸"
+          ],
+          "references": [
+            {
+              "id": 3845,
+              "name": "理贤",
+              "rule": "当你受到伤害后，你可将一张牌当【无中生有】使用。当你以此法使用过三种不同牌名的锦囊牌后，此技能于你的结束阶段也可发动。",
+              "ownerId": "g622",
+              "ownerName": "谋黄月英",
+              "via": "quote"
+            }
           ]
         }
       ],
@@ -28328,7 +30122,8 @@ window.SGS_DATA = {
           "mechanics": [
             "手牌上限",
             "重铸"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3805,
@@ -28343,7 +30138,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "攻击范围"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [],
@@ -28385,11 +30181,12 @@ window.SGS_DATA = {
           "tags": [
             "技能"
           ],
-          "rule": "出牌阶段限一次，你可以重铸两张同名牌(不能是本回合重铸过的牌名)并使用其中一张牌。",
+          "rule": "出牌阶段限一次，你可以重铸两张同名牌（不能是本回合重铸过的牌名）并使用其中一张牌。",
           "strategy": "",
           "mechanics": [
             "重铸"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3409,
@@ -28403,7 +30200,8 @@ window.SGS_DATA = {
           ],
           "rule": "限定技，每名角色的回合结束时，若其相邻角色此回合： •未使用过牌，你可以与其各摸一张牌； •未成为过牌的目标，你可以视为使用一张【杀】。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3297,
@@ -28417,7 +30215,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "视为未发动"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [],
@@ -28465,7 +30264,8 @@ window.SGS_DATA = {
           ],
           "rule": "游戏开始时，将牌堆中3张类别不同的牌置于你的武将牌上，称为“粮”。准备阶段，你可令至多X名角色各摸一张牌（X为你拥有“粮”的数量且至少为1），每名角色使用其因此获得的牌结算完成后，若“粮”的数量小于3，将此牌置于你的武将牌上，称为“粮”。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3658,
@@ -28477,7 +30277,8 @@ window.SGS_DATA = {
           ],
           "rule": "每回合限一次，你可使用或打出一张“粮”。结束阶段，你可将任意“粮”交给至多等量角色。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [],
@@ -28522,7 +30323,8 @@ window.SGS_DATA = {
           ],
           "rule": "当你于出牌阶段使用牌时，若此牌与你于此阶段使用的上一张牌花色或点数相同，则你可以摸一张牌。出牌阶段限一次，你可以将一张牌当做任意一张基本牌使用，若你于本阶段使用的上一张牌有花色，则此牌的花色视为与上一张牌的花色相同。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3869,
@@ -28535,7 +30337,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，游戏开始时，你获得3点护甲。当你每回合首次受到伤害后，你回复1点体力，然后当你本回合再受到伤害后，你失去1点体力。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [],
@@ -28583,7 +30386,8 @@ window.SGS_DATA = {
           ],
           "rule": "当你使用的锦囊牌置入弃牌堆后，你可以令一名角色依次摸X张牌并依次弃置X张牌（X为本回合弃牌堆缺失的花色数），若其手牌数变为体力值，其下家继续执行剩余流程。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3818,
@@ -28600,7 +30404,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "普通锦囊牌"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [],
@@ -28645,7 +30450,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段限一次，你可以选择一名角色，令其将手牌中所有的【杀】置于其武将牌上，然后其依次将这些【杀】随机交给由其下家开始的每一名角色，然后其对最后一名角色造成X点伤害（X为最后一名角色手牌中【杀】的数量且至多为2）。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3673,
@@ -28662,7 +30468,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "距离"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [],
@@ -28710,7 +30517,8 @@ window.SGS_DATA = {
           ],
           "rule": "每轮限一次，你可将手牌数调整至与体力值相同，视为使用一张基本牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3809,
@@ -28724,7 +30532,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "复原武将牌"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3810,
@@ -28737,7 +30546,17 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，当你受到1点伤害后，摸两张牌。若“温宜”可发动次数为零，改为：摸一张牌，令“温宜”可发动次数加一。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 3809,
+              "name": "温宜",
+              "rule": "每局游戏限一次，一名角色于一个回合内体力值变为1后，你可对其使用一张【桃】，或交给其一张装备牌令其使用。然后其复原武将牌。",
+              "ownerId": "g729",
+              "ownerName": "环淑君",
+              "via": "quote"
+            }
+          ]
         }
       ],
       "skins": [
@@ -28799,7 +30618,8 @@ window.SGS_DATA = {
           "mechanics": [
             "攻击范围",
             "区域"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3529,
@@ -28809,11 +30629,12 @@ window.SGS_DATA = {
           "tags": [
             "技能"
           ],
-          "rule": "出牌阶段限一次，你可以令一名其他角色的攻击范围+1/-1(最多减为1），直到你的下个出牌阶段开始。",
+          "rule": "出牌阶段限一次，你可以令一名其他角色的攻击范围+1/-1（最多减为1），直到你的下个出牌阶段开始。",
           "strategy": "",
           "mechanics": [
             "攻击范围"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -28871,7 +30692,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "伤害牌"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3656,
@@ -28883,7 +30705,8 @@ window.SGS_DATA = {
           ],
           "rule": "每轮限一次，当你的手牌数变化后，若为全场最少，你可将手牌摸至体力上限，然后本回合下一次有角色造成伤害时，此伤害+1。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [],
@@ -28935,7 +30758,8 @@ window.SGS_DATA = {
           "mechanics": [
             "距离",
             "入魔"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3824,
@@ -28949,7 +30773,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "视为装备着一张武器牌和防具牌"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -29001,7 +30826,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，弃牌阶段开始时，你改为保留手牌中每个花色各一张，将其余手牌置入弃牌堆。然后你令一名角色弃置一张手牌，若你手牌中没有此花色的牌，你对其造成1点伤害。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3693,
@@ -29016,7 +30842,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "重铸"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3654,
@@ -29028,7 +30855,8 @@ window.SGS_DATA = {
           ],
           "rule": "宗族技，当你每回合首次不因使用、打出或弃置，失去手牌中的【酒】或装备牌后，你可令一名同族角色回复1点体力。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [],
@@ -29076,7 +30904,8 @@ window.SGS_DATA = {
           ],
           "rule": "每回合限一次，当你使用牌后，你可以对一名体力值或手牌数为X的角色造成1点伤害（X为此牌点数与你上一张使用的牌的点数之差且不为0）。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3434,
@@ -29090,7 +30919,8 @@ window.SGS_DATA = {
           ],
           "rule": "每轮限一次，当你需要使用基本牌时，你可以获得本回合弃牌堆中的一张牌（不能是以此法选择过的点数）。若此牌点数不为最大或最小，你视为使用未以此法使用过的基本牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3297,
@@ -29104,7 +30934,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "视为未发动"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [],
@@ -29155,7 +30986,8 @@ window.SGS_DATA = {
           "mechanics": [
             "手牌上限",
             "距离"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3839,
@@ -29167,7 +30999,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，回合开始时，将以下随机一件装备置入你的空置装备栏：【束发紫金冠】【玲珑狮蛮带】【红锦百花袍】【无双方天戟】（每件限一次，离开装备区销毁）。当你首次发动这些装备效果达到两次的回合结束时，你增加一点体力上限、回复一点体力。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -29228,7 +31061,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段限一次，你可以令一名其他角色选择一项：1.其交给你一张牌，然后你本回合使用的下一张【杀】可以多指定一个目标；2.你视为对其使用一张【杀】（有次数限制）。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3773,
@@ -29241,7 +31075,8 @@ window.SGS_DATA = {
           ],
           "rule": "当你使用【杀】指定目标后，你可以弃置至多X张牌（X为你的体力值），令目标角色共弃置等量的牌。然后若你的体力值或手牌数最小，此【杀】伤害+1。若你因此【杀】杀死一名角色，你将手牌摸至体力上限。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -29294,7 +31129,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "攻击范围"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3829,
@@ -29309,7 +31145,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "重铸"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3827,
@@ -29323,7 +31160,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "攻击范围"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [],
@@ -29370,7 +31208,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "议事"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3757,
@@ -29385,7 +31224,8 @@ window.SGS_DATA = {
           "mechanics": [
             "攻击范围",
             "议事"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3758,
@@ -29399,7 +31239,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "议事"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [],
@@ -29445,7 +31286,8 @@ window.SGS_DATA = {
           ],
           "rule": "当你使用【杀】指定唯一目标后，你可以展示该角色的至多X张手牌（X为你的体力上限）。若如此做，直到此【杀】结算结束，其只能使用或打出这些牌，当此【杀】对其造成伤害后，你获得其手牌或弃牌堆中的这些牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3755,
@@ -29458,7 +31300,8 @@ window.SGS_DATA = {
           ],
           "rule": "每回合限一次，当你于摸牌阶段外获得牌后，你可以弃置这些牌，你每以此法弃置一张牌，当前回合角色本回合使用【杀】的次数便+1。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [],
@@ -29499,9 +31342,10 @@ window.SGS_DATA = {
           "tags": [
             "拆牌"
           ],
-          "rule": "准备阶段，你可以弃置一名角色X张牌（X为其手牌数减体力值且至少为1)，然后选择一项： 1.你弃置与其中非装备牌数等量张牌； 2.结束阶段，其摸与其中非装备牌数等量张牌。",
+          "rule": "准备阶段，你可以弃置一名角色X张牌（X为其手牌数减体力值且至少为1），然后选择一项： 1.你弃置与其中非装备牌数等量张牌； 2.结束阶段，其摸与其中非装备牌数等量张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3897,
@@ -29513,7 +31357,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，体力值大于等于你的角色的黑色【杀】对你无效；手牌数小于等于你的角色无法响应你的黑色【杀】。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [],
@@ -29558,7 +31403,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，当一个牌名的牌每回合第二次被使用后，若本回合未有角色进入过濒死状态，你与一名非目标角色各摸一张牌（每回合每名角色限一次），然后你对手牌最多的其他角色造成1点伤害，或令其弃置手牌中最多的同名牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3726,
@@ -29572,7 +31418,8 @@ window.SGS_DATA = {
           ],
           "rule": "每轮你的体力值首次变化后，你可将至少X张牌交给一名角色（X为你已损失体力值）。若交给的牌：颜色均相同，你回复1点体力；数量大于本回合受到过伤害的角色数，你将手牌调整至体力上限。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3166,
@@ -29584,7 +31431,8 @@ window.SGS_DATA = {
           ],
           "rule": "宗族技，锁定技，当你每回合首次使用非伤害锦囊牌后，你失去1点体力或一个锁定技令一名同族角色获得此牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -29639,7 +31487,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "手牌上限"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3831,
@@ -29652,7 +31501,17 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，其他角色获得你的牌称为“萦香”。“萦香”被使用后，你和有“萦香”的角色各摸一张牌。若“萦香”不因使用而失去，你发动一次“清绝”（每轮限一次）。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 3830,
+              "name": "清绝",
+              "rule": "锁定技，你手牌中每个花色仅一张的牌，不计入手牌上限。当你每回合体力值首次变化后，你弃置手牌中任意张花色数量不为一的牌，并执行以下等量项： 1.将这些牌交给一名其他角色； 2.获得手牌中未拥有花色的牌各一张。",
+              "ownerId": "g738",
+              "ownerName": "族荀莳",
+              "via": "quote"
+            }
+          ]
         },
         {
           "id": 3166,
@@ -29664,7 +31523,8 @@ window.SGS_DATA = {
           ],
           "rule": "宗族技，锁定技，当你每回合首次使用非伤害锦囊牌后，你失去1点体力或一个锁定技令一名同族角色获得此牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [],
@@ -29709,7 +31569,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段限一次，你可对一名角色视为使用一张无视防具的【杀】（不计次数）。若此【杀】造成伤害，你摸X张牌（X为其装备区与你装备区内牌数量的差）；若未造成伤害，其可视为对你使用一张【杀】。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3701,
@@ -29724,7 +31585,8 @@ window.SGS_DATA = {
           "mechanics": [
             "伤害牌",
             "重铸"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3696,
@@ -29739,7 +31601,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "场上"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [],
@@ -29783,7 +31646,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，出牌阶段开始时，你失去任意点体力，摸等量的牌并展示已损失体力值+1张手牌。结束阶段，你调整体力值与上个准备阶段相同。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3682,
@@ -29799,6 +31663,16 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "判定"
+          ],
+          "references": [
+            {
+              "id": 3681,
+              "name": "狂信",
+              "rule": "锁定技，出牌阶段开始时，你失去任意点体力，摸等量的牌并展示已损失体力值+1张手牌。结束阶段，你调整体力值与上个准备阶段相同。",
+              "ownerId": "g699",
+              "ownerName": "张曼成",
+              "via": "quote"
+            }
           ]
         }
       ],
@@ -29848,7 +31722,8 @@ window.SGS_DATA = {
           "mechanics": [
             "攻击范围",
             "区域"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3703,
@@ -29862,7 +31737,8 @@ window.SGS_DATA = {
           ],
           "rule": "每回合各限一次，当你造成或受到伤害后，你可弃置受伤角色X+1张牌对伤害来源造成一点伤害（X为受伤角色已损失体力值且不足则全弃）。然后你获得其中的【杀】且你使用这些【杀】无次数限制。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [],
@@ -29907,7 +31783,8 @@ window.SGS_DATA = {
           ],
           "rule": "每轮每名角色限一次，当一名角色受到伤害后，你可摸至多两张牌，然后交给其等量牌。若你因此失去了一个牌名的所有牌（每个牌名限一次），你对其造成一点伤害。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3822,
@@ -29923,7 +31800,8 @@ window.SGS_DATA = {
           "mechanics": [
             "场上",
             "移动"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [],
@@ -29966,11 +31844,12 @@ window.SGS_DATA = {
             "过牌",
             "转化"
           ],
-          "rule": "每轮各限一次，你可视为使用一张有目标角色的基本或普通锦囊牌（未以此法使用），然后目标中手牌最多的随机一名角色将一张手牌置为“赂”。一个回合结束时，随机移去一张“赂\"，你摸一张牌。",
+          "rule": "每轮各限一次，你可视为使用一张有目标角色的基本或普通锦囊牌（未以此法使用），然后目标中手牌最多的随机一名角色将一张手牌置为“赂”。一个回合结束时，随机移去一张“赂”，你摸一张牌。",
           "strategy": "",
           "mechanics": [
             "普通锦囊牌"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3675,
@@ -29984,7 +31863,17 @@ window.SGS_DATA = {
           ],
           "rule": "限定技，准备阶段或当你进入濒死状态时，你可重置本局使用过的牌名，然后选择一项并回复1点体力：将你所有手牌置为“赂”；你随机从弃牌堆中获得游戏轮数张重置前“赂存”使用牌名的牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 3674,
+              "name": "赂存",
+              "rule": "每轮各限一次，你可视为使用一张有目标角色的基本或普通锦囊牌（未以此法使用），然后目标中手牌最多的随机一名角色将一张手牌置为“赂”。一个回合结束时，随机移去一张“赂”，你摸一张牌。",
+              "ownerId": "g697",
+              "ownerName": "谋张让",
+              "via": "quote"
+            }
+          ]
         }
       ],
       "skins": [
@@ -30043,7 +31932,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段开始时，你可观看牌堆底的三张牌并用任意张手牌替换其中等量的牌。若如此做，结束阶段，你可令一名有手牌的角色用所有手牌替换牌堆底的三张牌。若其换入牌堆底的牌数大于三张，你失去1点体力。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3777,
@@ -30057,7 +31947,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "普通锦囊牌"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -30077,7 +31968,7 @@ window.SGS_DATA = {
       ],
       "roles": [],
       "honor": "斐章雅律",
-      "quote": "阵亡:良时忽过，身为土灰。",
+      "quote": "阵亡：良时忽过，身为土灰。",
       "wikiTitle": "阮瑀"
     },
     {
@@ -30108,7 +31999,8 @@ window.SGS_DATA = {
           ],
           "rule": "每个结束阶段，你可以与当前回合角色各摸一张牌。然后若其与你手牌数不相等，此技能本轮失效。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3875,
@@ -30122,7 +32014,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "重铸"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -30175,7 +32068,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，每轮开始时，所有角色同时选择一项（每人每项限一次），然后若其中有角色与你的“权御”效果相同，你摸X张牌（X为其中与你相同的角色数且至多为3）： 白虹：伤害+1； 青冥：目标+1； 辟邪：无视防具； 紫电：不可响应； 百里：额外结算； 流星：无次数限制。 你的【杀】指定唯一目标时，执行你选择的效果。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3794,
@@ -30190,6 +32084,16 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "手牌上限"
+          ],
+          "references": [
+            {
+              "id": 3793,
+              "name": "权御",
+              "rule": "锁定技，每轮开始时，所有角色同时选择一项（每人每项限一次），然后若其中有角色与你的“权御”效果相同，你摸X张牌（X为其中与你相同的角色数且至多为3）： 白虹：伤害+1； 青冥：目标+1； 辟邪：无视防具； 紫电：不可响应； 百里：额外结算； 流星：无次数限制。 你的【杀】指定唯一目标时，执行你选择的效果。",
+              "ownerId": "g711",
+              "ownerName": "魔孙权",
+              "via": "quote"
+            }
           ]
         },
         {
@@ -30204,6 +32108,24 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "入魔"
+          ],
+          "references": [
+            {
+              "id": 3794,
+              "name": "天恩",
+              "rule": "锁定技，每回合每项各限一次，你使用牌指定唯一目标后：若本轮你与其选择的“权御”效果不同，你随机弃置其一张牌，对其发动一次“权御”； 若与你相同，你获得一张不计入手牌上限的【杀】。",
+              "ownerId": "g711",
+              "ownerName": "魔孙权",
+              "via": "quote"
+            },
+            {
+              "id": 3793,
+              "name": "权御",
+              "rule": "锁定技，每轮开始时，所有角色同时选择一项（每人每项限一次），然后若其中有角色与你的“权御”效果相同，你摸X张牌（X为其中与你相同的角色数且至多为3）： 白虹：伤害+1； 青冥：目标+1； 辟邪：无视防具； 紫电：不可响应； 百里：额外结算； 流星：无次数限制。 你的【杀】指定唯一目标时，执行你选择的效果。",
+              "ownerId": "g711",
+              "ownerName": "魔孙权",
+              "via": "quote"
+            }
           ]
         }
       ],
@@ -30255,7 +32177,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，你的回合内：你的【闪】均视为【杀】；一名角色的勾玉首次变为一个颜色后，你摸一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3871,
@@ -30272,6 +32195,16 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "入魔"
+          ],
+          "references": [
+            {
+              "id": 3870,
+              "name": "灼魂",
+              "rule": "锁定技，你的回合内：你的【闪】均视为【杀】；一名角色的勾玉首次变为一个颜色后，你摸一张牌。",
+              "ownerId": "g750",
+              "ownerName": "魔张飞",
+              "via": "quote"
+            }
           ]
         }
       ],
@@ -30322,7 +32255,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，你使用一张牌指定目标后，本回合你与目标角色使用的下一张牌不能为此花色。若目标角色均与你体力值相同，你摸一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3833,
@@ -30336,7 +32270,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "攻击范围"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [],
@@ -30381,7 +32316,8 @@ window.SGS_DATA = {
           ],
           "rule": "当一名角色于其出牌阶段内使用【杀】时，你可以弃置一张牌，令此【杀】不计入此阶段使用次数，若此【杀】为红色，你摸一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 4011,
@@ -30393,7 +32329,8 @@ window.SGS_DATA = {
           ],
           "rule": "你可将手牌中最后一张红色牌当【杀】使用或打出。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [],
@@ -30435,11 +32372,12 @@ window.SGS_DATA = {
             "过牌",
             "转化"
           ],
-          "rule": "游戏开始时或回合开始时，若你的装备区没有【霹雳车】，你可将之置于装备区(替换原装备)并摸一张牌；若你的装备区有【霹雳车】，你可移动之或视为使用一张【杀】。",
+          "rule": "游戏开始时或回合开始时，若你的装备区没有【霹雳车】，你可将之置于装备区（替换原装备）并摸一张牌；若你的装备区有【霹雳车】，你可移动之或视为使用一张【杀】。",
           "strategy": "",
           "mechanics": [
             "移动"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3607,
@@ -30451,7 +32389,8 @@ window.SGS_DATA = {
           ],
           "rule": "当前回合角色本回合首次对你使用牌时，你可以选择一项：1.摸一张牌；2.令此牌对你无效。然后你不能再对其发动此技能。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [],
@@ -30501,7 +32440,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "普通锦囊牌"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 4018,
@@ -30516,7 +32456,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "重铸"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3696,
@@ -30531,7 +32472,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "场上"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -30585,7 +32527,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段开始时，你可观看一名其他角色的手牌并展示其中一张牌，然后你本阶段使用此类别的牌时可摸一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3877,
@@ -30598,7 +32541,8 @@ window.SGS_DATA = {
           ],
           "rule": "其他角色出牌阶段开始时，你可以摸至多两张牌，然后交给其等量牌。此阶段结束时，若其造成伤害小于你以此法交给其的牌数，你失去1点体力。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [],
@@ -30643,7 +32587,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "普通锦囊牌"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3775,
@@ -30657,7 +32602,17 @@ window.SGS_DATA = {
           ],
           "rule": "当你受到伤害后，你可摸X张牌，然后修改“矫诏”（X为你修改“矫诏”的次数）。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 3774,
+              "name": "矫诏",
+              "rule": "出牌阶段限一次，你可将一张牌当本轮未有角色使用过的基本或普通锦囊牌使用。",
+              "ownerId": "g726",
+              "ownerName": "界郭皇后",
+              "via": "quote"
+            }
+          ]
         }
       ],
       "skins": [
@@ -30708,7 +32663,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，回合开始时，或你绘制了一幅“地图”的所有城市，你将手牌中的花色补至4，并展开一幅“地图”。回合结束时，你获得一个本回合已展开的“地图”技能，直到你下回合结束。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 4022,
@@ -30720,7 +32676,8 @@ window.SGS_DATA = {
           ],
           "rule": "当你于回合内使用♠/♥/♣/♦牌后，你可以绘制东/西/南/北方位的所有“地图”。你绘制一处城市后，执行对应城市的效果。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 4023,
@@ -30733,7 +32690,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段每幅地图限一次，你可以弃置任意张牌，然后从牌堆或弃牌堆中随机获得等量张其余花色的牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [],
@@ -30777,7 +32735,8 @@ window.SGS_DATA = {
           ],
           "rule": "限定技，每轮开始时，你可令所有角色依次选择从牌堆获得一张【杀】或【闪】。获得【杀】的角色本轮首次造成的伤害+1。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3574,
@@ -30791,7 +32750,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "普通锦囊牌"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3575,
@@ -30805,7 +32765,8 @@ window.SGS_DATA = {
           ],
           "rule": "你每轮受到第X次以后的伤害时，你弃置一张牌防止之（X为游戏轮数且至多为3）。每轮结束时，若你本轮未发动此技能，则你可复原一名角色的一个限定技（每局游戏限一次）。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -30861,7 +32822,8 @@ window.SGS_DATA = {
           ],
           "rule": "转换技，你使用手牌中点数： 阳：最大的牌； 阴：最小的牌。 摸一张牌。 否则你可弃置一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [],
@@ -30907,7 +32869,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段限X次，你可弃置X张牌并令至多X名其他角色各弃置一张牌（X为本回合弃牌堆中【杀】的数量且至少为1）。每有角色因此弃置牌不为【杀】，你便摸一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 4010,
@@ -30919,7 +32882,8 @@ window.SGS_DATA = {
           ],
           "rule": "每阶段结束时，若你此阶段失去过【杀】（不因使用），你可以视为对任意名手牌数小于等于X的角色使用一张火【杀】（X为本回合弃牌堆中【杀】的数量且至少为1）。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [],
@@ -30966,13 +32930,14 @@ window.SGS_DATA = {
             "转化",
             "次数/距离"
           ],
-          "rule": "出牌阶段开始时，你可视为使用一张无距离限制的【杀】，然后将【 赤血刃 】置入唯一目标角色的装备区（替换原装备）。每个结束阶段，若你本回合造成过伤害或使用过至少两张伤害牌，且【赤血刃】在其他角色装备区，你可将其移动至你的装备区（替换原装备），获得其和其与你之间角色各随机一张牌。",
+          "rule": "出牌阶段开始时，你可视为使用一张无距离限制的【杀】，然后将【赤血刃】置入唯一目标角色的装备区（替换原装备）。每个结束阶段，若你本回合造成过伤害或使用过至少两张伤害牌，且【赤血刃】在其他角色装备区，你可将其移动至你的装备区（替换原装备），获得其和其与你之间角色各随机一张牌。",
           "strategy": "",
           "mechanics": [
             "伤害牌",
             "距离",
             "移动"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 7128,
@@ -30987,7 +32952,8 @@ window.SGS_DATA = {
           "mechanics": [
             "攻击范围",
             "场上"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -31043,7 +33009,8 @@ window.SGS_DATA = {
           "mechanics": [
             "手牌上限",
             "伤害牌"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3881,
@@ -31054,12 +33021,13 @@ window.SGS_DATA = {
             "伤害",
             "牌差"
           ],
-          "rule": "每回合限一次，当你成为伤害牌的目标后，可重铸三张牌（不足则全部重铸)。然后若此牌造成伤害，你可令一名角色获得重铸牌。",
+          "rule": "每回合限一次，当你成为伤害牌的目标后，可重铸三张牌（不足则全部重铸）。然后若此牌造成伤害，你可令一名角色获得重铸牌。",
           "strategy": "",
           "mechanics": [
             "伤害牌",
             "重铸"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3882,
@@ -31075,7 +33043,8 @@ window.SGS_DATA = {
           "mechanics": [
             "拼点",
             "距离"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -31130,7 +33099,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，每轮开始时，你摸至多五张牌。若你手牌中有本轮以此法获得的牌，你跳过摸牌阶段； 当你受到牌造成的伤害时，若手牌中有本轮以此法获得的牌，此伤害+1。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3626,
@@ -31142,7 +33112,8 @@ window.SGS_DATA = {
           ],
           "rule": "每回合限一次，当你需要使用【杀】或【闪】时，你可将X张牌交给一名其他角色，然后视为你使用之（X为游戏轮数且至多为3）。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [],
@@ -31190,7 +33161,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，准备阶段或当你受到伤害后，令一名角色交给你一张手牌。若此牌为黑色，本回合你或其下一次成为红色牌的目标时，各弃置一张手牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 4007,
@@ -31202,7 +33174,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，若你手牌中：红色牌较多，你使用黑色牌时摸一张牌；黑色牌较多，你使用红色牌可多指定一个目标。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 4008,
@@ -31214,7 +33187,25 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，本回合成为过你的红色牌目标的角色进入濒死状态时，你将“春晖”“夏晟”或“秋暮”描述中的“红色”改为“黑色”，若描述变化，你获得其所有黑色手牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 3835,
+              "name": "春晖",
+              "rule": "锁定技，准备阶段或当你受到伤害后，令一名角色交给你一张手牌。若此牌为黑色，本回合你或其下一次成为红色牌的目标时，各弃置一张手牌。",
+              "ownerId": "g740",
+              "ownerName": "曹金玉",
+              "via": "quote"
+            },
+            {
+              "id": 4007,
+              "name": "夏晟",
+              "rule": "锁定技，若你手牌中：红色牌较多，你使用黑色牌时摸一张牌；黑色牌较多，你使用红色牌可多指定一个目标。",
+              "ownerId": "g740",
+              "ownerName": "曹金玉",
+              "via": "quote"
+            }
+          ]
         }
       ],
       "skins": [
@@ -31268,7 +33259,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段限一次，你可以获得两名角色各一张牌。然后你展示一张牌并交给其中手牌较少的角色，若不为黑桃，你摸一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 4039,
@@ -31282,7 +33274,8 @@ window.SGS_DATA = {
           ],
           "rule": "限定技，结束阶段，你可令一名其他角色摸三张牌并回复1点体力。然后你死亡时，可以对其再次发动本技能。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -31336,7 +33329,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段限一次，你可展示一张牌并选择一名其他角色，令其选择一项： 1.你观看其手牌并获得两张与展示牌花色不同的牌，然后其获得展示牌； 2.其失去1点体力，然后你可重新选择一名其他角色并重复此流程（本回合每名角色限一次）。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3855,
@@ -31349,7 +33343,8 @@ window.SGS_DATA = {
           ],
           "rule": "每回合限一次，当你获得牌后或其他角色获得你的牌后，若你手牌中有其他此颜色的牌，你可令一名角色摸一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [],
@@ -31394,7 +33389,8 @@ window.SGS_DATA = {
           ],
           "rule": "你使用【杀】后，令你使用的下一张锦囊牌可以多指定一个目标；你使用锦囊牌后，令你使用的下一张【杀】可以多指定一个目标。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3945,
@@ -31410,7 +33406,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "距离"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -31461,7 +33458,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，当你每回合首次使用黑色牌后，你令一名角色用一张手牌交换此牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3851,
@@ -31476,6 +33474,16 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "距离"
+          ],
+          "references": [
+            {
+              "id": 3850,
+              "name": "遁迹",
+              "rule": "锁定技，当你每回合首次使用黑色牌后，你令一名角色用一张手牌交换此牌。",
+              "ownerId": "g748",
+              "ownerName": "族荀灌",
+              "via": "quote"
+            }
           ]
         },
         {
@@ -31488,7 +33496,8 @@ window.SGS_DATA = {
           ],
           "rule": "宗族技，锁定技，当你每回合首次使用非伤害锦囊牌后，你失去1点体力或一个锁定技令一名同族角色获得此牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [],
@@ -31536,7 +33545,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "拼点"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3619,
@@ -31550,7 +33560,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "拼点"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [],
@@ -31597,7 +33608,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段限X次（X为你的体力上限），你可弃置一个花色的唯一手牌并选择一名角色，你观看其的手牌并展示其中一张。若弃置牌与展示牌花色相同，你对其造成1点火焰伤害。其可将此牌当【酒】对你使用。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 4024,
@@ -31609,7 +33621,17 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，你的回合内：被展示过的手牌称为“阙”；手牌中有“阙”的其他角色只能使用“阙”；“阙”只能因“醉锋”转化；当有“阙”被使用后，你摸两张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 4025,
+              "name": "醉锋",
+              "rule": "出牌阶段限X次（X为你的体力上限），你可弃置一个花色的唯一手牌并选择一名角色，你观看其的手牌并展示其中一张。若弃置牌与展示牌花色相同，你对其造成1点火焰伤害。其可将此牌当【酒】对你使用。",
+              "ownerId": "g770",
+              "ownerName": "谋周瑜",
+              "via": "quote"
+            }
+          ]
         }
       ],
       "skins": [],
@@ -31651,9 +33673,10 @@ window.SGS_DATA = {
             "过牌",
             "拆牌"
           ],
-          "rule": "锁定技，当每回合首次有{0}为一组的牌名均进入过弃牌堆后，你摸一张牌。若其中有牌不因使用进入弃牌堆，且剩余牌名大于一，你移除一个牌名。",
+          "rule": "锁定技，当每回合首次有杀、闪、桃为一组的牌名均进入过弃牌堆后，你摸一张牌。若其中有牌不因使用进入弃牌堆，且剩余牌名大于一，你移除一个牌名。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 4016,
@@ -31669,7 +33692,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "手牌上限"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -31718,9 +33742,10 @@ window.SGS_DATA = {
           "tags": [
             "牌差"
           ],
-          "rule": "出牌阶段限一次，你可以摸3-X张牌并交给一名其他角色一张牌，此牌称为“谏”至其下个回合结束时或其使用了“谏”。然后若其使用的下一张牌不为“谏”，你可再对其发动此技能(X为此技能本回合此前已发动次数)。",
+          "rule": "出牌阶段限一次，你可以摸3-X张牌并交给一名其他角色一张牌，此牌称为“谏”至其下个回合结束时或其使用了“谏”。然后若其使用的下一张牌不为“谏”，你可再对其发动此技能（X为此技能本回合此前已发动次数）。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3562,
@@ -31735,7 +33760,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "普通锦囊牌"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [],
@@ -31779,7 +33805,8 @@ window.SGS_DATA = {
           ],
           "rule": "准备阶段，你可以将至多两名角色共计至多两张牌置于你的武将牌上，称为“逆”。其他角色可以移去两张“逆”视为对你使用一张【杀】。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 4041,
@@ -31794,7 +33821,8 @@ window.SGS_DATA = {
           ],
           "rule": "每回合限一次，你可以弃置一张牌，视为使用一张【杀】。若此【杀】造成了伤害，你摸一张牌，否则将你弃置的牌置为“逆”。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [],
@@ -31839,7 +33867,8 @@ window.SGS_DATA = {
           ],
           "rule": "准备阶段或当你受到1点伤害后，你摸一张牌。每回合结束时，你可将所有“勤励”牌置入弃牌堆，对当前回合角色造成1点伤害。若你因此失去所有手牌，改为对其造成等量伤害。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [],
@@ -31885,7 +33914,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "手牌上限"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3914,
@@ -31896,9 +33926,19 @@ window.SGS_DATA = {
             "回复",
             "形态"
           ],
-          "rule": "觉醒技，每个准备阶段，若你“权”的数量大于等于3，你回复1点体力或摸两张牌，然后获得“ 排异 ”。",
+          "rule": "觉醒技，每个准备阶段，若你“权”的数量大于等于3，你回复1点体力或摸两张牌，然后获得“排异”。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 3915,
+              "name": "排异",
+              "rule": "出牌阶段限一次，你可以移去半数“权”（向上取整），指定一名角色并选择： 1.其摸两张牌； 2.你对其造成1点伤害。 然后若其手牌数大于你，执行另一项，本阶段此技能改为限两次。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            }
+          ]
         }
       ],
       "skins": [
@@ -31958,7 +33998,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "攻击范围"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3826,
@@ -31973,7 +34014,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "攻击范围"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3827,
@@ -31987,7 +34029,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "攻击范围"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -32038,7 +34081,8 @@ window.SGS_DATA = {
           ],
           "rule": "准备阶段，你可以指定一名其他角色，对其造成1点火焰伤害，然后跳过本回合下X个阶段，跳过其下回合第X个阶段（X为其体力值）。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3853,
@@ -32050,7 +34094,8 @@ window.SGS_DATA = {
           ],
           "rule": "转换技，每回合结束时，若本回合你受到过伤害，或有角色受到过属性伤害，你可以： 阳：摸两张牌； 阴：使用一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -32098,9 +34143,10 @@ window.SGS_DATA = {
           "tags": [
             "技能"
           ],
-          "rule": "每轮开始时、准备阶段，你可选择: 1、将【 彩莲 】置入一个装备栏； 2、修改【彩莲】花色。",
+          "rule": "每轮开始时、准备阶段，你可选择：1、将【彩莲】置入一个装备栏； 2、修改【彩莲】花色。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 4028,
@@ -32110,9 +34156,35 @@ window.SGS_DATA = {
           "tags": [
             "转化"
           ],
-          "rule": "锁定技，当【彩莲】进入你的装备栏后，你切换为不同的形态: 武器— 荡魔 防具— 济惠 宝物— 霞举",
+          "rule": "锁定技，当【彩莲】进入你的装备栏后，你切换为不同的形态：武器—荡魔；防具—济惠；宝物—霞举。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": [
+            {
+              "id": 4029,
+              "name": "荡魔",
+              "rule": "锁定技，你使用仅指定唯一目标的伤害牌时选择一项：1.额外结算一次 2.目标+1。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            },
+            {
+              "id": 4030,
+              "name": "济惠",
+              "rule": "锁定技，每回合首次有角色回复体力后，你摸一张牌。你本轮首次失去牌数大于体力值后，获得一张【桃】。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            },
+            {
+              "id": 4031,
+              "name": "霞举",
+              "rule": "锁定技，你每回合首次失去牌后，你获得一张手牌中未拥有花色的牌。若因此凑齐四种花色，下次此技能获得牌数+1。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            }
+          ]
         }
       ],
       "skins": [
@@ -32166,7 +34238,8 @@ window.SGS_DATA = {
           "mechanics": [
             "手牌上限",
             "伤害牌"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3858,
@@ -32180,7 +34253,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "手牌上限"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [],
@@ -32226,7 +34300,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "重铸"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 3585,
@@ -32241,7 +34316,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "手牌上限"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -32294,7 +34370,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段限一次，你可进行“评鉴”并获得对应技能（每回合每个时机限发动一次）。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3912,
@@ -32307,7 +34384,8 @@ window.SGS_DATA = {
           ],
           "rule": "当你每回合首次造成或受到伤害时，可令一名其他角色获得一个“评鉴”技能，直到其发动此技能；有角色失去一个“评鉴”技能后，你摸一张牌。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         }
       ],
       "skins": [
@@ -32359,7 +34437,8 @@ window.SGS_DATA = {
           ],
           "rule": "锁定技，每当弃牌堆凑齐一组花色或类型后，你获得一张能造成属性伤害的牌（每回合限一次）。你每回合首次受到伤害时，令至多X名角色随机获得一张“济宇”记录花色或类型的牌（X为当前“济宇”记录类型、花色数）。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 7179,
@@ -32370,11 +34449,21 @@ window.SGS_DATA = {
             "伤害",
             "形态"
           ],
-          "rule": "出牌阶段，你可重铸一张能造成属性伤害的牌，并获得对应技能。若你因此技能全场最多，你入魔，获得 震寰 。",
+          "rule": "出牌阶段，你可重铸一张能造成属性伤害的牌，并获得对应技能。若你因此技能全场最多，你入魔，获得“震寰”。",
           "strategy": "",
           "mechanics": [
             "入魔",
             "重铸"
+          ],
+          "references": [
+            {
+              "id": 7180,
+              "name": "震寰",
+              "rule": "限定技，出牌阶段，你可对牌的花色或类型进行排序，然后将弃牌堆的牌根据你的排序按组洗入牌堆顶，然后修改“济宇”。",
+              "ownerId": "",
+              "ownerName": "",
+              "via": "official-link"
+            }
           ]
         }
       ],
@@ -32429,7 +34518,8 @@ window.SGS_DATA = {
           ],
           "rule": "出牌阶段开始时，你可执行至多两项：1.弃置至多两张牌；2.受到1点伤害；3.回复1点体力。然后若你手牌数等于体力值，你获得一名角色一张牌，令其依次执行剩余项。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3947,
@@ -32443,7 +34533,8 @@ window.SGS_DATA = {
           ],
           "rule": "当你受到伤害后，你可以令至多X名角色各弃置一张牌，然后你摸X张牌（X为与你手牌数相同的角色数且至多为5）。",
           "strategy": "",
-          "mechanics": []
+          "mechanics": [],
+          "references": []
         },
         {
           "id": 3696,
@@ -32458,7 +34549,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "场上"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [
@@ -32512,7 +34604,8 @@ window.SGS_DATA = {
           "mechanics": [
             "攻击范围",
             "距离"
-          ]
+          ],
+          "references": []
         },
         {
           "id": 4013,
@@ -32527,7 +34620,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [
             "攻击范围"
-          ]
+          ],
+          "references": []
         }
       ],
       "skins": [],

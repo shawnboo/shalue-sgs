@@ -1,0 +1,309 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""修复技能原文占位符，并为「技能中提到的技能」补充官方解释数据。
+
+数据来源：
+  - data-src/generals.json（即将写入的目标文件）
+  - %TEMP%/shalue-upgrade/cha_spell.json.raw（官方 cha_spell.sgs 解压后的原始配置）
+
+做两件事：
+  1. 修复 4 条规则中的运行时占位符 {0}/{1}：
+       3521 矜名、3543 思泣、3845 理贤、4015 元嫡
+     取值依据官方公告 / BWIKI 当前正式描述（见 PLACEHOLDER_RULES 注释）。
+  2. 为每个技能计算 references[]：
+       - 优先使用官方原文中 <font href='技能ID'> 与 m 字段的显式技能引用；
+       - 再用规则引号内的技能名补充（如“连计”“先辅”等没有 font 标签的引用）；
+       - 跳过装备 / 卡牌 / 标记等非技能条目、占位内部技能，以及自身；
+       - 目标技能若在 2017–2026 名册里，标出归属武将；否则用官方配置原文。
+     结果直接写回技能对象，供 js/app.js 在技能原文下渲染「技能中提到的技能」。
+
+不会改变技能数量、名称、机制标签、武将名册、皮肤、题库或既有个人进度。
+可单独运行：python tools/enrich_skill_refs.py
+"""
+from __future__ import annotations
+
+import html
+import json
+import os
+import pathlib
+import re
+import sys
+from collections import defaultdict
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+CACHE = pathlib.Path(os.environ.get("SHAL_CACHE", pathlib.Path(os.environ.get("TEMP", ".")) / "shalue-upgrade"))
+
+# 官方公告与 BWIKI 当前正式描述交叉核对后的完整原文。
+# 3521 矜名：官方 2025-01-14 新品武公告 / cha_spell w 字段条件列表
+# 3543 思泣：官方 2025-02-25 新品武公告「至多3张」
+# 3845 理贤：官方 2025-10-14 公告（并才解锁准备阶段，基础描述为结尾的结束阶段）
+# 4015 元嫡：BWIKI 当前正式文本【杀】【闪】【桃】；用户指定以「杀、闪、桃」展示
+PLACEHOLDER_RULES = {
+    3521: "锁定技，回合开始时，你选择以下一项条件：1.回复过1点体力；2.弃置过两张牌；3.使用过三种类别的牌；4.造成过4点伤害。然后此回合结束时，你摸X张牌，若本回合未满足条件，则你删除对应“矜名”选项（X为你上次“矜名”选择的选项序号数）。",
+    3543: "你的红色牌进入弃牌堆时，将之置于牌堆底。当你受到伤害后，你可以亮出牌堆底至多3张连续的红色牌，使用其中的【桃】、【无中生有】与装备牌（可指定其他角色为目标），然后摸等同于其中无法使用的牌数的牌。",
+    3845: "当你受到伤害后，你可将一张牌当【无中生有】使用。当你以此法使用过三种不同牌名的锦囊牌后，此技能于你的结束阶段也可发动。",
+    4015: "锁定技，当每回合首次有杀、闪、桃为一组的牌名均进入过弃牌堆后，你摸一张牌。若其中有牌不因使用进入弃牌堆，且剩余牌名大于一，你移除一个牌名。",
+}
+
+# 官方原文用 <font href> 标记技能名，清洗成纯文本时会留下引号内空格或丢失引号。
+# 这里只修复排版，不改动规则语义；另把 3 条混用半角/全角括号统一为中文括号。
+RULE_OVERRIDES = {
+    4028: "锁定技，当【彩莲】进入你的装备栏后，你切换为不同的形态：武器—荡魔；防具—济惠；宝物—霞举。",
+}
+AFTER_NORMALIZE_REPLACEMENTS = {
+    3109: [("获得“执笏。", "获得“执笏”。")],       # 刘宏·鬻爵：font 标签后缺少右引号
+    7179: [("获得 震寰。", "获得“震寰”。")],        # 魔张角·天启：font 标签剥离后成了裸技能名
+}
+# 规则正文里未加引号、也未带 font/m 链接的同将技能提及（自审补充）。
+EXTRA_REFERENCE_IDS = {
+    3531: [3530],  # 陈登·旋回 → 丰积（同将技能，规则正文写作“丰积角色 / 丰积项效果”）
+}
+
+
+def normalize_name(value) -> str:
+    text = re.sub(r"<[^>]+>", "", html.unescape(str(value or "")))
+    return re.sub(r"\s+", "", text)
+
+
+def raw_rule_clean(value) -> str:
+    """与 build_recent_library.clean_text 相同的清洗方式（只取 ### 前的当前形态）。"""
+    text = str(value or "").split("###", 1)[0]
+    text = re.sub(r"<br\s*/?>", " ", text, flags=re.I)
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = html.unescape(text).replace("\xa0", " ")
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def fix_rule(skill_id: int, rule: str) -> str:
+    return PLACEHOLDER_RULES.get(int(skill_id), rule)
+
+
+def _normalize_ascii_quotes(text: str) -> str:
+    """把规则里的 ASCII 双引号按中文成对引号处理（兼容 “赂" 这种混用）。"""
+    out = []
+    open_cn = False
+    for ch in text:
+        if ch == "“":
+            open_cn = True; out.append(ch)
+        elif ch == "”":
+            open_cn = False; out.append(ch)
+        elif ch == '"':
+            if open_cn:
+                out.append("”"); open_cn = False
+            else:
+                out.append("“"); open_cn = True
+        else:
+            out.append(ch)
+    return "".join(out)
+
+
+def normalize_display_text(value: str) -> str:
+    """清理富文本剥离后的可见排版残留（空格、引号、混合括号）。"""
+    text = str(value or "")
+    text = _normalize_ascii_quotes(text)
+    # 只修复一边半角、一边全角的括号；成对的 ASCII 括号保留原样。
+    for _ in range(2):
+        text = re.sub(r"\(([^()（）]*?)）", r"（\1）", text)
+        text = re.sub(r"（([^()（）]*?)\)", r"（\1）", text)
+    # 含中文的成对半角括号统一为全角；中文后的半角冒号统一为全角
+    text = re.sub(r"\(([^()]*[\u4e00-\u9fff][^()]*)\)", r"（\1）", text)
+    text = re.sub(r"(?<=[\u4e00-\u9fff]):\s*", "：", text)
+    # font 标签剥离后会在中文引号 / 括号内或标点前留下空格
+    text = re.sub(r"([“「『（【《])\s+", r"\1", text)
+    text = re.sub(r"\s+([”」』）】》])", r"\1", text)
+    text = re.sub(r"\s+([，。；：、！？])", r"\1", text)
+    return text.strip()
+
+
+def normalize_rule(skill_id: int, rule: str) -> str:
+    sid = int(skill_id)
+    text = normalize_display_text(fix_rule(sid, str(rule)))
+    for old, new in AFTER_NORMALIZE_REPLACEMENTS.get(sid, []):
+        text = text.replace(old, new)
+    if sid in RULE_OVERRIDES:
+        text = RULE_OVERRIDES[sid]
+    return text
+
+
+def usable_skill_record(rec: dict) -> bool:
+    """判断原始 cha_spell 条目是不是可取用的正式技能（排除卡牌 / 装备 / 内部占位）。"""
+    if not rec:
+        return False
+    o = str(rec.get("o", ""))
+    if not o or "基础触发在这里实现" in o or "静态效果在这里实现" in o or "天书技能拓展" in o:
+        return False
+    modes = {x.strip() for x in str(rec.get("b", "")).split(",") if x.strip()}
+    return "3" in modes  # 身份 / 经典主版本
+
+
+def build_references(generals: list[dict], raw_spells: list[dict]):
+    raw_by_id = {int(x["a"]): x for x in raw_spells if str(x.get("a", "")).isdigit()}
+    raw_by_name = defaultdict(list)
+    for x in raw_spells:
+        name = normalize_name(x.get("c"))
+        if name:
+            raw_by_name[name].append(x)
+
+    # 先修复名册内 842 条技能，再以修复后的文本 / 名称建立本应用技能索引。
+    for g in generals:
+        for field in ("tagline", "summary", "bio", "honor", "quote", "artist"):
+            if isinstance(g.get(field), str):
+                g[field] = normalize_display_text(g[field])
+        for s in g["skills"]:
+            s["rule"] = normalize_rule(int(s["id"]), str(s["rule"]))
+            if isinstance(s.get("strategy"), str):
+                s["strategy"] = normalize_display_text(s["strategy"])
+
+    display_by_id = {}
+    display_owners = defaultdict(list)
+    display_by_name = defaultdict(list)
+    for g in generals:
+        for s in g["skills"]:
+            display_by_id[int(s["id"])] = s
+            display_owners[int(s["id"])].append(g)
+            display_by_name[normalize_name(s["name"])].append(s)
+
+    def make_ref(target_id: int, target_display: dict | None, target_raw: dict | None, via: str):
+        if target_display:
+            name = str(target_display["name"])
+            rule = str(target_display["rule"])
+            owners = display_owners.get(target_id, [])
+        else:
+            name = normalize_name(target_raw.get("c"))
+            rule = normalize_rule(target_id, raw_rule_clean(target_raw.get("o", "")))
+            owners = []
+        if not name or not rule:
+            return None
+        owner = owners[0] if owners else None
+        return {
+            "id": int(target_id),
+            "name": name,
+            "rule": rule,
+            "ownerId": owner["id"] if owner else "",
+            "ownerName": owner["name"] if owner else "",
+            "via": via,
+        }
+
+    stats = {"withRefs": 0, "refs": 0, "officialHref": 0, "quoteOnly": 0, "ruleText": 0, "placeholderFixed": 0}
+    # 统计实际被占位符修复命中的名册技能
+    for g in generals:
+        for s in g["skills"]:
+            if int(s["id"]) in PLACEHOLDER_RULES:
+                stats["placeholderFixed"] += 1
+
+    for g in generals:
+        for s in g["skills"]:
+            sid = int(s["id"]); sname = normalize_name(s["name"])
+            raw = raw_by_id.get(sid, {})
+            raw_o = str(raw.get("o", ""))
+            refs = []
+            seen_ids = {sid}
+            seen_names = {sname}
+
+            explicit_ids = []
+            for hid in re.findall(r"<font[^>]*href=['\"]([^'\"]+)['\"]", raw_o, flags=re.I):
+                if str(hid).isdigit():
+                    explicit_ids.append((int(hid), "official-link"))
+            m_field = str(raw.get("m") or "")
+            for token in re.split(r"[,，;；|/\s]+", m_field):
+                if token.strip().isdigit():
+                    explicit_ids.append((int(token.strip()), "official-link"))
+            for token in EXTRA_REFERENCE_IDS.get(sid, []):
+                explicit_ids.append((int(token), "rule-text"))
+
+            for tid, via in explicit_ids:
+                if tid in seen_ids or tid not in raw_by_id:
+                    continue
+                tr = raw_by_id[tid]
+                if not usable_skill_record(tr):
+                    continue
+                tdisp = display_by_id.get(tid)
+                if not tdisp and not normalize_name(tr.get("c")):
+                    continue
+                ref = make_ref(tid, tdisp, tr, via)
+                if not ref:
+                    continue
+                tn = normalize_name(ref["name"])
+                if tn == sname or tid in seen_ids or tn in seen_names:
+                    continue
+                refs.append(ref); seen_ids.add(tid); seen_names.add(tn)
+                if via == "official-link":
+                    stats["officialHref"] += 1
+                else:
+                    stats["ruleText"] += 1
+
+            # 规则里用引号点名的其他技能；没有 font/m 的引用也补上解释。
+            for m in re.finditer(r"[“「『\"]([^”」』\"\n]{1,14}?)[”」』\"]", str(s["rule"])):
+                term = normalize_name(m.group(1))
+                if not term or term == sname or term in seen_names:
+                    continue
+                target_display = None
+                if display_by_name.get(term):
+                    target_display = display_by_name[term][0]
+                    tid = int(target_display["id"])
+                else:
+                    candidates = [x for x in raw_by_name.get(term, []) if usable_skill_record(x)]
+                    if not candidates:
+                        continue
+                    tr = candidates[0]
+                    tid = int(tr["a"]); target_display = None
+                if tid in seen_ids or tid == sid:
+                    continue
+                if target_display is None and not normalize_name(raw_by_id.get(tid, {}).get("c")):
+                    continue
+                ref = make_ref(tid, target_display, raw_by_id.get(tid), "quote")
+                if not ref:
+                    continue
+                tn = normalize_name(ref["name"])
+                if tn == sname or tn in seen_names or tid in seen_ids:
+                    continue
+                refs.append(ref); seen_ids.add(tid); seen_names.add(tn); stats["quoteOnly"] += 1
+
+            s["references"] = refs
+            if refs:
+                stats["withRefs"] += 1; stats["refs"] += len(refs)
+
+    return stats
+
+
+def main() -> int:
+    path = ROOT / "data-src" / "generals.json"
+    raw_path = CACHE / "cha_spell.json.raw"
+    if not raw_path.exists():
+        print(f"缺少官方技能缓存：{raw_path}（需要先准备 cha_spell.json.raw）")
+        return 1
+    data = json.loads(path.read_text(encoding="utf-8"))
+    raw = json.loads(raw_path.read_text(encoding="utf-8-sig"))["GameSpells"]["spell"]
+    stats = build_references(data["generals"], raw)
+    # 占位符 / 残留 HTML 自检
+    left = []
+    for g in data["generals"]:
+        for s in g["skills"]:
+            if re.search(r"\{[^{}]*\}|<[^>]+>|&nbsp;|&[a-z]+;", str(s["rule"])):
+                left.append(f"{g['name']}/{s['name']}")
+            for ref in s.get("references", []):
+                if re.search(r"\{[^{}]*\}|<[^>]+>|&nbsp;|&[a-z]+;", str(ref["rule"])):
+                    left.append(f"{g['name']}/{s['name']} → {ref['name']}")
+    if left:
+        print("仍然存在未处理占位符：", left)
+        return 1
+    data.setdefault("meta", {})["skillReferenceUpdatedAt"] = "2026-12-22"
+    data["meta"]["skillReferenceNote"] = (
+        "技能原文中的 {0} 等运行时占位符已按官方公告 / BWIKI 当前正式描述修复为可读文本；富文本标签剥离后留下的引号 / 括号内空格、标点前空格、中英文混用引号与三条混合括号已统一为中文排版，缺失的技能名引号已补回（语义不变）；"
+        "技能对象新增 references：来自官方 cha_spell 配置的 font href / m 字段与引号技能名，"
+        "引用解释采用同一份官方原文（经典技能也保留），仅作离线速查，不代表官方裁定。"
+    )
+    data["meta"]["skillReferenceCount"] = stats["refs"]
+    data["meta"]["withSkillReferences"] = stats["withRefs"]
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"✓ 占位符修复 {stats['placeholderFixed']} 条；技能引用 {stats['refs']} 条，覆盖 {stats['withRefs']} 个技能（显式官方链接 {stats['officialHref']} / 引号补充 {stats['quoteOnly']} / 同将正文补充 {stats['ruleText']}）")
+    for sid, label in [(3521, "矜名"), (3543, "思泣"), (3845, "理贤"), (4015, "元嫡")]:
+        for g in data["generals"]:
+            for s in g["skills"]:
+                if int(s["id"]) == sid:
+                    print(f"  {g['name']} · {s['name']}：{s['rule']}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

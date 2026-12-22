@@ -30,6 +30,11 @@ CACHE = pathlib.Path(os.environ.get("SHAL_CACHE", pathlib.Path(os.environ.get("T
 LOCAL_RES = pathlib.Path(os.environ.get("SGS_LOCAL_RES", r"D:\三国杀OL\图片资源"))
 CUT_START, CUT_END = "2017-01-01", "2026-12-20"
 EXPECTED_GENERALS = 396
+
+# 与独立后处理脚本共用：修复技能原文占位符 + 补全“技能里提到的技能”引用解释
+if str(ROOT / "tools") not in sys.path:
+    sys.path.insert(0, str(ROOT / "tools"))
+from enrich_skill_refs import build_references
 FACTIONS = {
     1: "wei", 2: "shu", 3: "wu", 4: "qun", 5: "shen", 6: "jin",
 }
@@ -407,6 +412,9 @@ def main() -> int:
         print("MISSING SKIN:", missing_skin)
         return 1
 
+    # 修复 4 条官方规则中的运行时占位符；为每个技能补充 references 技能解释。
+    ref_stats = build_references(out_generals, list(spell.values()))
+
     meta = {
         "count": len(out_generals), "skillCount": sum(len(g["skills"]) for g in out_generals),
         "uniqueSkillCount": len({s["name"] for g in out_generals for s in g["skills"]}),
@@ -416,12 +424,17 @@ def main() -> int:
         "libraryTitle": "近十年已上线武将",
         "sourceNote": "名册、上线日期、称号、经典定位、经典画师、形象故事与阵亡台词据三国杀OL BWIKI（截至 2026-12-20，仅纳入已正式上线者）；技能原文取自三国杀OL公开静态配置 cha_spell.sgs（同日核对）；原画、皮肤来自本地官方静态资源存档。",
         "scopeNote": "范围：2017-01-01 至 2026-12-20 期间首发且在 OL 主配置中已启用、可查到原画与技能原文的 396 位武将；不含 21 位不会上线 / 测试中 / 配置未启用的候选，也不含 2017 年之前的老将。",
+        "skillReferenceUpdatedAt": "2026-12-22",
+        "skillReferenceNote": "技能原文中的 {0} 等运行时占位符已按官方公告 / BWIKI 当前正式描述修复为可读文本；富文本标签剥离后留下的引号 / 括号内空格、标点前空格、中英文混用引号与三条混合括号已统一为中文排版，缺失的技能名引号已补回（语义不变）；技能对象新增 references：来自官方 cha_spell 配置的 font href / m 字段与引号技能名，引用解释采用同一份官方原文（经典技能也保留），仅作离线速查，不代表官方裁定。",
+        "skillReferenceCount": ref_stats["refs"],
+        "withSkillReferences": ref_stats["withRefs"],
         "excluded": excluded,
     }
     data = {"meta": meta, "factions": FACTION_META, "mechanics": mechanics, "generals": out_generals}
     (ROOT / "data-src" / "generals.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     print(f"✓ 武将 {len(out_generals)} 位，技能词条 {meta['skillCount']} 个（不重复技能名 {meta['uniqueSkillCount']} 个），皮肤图 {meta['skinImageCount']} 张")
+    print(f"✓ 技能原文占位符修复 {ref_stats['placeholderFixed']} 条；技能引用 {ref_stats['refs']} 条，覆盖 {ref_stats['withRefs']} 个技能")
     print("  年份：", dict(Counter(g["year"] for g in out_generals)))
     print("  品质：", dict(Counter(g["quality"] or "未标" for g in out_generals)))
     print("  系列：", dict(Counter(g["family"] for g in out_generals)))

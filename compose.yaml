@@ -1,0 +1,25 @@
+name: shalue-sgs
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: shalue-sgs:local
+    container_name: shalue-sgs
+    restart: unless-stopped
+    ports:
+      # 绑定所有本机网卡，允许同一局域网的其他设备访问。
+      # 如需改回仅本机访问，将此处改为 "127.0.0.1:8520:80" 后重建容器。
+      - "8520:80"
+    environment:
+      TZ: Asia/Shanghai
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    labels:
+      org.opencontainers.image.title: "Shalue - Sanguosha OL Study Desk"
+      org.opencontainers.image.version: "v5"
