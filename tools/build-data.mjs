@@ -290,6 +290,14 @@ const data = {
     dateTo: generalsSrc.meta.dateTo,
     sourceNote: generalsSrc.meta.sourceNote,
     scopeNote: generalsSrc.meta.scopeNote,
+    skillReferenceUpdatedAt: generalsSrc.meta.skillReferenceUpdatedAt,
+    skillReferenceNote: generalsSrc.meta.skillReferenceNote,
+    skillReferenceCount: skillRefCount,
+    withSkillReferences: skillsWithRefs,
+    skillVariantUpdatedAt: generalsSrc.meta.skillVariantUpdatedAt,
+    skillVariantNote: generalsSrc.meta.skillVariantNote,
+    skillVariantCount,
+    withSkillVariants: skillsWithVariants,
     excludedCount: generalsSrc.meta.excluded.length,
     yearCounts: Object.fromEntries(yearCount)
   },
@@ -305,6 +313,7 @@ const data = {
   concepts: conceptsSrc,
   chinaMap: chinaMapSrc
 };
+assert(data.meta.skillReferenceCount === 144 && data.meta.withSkillReferences === 100 && data.meta.skillVariantCount === 16 && data.meta.withSkillVariants === 12, '输出 data.js 的 skillReference / skillVariant meta 统计异常');
 const output = [
   '/* 本文件由 tools/build-data.mjs 从 data-src/*.json 自动生成，请勿直接手改。 */',
   `window.SGS_DATA = ${JSON.stringify(data, null, 2)};`,
