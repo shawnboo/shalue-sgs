@@ -432,6 +432,11 @@ def main() -> int:
         "skillVariantNote": "v5.3：技能新增 variants[]，记录被其他技能修改后的描述（官方 ap/aq/ar 备选文本 + 诗怨/才望按修改技能原文派生）；引用对象新增 modifies，界面可跳转到目标技能的修改后描述。",
         "skillVariantCount": ref_stats["variants"],
         "withSkillVariants": ref_stats["withVariants"],
+        "skillGrantUpdatedAt": "2026-12-22",
+        "skillGrantNote": "v5.4：技能新增 grantGroups[]，补全未点名但可确定的“可获得技能”：天启的 5 种属性伤害牌对应技能，以及许劭世论/濯名共享的 62 个“评鉴”技能池（社区整理，版本可能变化）。",
+        "skillGrantGroupCount": ref_stats["grantGroups"],
+        "skillGrantItemCount": ref_stats["grantItems"],
+        "withSkillGrantGroups": ref_stats["withGrantGroups"],
         "excluded": excluded,
     }
     data = {"meta": meta, "factions": FACTION_META, "mechanics": mechanics, "generals": out_generals}
@@ -440,6 +445,7 @@ def main() -> int:
     print(f"✓ 武将 {len(out_generals)} 位，技能词条 {meta['skillCount']} 个（不重复技能名 {meta['uniqueSkillCount']} 个），皮肤图 {meta['skinImageCount']} 张")
     print(f"✓ 技能原文占位符修复 {ref_stats['placeholderFixed']} 条；技能引用 {ref_stats['refs']} 条，覆盖 {ref_stats['withRefs']} 个技能")
     print(f"✓ 技能修改后形态 {ref_stats['variants']} 条，覆盖 {ref_stats['withVariants']} 个技能")
+    print(f"✓ 未点名的可获得技能组 {ref_stats['grantGroups']} 组 / {ref_stats['grantItems']} 项")
     print("  年份：", dict(Counter(g["year"] for g in out_generals)))
     print("  品质：", dict(Counter(g["quality"] or "未标" for g in out_generals)))
     print("  系列：", dict(Counter(g["family"] for g in out_generals)))

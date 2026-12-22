@@ -1299,6 +1299,24 @@
     return `<section class="skill-variants" aria-label="技能修改后的描述"><div class="skill-variants-head">${icon('spark', 14)}<strong>技能修改后的描述</strong><span class="skill-variants-count">${variants.length} 个版本</span><small>由技能效果触发，按修改顺序排列</small></div><div class="skill-variants-list">${items}</div></section>`;
   }
 
+  function renderSkillGrants(skill) {
+    const groups = Array.isArray(skill.grantGroups) ? skill.grantGroups : [];
+    if (!groups.length) return '';
+    const renderItems = (items) => `<div class="skill-grant-list">${items.map((item) => {
+      const origin = item.ownerId
+        ? `<a class="skill-grant-owner" href="#/general/${esc(item.ownerId)}">${icon('generals', 12)} ${esc(item.ownerName)}</a>`
+        : '';
+      return `<article class="skill-grant-item"><div class="skill-grant-line"><span class="skill-grant-trigger">${esc(item.trigger)}</span><span class="skill-grant-arrow">${icon('arrowRight', 12)}</span><b>${esc(item.name)}</b>${origin}</div><p class="skill-grant-rule">${esc(item.rule)}</p></article>`;
+    }).join('')}</div>`;
+    const renderBody = (group) => `<p class="skill-grant-summary">${esc(group.summary)}</p>${renderItems(group.items)}<p class="skill-grant-source">${esc(group.source)}${group.sourceUrl ? ` <a href="${esc(group.sourceUrl)}" target="_blank" rel="noopener noreferrer">查看来源 ${icon('arrowUpRight', 10)}</a>` : ''}</p>`;
+    const parts = groups.map((group) => {
+      const head = `${icon('layers', 14)}<strong>${esc(group.title)}</strong><span class="skill-grants-count">${group.items.length} 个</span>`;
+      if (group.collapsible) return `<details class="skill-grant-group is-collapsible"><summary>${head}<small>点击展开名单与原文</small></summary>${renderBody(group)}</details>`;
+      return `<section class="skill-grant-group"><div class="skill-grant-group-head">${head}</div>${renderBody(group)}</section>`;
+    }).join('');
+    return `<section class="skill-grants" aria-label="技能里未点名的可获得技能"><div class="skill-grants-title">${icon('book', 14)}<span>技能里未点名的可获得技能</span><small>按公告 / 技能池整理，释义取官方配置</small></div>${parts}</section>`;
+  }
+
   function renderSkillReferences(g, references) {
     if (!Array.isArray(references) || !references.length) return '';
     const items = references.map((ref) => {
@@ -1328,6 +1346,7 @@
     const strategyBox = skill.strategy ? `<div class="skill-strategy"><span>${g.custom ? '我的策略提示（自建）' : '官方策略提示'}</span><p>${esc(skill.strategy)}</p></div>` : '';
     const refsBox = renderSkillReferences(g, skill.references);
     const variantsBox = renderSkillVariants(g, skill);
+    const grantsBox = renderSkillGrants(skill);
     const textareaId = `skillNote-${g.id}-${index + 1}`;
     return `<article class="skill-card" id="skill-${index + 1}">
       <div class="skill-head">
@@ -1339,6 +1358,7 @@
       </div>
       <div class="skill-rule"><span class="rule-label">技能原文</span><p>${esc(skill.rule)}</p></div>
       ${variantsBox}
+      ${grantsBox}
       ${refsBox}
       ${strategyBox}
       ${mechBox}
@@ -1407,7 +1427,7 @@
           </section>
 
           <section class="skills-section" id="skillsSection" aria-labelledby="skillsTitle">
-            <div class="section-head"><span class="kicker">SKILL TEXT & MY NOTES</span><h2 id="skillsTitle">技能原文与我的理解</h2><p>每个技能都保留官方原文；关键词可以点开查解释，原文里提到的其他技能会在下方附上对应原文（如“兴棹”提到的“恂恂”）。会被其他技能修改的技能，还列出修改后的描述与触发条件（如“震寰”修改后的“济宇”）。下方文本框是只属于你的笔记，自动保存在本机。</p></div>
+            <div class="section-head"><span class="kicker">SKILL TEXT & MY NOTES</span><h2 id="skillsTitle">技能原文与我的理解</h2><p>每个技能都保留官方原文；关键词可以点开查解释，原文里提到的其他技能会在下方附上对应原文（如“兴棹”提到的“恂恂”）。会被其他技能修改的技能，还列出修改后的描述与触发条件（如“震寰”修改后的“济宇”）；“获得对应技能”这类没点名的，也按官方对应表 / 技能池列出名单与原文（如“天启”的 5 种属性牌对应技能）。下方文本框是只属于你的笔记，自动保存在本机。</p></div>
             ${g.skills.map((s, i) => renderSkillCard(g, s, i)).join('')}
           </section>
 

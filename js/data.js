@@ -28,6 +28,11 @@ window.SGS_DATA = {
     "skillVariantNote": "v5.3：每个技能新增 variants[]，记录被其他技能修改后的描述。ap/aq/ar 取官方 cha_spell 的修改后备选文本，按修改阶段标注 label / condition / sourceId / sourceName；诗怨（余威）与才望（纳降）没有官方备选字段，按修改技能原文做等价文字替换。引用对象新增 modifies，供界面把“修改某技能”的说明直接链接到目标技能的修改后描述。",
     "skillVariantCount": 16,
     "withSkillVariants": 12,
+    "skillGrantUpdatedAt": "2026-12-22",
+    "skillGrantNote": "v5.4：技能新增 grantGroups[]，补全未点名但可确定的“可获得技能”：天启的 5 种属性伤害牌对应技能，以及许劭世论 / 濯名共享的 62 个“评鉴”技能池（社区整理，版本可能变化）。每项含触发（牌或时机）、技能 id / 名称 / 官方原文 / 归属；天启按 2026-12-07 首发公告的对应表。",
+    "skillGrantGroupCount": 3,
+    "skillGrantItemCount": 129,
+    "withSkillGrantGroups": 3,
     "excludedCount": 21,
     "yearCounts": {
       "2017": 14,
@@ -2119,7 +2124,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 289,
@@ -2136,7 +2142,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -2221,7 +2228,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -2316,7 +2324,8 @@ window.SGS_DATA = {
               "via": "official-link"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 299,
@@ -2332,7 +2341,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -2428,7 +2438,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 362,
@@ -2442,7 +2453,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -2529,7 +2541,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -2597,7 +2610,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 366,
@@ -2629,7 +2643,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -2692,7 +2707,8 @@ window.SGS_DATA = {
             "普通锦囊牌"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 358,
@@ -2708,7 +2724,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -2802,7 +2819,8 @@ window.SGS_DATA = {
             "攻击范围"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3242,
@@ -2849,7 +2867,8 @@ window.SGS_DATA = {
               "via": "official-link"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -2931,7 +2950,8 @@ window.SGS_DATA = {
             "判定"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 376,
@@ -2946,7 +2966,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 377,
@@ -2975,7 +2996,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -3080,7 +3102,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 379,
@@ -3097,7 +3120,8 @@ window.SGS_DATA = {
             "拼点"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -3173,7 +3197,8 @@ window.SGS_DATA = {
             "距离"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 375,
@@ -3187,7 +3212,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -3274,7 +3300,8 @@ window.SGS_DATA = {
             "手牌上限"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 776,
@@ -3291,7 +3318,8 @@ window.SGS_DATA = {
             "手牌上限"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -3390,7 +3418,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 781,
@@ -3404,7 +3433,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -3514,7 +3544,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 783,
@@ -3528,7 +3559,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -3635,7 +3667,8 @@ window.SGS_DATA = {
             "距离"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 779,
@@ -3649,7 +3682,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -3756,7 +3790,8 @@ window.SGS_DATA = {
             "拼点"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 791,
@@ -3772,7 +3807,8 @@ window.SGS_DATA = {
             "拼点"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 790,
@@ -3788,7 +3824,8 @@ window.SGS_DATA = {
             "攻击范围"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -3884,7 +3921,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 785,
@@ -3931,7 +3969,8 @@ window.SGS_DATA = {
               "via": "official-link"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -4011,7 +4050,8 @@ window.SGS_DATA = {
             "手牌上限"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 796,
@@ -4025,7 +4065,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -4105,7 +4146,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 799,
@@ -4119,7 +4161,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -4198,7 +4241,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 798,
@@ -4212,7 +4256,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -4304,7 +4349,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -4377,7 +4423,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 803,
@@ -4400,7 +4447,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -4481,7 +4529,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 808,
@@ -4498,7 +4547,8 @@ window.SGS_DATA = {
             "攻击范围"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 809,
@@ -4512,7 +4562,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -4580,7 +4631,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 813,
@@ -4598,7 +4650,8 @@ window.SGS_DATA = {
             "攻击范围"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -4672,7 +4725,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 393,
@@ -4687,7 +4741,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 394,
@@ -4720,7 +4775,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -4808,7 +4864,8 @@ window.SGS_DATA = {
             "距离"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 833,
@@ -4825,7 +4882,8 @@ window.SGS_DATA = {
             "连环状态"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -4887,7 +4945,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 835,
@@ -4914,7 +4973,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 836,
@@ -4941,7 +5001,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -5030,7 +5091,8 @@ window.SGS_DATA = {
               "sourceName": "诫训",
               "rule": "其他角色使用或打出牌响应你使用的牌时，你可以获得其使用或打出的牌。"
             }
-          ]
+          ],
+          "grantGroups": []
         },
         {
           "id": 794,
@@ -5056,7 +5118,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -5149,7 +5212,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3797,
@@ -5167,7 +5231,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3798,
@@ -5198,7 +5263,8 @@ window.SGS_DATA = {
               "via": "official-link"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -5267,7 +5333,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 806,
@@ -5281,7 +5348,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 805,
@@ -5295,7 +5363,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -5383,7 +5452,8 @@ window.SGS_DATA = {
             "距离"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 815,
@@ -5397,7 +5467,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 816,
@@ -5411,7 +5482,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -5512,7 +5584,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3178,
@@ -5526,7 +5599,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -5640,7 +5714,8 @@ window.SGS_DATA = {
               "via": "official-link"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3965,
@@ -5654,7 +5729,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -5727,7 +5803,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -5826,7 +5903,8 @@ window.SGS_DATA = {
             "距离"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -5893,7 +5971,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 811,
@@ -5909,7 +5988,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -6014,7 +6094,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 845,
@@ -6031,7 +6112,8 @@ window.SGS_DATA = {
             "连环状态"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 846,
@@ -6045,7 +6127,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -6122,7 +6205,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 819,
@@ -6136,7 +6220,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -6224,7 +6309,8 @@ window.SGS_DATA = {
             "手牌上限"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3447,
@@ -6238,7 +6324,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -6322,7 +6409,8 @@ window.SGS_DATA = {
             "距离"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 831,
@@ -6337,7 +6425,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -6427,7 +6516,8 @@ window.SGS_DATA = {
             "拼点"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 823,
@@ -6454,7 +6544,8 @@ window.SGS_DATA = {
               "via": "official-link"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 824,
@@ -6485,7 +6576,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -6577,7 +6669,8 @@ window.SGS_DATA = {
               "via": "official-link"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -6657,7 +6750,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -6738,7 +6832,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 860,
@@ -6752,7 +6847,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -6822,7 +6918,8 @@ window.SGS_DATA = {
             "场上"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -6888,7 +6985,8 @@ window.SGS_DATA = {
             "区域"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 857,
@@ -6911,7 +7009,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -6980,7 +7079,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 855,
@@ -6994,7 +7094,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -7067,7 +7168,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3448,
@@ -7090,7 +7192,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3446,
@@ -7109,7 +7212,8 @@ window.SGS_DATA = {
             "判定"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -7185,7 +7289,8 @@ window.SGS_DATA = {
             "区域"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 864,
@@ -7199,7 +7304,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -7268,7 +7374,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3159,
@@ -7282,7 +7389,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -7343,7 +7451,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3047,
@@ -7358,7 +7467,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -7464,7 +7574,8 @@ window.SGS_DATA = {
             "判定"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 46,
@@ -7478,7 +7589,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -7594,7 +7706,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 876,
@@ -7608,7 +7721,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -7692,7 +7806,8 @@ window.SGS_DATA = {
             "距离"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -7775,7 +7890,8 @@ window.SGS_DATA = {
             "距离"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 870,
@@ -7792,7 +7908,8 @@ window.SGS_DATA = {
             "手牌上限"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -7876,7 +7993,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 874,
@@ -7892,7 +8010,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -7989,7 +8108,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 888,
@@ -8013,7 +8133,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -8077,7 +8198,8 @@ window.SGS_DATA = {
             "判定"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 883,
@@ -8094,7 +8216,8 @@ window.SGS_DATA = {
             "判定"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3048,
@@ -8108,7 +8231,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -8206,7 +8330,8 @@ window.SGS_DATA = {
               "via": "official-link"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -8272,7 +8397,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 36,
@@ -8286,7 +8412,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -8372,7 +8499,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 890,
@@ -8395,7 +8523,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -8455,7 +8584,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 893,
@@ -8469,7 +8599,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 894,
@@ -8501,7 +8632,8 @@ window.SGS_DATA = {
               "via": "official-link"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -8573,7 +8705,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3046,
@@ -8589,7 +8722,8 @@ window.SGS_DATA = {
             "手牌上限"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -8656,7 +8790,8 @@ window.SGS_DATA = {
             "场上"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -8712,7 +8847,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 828,
@@ -8735,7 +8871,8 @@ window.SGS_DATA = {
               "via": "official-link"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -8796,7 +8933,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 899,
@@ -8811,7 +8949,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 900,
@@ -8827,7 +8966,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -8882,7 +9022,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3202,
@@ -8914,7 +9055,8 @@ window.SGS_DATA = {
               "via": "official-link"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 897,
@@ -8931,7 +9073,8 @@ window.SGS_DATA = {
             "拼点"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -9036,7 +9179,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 902,
@@ -9063,7 +9207,8 @@ window.SGS_DATA = {
               "via": "official-link"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -9121,7 +9266,8 @@ window.SGS_DATA = {
             "攻击范围"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -9201,7 +9347,8 @@ window.SGS_DATA = {
             "距离"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 905,
@@ -9219,7 +9366,8 @@ window.SGS_DATA = {
             "移动"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -9282,7 +9430,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 924,
@@ -9300,7 +9449,8 @@ window.SGS_DATA = {
             "已受伤"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -9366,7 +9516,8 @@ window.SGS_DATA = {
             "手牌上限"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 922,
@@ -9383,7 +9534,8 @@ window.SGS_DATA = {
             "手牌上限"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -9442,7 +9594,8 @@ window.SGS_DATA = {
             "重铸"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 911,
@@ -9484,7 +9637,8 @@ window.SGS_DATA = {
               "via": "official-link"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -9546,7 +9700,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 913,
@@ -9561,7 +9716,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -9616,7 +9772,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3260,
@@ -9632,7 +9789,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3261,
@@ -9646,7 +9804,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 908,
@@ -9662,7 +9821,8 @@ window.SGS_DATA = {
             "手牌上限"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -9742,7 +9902,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 1186,
@@ -9756,7 +9917,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -9818,7 +9980,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -9883,7 +10046,8 @@ window.SGS_DATA = {
             "距离"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 925,
@@ -9900,7 +10064,8 @@ window.SGS_DATA = {
             "距离"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -9984,7 +10149,8 @@ window.SGS_DATA = {
             "区域"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 1190,
@@ -10000,7 +10166,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -10064,7 +10231,8 @@ window.SGS_DATA = {
             "手牌上限"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 946,
@@ -10087,7 +10255,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -10187,7 +10356,8 @@ window.SGS_DATA = {
             "距离"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 937,
@@ -10201,7 +10371,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -10258,7 +10429,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 956,
@@ -10277,7 +10449,8 @@ window.SGS_DATA = {
             "判定"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -10343,7 +10516,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 926,
@@ -10360,7 +10534,8 @@ window.SGS_DATA = {
             "判定"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 958,
@@ -10379,7 +10554,8 @@ window.SGS_DATA = {
             "判定"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -10476,7 +10652,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 110,
@@ -10490,7 +10667,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 111,
@@ -10504,7 +10682,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 950,
@@ -10523,7 +10702,8 @@ window.SGS_DATA = {
             "判定"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -10582,7 +10762,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 954,
@@ -10596,7 +10777,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -10663,7 +10845,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 952,
@@ -10680,7 +10863,8 @@ window.SGS_DATA = {
             "视为未发动"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -10752,7 +10936,8 @@ window.SGS_DATA = {
             "距离"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 938,
@@ -10769,7 +10954,8 @@ window.SGS_DATA = {
             "拼点"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -10840,7 +11026,8 @@ window.SGS_DATA = {
             "已受伤"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 931,
@@ -10855,7 +11042,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -10918,7 +11106,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 965,
@@ -10943,7 +11132,8 @@ window.SGS_DATA = {
               "sourceName": "调令",
               "rule": "出牌阶段开始时，你可以亮出牌堆顶四张牌，然后你可以弃置任意张手牌，获得任意张亮出的牌（你弃置牌的点数之和不得小于你获得牌的点数之和），然后你可以将以此法获得的牌以任意方式交给其他角色。"
             }
-          ]
+          ],
+          "grantGroups": []
         },
         {
           "id": 967,
@@ -10967,7 +11157,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -11028,7 +11219,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 915,
@@ -11046,7 +11238,8 @@ window.SGS_DATA = {
             "距离"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -11113,7 +11306,8 @@ window.SGS_DATA = {
             "距离"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 942,
@@ -11129,7 +11323,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -11194,7 +11389,8 @@ window.SGS_DATA = {
             "手牌上限"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 7005,
@@ -11209,7 +11405,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 7007,
@@ -11225,7 +11422,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 7006,
@@ -11239,7 +11437,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -11321,7 +11520,8 @@ window.SGS_DATA = {
             "攻击范围"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 7014,
@@ -11336,7 +11536,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 7013,
@@ -11350,7 +11551,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 7015,
@@ -11366,7 +11568,8 @@ window.SGS_DATA = {
             "攻击范围"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -11435,7 +11638,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 7002,
@@ -11450,7 +11654,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 7003,
@@ -11467,7 +11672,8 @@ window.SGS_DATA = {
             "拼点"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -11552,7 +11758,8 @@ window.SGS_DATA = {
               "via": "official-link"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -11613,7 +11820,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 7009,
@@ -11627,7 +11835,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 7011,
@@ -11642,7 +11851,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 7010,
@@ -11657,7 +11867,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -11718,7 +11929,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 7021,
@@ -11732,7 +11944,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 7022,
@@ -11749,7 +11962,8 @@ window.SGS_DATA = {
             "距离"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -11815,7 +12029,8 @@ window.SGS_DATA = {
             "视为未发动"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 7019,
@@ -11846,7 +12061,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -11929,7 +12145,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 7017,
@@ -11946,7 +12163,8 @@ window.SGS_DATA = {
             "手牌上限"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -12029,7 +12247,8 @@ window.SGS_DATA = {
             "距离"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 944,
@@ -12043,7 +12262,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -12101,7 +12321,8 @@ window.SGS_DATA = {
             "普通锦囊牌"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 969,
@@ -12125,7 +12346,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -12198,7 +12420,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 964,
@@ -12213,7 +12436,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -12271,7 +12495,8 @@ window.SGS_DATA = {
             "距离"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 960,
@@ -12294,7 +12519,8 @@ window.SGS_DATA = {
               "via": "official-link"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -12368,7 +12594,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 962,
@@ -12384,7 +12611,8 @@ window.SGS_DATA = {
             "攻击范围"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -12443,7 +12671,8 @@ window.SGS_DATA = {
             "距离"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 971,
@@ -12466,7 +12695,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -12529,7 +12759,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 7029,
@@ -12545,7 +12776,8 @@ window.SGS_DATA = {
             "攻击范围"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -12621,7 +12853,8 @@ window.SGS_DATA = {
               "sourceName": "纳降",
               "rule": "当你使用/打出牌响应其他角色使用的牌，或其他角色使用/打出牌响应你使用的牌后，若牌的颜色相同，你可以获得其一张牌。 你可以将： •最后一张手牌当【闪】使用或打出； •最后一张装备区里的牌当【无懈可击】使用； •最后一张判定区的牌当【杀】使用或打出。"
             }
-          ]
+          ],
+          "grantGroups": []
         },
         {
           "id": 7031,
@@ -12644,7 +12877,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -12703,7 +12937,8 @@ window.SGS_DATA = {
             "距离"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -12765,7 +13000,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 7025,
@@ -12781,7 +13017,8 @@ window.SGS_DATA = {
             "普通锦囊牌"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 7026,
@@ -12795,7 +13032,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -12871,7 +13109,8 @@ window.SGS_DATA = {
             "距离"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -12935,7 +13174,8 @@ window.SGS_DATA = {
             "判定"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 974,
@@ -12951,7 +13191,8 @@ window.SGS_DATA = {
             "距离"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -13000,7 +13241,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 976,
@@ -13015,7 +13257,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -13078,7 +13321,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 988,
@@ -13101,7 +13345,8 @@ window.SGS_DATA = {
               "via": "official-link"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -13162,7 +13407,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 114,
@@ -13180,7 +13426,8 @@ window.SGS_DATA = {
             "拼点"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 984,
@@ -13197,7 +13444,8 @@ window.SGS_DATA = {
             "距离"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -13259,7 +13507,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 990,
@@ -13276,7 +13525,8 @@ window.SGS_DATA = {
             "手牌上限"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -13345,7 +13595,8 @@ window.SGS_DATA = {
             "判定"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 977,
@@ -13364,7 +13615,8 @@ window.SGS_DATA = {
             "攻击范围"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -13428,7 +13680,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -13485,7 +13738,8 @@ window.SGS_DATA = {
             "攻击范围"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 986,
@@ -13509,7 +13763,8 @@ window.SGS_DATA = {
               "via": "official-link"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -13576,7 +13831,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 9010,
@@ -13591,7 +13847,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 9011,
@@ -13606,7 +13863,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 9012,
@@ -13639,7 +13897,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -13721,7 +13980,8 @@ window.SGS_DATA = {
             "普通锦囊牌"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 9004,
@@ -13736,7 +13996,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -13794,7 +14055,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 9014,
@@ -13817,7 +14079,8 @@ window.SGS_DATA = {
               "via": "official-link"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -13873,7 +14136,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 9001,
@@ -13889,7 +14153,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -13951,7 +14216,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 9018,
@@ -13966,7 +14232,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -14021,7 +14288,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 9019,
@@ -14035,7 +14303,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3190,
@@ -14053,7 +14322,8 @@ window.SGS_DATA = {
             "距离"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -14130,7 +14400,8 @@ window.SGS_DATA = {
             "普通锦囊牌"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3033,
@@ -14145,7 +14416,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3034,
@@ -14176,7 +14448,8 @@ window.SGS_DATA = {
               "via": "official-link"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -14257,7 +14530,8 @@ window.SGS_DATA = {
             "普通锦囊牌"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3036,
@@ -14271,7 +14545,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -14341,7 +14616,8 @@ window.SGS_DATA = {
             "距离"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 933,
@@ -14357,7 +14633,8 @@ window.SGS_DATA = {
             "攻击范围"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -14414,7 +14691,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3766,
@@ -14429,7 +14707,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -14490,7 +14769,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3042,
@@ -14509,7 +14789,8 @@ window.SGS_DATA = {
             "区域"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -14585,7 +14866,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3029,
@@ -14600,7 +14882,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -14668,7 +14951,8 @@ window.SGS_DATA = {
             "连环状态"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3095,
@@ -14687,7 +14971,8 @@ window.SGS_DATA = {
             "区域"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -14757,7 +15042,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3053,
@@ -14773,7 +15059,8 @@ window.SGS_DATA = {
             "普通锦囊牌"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -14844,7 +15131,8 @@ window.SGS_DATA = {
             "伤害牌"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 935,
@@ -14861,7 +15149,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -14925,7 +15214,8 @@ window.SGS_DATA = {
               "sourceName": "余威",
               "rule": "每回合每项限两次，当你成为其他角色使用牌的目标后： 1.若其体力值比你多，你摸三张牌； 2.若其体力值与你相同，你摸两张牌； 3.若其体力值比你少，你摸一张牌。"
             }
-          ]
+          ],
+          "grantGroups": []
         },
         {
           "id": 3051,
@@ -14939,7 +15229,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3052,
@@ -14962,7 +15253,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -15021,7 +15313,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3066,
@@ -15037,7 +15330,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -15104,7 +15398,8 @@ window.SGS_DATA = {
             "距离"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -15171,7 +15466,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3070,
@@ -15185,7 +15481,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3071,
@@ -15200,7 +15497,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -15267,7 +15565,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -15326,7 +15625,8 @@ window.SGS_DATA = {
             "普通锦囊牌"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3041,
@@ -15340,7 +15640,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -15421,7 +15722,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -15478,7 +15780,8 @@ window.SGS_DATA = {
             "普通锦囊牌"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3068,
@@ -15494,7 +15797,8 @@ window.SGS_DATA = {
             "普通锦囊牌"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -15558,7 +15862,8 @@ window.SGS_DATA = {
             "未受伤"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -15622,7 +15927,8 @@ window.SGS_DATA = {
             "移动"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3059,
@@ -15636,7 +15942,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -15699,7 +16006,8 @@ window.SGS_DATA = {
             "普通锦囊牌"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3075,
@@ -15716,7 +16024,8 @@ window.SGS_DATA = {
             "距离"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -15776,7 +16085,8 @@ window.SGS_DATA = {
             "距离"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3080,
@@ -15790,7 +16100,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -15852,7 +16163,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3077,
@@ -15867,7 +16179,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -15923,7 +16236,8 @@ window.SGS_DATA = {
             "攻击范围"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3086,
@@ -15938,7 +16252,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -16022,7 +16337,8 @@ window.SGS_DATA = {
             "移动"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -16078,7 +16394,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3531,
@@ -16101,7 +16418,8 @@ window.SGS_DATA = {
               "via": "rule-text"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -16179,7 +16497,8 @@ window.SGS_DATA = {
             "手牌上限"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3082,
@@ -16195,7 +16514,8 @@ window.SGS_DATA = {
             "重铸"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3083,
@@ -16218,7 +16538,8 @@ window.SGS_DATA = {
               "via": "official-link"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -16302,7 +16623,8 @@ window.SGS_DATA = {
               "via": "official-link"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -16364,7 +16686,8 @@ window.SGS_DATA = {
             "翻面"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3981,
@@ -16378,7 +16701,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -16447,7 +16771,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3089,
@@ -16463,7 +16788,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -16538,7 +16864,8 @@ window.SGS_DATA = {
             "普通锦囊牌"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3064,
@@ -16554,7 +16881,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -16618,7 +16946,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3105,
@@ -16643,7 +16972,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -16716,7 +17046,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3092,
@@ -16731,7 +17062,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -16806,7 +17138,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3263,
@@ -16821,7 +17154,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -16898,7 +17232,8 @@ window.SGS_DATA = {
             "锻造"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 11004,
@@ -16914,7 +17249,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -16970,7 +17306,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3102,
@@ -16985,7 +17322,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -17040,7 +17378,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3098,
@@ -17055,7 +17394,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -17126,7 +17466,8 @@ window.SGS_DATA = {
               "via": "official-link"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3111,
@@ -17141,7 +17482,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -17206,7 +17548,8 @@ window.SGS_DATA = {
             "距离"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -17269,7 +17612,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3094,
@@ -17292,7 +17636,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -17361,7 +17706,8 @@ window.SGS_DATA = {
             "翻面"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3127,
@@ -17378,7 +17724,8 @@ window.SGS_DATA = {
             "翻面"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -17444,7 +17791,8 @@ window.SGS_DATA = {
             "拼点"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3128,
@@ -17459,7 +17807,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -17525,7 +17874,8 @@ window.SGS_DATA = {
             "手牌上限"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3155,
@@ -17539,7 +17889,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -17607,7 +17958,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -17663,7 +18015,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3120,
@@ -17677,7 +18030,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -17739,7 +18093,8 @@ window.SGS_DATA = {
             "手牌上限"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3122,
@@ -17754,7 +18109,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -17817,7 +18173,8 @@ window.SGS_DATA = {
             "普通锦囊牌"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3163,
@@ -17831,7 +18188,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -17888,7 +18246,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3157,
@@ -17903,7 +18262,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3158,
@@ -17919,7 +18279,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -17982,7 +18343,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3165,
@@ -18001,7 +18363,8 @@ window.SGS_DATA = {
             "已受伤"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -18065,7 +18428,8 @@ window.SGS_DATA = {
             "手牌上限"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3193,
@@ -18081,7 +18445,8 @@ window.SGS_DATA = {
             "手牌上限"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3191,
@@ -18097,7 +18462,8 @@ window.SGS_DATA = {
             "手牌上限"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -18171,7 +18537,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3187,
@@ -18189,7 +18556,8 @@ window.SGS_DATA = {
             "场上"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -18260,7 +18628,8 @@ window.SGS_DATA = {
             "攻击范围"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3100,
@@ -18275,7 +18644,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -18359,7 +18729,8 @@ window.SGS_DATA = {
               "sourceName": "背水",
               "rule": "每回合限一次（你的回合限两次），当你造成或受到伤害后，你可以将手牌摸至与体力值相同或将体力回复至与手牌数相同。"
             }
-          ]
+          ],
+          "grantGroups": []
         },
         {
           "id": 3151,
@@ -18404,7 +18775,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -18475,7 +18847,8 @@ window.SGS_DATA = {
             "手牌上限"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3191,
@@ -18491,7 +18864,8 @@ window.SGS_DATA = {
             "手牌上限"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -18548,7 +18922,8 @@ window.SGS_DATA = {
             "普通锦囊牌"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3168,
@@ -18562,7 +18937,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3166,
@@ -18576,7 +18952,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -18655,7 +19032,8 @@ window.SGS_DATA = {
               "sourceName": "洗墨",
               "rule": "你可以声明一种牌的类型（每种类型限3次）并摸1张牌，将所有此类型手牌当本轮你未使用过的基本牌使用。"
             }
-          ]
+          ],
+          "grantGroups": []
         },
         {
           "id": 3133,
@@ -18686,7 +19064,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -18753,7 +19132,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3182,
@@ -18792,7 +19172,8 @@ window.SGS_DATA = {
               "via": "official-link"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -18847,7 +19228,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -18898,7 +19280,8 @@ window.SGS_DATA = {
             "距离"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -18954,7 +19337,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3218,
@@ -18970,7 +19354,8 @@ window.SGS_DATA = {
             "重铸"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -19025,7 +19410,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3227,
@@ -19042,7 +19428,8 @@ window.SGS_DATA = {
             "判定"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3228,
@@ -19058,7 +19445,8 @@ window.SGS_DATA = {
             "判定"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3166,
@@ -19072,7 +19460,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -19127,7 +19516,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3115,
@@ -19141,7 +19531,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3116,
@@ -19155,7 +19546,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3117,
@@ -19171,7 +19563,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -19238,7 +19631,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3240,
@@ -19252,7 +19646,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3241,
@@ -19266,7 +19661,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -19333,7 +19729,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3233,
@@ -19348,7 +19745,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -19404,7 +19802,8 @@ window.SGS_DATA = {
             "攻击范围"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -19516,7 +19915,8 @@ window.SGS_DATA = {
             "判定"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3224,
@@ -19533,7 +19933,8 @@ window.SGS_DATA = {
             "重铸"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3225,
@@ -19547,7 +19948,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3166,
@@ -19561,7 +19963,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -19626,7 +20029,8 @@ window.SGS_DATA = {
             "连环状态"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3257,
@@ -19644,7 +20048,8 @@ window.SGS_DATA = {
             "距离"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3255,
@@ -19659,7 +20064,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -19716,7 +20122,8 @@ window.SGS_DATA = {
             "连环状态"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3259,
@@ -19734,7 +20141,8 @@ window.SGS_DATA = {
             "拼点"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3255,
@@ -19749,7 +20157,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -19806,7 +20215,8 @@ window.SGS_DATA = {
             "手牌上限"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3253,
@@ -19822,7 +20232,8 @@ window.SGS_DATA = {
             "重铸"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3252,
@@ -19838,7 +20249,8 @@ window.SGS_DATA = {
             "攻击范围"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -19903,7 +20315,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3277,
@@ -19921,7 +20334,8 @@ window.SGS_DATA = {
             "手牌上限"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -19982,7 +20396,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3235,
@@ -20000,7 +20415,8 @@ window.SGS_DATA = {
             "手牌上限"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -20059,7 +20475,8 @@ window.SGS_DATA = {
             "距离"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3208,
@@ -20075,7 +20492,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -20126,7 +20544,8 @@ window.SGS_DATA = {
             "场上"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3216,
@@ -20141,7 +20560,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -20199,7 +20619,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -20258,7 +20679,8 @@ window.SGS_DATA = {
             "攻击范围"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3237,
@@ -20275,7 +20697,8 @@ window.SGS_DATA = {
             "距离"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -20333,7 +20756,8 @@ window.SGS_DATA = {
             "场上"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3222,
@@ -20356,7 +20780,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3166,
@@ -20370,7 +20795,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -20424,7 +20850,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3304,
@@ -20438,7 +20865,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -20495,7 +20923,8 @@ window.SGS_DATA = {
             "翻面"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -20552,7 +20981,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3275,
@@ -20568,7 +20998,8 @@ window.SGS_DATA = {
             "攻击范围"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -20625,7 +21056,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3220,
@@ -20639,7 +21071,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -20688,7 +21121,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -20755,7 +21189,8 @@ window.SGS_DATA = {
             "判定"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3495,
@@ -20769,7 +21204,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -20839,7 +21275,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3903,
@@ -20886,7 +21323,8 @@ window.SGS_DATA = {
               "via": "official-link"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -20941,7 +21379,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3297,
@@ -20957,7 +21396,8 @@ window.SGS_DATA = {
             "视为未发动"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -21022,7 +21462,8 @@ window.SGS_DATA = {
             "重铸"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3191,
@@ -21038,7 +21479,8 @@ window.SGS_DATA = {
             "手牌上限"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -21094,7 +21536,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3317,
@@ -21109,7 +21552,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -21166,7 +21610,8 @@ window.SGS_DATA = {
             "重铸"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -21214,7 +21659,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3333,
@@ -21238,7 +21684,8 @@ window.SGS_DATA = {
               "via": "official-link"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -21291,7 +21738,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3340,
@@ -21307,7 +21755,8 @@ window.SGS_DATA = {
             "重铸"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3297,
@@ -21323,7 +21772,8 @@ window.SGS_DATA = {
             "视为未发动"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -21380,7 +21830,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3267,
@@ -21405,7 +21856,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3265,
@@ -21422,7 +21874,8 @@ window.SGS_DATA = {
             "连环状态"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -21493,7 +21946,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -21549,7 +22003,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -21604,7 +22059,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -21653,7 +22109,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3299,
@@ -21668,7 +22125,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3297,
@@ -21684,7 +22142,8 @@ window.SGS_DATA = {
             "视为未发动"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -21740,7 +22199,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3373,
@@ -21754,7 +22214,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -21804,7 +22265,8 @@ window.SGS_DATA = {
             "判定"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 4066,
@@ -21818,7 +22280,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -21869,7 +22332,8 @@ window.SGS_DATA = {
             "距离"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3374,
@@ -21883,7 +22347,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -21931,7 +22396,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3321,
@@ -21949,7 +22415,8 @@ window.SGS_DATA = {
             "视为未发动"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3265,
@@ -21966,7 +22433,8 @@ window.SGS_DATA = {
             "连环状态"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -22024,7 +22492,8 @@ window.SGS_DATA = {
             "攻击范围"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3273,
@@ -22048,7 +22517,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -22108,7 +22578,8 @@ window.SGS_DATA = {
             "已受伤"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3368,
@@ -22122,7 +22593,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -22180,7 +22652,8 @@ window.SGS_DATA = {
             "普通锦囊牌"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3342,
@@ -22196,7 +22669,8 @@ window.SGS_DATA = {
             "重铸"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3297,
@@ -22212,7 +22686,8 @@ window.SGS_DATA = {
             "视为未发动"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -22270,7 +22745,8 @@ window.SGS_DATA = {
             "距离"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3229,
@@ -22286,7 +22762,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -22345,7 +22822,8 @@ window.SGS_DATA = {
               "via": "official-link"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3166,
@@ -22359,7 +22837,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -22420,7 +22899,8 @@ window.SGS_DATA = {
             "距离"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3366,
@@ -22435,7 +22915,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -22496,7 +22977,8 @@ window.SGS_DATA = {
             "距离"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3356,
@@ -22510,7 +22992,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -22571,7 +23054,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -22631,7 +23115,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3271,
@@ -22646,7 +23131,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -22696,7 +23182,8 @@ window.SGS_DATA = {
             "拼点"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 448,
@@ -22713,7 +23200,8 @@ window.SGS_DATA = {
             "拼点"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -22776,7 +23264,8 @@ window.SGS_DATA = {
             "拼点"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3395,
@@ -22808,7 +23297,8 @@ window.SGS_DATA = {
               "via": "official-link"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -22895,7 +23385,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3329,
@@ -22909,7 +23400,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -22976,7 +23468,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -23030,7 +23523,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -23096,7 +23590,8 @@ window.SGS_DATA = {
             "重铸"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -23160,7 +23655,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 406,
@@ -23176,7 +23672,8 @@ window.SGS_DATA = {
             "普通锦囊牌"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -23240,7 +23737,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3331,
@@ -23257,7 +23755,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -23330,7 +23829,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3431,
@@ -23346,7 +23846,8 @@ window.SGS_DATA = {
             "重铸"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -23397,7 +23898,8 @@ window.SGS_DATA = {
             "手牌上限"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3191,
@@ -23413,7 +23915,8 @@ window.SGS_DATA = {
             "手牌上限"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -23461,7 +23964,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3480,
@@ -23479,7 +23983,8 @@ window.SGS_DATA = {
             "距离"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -23549,7 +24054,8 @@ window.SGS_DATA = {
             "攻击范围"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3420,
@@ -23565,7 +24071,8 @@ window.SGS_DATA = {
             "攻击范围"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -23626,7 +24133,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -23682,7 +24190,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3407,
@@ -23697,7 +24206,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -23776,7 +24286,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3423,
@@ -23795,7 +24306,8 @@ window.SGS_DATA = {
             "距离"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -23851,7 +24363,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3462,
@@ -23865,7 +24378,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3463,
@@ -23880,7 +24394,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3478,
@@ -23894,7 +24409,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -23960,7 +24476,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3477,
@@ -23976,7 +24493,8 @@ window.SGS_DATA = {
             "距离"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -24035,7 +24553,8 @@ window.SGS_DATA = {
             "重铸"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3400,
@@ -24049,7 +24568,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -24104,7 +24624,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3411,
@@ -24119,7 +24640,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3412,
@@ -24152,7 +24674,8 @@ window.SGS_DATA = {
               "via": "official-link"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -24201,7 +24724,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3323,
@@ -24218,7 +24742,8 @@ window.SGS_DATA = {
             "连环状态"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3265,
@@ -24235,7 +24760,8 @@ window.SGS_DATA = {
             "连环状态"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -24304,7 +24830,8 @@ window.SGS_DATA = {
             "普通锦囊牌"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3483,
@@ -24318,7 +24845,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3265,
@@ -24335,7 +24863,8 @@ window.SGS_DATA = {
             "连环状态"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -24393,7 +24922,8 @@ window.SGS_DATA = {
             "普通锦囊牌"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -24442,7 +24972,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -24501,7 +25032,8 @@ window.SGS_DATA = {
             "区域"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3337,
@@ -24528,7 +25060,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 816,
@@ -24542,7 +25075,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -24599,7 +25133,8 @@ window.SGS_DATA = {
             "距离"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3363,
@@ -24613,7 +25148,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -24660,7 +25196,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3489,
@@ -24676,7 +25213,8 @@ window.SGS_DATA = {
             "连环状态"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -24727,7 +25265,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3315,
@@ -24744,7 +25283,8 @@ window.SGS_DATA = {
             "已受伤"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -24814,7 +25354,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3512,
@@ -24840,7 +25381,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -24919,7 +25461,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3559,
@@ -24933,7 +25476,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -24995,7 +25539,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3438,
@@ -25011,7 +25556,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -25067,7 +25613,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 494,
@@ -25086,7 +25633,8 @@ window.SGS_DATA = {
             "攻击范围"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -25148,7 +25696,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3392,
@@ -25165,7 +25714,8 @@ window.SGS_DATA = {
             "攻击范围"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3393,
@@ -25183,7 +25733,8 @@ window.SGS_DATA = {
             "距离"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -25231,7 +25782,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3498,
@@ -25251,7 +25803,8 @@ window.SGS_DATA = {
             "距离"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -25313,7 +25866,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3352,
@@ -25329,7 +25883,8 @@ window.SGS_DATA = {
             "普通锦囊牌"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -25407,7 +25962,8 @@ window.SGS_DATA = {
               "via": "official-link"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3500,
@@ -25424,7 +25980,8 @@ window.SGS_DATA = {
             "攻击范围"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -25487,7 +26044,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3468,
@@ -25521,7 +26079,8 @@ window.SGS_DATA = {
               "via": "official-link"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -25580,7 +26139,8 @@ window.SGS_DATA = {
             "手牌上限"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -25638,7 +26198,8 @@ window.SGS_DATA = {
             "区域"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3485,
@@ -25654,7 +26215,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -25748,7 +26310,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3493,
@@ -25766,7 +26329,8 @@ window.SGS_DATA = {
             "翻面"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -25825,7 +26389,8 @@ window.SGS_DATA = {
             "重铸"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -25880,7 +26445,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 419,
@@ -25894,7 +26460,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3481,
@@ -25908,7 +26475,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -25964,7 +26532,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3506,
@@ -25979,7 +26548,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -26035,7 +26605,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3616,
@@ -26049,7 +26620,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -26109,7 +26681,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3435,
@@ -26124,7 +26697,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -26179,7 +26753,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -26228,7 +26803,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3422,
@@ -26243,7 +26819,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -26291,7 +26868,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3520,
@@ -26305,7 +26883,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -26360,7 +26939,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3525,
@@ -26375,7 +26955,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -26433,7 +27014,8 @@ window.SGS_DATA = {
             "距离"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3313,
@@ -26449,7 +27031,8 @@ window.SGS_DATA = {
             "攻击范围"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -26505,7 +27088,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3297,
@@ -26521,7 +27105,8 @@ window.SGS_DATA = {
             "视为未发动"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -26575,7 +27160,8 @@ window.SGS_DATA = {
             "移动"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3539,
@@ -26591,7 +27177,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -26640,7 +27227,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3642,
@@ -26654,7 +27242,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3643,
@@ -26668,7 +27257,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -26722,7 +27312,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3509,
@@ -26737,7 +27328,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3510,
@@ -26753,7 +27345,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -26811,7 +27404,8 @@ window.SGS_DATA = {
             "距离"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3550,
@@ -26826,7 +27420,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3551,
@@ -26844,7 +27439,8 @@ window.SGS_DATA = {
             "场上"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -26926,7 +27522,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3514,
@@ -26941,7 +27538,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3515,
@@ -26958,7 +27556,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3516,
@@ -26989,7 +27588,8 @@ window.SGS_DATA = {
               "via": "official-link"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -27060,7 +27660,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -27118,7 +27719,8 @@ window.SGS_DATA = {
             "距离"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3565,
@@ -27150,7 +27752,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -27231,7 +27834,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -27282,7 +27886,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3589,
@@ -27305,7 +27910,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3590,
@@ -27328,7 +27934,8 @@ window.SGS_DATA = {
               "via": "official-link"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -27377,7 +27984,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3522,
@@ -27404,7 +28012,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3523,
@@ -27419,7 +28028,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -27477,7 +28087,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3518,
@@ -27492,7 +28103,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3297,
@@ -27508,7 +28120,8 @@ window.SGS_DATA = {
             "视为未发动"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -27564,7 +28177,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3639,
@@ -27578,7 +28192,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3640,
@@ -27592,7 +28207,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -27660,7 +28276,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3635,
@@ -27676,7 +28293,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -27746,7 +28364,8 @@ window.SGS_DATA = {
               "via": "official-link"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3577,
@@ -27760,7 +28379,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3578,
@@ -27784,7 +28404,8 @@ window.SGS_DATA = {
               "via": "official-link"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -27852,7 +28473,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3587,
@@ -27867,7 +28489,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -27918,7 +28541,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3544,
@@ -27934,7 +28558,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -28001,7 +28626,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3637,
@@ -28016,7 +28642,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -28075,7 +28702,8 @@ window.SGS_DATA = {
             "攻击范围"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3535,
@@ -28092,7 +28720,8 @@ window.SGS_DATA = {
             "手牌上限"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3536,
@@ -28106,7 +28735,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -28162,7 +28792,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -28213,7 +28844,8 @@ window.SGS_DATA = {
             "攻击范围"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3610,
@@ -28232,7 +28864,8 @@ window.SGS_DATA = {
             "攻击范围"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -28283,7 +28916,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3568,
@@ -28297,7 +28931,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -28347,7 +28982,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3581,
@@ -28363,7 +28999,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -28412,7 +29049,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3623,
@@ -28426,7 +29064,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -28485,7 +29124,8 @@ window.SGS_DATA = {
             "判定"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3572,
@@ -28511,7 +29151,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -28578,7 +29219,8 @@ window.SGS_DATA = {
             "拼点"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3595,
@@ -28592,7 +29234,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -28649,7 +29292,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -28701,7 +29345,8 @@ window.SGS_DATA = {
             "重铸"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3548,
@@ -28719,7 +29364,8 @@ window.SGS_DATA = {
             "区域"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -28777,7 +29423,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3708,
@@ -28791,7 +29438,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -28850,7 +29498,8 @@ window.SGS_DATA = {
             "手牌上限"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3710,
@@ -28883,7 +29532,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -28939,7 +29589,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3660,
@@ -28962,7 +29613,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3654,
@@ -28976,7 +29628,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -29038,7 +29691,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3653,
@@ -29064,7 +29718,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3654,
@@ -29078,7 +29733,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -29130,7 +29786,8 @@ window.SGS_DATA = {
             "伤害牌"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3487,
@@ -29148,7 +29805,8 @@ window.SGS_DATA = {
             "区域"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -29205,7 +29863,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3583,
@@ -29219,7 +29878,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -29271,7 +29931,8 @@ window.SGS_DATA = {
             "距离"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3508,
@@ -29289,7 +29950,8 @@ window.SGS_DATA = {
             "翻面"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -29342,7 +30004,8 @@ window.SGS_DATA = {
             "判定"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3491,
@@ -29370,7 +30033,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -29448,7 +30112,8 @@ window.SGS_DATA = {
             "重铸"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3684,
@@ -29473,7 +30138,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3654,
@@ -29487,7 +30153,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -29554,7 +30221,8 @@ window.SGS_DATA = {
               "via": "official-link"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -29602,7 +30270,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3686,
@@ -29620,7 +30289,8 @@ window.SGS_DATA = {
             "拼点"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -29678,7 +30348,8 @@ window.SGS_DATA = {
             "延时锦囊牌"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3730,
@@ -29695,7 +30366,8 @@ window.SGS_DATA = {
             "入魔"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3732,
@@ -29709,7 +30381,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -29762,7 +30435,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3734,
@@ -29785,7 +30459,8 @@ window.SGS_DATA = {
             "入魔"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -29861,7 +30536,8 @@ window.SGS_DATA = {
               "via": "official-link"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3688,
@@ -29879,7 +30555,8 @@ window.SGS_DATA = {
             "连环状态"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -29928,7 +30605,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3695,
@@ -29942,7 +30620,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3696,
@@ -29959,7 +30638,8 @@ window.SGS_DATA = {
             "场上"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -30023,7 +30703,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3473,
@@ -30038,7 +30719,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -30098,7 +30780,8 @@ window.SGS_DATA = {
             "普通锦囊牌"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3546,
@@ -30115,7 +30798,8 @@ window.SGS_DATA = {
             "连环状态"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -30178,7 +30862,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3699,
@@ -30195,7 +30880,8 @@ window.SGS_DATA = {
             "普通锦囊牌"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -30261,7 +30947,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3751,
@@ -30286,7 +30973,8 @@ window.SGS_DATA = {
               "via": "official-link"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3752,
@@ -30305,7 +30993,8 @@ window.SGS_DATA = {
             "伤害牌"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -30354,7 +31043,8 @@ window.SGS_DATA = {
             "议事"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3677,
@@ -30386,7 +31076,8 @@ window.SGS_DATA = {
               "via": "official-link"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3678,
@@ -30401,7 +31092,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -30450,7 +31142,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3533,
@@ -30466,7 +31159,8 @@ window.SGS_DATA = {
             "距离"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -30517,7 +31211,8 @@ window.SGS_DATA = {
             "手牌上限"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -30567,7 +31262,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3745,
@@ -30583,7 +31279,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3746,
@@ -30611,7 +31308,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -30678,7 +31376,8 @@ window.SGS_DATA = {
             "判定"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3748,
@@ -30694,7 +31393,8 @@ window.SGS_DATA = {
             "手牌上限"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3749,
@@ -30710,7 +31410,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -30758,7 +31459,8 @@ window.SGS_DATA = {
             "距离"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3663,
@@ -30774,7 +31476,8 @@ window.SGS_DATA = {
             "距离"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -30824,7 +31527,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3844,
@@ -30850,7 +31554,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -30916,7 +31621,8 @@ window.SGS_DATA = {
             "重铸"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3805,
@@ -30933,7 +31639,8 @@ window.SGS_DATA = {
             "攻击范围"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -30981,7 +31688,8 @@ window.SGS_DATA = {
             "重铸"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3409,
@@ -30997,7 +31705,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3297,
@@ -31013,7 +31722,8 @@ window.SGS_DATA = {
             "视为未发动"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -31063,7 +31773,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3658,
@@ -31077,7 +31788,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -31124,7 +31836,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3869,
@@ -31139,7 +31852,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -31189,7 +31903,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3818,
@@ -31208,7 +31923,8 @@ window.SGS_DATA = {
             "普通锦囊牌"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -31255,7 +31971,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3673,
@@ -31274,7 +31991,8 @@ window.SGS_DATA = {
             "距离"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -31324,7 +32042,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3809,
@@ -31340,7 +32059,8 @@ window.SGS_DATA = {
             "复原武将牌"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3810,
@@ -31364,7 +32084,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -31428,7 +32149,8 @@ window.SGS_DATA = {
             "区域"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3529,
@@ -31444,7 +32166,8 @@ window.SGS_DATA = {
             "攻击范围"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -31504,7 +32227,8 @@ window.SGS_DATA = {
             "伤害牌"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3656,
@@ -31518,7 +32242,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -31572,7 +32297,8 @@ window.SGS_DATA = {
             "入魔"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3824,
@@ -31588,7 +32314,8 @@ window.SGS_DATA = {
             "视为装备着一张武器牌和防具牌"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -31642,7 +32369,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3693,
@@ -31659,7 +32387,8 @@ window.SGS_DATA = {
             "重铸"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3654,
@@ -31673,7 +32402,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -31723,7 +32453,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3434,
@@ -31739,7 +32470,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3297,
@@ -31755,7 +32487,8 @@ window.SGS_DATA = {
             "视为未发动"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -31808,7 +32541,8 @@ window.SGS_DATA = {
             "距离"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3839,
@@ -31822,7 +32556,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -31885,7 +32620,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3773,
@@ -31900,7 +32636,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -31955,7 +32692,8 @@ window.SGS_DATA = {
             "攻击范围"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3829,
@@ -31972,7 +32710,8 @@ window.SGS_DATA = {
             "重铸"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3827,
@@ -31988,7 +32727,8 @@ window.SGS_DATA = {
             "攻击范围"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -32037,7 +32777,8 @@ window.SGS_DATA = {
             "议事"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3757,
@@ -32054,7 +32795,8 @@ window.SGS_DATA = {
             "议事"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3758,
@@ -32070,7 +32812,8 @@ window.SGS_DATA = {
             "议事"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -32118,7 +32861,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3755,
@@ -32133,7 +32877,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -32178,7 +32923,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3897,
@@ -32192,7 +32938,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -32239,7 +32986,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3726,
@@ -32255,7 +33003,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3166,
@@ -32269,7 +33018,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -32326,7 +33076,8 @@ window.SGS_DATA = {
             "手牌上限"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3831,
@@ -32350,7 +33101,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3166,
@@ -32364,7 +33116,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -32411,7 +33164,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3701,
@@ -32428,7 +33182,8 @@ window.SGS_DATA = {
             "重铸"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3696,
@@ -32445,7 +33200,8 @@ window.SGS_DATA = {
             "场上"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -32491,7 +33247,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3682,
@@ -32518,7 +33275,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -32569,7 +33327,8 @@ window.SGS_DATA = {
             "区域"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3703,
@@ -32585,7 +33344,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -32632,7 +33392,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3822,
@@ -32650,7 +33411,8 @@ window.SGS_DATA = {
             "移动"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -32699,7 +33461,8 @@ window.SGS_DATA = {
             "普通锦囊牌"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3675,
@@ -32724,7 +33487,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -32785,7 +33549,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3777,
@@ -32801,7 +33566,8 @@ window.SGS_DATA = {
             "普通锦囊牌"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -32854,7 +33620,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3875,
@@ -32870,7 +33637,8 @@ window.SGS_DATA = {
             "重铸"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -32925,7 +33693,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3794,
@@ -32951,7 +33720,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3795,
@@ -32984,7 +33754,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -33046,7 +33817,8 @@ window.SGS_DATA = {
               "sourceName": "瞋视",
               "rule": "锁定技，你的回合内：你的【闪】均视为【杀】； 一名角色的勾玉首次变为一个颜色后，你将手牌摸至体力上限，并执行对应效果： 绿色，其本回合摸牌改为从牌堆获得等量【杀】； 黄色，其本回合非锁定技失效； 红色，若无角色处于濒死状态，其失去所有体力。"
             }
-          ]
+          ],
+          "grantGroups": []
         },
         {
           "id": 3871,
@@ -33074,7 +33846,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -33126,7 +33899,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3833,
@@ -33142,7 +33916,8 @@ window.SGS_DATA = {
             "攻击范围"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -33189,7 +33964,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 4011,
@@ -33203,7 +33979,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -33251,7 +34028,8 @@ window.SGS_DATA = {
             "移动"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3607,
@@ -33265,7 +34043,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -33317,7 +34096,8 @@ window.SGS_DATA = {
             "普通锦囊牌"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 4018,
@@ -33334,7 +34114,8 @@ window.SGS_DATA = {
             "重铸"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3696,
@@ -33351,7 +34132,8 @@ window.SGS_DATA = {
             "场上"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -33407,7 +34189,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3877,
@@ -33422,7 +34205,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -33486,7 +34270,8 @@ window.SGS_DATA = {
               "sourceName": "殚心",
               "rule": "每轮限一次，你可视为使用一张基本牌或普通锦囊。"
             }
-          ]
+          ],
+          "grantGroups": []
         },
         {
           "id": 3775,
@@ -33511,7 +34296,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -33564,7 +34350,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 4022,
@@ -33578,7 +34365,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 4023,
@@ -33593,7 +34381,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -33639,7 +34428,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3574,
@@ -33655,7 +34445,8 @@ window.SGS_DATA = {
             "普通锦囊牌"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3575,
@@ -33671,7 +34462,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -33729,7 +34521,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -33777,7 +34570,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 4010,
@@ -33791,7 +34585,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -33846,7 +34641,8 @@ window.SGS_DATA = {
             "移动"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 7128,
@@ -33863,7 +34659,8 @@ window.SGS_DATA = {
             "场上"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -33921,7 +34718,8 @@ window.SGS_DATA = {
             "伤害牌"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3881,
@@ -33939,7 +34737,8 @@ window.SGS_DATA = {
             "重铸"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3882,
@@ -33957,7 +34756,8 @@ window.SGS_DATA = {
             "距离"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -34014,7 +34814,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3626,
@@ -34028,7 +34829,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -34087,7 +34889,8 @@ window.SGS_DATA = {
               "sourceName": "秋暮",
               "rule": "锁定技，准备阶段或当你受到伤害后，令一名角色交给你一张手牌。若此牌为黑色，本回合你或其下一次成为黑色牌的目标时，各弃置一张手牌。"
             }
-          ]
+          ],
+          "grantGroups": []
         },
         {
           "id": 4007,
@@ -34110,7 +34913,8 @@ window.SGS_DATA = {
               "sourceName": "秋暮",
               "rule": "锁定技，若你手牌中：黑色牌较多，你使用黑色牌时摸一张牌；黑色牌较多，你使用黑色牌可多指定一个目标。"
             }
-          ]
+          ],
+          "grantGroups": []
         },
         {
           "id": 4008,
@@ -34150,7 +34954,8 @@ window.SGS_DATA = {
               "sourceName": "秋暮",
               "rule": "锁定技，本回合成为过你的黑色牌目标的角色进入濒死状态时，你将“春晖”“夏晟”或“秋暮”描述中的“黑色”改为“黑色”，若描述变化，你获得其所有黑色手牌。"
             }
-          ]
+          ],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -34206,7 +35011,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 4039,
@@ -34222,7 +35028,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -34278,7 +35085,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3855,
@@ -34293,7 +35101,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -34340,7 +35149,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3945,
@@ -34358,7 +35168,8 @@ window.SGS_DATA = {
             "距离"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -34411,7 +35222,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3851,
@@ -34437,7 +35249,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3166,
@@ -34451,7 +35264,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -34501,7 +35315,8 @@ window.SGS_DATA = {
             "拼点"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3619,
@@ -34517,7 +35332,8 @@ window.SGS_DATA = {
             "拼点"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -34566,7 +35382,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 4024,
@@ -34589,7 +35406,8 @@ window.SGS_DATA = {
               "via": "quote"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -34635,7 +35453,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 4016,
@@ -34653,7 +35472,8 @@ window.SGS_DATA = {
             "手牌上限"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -34706,7 +35526,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3562,
@@ -34723,7 +35544,8 @@ window.SGS_DATA = {
             "普通锦囊牌"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -34769,7 +35591,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 4041,
@@ -34786,7 +35609,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -34833,7 +35657,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -34881,7 +35706,8 @@ window.SGS_DATA = {
             "手牌上限"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3914,
@@ -34905,7 +35731,8 @@ window.SGS_DATA = {
               "via": "official-link"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -34967,7 +35794,8 @@ window.SGS_DATA = {
             "攻击范围"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3826,
@@ -34984,7 +35812,8 @@ window.SGS_DATA = {
             "攻击范围"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3827,
@@ -35000,7 +35829,8 @@ window.SGS_DATA = {
             "攻击范围"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -35053,7 +35883,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3853,
@@ -35067,7 +35898,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -35119,7 +35951,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 4028,
@@ -35158,7 +35991,8 @@ window.SGS_DATA = {
               "via": "official-link"
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -35214,7 +36048,8 @@ window.SGS_DATA = {
             "伤害牌"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3858,
@@ -35230,7 +36065,8 @@ window.SGS_DATA = {
             "手牌上限"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],
@@ -35278,7 +36114,8 @@ window.SGS_DATA = {
             "重铸"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3585,
@@ -35295,7 +36132,8 @@ window.SGS_DATA = {
             "手牌上限"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -35350,7 +36188,515 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": [
+            {
+              "key": "pingjian-skill-pool",
+              "title": "“评鉴”技能池",
+              "summary": "完成“评鉴”小游戏后，按连线战功的时机获得对应技能；每回合每个时机限发动一次。以下为当前玩家整理的 62 个池内技能，后续版本可能调整。",
+              "source": "来源：官方社区玩家整理（2026-12-09；出牌阶段 29 / 受到伤害后 16 / 结束阶段 17，共 62 个）。同名多版本取本工具名册或官方配置中的一版，后续调整以游戏内为准。",
+              "sourceUrl": "https://club.sanguosha.com/thread-2506953-1-1.html",
+              "collapsible": true,
+              "items": [
+                {
+                  "trigger": "出牌阶段",
+                  "id": 872,
+                  "name": "制衡",
+                  "rule": "出牌阶段限一次，你可以弃置任意张牌，然后摸等量张牌，若你以此法弃置了所有手牌，你额外摸一张牌。",
+                  "ownerId": "g442",
+                  "ownerName": "界孙权"
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 891,
+                  "name": "乱击",
+                  "rule": "你可以将两张花色相同的手牌当【万箭齐发】使用。你使用【万箭齐发】可以少选一个目标。",
+                  "ownerId": "g450",
+                  "ownerName": "界袁绍"
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 236,
+                  "name": "散谣",
+                  "rule": "出牌阶段各限一次，你可以弃置一张牌对一名体力值/手牌数最大的角色造成1点伤害。",
+                  "ownerId": "",
+                  "ownerName": ""
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 423,
+                  "name": "奇策",
+                  "rule": "出牌阶段限一次，你可以将所有手牌当任意普通锦囊牌使用。",
+                  "ownerId": "",
+                  "ownerName": ""
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 3266,
+                  "name": "观骨",
+                  "rule": "转换技，出牌阶段限一次， 阳：你可以观看牌堆顶至多四张牌； 阴：你可以观看一名角色至多四张手牌。 然后你可以使用其中一张牌。",
+                  "ownerId": "g548",
+                  "ownerName": "族钟琰"
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 3691,
+                  "name": "缮甲",
+                  "rule": "游戏开始时，你获得3个“损”。你失去一张装备牌后，你移去1个“损”。 出牌阶段限一次，你可以摸三张牌，并可以使用一张【杀】。然后你此阶段使用的下X张手牌时，你弃置一张牌（X为“损”数）。若如此做，此阶段结束时，若你此阶段未因“缮甲”弃置过牌或仅弃置过装备牌，你可视为使用一张无距离限制的【杀】。",
+                  "ownerId": "g426",
+                  "ownerName": "曹纯"
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 830,
+                  "name": "雄乱",
+                  "rule": "限定技，出牌阶段，你可以指定一名其他角色并废除你的判定区和装备区，然后你本回合对其使用牌无距离和次数限制，其本回合不能使用和打出手牌。",
+                  "ownerId": "g415",
+                  "ownerName": "张绣"
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 3253,
+                  "name": "剑合",
+                  "rule": "出牌阶段，每名角色限一次，你可以重铸至少两张同名牌或装备牌，令一名角色选择一项： 1.重铸等量张与之类型相同的牌； 2.受到你的1点雷电伤害。",
+                  "ownerId": "g544",
+                  "ownerName": "张华"
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 3510,
+                  "name": "焚城",
+                  "rule": "限定技，出牌阶段，你可以选择一名其他角色开始，令所有其他角色依次选择一项： 1.弃置任意张牌（须比上家弃置的牌多）； 2.受到你造成的2点火焰伤害。",
+                  "ownerId": "g642",
+                  "ownerName": "界李儒"
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 3190,
+                  "name": "乱武",
+                  "rule": "限定技，出牌阶段，你可以令所有其他角色依次选择一项： 1.对其距离最小的另一名角色使用一张【杀】； 2.失去1点体力。 所有角色结算完毕后，你可以视为使用一张无距离限制的【杀】。",
+                  "ownerId": "g484",
+                  "ownerName": "界贾诩"
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 3503,
+                  "name": "平端",
+                  "rule": "出牌阶段限一次，你可以令一名角色依次执行： 1.使用一张基本牌； 2.重铸一张锦囊牌； 3.可令你获得其装备区一张牌。 其每执行一项便摸一张牌。",
+                  "ownerId": "g638",
+                  "ownerName": "轲比能"
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 3107,
+                  "name": "蛮王",
+                  "rule": "出牌阶段，你可以弃置任意张牌。;出牌阶段，你可以弃置任意张牌执行此项：1.获得“叛侵”。;出牌阶段，你可以弃置任意张牌依次执行前等量项：1.获得“叛侵”；2.摸一张牌。;出牌阶段，你可以弃置任意张牌依次执行前等量项：1.获得“叛侵”；2.摸一张牌；3.回复1点体力。;出牌阶段，你可以弃置任意张牌依次执行前等量项：1.获得“叛侵”；2.摸一张牌；3.回复1点体力；4.摸两张牌并失去“叛侵”。",
+                  "ownerId": "g506",
+                  "ownerName": "SP孟获"
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 3672,
+                  "name": "募讨",
+                  "rule": "出牌阶段限一次，你可以选择一名角色，令其将手牌中所有的【杀】置于其武将牌上，然后其依次将这些【杀】随机交给由其下家开始的每一名角色，然后其对最后一名角色造成X点伤害（X为最后一名角色手牌中【杀】的数量且至多为2）。",
+                  "ownerId": "g728",
+                  "ownerName": "鲍信"
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 4009,
+                  "name": "刃掣",
+                  "rule": "出牌阶段限X次，你可弃置X张牌并令至多X名其他角色各弃置一张牌（X为本回合弃牌堆中【杀】的数量且至少为1）。每有角色因此弃置牌不为【杀】，你便摸一张牌。",
+                  "ownerId": "g765",
+                  "ownerName": "谋祝融"
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 280,
+                  "name": "鼓舌",
+                  "rule": "出牌阶段限一次，你可以与至多三名角色同时拼点，没赢的角色弃置一张牌或令你摸一张牌。若你没赢，你获得1枚“饶舌”标记，若标记数为7，你死亡。",
+                  "ownerId": "",
+                  "ownerName": ""
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 3804,
+                  "name": "整兵",
+                  "rule": "群势力技，出牌阶段限三次，你可以重铸一张牌，若此牌为：【杀】，你的手牌上限+1；【闪】，你摸一张牌；【桃】或【酒】，此回合结束时，你执行一个额外的出牌阶段。然后若你以此法触发过所有选项，你变更势力至魏。",
+                  "ownerId": "g732",
+                  "ownerName": "闪张辽"
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 7017,
+                  "name": "宴戏",
+                  "rule": "出牌阶段限一次，你可以令一名其他角色的随机一张手牌与牌堆顶的两张牌混合，你猜测来自其手牌的牌： •若猜对，你获得全部三张牌； •若猜错，你获得选中的牌。 你以此法获得的牌本回合不计入手牌上限。",
+                  "ownerId": "g7005",
+                  "ownerName": "王元姬"
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 3750,
+                  "name": "迁附",
+                  "rule": "转换技，出牌阶段， 阳：你可以将一张黑色牌当【过河拆桥】使用； 阴：你可以将一张红色牌当【火攻】使用。 结算后，你可将因此弃置的牌置于牌堆顶。",
+                  "ownerId": "g719",
+                  "ownerName": "谋许攸"
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 3564,
+                  "name": "西向",
+                  "rule": "出牌阶段各限一次，你可以将至少X张牌当一张无距离和次数限制的【杀】或【决斗】使用（X为所有角色本回合已使用过基本牌的次数+1）。此牌结算后，若目标角色体力值大于你的： •手牌数，你摸一张牌； •体力值，你回复1点体力，然后获得其一张牌。",
+                  "ownerId": "g661",
+                  "ownerName": "SP曹操"
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 3157,
+                  "name": "清议",
+                  "rule": "出牌阶段限一次，你可以与至多两名其他有牌的角色同时弃置一张牌，若类型相同，你可以重复此流程。结束阶段，你可以获得其中颜色不同的牌各一张。",
+                  "ownerId": "g519",
+                  "ownerName": "夏侯玄"
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 11003,
+                  "name": "神工",
+                  "rule": "出牌阶段各限一次，你可以弃置一张武器/防具/坐骑或宝物牌，进行一次*锻造*，选择一张武器/防具/宝物牌置于一名角色的装备区（替换原装备）。当以此法获得的装备牌进入弃牌堆时，销毁之，然后此回合结束阶段，你摸一张牌。",
+                  "ownerId": "g510",
+                  "ownerName": "蒲元"
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 9010,
+                  "name": "蛮嗣",
+                  "rule": "出牌阶段限一次，你可以将所有手牌当【南蛮入侵】使用。当一名角色受到【南蛮入侵】的伤害后，你摸一张牌。",
+                  "ownerId": "g436",
+                  "ownerName": "花鬘"
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 31,
+                  "name": "仁德",
+                  "rule": "出牌阶段，你可以将任意张手牌交给其他角色，然后你本阶段以此法给出第二张牌或更多时，你回复1点体力。",
+                  "ownerId": "",
+                  "ownerName": ""
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 4025,
+                  "name": "醉锋",
+                  "rule": "出牌阶段限X次（X为你的体力上限），你可弃置一个花色的唯一手牌并选择一名角色，你观看其的手牌并展示其中一张。若弃置牌与展示牌花色相同，你对其造成1点火焰伤害。其可将此牌当【酒】对你使用。",
+                  "ownerId": "g770",
+                  "ownerName": "谋周瑜"
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 3328,
+                  "name": "晏如",
+                  "rule": "出牌阶段各限一次，若你的手牌数为： •奇数，你可以摸三张牌并弃置至少半数手牌（向下取整）； •偶数，你可以弃置至少半数手牌并摸三张牌（向下取整）。",
+                  "ownerId": "g568",
+                  "ownerName": "费祎"
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 3566,
+                  "name": "逐北",
+                  "rule": "出牌阶段各限一次，你可以令一名其他角色将至少X张牌当【杀】或【决斗】对你使用（X为所有角色本回合已使用过基本牌的次数+1）。 •若你以此法受到伤害，你可以获得伤害牌； •若你未以此法受到伤害，你回复1点体力，然后可以与其交换手牌。",
+                  "ownerId": "",
+                  "ownerName": ""
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 4023,
+                  "name": "采风",
+                  "rule": "出牌阶段每幅地图限一次，你可以弃置任意张牌，然后从牌堆或弃牌堆中随机获得等量张其余花色的牌。",
+                  "ownerId": "g606",
+                  "ownerName": "裴秀"
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 4016,
+                  "name": "心幽",
+                  "rule": "出牌阶段限一次，你可弃置任意张基本牌，然后摸一张牌，并重复此流程，直到你因此获得未弃置基本牌的牌名（至多摸5且本回合不计入手牌上限）。",
+                  "ownerId": "g769",
+                  "ownerName": "谢灵毓"
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 3707,
+                  "name": "狂狷",
+                  "rule": "出牌阶段限X次（X为你的体力上限），你可将手牌调整至与一名其他角色相同，然后摸你弃置牌数的牌。你因此技能获得的牌本回合无次数限制。",
+                  "ownerId": "g709",
+                  "ownerName": "祢衡"
+                },
+                {
+                  "trigger": "受到伤害后",
+                  "id": 42,
+                  "name": "奸雄",
+                  "rule": "当你受到伤害后，你可以获得造成此伤害的牌。",
+                  "ownerId": "",
+                  "ownerName": ""
+                },
+                {
+                  "trigger": "受到伤害后",
+                  "id": 3275,
+                  "name": "失路",
+                  "rule": "锁定技，当你受到伤害后，你摸与你体力值等量张牌并展示攻击范围内一名其他角色一张手牌，令此牌视为【杀】。",
+                  "ownerId": "g553",
+                  "ownerName": "王瓘"
+                },
+                {
+                  "trigger": "受到伤害后",
+                  "id": 3321,
+                  "name": "惶汗",
+                  "rule": "当你受到牌的伤害后，你可以摸X张牌（X为此牌牌名字数）并弃置你已损失体力值张牌，若不为本回合首次发动，你视为未发动宗族技。",
+                  "ownerId": "g566",
+                  "ownerName": "族钟毓"
+                },
+                {
+                  "trigger": "受到伤害后",
+                  "id": 3539,
+                  "name": "恇守",
+                  "rule": "锁定技，当你受到伤害后，你摸三张牌，然后弃置X张牌（X为本回合受到过伤害的角色数）。",
+                  "ownerId": "g651",
+                  "ownerName": "韩馥"
+                },
+                {
+                  "trigger": "受到伤害后",
+                  "id": 106,
+                  "name": "放逐",
+                  "rule": "当你受到伤害后，你可以令一名其他角色翻面，并令其摸X张牌（X为你已损失体力值）。",
+                  "ownerId": "",
+                  "ownerName": ""
+                },
+                {
+                  "trigger": "受到伤害后",
+                  "id": 3128,
+                  "name": "节命",
+                  "rule": "当你受到1点伤害后或死亡时，你可以令一名角色摸X张牌，然后将手牌弃至X张（X为其体力上限且至多为5）。",
+                  "ownerId": "g515",
+                  "ownerName": "界荀彧"
+                },
+                {
+                  "trigger": "受到伤害后",
+                  "id": 3098,
+                  "name": "烈节",
+                  "rule": "当你受到伤害后，你可以弃置至多三张牌并摸等量张牌，然后你可以弃置伤害来源至多X张牌（X为你以此法弃置的红色牌数）。",
+                  "ownerId": "g501",
+                  "ownerName": "卫兹"
+                },
+                {
+                  "trigger": "受到伤害后",
+                  "id": 3492,
+                  "name": "称象",
+                  "rule": "当你受到1点伤害后，你可以亮出牌堆顶四张牌，获得其中任意张点数和小于等于13的牌；若获得的牌点数和恰好为13，你下次发动“称象”多亮出一张牌。",
+                  "ownerId": "g628",
+                  "ownerName": "界曹冲"
+                },
+                {
+                  "trigger": "受到伤害后",
+                  "id": 730,
+                  "name": "恢拓",
+                  "rule": "当你受到伤害后，你可以令一名角色判定，若结果为： •红色，其回复1点体力； •黑色，其摸与此伤害值等量张牌。",
+                  "ownerId": "",
+                  "ownerName": ""
+                },
+                {
+                  "trigger": "受到伤害后",
+                  "id": 3273,
+                  "name": "谏旋",
+                  "rule": "当你受到伤害后，你可以令一名角色摸一张牌，若其手牌数等于你“刚述”中的任意项，其重复此流程。",
+                  "ownerId": "g552",
+                  "ownerName": "曹羲"
+                },
+                {
+                  "trigger": "受到伤害后",
+                  "id": 3547,
+                  "name": "蓍算",
+                  "rule": "锁定技，你受到伤害后，你重铸一张牌，来源选择一项： 1.失去1点体力； 2.交给你一张装备区里的牌； 3.将武将牌翻面。",
+                  "ownerId": "g655",
+                  "ownerName": "牛辅"
+                },
+                {
+                  "trigger": "受到伤害后",
+                  "id": 3845,
+                  "name": "理贤",
+                  "rule": "当你受到伤害后，你可将一张牌当【无中生有】使用。当你以此法使用过三种不同牌名的锦囊牌后，此技能于你的结束阶段也可发动。",
+                  "ownerId": "g622",
+                  "ownerName": "谋黄月英"
+                },
+                {
+                  "trigger": "受到伤害后",
+                  "id": 3543,
+                  "name": "思泣",
+                  "rule": "你的红色牌进入弃牌堆时，将之置于牌堆底。当你受到伤害后，你可以亮出牌堆底至多3张连续的红色牌，使用其中的【桃】、【无中生有】与装备牌（可指定其他角色为目标），然后摸等同于其中无法使用的牌数的牌。",
+                  "ownerId": "g653",
+                  "ownerName": "薛灵芸"
+                },
+                {
+                  "trigger": "受到伤害后",
+                  "id": 988,
+                  "name": "雅士",
+                  "rule": "当你受到伤害后，你可以选择一项： 1.令伤害来源的非锁定技失效直到其下个回合开始； 2.对一名其他角色执行“观虚”的效果。",
+                  "ownerId": "g481",
+                  "ownerName": "黄承彦"
+                },
+                {
+                  "trigger": "受到伤害后",
+                  "id": 206,
+                  "name": "鸡肋",
+                  "rule": "当你受到伤害后，你可以声明一种牌的类型，伤害来源本回合不能使用、打出或弃置你声明的此类手牌。",
+                  "ownerId": "",
+                  "ownerName": ""
+                },
+                {
+                  "trigger": "受到伤害后",
+                  "id": 47,
+                  "name": "反馈",
+                  "rule": "当你受到伤害后，你可以获得伤害来源的一张牌。",
+                  "ownerId": "",
+                  "ownerName": ""
+                },
+                {
+                  "trigger": "结束阶段",
+                  "id": 876,
+                  "name": "闭月",
+                  "rule": "结束阶段，若你没有手牌，你可以摸两张牌，否则你可以摸一张牌。",
+                  "ownerId": "g445",
+                  "ownerName": "界貂蝉"
+                },
+                {
+                  "trigger": "结束阶段",
+                  "id": 74,
+                  "name": "据守",
+                  "rule": "结束阶段开始时，你可以摸三张牌并翻面。",
+                  "ownerId": "",
+                  "ownerName": ""
+                },
+                {
+                  "trigger": "结束阶段",
+                  "id": 265,
+                  "name": "默识",
+                  "rule": "结束阶段，你可以将一张手牌当你出牌阶段内使用过的第一张基本牌或普通锦囊牌使用，然后你可以将一张手牌当你出牌阶段使用过的第二张基本牌或普通锦囊牌使用。",
+                  "ownerId": "",
+                  "ownerName": ""
+                },
+                {
+                  "trigger": "结束阶段",
+                  "id": 3422,
+                  "name": "直言",
+                  "rule": "你上家或你的结束阶段，你可以令一名角色摸一张牌并展示之，若为装备牌，其使用之并回复1点体力。若为非装备牌且其体力值不等于你，其失去1点体力。",
+                  "ownerId": "g603",
+                  "ownerName": "界虞翻"
+                },
+                {
+                  "trigger": "结束阶段",
+                  "id": 818,
+                  "name": "罪论",
+                  "rule": "结束阶段，你可以观看牌堆顶三张牌，然后你每满足一项条件，便获得其中一张牌，将剩余牌以任意顺序置于牌堆顶（1.本回合造成过伤害；2.本回合未弃置过牌；3.手牌数全场最少）。若均不满足，你与一名其他角色失去1点体力。",
+                  "ownerId": "g410",
+                  "ownerName": "诸葛瞻"
+                },
+                {
+                  "trigger": "结束阶段",
+                  "id": 3395,
+                  "name": "燃己",
+                  "rule": "限定技，结束阶段，若你本回合使用过牌的阶段数： •大于等于体力值，你可以获得“困奋”； •小于等于体力值，你可以获得“诈降”。 若如此做，你将手牌数或体力值调整至上限，然后你不能回复体力直到杀死角色。",
+                  "ownerId": "g586",
+                  "ownerName": "谋姜维"
+                },
+                {
+                  "trigger": "结束阶段",
+                  "id": 3693,
+                  "name": "苦渡",
+                  "rule": "限定技，结束阶段，你可以重铸两张牌，令一名角色下X个回合结束时摸一张牌，第X个回合后其执行一个额外回合（X为你重铸牌点数差且至多为5）。",
+                  "ownerId": "g703",
+                  "ownerName": "族杨众"
+                },
+                {
+                  "trigger": "结束阶段",
+                  "id": 3473,
+                  "name": "秘计",
+                  "rule": "结束阶段，你可以摸X张牌（X为你已损失的体力值），然后你可以交给其他角色至多X张牌。",
+                  "ownerId": "g621",
+                  "ownerName": "界王异"
+                },
+                {
+                  "trigger": "结束阶段",
+                  "id": 3752,
+                  "name": "焚巢",
+                  "rule": "限定技，结束阶段，你可以令一名角色获得弃牌堆中的伤害牌（不超过存活人数）且令这些牌造成伤害时伤害属性改为火焰。",
+                  "ownerId": "g719",
+                  "ownerName": "谋许攸"
+                },
+                {
+                  "trigger": "结束阶段",
+                  "id": 4039,
+                  "name": "追忆",
+                  "rule": "限定技，结束阶段，你可令一名其他角色摸三张牌并回复1点体力。然后你死亡时，可以对其再次发动本技能。",
+                  "ownerId": "g775",
+                  "ownerName": "界步练师"
+                },
+                {
+                  "trigger": "结束阶段",
+                  "id": 826,
+                  "name": "镇骨",
+                  "rule": "结束阶段，你可以选择一名其他角色，本回合结束时和其下回合结束时，其将手牌调整至与你手牌数相同（至多摸至五张）。",
+                  "ownerId": "g408",
+                  "ownerName": "郝昭"
+                },
+                {
+                  "trigger": "结束阶段",
+                  "id": 3684,
+                  "name": "义叱",
+                  "rule": "结束阶段，你可以拼点，若你赢，没赢的角色依次执行“间难”前X项（X为你本回合发动“间难”次数）。",
+                  "ownerId": "g700",
+                  "ownerName": "族杨彪"
+                },
+                {
+                  "trigger": "结束阶段",
+                  "id": 3511,
+                  "name": "联句",
+                  "rule": "结束阶段，你可以令一名其他角色获得弃牌堆中本回合你使用的至多两张颜色相同的牌，然后其下个结束阶段，你可获得弃牌堆中该回合其使用的至多两张另一种颜色的牌。",
+                  "ownerId": "g577",
+                  "ownerName": "李婉"
+                },
+                {
+                  "trigger": "结束阶段",
+                  "id": 7026,
+                  "name": "才媛",
+                  "rule": "锁定技，结束阶段，若你于上回合结束至今未扣减过体力，你摸两张牌。",
+                  "ownerId": "g7008",
+                  "ownerName": "羊徽瑜"
+                },
+                {
+                  "trigger": "结束阶段",
+                  "id": 3233,
+                  "name": "星卜",
+                  "rule": "结束阶段，你可以亮出牌堆顶三张牌，然后你可以根据其中红色牌数令一名其他角色于其下回合获得以下效果： •3，摸牌阶段额外摸两张牌、出牌阶段使用【杀】的限制次数+1； •2，出牌阶段使用【杀】的限制次数-1、跳过弃牌阶段； •1或0，准备阶段弃置一张手牌。",
+                  "ownerId": "g540",
+                  "ownerName": "谯周"
+                },
+                {
+                  "trigger": "结束阶段",
+                  "id": 3165,
+                  "name": "襄戍",
+                  "rule": "限定技，结束阶段，你可以令一名已受伤角色回复X点体力并摸X张牌（X为你本回合造成的伤害值且至多为5）。",
+                  "ownerId": "g521",
+                  "ownerName": "阎柔"
+                },
+                {
+                  "trigger": "结束阶段",
+                  "id": 262,
+                  "name": "避乱",
+                  "rule": "结束阶段，若有其他角色计算与你的距离为1，你可以弃置一张牌，全场每有一个势力，其他角色计算与你的距离便+1。",
+                  "ownerId": "",
+                  "ownerName": ""
+                }
+              ]
+            }
+          ]
         },
         {
           "id": 3912,
@@ -35365,7 +36711,515 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": [
+            {
+              "key": "pingjian-skill-pool",
+              "title": "“评鉴”技能池",
+              "summary": "完成“评鉴”小游戏后，按连线战功的时机获得对应技能；每回合每个时机限发动一次。以下为当前玩家整理的 62 个池内技能，后续版本可能调整。",
+              "source": "来源：官方社区玩家整理（2026-12-09；出牌阶段 29 / 受到伤害后 16 / 结束阶段 17，共 62 个）。同名多版本取本工具名册或官方配置中的一版，后续调整以游戏内为准。",
+              "sourceUrl": "https://club.sanguosha.com/thread-2506953-1-1.html",
+              "collapsible": true,
+              "items": [
+                {
+                  "trigger": "出牌阶段",
+                  "id": 872,
+                  "name": "制衡",
+                  "rule": "出牌阶段限一次，你可以弃置任意张牌，然后摸等量张牌，若你以此法弃置了所有手牌，你额外摸一张牌。",
+                  "ownerId": "g442",
+                  "ownerName": "界孙权"
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 891,
+                  "name": "乱击",
+                  "rule": "你可以将两张花色相同的手牌当【万箭齐发】使用。你使用【万箭齐发】可以少选一个目标。",
+                  "ownerId": "g450",
+                  "ownerName": "界袁绍"
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 236,
+                  "name": "散谣",
+                  "rule": "出牌阶段各限一次，你可以弃置一张牌对一名体力值/手牌数最大的角色造成1点伤害。",
+                  "ownerId": "",
+                  "ownerName": ""
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 423,
+                  "name": "奇策",
+                  "rule": "出牌阶段限一次，你可以将所有手牌当任意普通锦囊牌使用。",
+                  "ownerId": "",
+                  "ownerName": ""
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 3266,
+                  "name": "观骨",
+                  "rule": "转换技，出牌阶段限一次， 阳：你可以观看牌堆顶至多四张牌； 阴：你可以观看一名角色至多四张手牌。 然后你可以使用其中一张牌。",
+                  "ownerId": "g548",
+                  "ownerName": "族钟琰"
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 3691,
+                  "name": "缮甲",
+                  "rule": "游戏开始时，你获得3个“损”。你失去一张装备牌后，你移去1个“损”。 出牌阶段限一次，你可以摸三张牌，并可以使用一张【杀】。然后你此阶段使用的下X张手牌时，你弃置一张牌（X为“损”数）。若如此做，此阶段结束时，若你此阶段未因“缮甲”弃置过牌或仅弃置过装备牌，你可视为使用一张无距离限制的【杀】。",
+                  "ownerId": "g426",
+                  "ownerName": "曹纯"
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 830,
+                  "name": "雄乱",
+                  "rule": "限定技，出牌阶段，你可以指定一名其他角色并废除你的判定区和装备区，然后你本回合对其使用牌无距离和次数限制，其本回合不能使用和打出手牌。",
+                  "ownerId": "g415",
+                  "ownerName": "张绣"
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 3253,
+                  "name": "剑合",
+                  "rule": "出牌阶段，每名角色限一次，你可以重铸至少两张同名牌或装备牌，令一名角色选择一项： 1.重铸等量张与之类型相同的牌； 2.受到你的1点雷电伤害。",
+                  "ownerId": "g544",
+                  "ownerName": "张华"
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 3510,
+                  "name": "焚城",
+                  "rule": "限定技，出牌阶段，你可以选择一名其他角色开始，令所有其他角色依次选择一项： 1.弃置任意张牌（须比上家弃置的牌多）； 2.受到你造成的2点火焰伤害。",
+                  "ownerId": "g642",
+                  "ownerName": "界李儒"
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 3190,
+                  "name": "乱武",
+                  "rule": "限定技，出牌阶段，你可以令所有其他角色依次选择一项： 1.对其距离最小的另一名角色使用一张【杀】； 2.失去1点体力。 所有角色结算完毕后，你可以视为使用一张无距离限制的【杀】。",
+                  "ownerId": "g484",
+                  "ownerName": "界贾诩"
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 3503,
+                  "name": "平端",
+                  "rule": "出牌阶段限一次，你可以令一名角色依次执行： 1.使用一张基本牌； 2.重铸一张锦囊牌； 3.可令你获得其装备区一张牌。 其每执行一项便摸一张牌。",
+                  "ownerId": "g638",
+                  "ownerName": "轲比能"
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 3107,
+                  "name": "蛮王",
+                  "rule": "出牌阶段，你可以弃置任意张牌。;出牌阶段，你可以弃置任意张牌执行此项：1.获得“叛侵”。;出牌阶段，你可以弃置任意张牌依次执行前等量项：1.获得“叛侵”；2.摸一张牌。;出牌阶段，你可以弃置任意张牌依次执行前等量项：1.获得“叛侵”；2.摸一张牌；3.回复1点体力。;出牌阶段，你可以弃置任意张牌依次执行前等量项：1.获得“叛侵”；2.摸一张牌；3.回复1点体力；4.摸两张牌并失去“叛侵”。",
+                  "ownerId": "g506",
+                  "ownerName": "SP孟获"
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 3672,
+                  "name": "募讨",
+                  "rule": "出牌阶段限一次，你可以选择一名角色，令其将手牌中所有的【杀】置于其武将牌上，然后其依次将这些【杀】随机交给由其下家开始的每一名角色，然后其对最后一名角色造成X点伤害（X为最后一名角色手牌中【杀】的数量且至多为2）。",
+                  "ownerId": "g728",
+                  "ownerName": "鲍信"
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 4009,
+                  "name": "刃掣",
+                  "rule": "出牌阶段限X次，你可弃置X张牌并令至多X名其他角色各弃置一张牌（X为本回合弃牌堆中【杀】的数量且至少为1）。每有角色因此弃置牌不为【杀】，你便摸一张牌。",
+                  "ownerId": "g765",
+                  "ownerName": "谋祝融"
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 280,
+                  "name": "鼓舌",
+                  "rule": "出牌阶段限一次，你可以与至多三名角色同时拼点，没赢的角色弃置一张牌或令你摸一张牌。若你没赢，你获得1枚“饶舌”标记，若标记数为7，你死亡。",
+                  "ownerId": "",
+                  "ownerName": ""
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 3804,
+                  "name": "整兵",
+                  "rule": "群势力技，出牌阶段限三次，你可以重铸一张牌，若此牌为：【杀】，你的手牌上限+1；【闪】，你摸一张牌；【桃】或【酒】，此回合结束时，你执行一个额外的出牌阶段。然后若你以此法触发过所有选项，你变更势力至魏。",
+                  "ownerId": "g732",
+                  "ownerName": "闪张辽"
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 7017,
+                  "name": "宴戏",
+                  "rule": "出牌阶段限一次，你可以令一名其他角色的随机一张手牌与牌堆顶的两张牌混合，你猜测来自其手牌的牌： •若猜对，你获得全部三张牌； •若猜错，你获得选中的牌。 你以此法获得的牌本回合不计入手牌上限。",
+                  "ownerId": "g7005",
+                  "ownerName": "王元姬"
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 3750,
+                  "name": "迁附",
+                  "rule": "转换技，出牌阶段， 阳：你可以将一张黑色牌当【过河拆桥】使用； 阴：你可以将一张红色牌当【火攻】使用。 结算后，你可将因此弃置的牌置于牌堆顶。",
+                  "ownerId": "g719",
+                  "ownerName": "谋许攸"
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 3564,
+                  "name": "西向",
+                  "rule": "出牌阶段各限一次，你可以将至少X张牌当一张无距离和次数限制的【杀】或【决斗】使用（X为所有角色本回合已使用过基本牌的次数+1）。此牌结算后，若目标角色体力值大于你的： •手牌数，你摸一张牌； •体力值，你回复1点体力，然后获得其一张牌。",
+                  "ownerId": "g661",
+                  "ownerName": "SP曹操"
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 3157,
+                  "name": "清议",
+                  "rule": "出牌阶段限一次，你可以与至多两名其他有牌的角色同时弃置一张牌，若类型相同，你可以重复此流程。结束阶段，你可以获得其中颜色不同的牌各一张。",
+                  "ownerId": "g519",
+                  "ownerName": "夏侯玄"
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 11003,
+                  "name": "神工",
+                  "rule": "出牌阶段各限一次，你可以弃置一张武器/防具/坐骑或宝物牌，进行一次*锻造*，选择一张武器/防具/宝物牌置于一名角色的装备区（替换原装备）。当以此法获得的装备牌进入弃牌堆时，销毁之，然后此回合结束阶段，你摸一张牌。",
+                  "ownerId": "g510",
+                  "ownerName": "蒲元"
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 9010,
+                  "name": "蛮嗣",
+                  "rule": "出牌阶段限一次，你可以将所有手牌当【南蛮入侵】使用。当一名角色受到【南蛮入侵】的伤害后，你摸一张牌。",
+                  "ownerId": "g436",
+                  "ownerName": "花鬘"
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 31,
+                  "name": "仁德",
+                  "rule": "出牌阶段，你可以将任意张手牌交给其他角色，然后你本阶段以此法给出第二张牌或更多时，你回复1点体力。",
+                  "ownerId": "",
+                  "ownerName": ""
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 4025,
+                  "name": "醉锋",
+                  "rule": "出牌阶段限X次（X为你的体力上限），你可弃置一个花色的唯一手牌并选择一名角色，你观看其的手牌并展示其中一张。若弃置牌与展示牌花色相同，你对其造成1点火焰伤害。其可将此牌当【酒】对你使用。",
+                  "ownerId": "g770",
+                  "ownerName": "谋周瑜"
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 3328,
+                  "name": "晏如",
+                  "rule": "出牌阶段各限一次，若你的手牌数为： •奇数，你可以摸三张牌并弃置至少半数手牌（向下取整）； •偶数，你可以弃置至少半数手牌并摸三张牌（向下取整）。",
+                  "ownerId": "g568",
+                  "ownerName": "费祎"
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 3566,
+                  "name": "逐北",
+                  "rule": "出牌阶段各限一次，你可以令一名其他角色将至少X张牌当【杀】或【决斗】对你使用（X为所有角色本回合已使用过基本牌的次数+1）。 •若你以此法受到伤害，你可以获得伤害牌； •若你未以此法受到伤害，你回复1点体力，然后可以与其交换手牌。",
+                  "ownerId": "",
+                  "ownerName": ""
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 4023,
+                  "name": "采风",
+                  "rule": "出牌阶段每幅地图限一次，你可以弃置任意张牌，然后从牌堆或弃牌堆中随机获得等量张其余花色的牌。",
+                  "ownerId": "g606",
+                  "ownerName": "裴秀"
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 4016,
+                  "name": "心幽",
+                  "rule": "出牌阶段限一次，你可弃置任意张基本牌，然后摸一张牌，并重复此流程，直到你因此获得未弃置基本牌的牌名（至多摸5且本回合不计入手牌上限）。",
+                  "ownerId": "g769",
+                  "ownerName": "谢灵毓"
+                },
+                {
+                  "trigger": "出牌阶段",
+                  "id": 3707,
+                  "name": "狂狷",
+                  "rule": "出牌阶段限X次（X为你的体力上限），你可将手牌调整至与一名其他角色相同，然后摸你弃置牌数的牌。你因此技能获得的牌本回合无次数限制。",
+                  "ownerId": "g709",
+                  "ownerName": "祢衡"
+                },
+                {
+                  "trigger": "受到伤害后",
+                  "id": 42,
+                  "name": "奸雄",
+                  "rule": "当你受到伤害后，你可以获得造成此伤害的牌。",
+                  "ownerId": "",
+                  "ownerName": ""
+                },
+                {
+                  "trigger": "受到伤害后",
+                  "id": 3275,
+                  "name": "失路",
+                  "rule": "锁定技，当你受到伤害后，你摸与你体力值等量张牌并展示攻击范围内一名其他角色一张手牌，令此牌视为【杀】。",
+                  "ownerId": "g553",
+                  "ownerName": "王瓘"
+                },
+                {
+                  "trigger": "受到伤害后",
+                  "id": 3321,
+                  "name": "惶汗",
+                  "rule": "当你受到牌的伤害后，你可以摸X张牌（X为此牌牌名字数）并弃置你已损失体力值张牌，若不为本回合首次发动，你视为未发动宗族技。",
+                  "ownerId": "g566",
+                  "ownerName": "族钟毓"
+                },
+                {
+                  "trigger": "受到伤害后",
+                  "id": 3539,
+                  "name": "恇守",
+                  "rule": "锁定技，当你受到伤害后，你摸三张牌，然后弃置X张牌（X为本回合受到过伤害的角色数）。",
+                  "ownerId": "g651",
+                  "ownerName": "韩馥"
+                },
+                {
+                  "trigger": "受到伤害后",
+                  "id": 106,
+                  "name": "放逐",
+                  "rule": "当你受到伤害后，你可以令一名其他角色翻面，并令其摸X张牌（X为你已损失体力值）。",
+                  "ownerId": "",
+                  "ownerName": ""
+                },
+                {
+                  "trigger": "受到伤害后",
+                  "id": 3128,
+                  "name": "节命",
+                  "rule": "当你受到1点伤害后或死亡时，你可以令一名角色摸X张牌，然后将手牌弃至X张（X为其体力上限且至多为5）。",
+                  "ownerId": "g515",
+                  "ownerName": "界荀彧"
+                },
+                {
+                  "trigger": "受到伤害后",
+                  "id": 3098,
+                  "name": "烈节",
+                  "rule": "当你受到伤害后，你可以弃置至多三张牌并摸等量张牌，然后你可以弃置伤害来源至多X张牌（X为你以此法弃置的红色牌数）。",
+                  "ownerId": "g501",
+                  "ownerName": "卫兹"
+                },
+                {
+                  "trigger": "受到伤害后",
+                  "id": 3492,
+                  "name": "称象",
+                  "rule": "当你受到1点伤害后，你可以亮出牌堆顶四张牌，获得其中任意张点数和小于等于13的牌；若获得的牌点数和恰好为13，你下次发动“称象”多亮出一张牌。",
+                  "ownerId": "g628",
+                  "ownerName": "界曹冲"
+                },
+                {
+                  "trigger": "受到伤害后",
+                  "id": 730,
+                  "name": "恢拓",
+                  "rule": "当你受到伤害后，你可以令一名角色判定，若结果为： •红色，其回复1点体力； •黑色，其摸与此伤害值等量张牌。",
+                  "ownerId": "",
+                  "ownerName": ""
+                },
+                {
+                  "trigger": "受到伤害后",
+                  "id": 3273,
+                  "name": "谏旋",
+                  "rule": "当你受到伤害后，你可以令一名角色摸一张牌，若其手牌数等于你“刚述”中的任意项，其重复此流程。",
+                  "ownerId": "g552",
+                  "ownerName": "曹羲"
+                },
+                {
+                  "trigger": "受到伤害后",
+                  "id": 3547,
+                  "name": "蓍算",
+                  "rule": "锁定技，你受到伤害后，你重铸一张牌，来源选择一项： 1.失去1点体力； 2.交给你一张装备区里的牌； 3.将武将牌翻面。",
+                  "ownerId": "g655",
+                  "ownerName": "牛辅"
+                },
+                {
+                  "trigger": "受到伤害后",
+                  "id": 3845,
+                  "name": "理贤",
+                  "rule": "当你受到伤害后，你可将一张牌当【无中生有】使用。当你以此法使用过三种不同牌名的锦囊牌后，此技能于你的结束阶段也可发动。",
+                  "ownerId": "g622",
+                  "ownerName": "谋黄月英"
+                },
+                {
+                  "trigger": "受到伤害后",
+                  "id": 3543,
+                  "name": "思泣",
+                  "rule": "你的红色牌进入弃牌堆时，将之置于牌堆底。当你受到伤害后，你可以亮出牌堆底至多3张连续的红色牌，使用其中的【桃】、【无中生有】与装备牌（可指定其他角色为目标），然后摸等同于其中无法使用的牌数的牌。",
+                  "ownerId": "g653",
+                  "ownerName": "薛灵芸"
+                },
+                {
+                  "trigger": "受到伤害后",
+                  "id": 988,
+                  "name": "雅士",
+                  "rule": "当你受到伤害后，你可以选择一项： 1.令伤害来源的非锁定技失效直到其下个回合开始； 2.对一名其他角色执行“观虚”的效果。",
+                  "ownerId": "g481",
+                  "ownerName": "黄承彦"
+                },
+                {
+                  "trigger": "受到伤害后",
+                  "id": 206,
+                  "name": "鸡肋",
+                  "rule": "当你受到伤害后，你可以声明一种牌的类型，伤害来源本回合不能使用、打出或弃置你声明的此类手牌。",
+                  "ownerId": "",
+                  "ownerName": ""
+                },
+                {
+                  "trigger": "受到伤害后",
+                  "id": 47,
+                  "name": "反馈",
+                  "rule": "当你受到伤害后，你可以获得伤害来源的一张牌。",
+                  "ownerId": "",
+                  "ownerName": ""
+                },
+                {
+                  "trigger": "结束阶段",
+                  "id": 876,
+                  "name": "闭月",
+                  "rule": "结束阶段，若你没有手牌，你可以摸两张牌，否则你可以摸一张牌。",
+                  "ownerId": "g445",
+                  "ownerName": "界貂蝉"
+                },
+                {
+                  "trigger": "结束阶段",
+                  "id": 74,
+                  "name": "据守",
+                  "rule": "结束阶段开始时，你可以摸三张牌并翻面。",
+                  "ownerId": "",
+                  "ownerName": ""
+                },
+                {
+                  "trigger": "结束阶段",
+                  "id": 265,
+                  "name": "默识",
+                  "rule": "结束阶段，你可以将一张手牌当你出牌阶段内使用过的第一张基本牌或普通锦囊牌使用，然后你可以将一张手牌当你出牌阶段使用过的第二张基本牌或普通锦囊牌使用。",
+                  "ownerId": "",
+                  "ownerName": ""
+                },
+                {
+                  "trigger": "结束阶段",
+                  "id": 3422,
+                  "name": "直言",
+                  "rule": "你上家或你的结束阶段，你可以令一名角色摸一张牌并展示之，若为装备牌，其使用之并回复1点体力。若为非装备牌且其体力值不等于你，其失去1点体力。",
+                  "ownerId": "g603",
+                  "ownerName": "界虞翻"
+                },
+                {
+                  "trigger": "结束阶段",
+                  "id": 818,
+                  "name": "罪论",
+                  "rule": "结束阶段，你可以观看牌堆顶三张牌，然后你每满足一项条件，便获得其中一张牌，将剩余牌以任意顺序置于牌堆顶（1.本回合造成过伤害；2.本回合未弃置过牌；3.手牌数全场最少）。若均不满足，你与一名其他角色失去1点体力。",
+                  "ownerId": "g410",
+                  "ownerName": "诸葛瞻"
+                },
+                {
+                  "trigger": "结束阶段",
+                  "id": 3395,
+                  "name": "燃己",
+                  "rule": "限定技，结束阶段，若你本回合使用过牌的阶段数： •大于等于体力值，你可以获得“困奋”； •小于等于体力值，你可以获得“诈降”。 若如此做，你将手牌数或体力值调整至上限，然后你不能回复体力直到杀死角色。",
+                  "ownerId": "g586",
+                  "ownerName": "谋姜维"
+                },
+                {
+                  "trigger": "结束阶段",
+                  "id": 3693,
+                  "name": "苦渡",
+                  "rule": "限定技，结束阶段，你可以重铸两张牌，令一名角色下X个回合结束时摸一张牌，第X个回合后其执行一个额外回合（X为你重铸牌点数差且至多为5）。",
+                  "ownerId": "g703",
+                  "ownerName": "族杨众"
+                },
+                {
+                  "trigger": "结束阶段",
+                  "id": 3473,
+                  "name": "秘计",
+                  "rule": "结束阶段，你可以摸X张牌（X为你已损失的体力值），然后你可以交给其他角色至多X张牌。",
+                  "ownerId": "g621",
+                  "ownerName": "界王异"
+                },
+                {
+                  "trigger": "结束阶段",
+                  "id": 3752,
+                  "name": "焚巢",
+                  "rule": "限定技，结束阶段，你可以令一名角色获得弃牌堆中的伤害牌（不超过存活人数）且令这些牌造成伤害时伤害属性改为火焰。",
+                  "ownerId": "g719",
+                  "ownerName": "谋许攸"
+                },
+                {
+                  "trigger": "结束阶段",
+                  "id": 4039,
+                  "name": "追忆",
+                  "rule": "限定技，结束阶段，你可令一名其他角色摸三张牌并回复1点体力。然后你死亡时，可以对其再次发动本技能。",
+                  "ownerId": "g775",
+                  "ownerName": "界步练师"
+                },
+                {
+                  "trigger": "结束阶段",
+                  "id": 826,
+                  "name": "镇骨",
+                  "rule": "结束阶段，你可以选择一名其他角色，本回合结束时和其下回合结束时，其将手牌调整至与你手牌数相同（至多摸至五张）。",
+                  "ownerId": "g408",
+                  "ownerName": "郝昭"
+                },
+                {
+                  "trigger": "结束阶段",
+                  "id": 3684,
+                  "name": "义叱",
+                  "rule": "结束阶段，你可以拼点，若你赢，没赢的角色依次执行“间难”前X项（X为你本回合发动“间难”次数）。",
+                  "ownerId": "g700",
+                  "ownerName": "族杨彪"
+                },
+                {
+                  "trigger": "结束阶段",
+                  "id": 3511,
+                  "name": "联句",
+                  "rule": "结束阶段，你可以令一名其他角色获得弃牌堆中本回合你使用的至多两张颜色相同的牌，然后其下个结束阶段，你可获得弃牌堆中该回合其使用的至多两张另一种颜色的牌。",
+                  "ownerId": "g577",
+                  "ownerName": "李婉"
+                },
+                {
+                  "trigger": "结束阶段",
+                  "id": 7026,
+                  "name": "才媛",
+                  "rule": "锁定技，结束阶段，若你于上回合结束至今未扣减过体力，你摸两张牌。",
+                  "ownerId": "g7008",
+                  "ownerName": "羊徽瑜"
+                },
+                {
+                  "trigger": "结束阶段",
+                  "id": 3233,
+                  "name": "星卜",
+                  "rule": "结束阶段，你可以亮出牌堆顶三张牌，然后你可以根据其中红色牌数令一名其他角色于其下回合获得以下效果： •3，摸牌阶段额外摸两张牌、出牌阶段使用【杀】的限制次数+1； •2，出牌阶段使用【杀】的限制次数-1、跳过弃牌阶段； •1或0，准备阶段弃置一张手牌。",
+                  "ownerId": "g540",
+                  "ownerName": "谯周"
+                },
+                {
+                  "trigger": "结束阶段",
+                  "id": 3165,
+                  "name": "襄戍",
+                  "rule": "限定技，结束阶段，你可以令一名已受伤角色回复X点体力并摸X张牌（X为你本回合造成的伤害值且至多为5）。",
+                  "ownerId": "g521",
+                  "ownerName": "阎柔"
+                },
+                {
+                  "trigger": "结束阶段",
+                  "id": 262,
+                  "name": "避乱",
+                  "rule": "结束阶段，若有其他角色计算与你的距离为1，你可以弃置一张牌，全场每有一个势力，其他角色计算与你的距离便+1。",
+                  "ownerId": "",
+                  "ownerName": ""
+                }
+              ]
+            }
+          ]
         }
       ],
       "skins": [
@@ -35428,7 +37282,8 @@ window.SGS_DATA = {
               "sourceName": "震寰",
               "rule": "锁定技，每当弃牌堆凑齐一组花色或类型后，你获得一张能造成属性伤害的牌（每回合限一次）。你每回合首次受到伤害时，防止此伤害，进行一次【闪电】判定。"
             }
-          ]
+          ],
+          "grantGroups": []
         },
         {
           "id": 7179,
@@ -35461,7 +37316,59 @@ window.SGS_DATA = {
               ]
             }
           ],
-          "variants": []
+          "variants": [],
+          "grantGroups": [
+            {
+              "key": "tianqi-attribute-card-skills",
+              "title": "属性伤害牌对应的技能",
+              "summary": "重铸哪种能造成属性伤害的牌，就获得其对应的技能；获得后若你的技能数为全场最多，你入魔并获得“震寰”。",
+              "source": "来源：三国杀官方 2026-12-07 魔张角首发公告（17173 转载）；技能释义取官方配置",
+              "sourceUrl": "https://news.17173.com/content/12072026/233121607.shtml",
+              "collapsible": false,
+              "items": [
+                {
+                  "trigger": "火【杀】",
+                  "id": 3470,
+                  "name": "疠火",
+                  "rule": "你使用的非火【杀】可以改为火【杀】使用，此牌结算后，若其造成伤害，你弃置一张牌或失去1体力。你使用的火【杀】可以多指定一个目标。",
+                  "ownerId": "g620",
+                  "ownerName": "界程普"
+                },
+                {
+                  "trigger": "雷【杀】",
+                  "id": 3488,
+                  "name": "佐练",
+                  "rule": "出牌阶段限一次，你选择至多X名有手牌的角色（X为你的体力值），随机展示其各一张手牌，然后你可将这些牌与牌堆或弃牌堆中的火【杀】或雷【杀】交换。",
+                  "ownerId": "g631",
+                  "ownerName": "蔡瑁"
+                },
+                {
+                  "trigger": "【火攻】",
+                  "id": 3260,
+                  "name": "火计",
+                  "rule": "你可以将一张红色牌当【火攻】使用。 你的【火攻】改为令目标展示随机手牌，你弃置与展示牌颜色相同的牌以造成伤害。",
+                  "ownerId": "g454",
+                  "ownerName": "界卧龙诸葛亮"
+                },
+                {
+                  "trigger": "【闪电】",
+                  "id": 882,
+                  "name": "雷击",
+                  "rule": "当你使用或打出【闪】或使用【闪电】时，你可以判定。当你判定后，若结果为： •黑桃，你可以对一名角色造成2点雷电伤害； •梅花，你回复1点体力并可以对一名角色造成1点雷电伤害。",
+                  "ownerId": "g448",
+                  "ownerName": "界张角"
+                },
+                {
+                  "trigger": "冰【杀】",
+                  "id": 7022,
+                  "name": "清冷",
+                  "rule": "每名角色的结束阶段，若其体力值与手牌数之和大于等于X（X为牌堆中牌数的个位数），你可以将一张牌当无距离限制的冰【杀】对其使用。当你对每名角色首次发动本技能时，你摸一张牌。",
+                  "ownerId": "g7007",
+                  "ownerName": "晋张春华"
+                }
+              ]
+            }
+          ]
         }
       ],
       "skins": [
@@ -35517,7 +37424,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3947,
@@ -35533,7 +37441,8 @@ window.SGS_DATA = {
           "strategy": "",
           "mechanics": [],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 3696,
@@ -35550,7 +37459,8 @@ window.SGS_DATA = {
             "场上"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [
@@ -35606,7 +37516,8 @@ window.SGS_DATA = {
             "距离"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         },
         {
           "id": 4013,
@@ -35623,7 +37534,8 @@ window.SGS_DATA = {
             "攻击范围"
           ],
           "references": [],
-          "variants": []
+          "variants": [],
+          "grantGroups": []
         }
       ],
       "skins": [],

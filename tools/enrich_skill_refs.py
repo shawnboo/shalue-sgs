@@ -120,6 +120,26 @@ DERIVED_VARIANTS = {
     }],
 }
 
+# v5.4：规则里没有写出名字、但存在固定对应关系的“可获得技能”。
+# 天启：2026-12-07 魔张角首发公告（17173 转载官方推文）的“天启对应技能”表。
+# 评鉴：官方社区玩家整理（2026-12-09，62 个）的许劭“评鉴”技能池。
+TIANQI_GRANT_SPECS = [
+    ("火【杀】", 3470),   # 界程普 · 疠火
+    ("雷【杀】", 3488),   # 蔡瑁 · 佐练
+    ("【火攻】", 3260),   # 界卧龙诸葛亮 · 火计
+    ("【闪电】", 882),    # 界张角 · 雷击
+    ("冰【杀】", 7022),   # 晋张春华 · 清冷
+]
+PINGJIAN_POOL_SPECS = [
+    ("出牌阶段", ["制衡", "乱击", "散谣", "奇策", "观骨", "缮甲", "雄乱", "剑合", "焚城", "乱武",
+                  "平端", "蛮王", "募讨", "刃掣", "鼓舌", "整兵", "宴戏", "迁附", "西向", "清议",
+                  "神工", "蛮嗣", "仁德", "醉锋", "晏如", "逐北", "采风", "心幽", "狂狷"]),
+    ("受到伤害后", ["奸雄", "失路", "惶汗", "恇守", "放逐", "节命", "烈节", "称象", "恢拓", "谏旋",
+                    "蓍算", "理贤", "思泣", "雅士", "鸡肋", "反馈"]),
+    ("结束阶段", ["闭月", "据守", "默识", "直言", "罪论", "燃己", "苦渡", "秘计", "焚巢", "追忆",
+                  "镇骨", "义叱", "联句", "才媛", "星卜", "襄戍", "避乱"]),
+]
+
 
 def normalize_name(value) -> str:
     text = re.sub(r"<[^>]+>", "", html.unescape(str(value or "")))
@@ -245,9 +265,47 @@ def build_references(generals: list[dict], raw_spells: list[dict]):
             "via": via,
         }
 
+    def make_grant_item(target_id: int, trigger: str, target_display: dict | None):
+        """“可获得的对应技能”里的一项：对应触发（牌 / 时机）+ 官方原文。"""
+        target_id = int(target_id)
+        target_raw = raw_by_id.get(target_id)
+        if target_display:
+            name = str(target_display["name"])
+            rule = str(target_display["rule"])
+            owners = display_owners.get(target_id, [])
+        else:
+            if not target_raw:
+                raise ValueError(f"应得技能 id 不存在：{target_id}")
+            name = normalize_name(target_raw.get("c"))
+            rule = normalize_rule(target_id, raw_rule_clean(target_raw.get("o", "")))
+            owners = []
+        if not name or not rule:
+            raise ValueError(f"应得技能缺少名称或原文：{target_id}")
+        owner = owners[0] if owners else None
+        return {
+            "trigger": trigger,
+            "id": target_id,
+            "name": name,
+            "rule": rule,
+            "ownerId": owner["id"] if owner else "",
+            "ownerName": owner["name"] if owner else "",
+        }
+
+    def grant_item_by_name(name: str, trigger: str):
+        """优先用本应用名册中的显示技能，否则用官方 raw 的同名有效技能。"""
+        candidates = display_by_name.get(name) or []
+        if candidates:
+            target_display = candidates[0]
+            return make_grant_item(int(target_display["id"]), trigger, target_display)
+        raw_candidates = [x for x in raw_by_name.get(name, []) if usable_skill_record(x)]
+        if not raw_candidates:
+            raise ValueError(f"评鉴技能池无法解析：{name}")
+        return make_grant_item(int(raw_candidates[0]["a"]), trigger, None)
+
     stats = {
         "withRefs": 0, "refs": 0, "officialHref": 0, "quoteOnly": 0, "ruleText": 0,
         "placeholderFixed": 0, "variants": 0, "withVariants": 0, "officialVariants": 0, "derivedVariants": 0,
+        "grantGroups": 0, "grantItems": 0, "withGrantGroups": 0,
     }
     # 统计实际被占位符修复命中的名册技能
     for g in generals:
@@ -302,6 +360,48 @@ def build_references(generals: list[dict], raw_spells: list[dict]):
             for v in variants:
                 if sid not in modifier_targets[v["sourceId"]]:
                     modifier_targets[v["sourceId"]].append(sid)
+
+    # “获得对应技能”等未点名指代的固定集合：天启（属性牌→技能）与许劭·评鉴池。
+    tianqi_items = [
+        make_grant_item(tid, trigger, display_by_id.get(tid))
+        for trigger, tid in TIANQI_GRANT_SPECS
+    ]
+    pingjian_items = [
+        grant_item_by_name(name, trigger)
+        for trigger, names in PINGJIAN_POOL_SPECS
+        for name in names
+    ]
+    tianqi_group = {
+        "key": "tianqi-attribute-card-skills",
+        "title": "属性伤害牌对应的技能",
+        "summary": "重铸哪种能造成属性伤害的牌，就获得其对应的技能；获得后若你的技能数为全场最多，你入魔并获得“震寰”。",
+        "source": "来源：三国杀官方 2026-12-07 魔张角首发公告（17173 转载）；技能释义取官方配置",
+        "sourceUrl": "https://news.17173.com/content/12072026/233121607.shtml",
+        "collapsible": False,
+        "items": tianqi_items,
+    }
+    pingjian_group = {
+        "key": "pingjian-skill-pool",
+        "title": "“评鉴”技能池",
+        "summary": "完成“评鉴”小游戏后，按连线战功的时机获得对应技能；每回合每个时机限发动一次。以下为当前玩家整理的 62 个池内技能，后续版本可能调整。",
+        "source": "来源：官方社区玩家整理（2026-12-09；出牌阶段 29 / 受到伤害后 16 / 结束阶段 17，共 62 个）。同名多版本取本工具名册或官方配置中的一版，后续调整以游戏内为准。",
+        "sourceUrl": "https://club.sanguosha.com/thread-2506953-1-1.html",
+        "collapsible": True,
+        "items": pingjian_items,
+    }
+    grant_groups_by_skill = {
+        7179: [tianqi_group],       # 魔张角 · 天启
+        3911: [pingjian_group],     # 许劭 · 世论
+        3912: [pingjian_group],     # 许劭 · 濯名
+    }
+    for g in generals:
+        for s in g["skills"]:
+            groups = grant_groups_by_skill.get(int(s["id"]), [])
+            s["grantGroups"] = groups
+            if groups:
+                stats["withGrantGroups"] += 1
+                stats["grantGroups"] += len(groups)
+                stats["grantItems"] += sum(len(group["items"]) for group in groups)
 
     for g in generals:
         for s in g["skills"]:
@@ -414,6 +514,10 @@ def main() -> int:
             for variant in s.get("variants", []):
                 if re.search(r"\{[^{}]*\}|<[^>]+>|&nbsp;|&[a-z]+;|[“「『（【《]\s+|\s+[”」』）】》]|\s+[，。；：、！？]|\"", str(variant["rule"])):
                     left.append(f"{g['name']}/{s['name']} → 修改后：{variant['label']}")
+            for group in s.get("grantGroups", []):
+                for item in group["items"]:
+                    if re.search(r"\{[^{}]*\}|<[^>]+>|&nbsp;|&[a-z]+;|[“「『（【《]\s+|\s+[”」』）】》]|\s+[，。；：、！？]|\"", str(item["rule"])):
+                        left.append(f"{g['name']}/{s['name']} → {group['title']}：{item['name']}")
     if left:
         print("仍然存在未处理占位符：", left)
         return 1
@@ -433,9 +537,19 @@ def main() -> int:
     )
     data["meta"]["skillVariantCount"] = stats["variants"]
     data["meta"]["withSkillVariants"] = stats["withVariants"]
+    data["meta"]["skillGrantUpdatedAt"] = "2026-12-22"
+    data["meta"]["skillGrantNote"] = (
+        "v5.4：技能新增 grantGroups[]，补全未点名但可确定的“可获得技能”：天启的 5 种属性伤害牌对应技能，"
+        "以及许劭世论 / 濯名共享的 62 个“评鉴”技能池（社区整理，版本可能变化）。每项含触发（牌或时机）、"
+        "技能 id / 名称 / 官方原文 / 归属；天启按 2026-12-07 首发公告的对应表。"
+    )
+    data["meta"]["skillGrantGroupCount"] = stats["grantGroups"]
+    data["meta"]["skillGrantItemCount"] = stats["grantItems"]
+    data["meta"]["withSkillGrantGroups"] = stats["withGrantGroups"]
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"✓ 占位符修复 {stats['placeholderFixed']} 条；技能引用 {stats['refs']} 条，覆盖 {stats['withRefs']} 个技能（显式官方链接 {stats['officialHref']} / 引号补充 {stats['quoteOnly']} / 同将正文补充 {stats['ruleText']}）")
     print(f"✓ 技能修改后形态 {stats['variants']} 条，覆盖 {stats['withVariants']} 个技能（官方 ap/aq/ar {stats['officialVariants']} / 依据修改技能派生 {stats['derivedVariants']}）")
+    print(f"✓ 未点名的可获得技能组 {stats['grantGroups']} 组 / {stats['grantItems']} 项，覆盖 {stats['withGrantGroups']} 个技能（天启 5 + 世论/濯名各 62 的评鉴池）")
     for sid, label in [(3521, "矜名"), (3543, "思泣"), (3845, "理贤"), (4015, "元嫡")]:
         for g in data["generals"]:
             for s in g["skills"]:

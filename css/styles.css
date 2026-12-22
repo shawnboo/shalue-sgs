@@ -2190,3 +2190,41 @@ a.card-tile:hover .tile-arrow { transform: translate(2px, -2px); }
   .skill-variant-source { margin-left: 0; }
   .skill-variant-rule { font-size: 12.5px; line-height: 1.82; }
 }
+
+/* v5.4 未点名的“可获得技能”：天启的属性牌对应表、许劭的“评鉴”技能池 */
+.skill-grants { margin: -7px 0 15px; padding: 12px 14px 9px; border: 1px solid rgba(51, 88, 108, .24); border-radius: 13px; background: linear-gradient(135deg, rgba(71, 112, 133, .09), rgba(250, 250, 241, .66)); }
+.skill-grants-title { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; margin-bottom: 5px; color: #31596b; font-size: 10px; line-height: 1.6; }
+.skill-grants-title > .icon { flex-shrink: 0; color: #3f6f82; }
+.skill-grants-title > span { color: #284e60; font-family: var(--font-serif); font-size: 13px; font-weight: 800; letter-spacing: .02em; }
+.skill-grants-title small { margin-left: auto; color: var(--ink-mute); font-size: 9.5px; font-weight: 400; }
+.skill-grant-group { margin-top: 8px; }
+.skill-grant-group + .skill-grant-group { margin-top: 9px; padding-top: 9px; border-top: 1px dashed rgba(58, 92, 108, .19); }
+.skill-grant-group-head, .skill-grant-group > summary { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 7px; margin-bottom: 4px; list-style: none; }
+.skill-grant-group > summary { cursor: pointer; }
+.skill-grant-group > summary::-webkit-details-marker { display: none; }
+.skill-grant-group-head > .icon, .skill-grant-group > summary > .icon { flex-shrink: 0; color: #436f82; }
+.skill-grant-group strong { color: #274c5e; font-family: var(--font-serif); font-size: 13px; font-weight: 800; white-space: nowrap; }
+.skill-grants-count { padding: 1px 6px; border-radius: 999px; background: rgba(63, 105, 124, .12); color: #365d6e; font-size: 9.5px; font-weight: 700; }
+.skill-grant-group summary small { margin-left: auto; color: var(--ink-mute); font-size: 9.5px; }
+.skill-grant-summary { margin: 0 0 6px; color: #4f6470; font-size: 11px; line-height: 1.75; }
+.skill-grant-list { display: grid; gap: 6px; }
+.skill-grant-item { min-width: 0; padding: 8px 10px 9px; border-left: 2px solid rgba(75, 119, 139, .62); border-radius: 0 8px 8px 0; background: rgba(255, 253, 248, .72); }
+.skill-grant-line { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 7px; margin-bottom: 3px; }
+.skill-grant-trigger { padding: 1px 7px; border-radius: 5px; background: #dce9ee; color: #284c5c; font-size: 10px; font-weight: 700; line-height: 1.7; white-space: nowrap; }
+.skill-grant-arrow { display: inline-flex; color: var(--ink-mute); }
+.skill-grant-line > b { color: #254858; font-family: var(--font-serif); font-size: 15px; font-weight: 800; line-height: 1.4; }
+.skill-grant-owner { display: inline-flex; align-items: center; gap: 3px; margin-left: auto; color: var(--cinnabar-deep); font-size: 9.5px; font-weight: 600; line-height: 1.6; text-decoration: none; }
+.skill-grant-owner:hover { text-decoration: underline; }
+.skill-grant-rule { margin: 0; color: var(--ink-soft); font-size: 12.5px; line-height: 1.85; overflow-wrap: anywhere; }
+.skill-grant-source { margin: 7px 0 0; color: var(--ink-mute); font-size: 9.5px; line-height: 1.7; }
+.skill-grant-source a { color: #3e685a; font-weight: 600; text-decoration: none; border-bottom: 1px dotted rgba(62, 104, 90, .45); }
+.skill-grant-source a:hover { color: var(--cinnabar-deep); }
+@media (max-width: 680px) {
+  .skill-grants { margin-bottom: 12px; padding: 10px 10px 7px; }
+  .skill-grants-title small { flex-basis: 100%; margin-left: 0; }
+  .skill-grant-group strong { font-size: 12px; }
+  .skill-grant-group summary small { flex-basis: 100%; margin-left: 0; }
+  .skill-grant-item { padding: 7px 8px 8px; }
+  .skill-grant-rule { font-size: 11.5px; line-height: 1.82; }
+  .skill-grant-owner { margin-left: 0; }
+}
