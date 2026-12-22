@@ -428,6 +428,10 @@ def main() -> int:
         "skillReferenceNote": "技能原文中的 {0} 等运行时占位符已按官方公告 / BWIKI 当前正式描述修复为可读文本；富文本标签剥离后留下的引号 / 括号内空格、标点前空格、中英文混用引号与三条混合括号已统一为中文排版，缺失的技能名引号已补回（语义不变）；技能对象新增 references：来自官方 cha_spell 配置的 font href / m 字段与引号技能名，引用解释采用同一份官方原文（经典技能也保留），仅作离线速查，不代表官方裁定。",
         "skillReferenceCount": ref_stats["refs"],
         "withSkillReferences": ref_stats["withRefs"],
+        "skillVariantUpdatedAt": "2026-12-22",
+        "skillVariantNote": "v5.3：技能新增 variants[]，记录被其他技能修改后的描述（官方 ap/aq/ar 备选文本 + 诗怨/才望按修改技能原文派生）；引用对象新增 modifies，界面可跳转到目标技能的修改后描述。",
+        "skillVariantCount": ref_stats["variants"],
+        "withSkillVariants": ref_stats["withVariants"],
         "excluded": excluded,
     }
     data = {"meta": meta, "factions": FACTION_META, "mechanics": mechanics, "generals": out_generals}
@@ -435,6 +439,7 @@ def main() -> int:
 
     print(f"✓ 武将 {len(out_generals)} 位，技能词条 {meta['skillCount']} 个（不重复技能名 {meta['uniqueSkillCount']} 个），皮肤图 {meta['skinImageCount']} 张")
     print(f"✓ 技能原文占位符修复 {ref_stats['placeholderFixed']} 条；技能引用 {ref_stats['refs']} 条，覆盖 {ref_stats['withRefs']} 个技能")
+    print(f"✓ 技能修改后形态 {ref_stats['variants']} 条，覆盖 {ref_stats['withVariants']} 个技能")
     print("  年份：", dict(Counter(g["year"] for g in out_generals)))
     print("  品质：", dict(Counter(g["quality"] or "未标" for g in out_generals)))
     print("  系列：", dict(Counter(g["family"] for g in out_generals)))

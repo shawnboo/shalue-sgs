@@ -120,9 +120,22 @@ for (const g of generals) for (const s of g.skills) for (const m of s.mechanics)
 // 技能原文占位符 / 清理残留 与“技能里提到的技能”引用解释
 const RESIDUAL_SKILL_TEXT = /\{[^{}]*\}|<[^>]+>|&nbsp;|&[a-z]+;|[“「『（【《]\s+|\s+[”」』）】》]|\s+[，。；：、！？]|"|[\u4e00-\u9fff]:\s*/i;
 let skillRefCount = 0, skillsWithRefs = 0;
+let skillVariantCount = 0, skillsWithVariants = 0;
 for (const g of generals) for (const s of g.skills) {
   assert(!RESIDUAL_SKILL_TEXT.test(s.rule), `${g.name}/${s.name} 的原文仍有占位符或 HTML 残留：${s.rule}`);
   assert(Array.isArray(s.references), `${g.name}/${s.name} 缺少 references 数组`);
+  assert(Array.isArray(s.variants), `${g.name}/${s.name} 缺少 variants 数组`);
+  const seenVariantLabels = new Set();
+  for (const variant of s.variants) {
+    assert(variant.key && variant.label && variant.condition && variant.rule && variant.sourceName && Number.isInteger(variant.sourceId), `${g.name}/${s.name} 的修改后描述字段不全`);
+    assert(['ap', 'aq', 'ar', 'derived'].includes(variant.key), `${g.name}/${s.name} 的修改后描述 key 无效：${variant.key}`);
+    assert(!RESIDUAL_SKILL_TEXT.test(variant.rule), `${g.name}/${s.name} → ${variant.label} 的修改后描述仍有占位符或排版残留`);
+    assert(variant.rule !== s.rule, `${g.name}/${s.name} → ${variant.label} 的修改后描述与原文相同`);
+    assert(!seenVariantLabels.has(variant.label), `${g.name}/${s.name} 的修改后描述 label 重复：${variant.label}`);
+    seenVariantLabels.add(variant.label);
+    skillVariantCount += 1;
+  }
+  if (s.variants.length) skillsWithVariants += 1;
   const seenRefIds = new Set();
   for (const ref of s.references) {
     assert(Number.isInteger(ref.id) && ref.id > 0 && ref.name && ref.rule, `${g.name}/${s.name} 的技能引用字段不全`);
@@ -132,6 +145,12 @@ for (const g of generals) for (const s of g.skills) {
     assert(!seenRefIds.has(ref.id), `${g.name}/${s.name} 重复引用 ${ref.name}`);
     assert(!RESIDUAL_SKILL_TEXT.test(ref.rule), `${g.name}/${s.name} → ${ref.name} 的解释仍有占位符或 HTML 残留`);
     if (ref.ownerId) assert(generals.some((x) => x.id === ref.ownerId && x.name === ref.ownerName), `${g.name}/${s.name} → ${ref.name} 的归属武将不存在`);
+    if (ref.modifies) {
+      assert(Array.isArray(ref.modifies) && ref.modifies.length > 0, `${g.name}/${s.name} → ${ref.name} 的 modifies 不是非空数组`);
+      for (const modified of ref.modifies) {
+        assert(generals.some((x) => x.skills.some((s2) => s2.id === modified.id && s2.name === modified.name && s2.variants.length)), `${g.name}/${s.name} → ${ref.name} 的 modifies 目标不存在或无修改后描述：${modified.name}`);
+      }
+    }
     seenRefIds.add(ref.id);
     skillRefCount += 1;
   }
@@ -139,6 +158,8 @@ for (const g of generals) for (const s of g.skills) {
 }
 assert(skillRefCount === 144 && skillsWithRefs === 100, `技能引用统计异常：${skillRefCount} 条 / ${skillsWithRefs} 个技能`);
 assert(generalsSrc.meta.skillReferenceCount === skillRefCount && generalsSrc.meta.withSkillReferences === skillsWithRefs, '技能引用 meta 统计与数据不一致');
+assert(skillVariantCount === 16 && skillsWithVariants === 12, `技能修改后描述统计异常：${skillVariantCount} 条 / ${skillsWithVariants} 个技能`);
+assert(generalsSrc.meta.skillVariantCount === skillVariantCount && generalsSrc.meta.withSkillVariants === skillsWithVariants, '技能修改后描述 meta 统计与数据不一致');
 const skillByGeneral = (gid, sname) => {
   const g = generals.find((x) => x.id === gid); assert(g, `找不到武将 ${gid}`);
   const s = g.skills.find((x) => x.name === sname); assert(s, `找不到技能 ${gid}/${sname}`);
@@ -156,6 +177,19 @@ assert(skillByGeneral('g507', '鬻爵').rule.includes('获得“执笏”。') &
 assert(skillByGeneral('g697', '赂存').rule.includes('随机移去一张“赂”，') && !skillByGeneral('g354', '诏颂').rule.includes('"') && !skillByGeneral('g662', '内训').rule.includes('"'), 'ASCII 引号与混用引号未统一为中文引号');
 assert(skillByGeneral('g648', '保京').rule.includes('（最多减为1）') && skillByGeneral('g756', '镇军').rule.includes('至少为1）') && skillByGeneral('g755', '泽光').rule.includes('全部重铸）'), '三条混用/半角括号未统一为中文括号');
 assert(skillByGeneral('g774', '玄白').rule.includes('武器—荡魔；防具—济惠；宝物—霞举。') && skillByGeneral('g719', '驭势').rule.includes('（X为你的体力上限）'), '富文本剥离后的格式残留未清理干净');
+const jiyu = skillByGeneral('g742', '济宇');
+assert(jiyu.variants.length === 1 && jiyu.variants[0].sourceName === '震寰' && jiyu.variants[0].rule.includes('防止此伤害，进行一次【闪电】判定。') && !jiyu.rule.includes('防止此伤害'), '魔张角·济宇缺少震寰修改后的描述');
+const jizhao = skillByGeneral('g726', '矫诏');
+assert(jizhao.variants.length === 2 && jizhao.variants[0].rule.includes('任意基本牌或普通锦囊牌') && jizhao.variants[1].rule.includes('视为使用一张基本牌或普通锦囊'), '界郭皇后·矫诏缺少殚心两次修改后的描述');
+const biXin = skillByGeneral('g516', '笔心');
+assert(biXin.variants.length === 3 && biXin.variants[2].rule.includes('每种类型限3次') && biXin.variants[2].rule.includes('并摸1张牌'), '张芝·笔心缺少洗墨三次修改后的描述');
+assert(skillByGeneral('g517', '膂力').variants.length === 2 && skillByGeneral('g517', '膂力').variants[1].rule.includes('造成或受到伤害后'), '文鸯·膂力缺少仇决/背水修改后的描述');
+assert(skillByGeneral('g487', '诗怨').variants.length === 1 && skillByGeneral('g487', '诗怨').variants[0].rule.startsWith('每回合每项限两次'), '刘辩·诗怨缺少余威修改后的描述');
+assert(skillByGeneral('g7011', '才望').variants.length === 1 && skillByGeneral('g7011', '才望').variants[0].rule.includes('你可以获得其一张牌'), '司马伷·才望缺少纳降修改后的描述');
+assert(skillByGeneral('g740', '春晖').variants[0].rule.includes('成为黑色牌的目标') && skillByGeneral('g740', '夏晟').variants[0].rule.includes('黑色牌较多') && skillByGeneral('g740', '秋暮').variants[0].rule.includes('成为过你的黑色牌目标'), '曹金玉三项技能缺少秋暮改色后的描述');
+assert(skillByGeneral('g750', '灼魂').variants[0].rule.includes('绿色，其本回合摸牌改为从牌堆获得等量【杀】') && skillByGeneral('g474', '募兵').variants[0].rule.includes('亮出牌堆顶四张牌') && skillByGeneral('g394', '复难').variants[0].rule.includes('你可以获得其使用或打出的牌'), '灼魂/募兵/复难缺少修改后的描述');
+assert(skillByGeneral('g742', '天启').references.some((r) => r.name === '震寰' && r.modifies?.some((m) => m.name === '济宇')), '天启的震寰引用缺少到济宇修改后描述的跳转线索');
+assert(skillByGeneral('g517', '仇决').references.some((r) => r.name === '背水' && r.modifies?.some((m) => m.name === '膂力')), '仇决的背水引用缺少到膂力修改后描述的跳转线索');
 assert([...yearCount.keys()].sort().join(',') === '2017,2018,2019,2020,2021,2022,2023,2024,2025,2026', `年份覆盖异常：${[...yearCount.keys()]}`);
 assert(generals.filter((g) => g.skins.length > 0).length === 319, '有额外皮肤的武将数应为 319');
 assert(generals.reduce((n, g) => n + g.skins.length, 0) === 857, '额外皮肤图应为 857 张');
@@ -282,7 +316,7 @@ console.log(`✓ 牌堆 ${deck.length} 张 / ${cardsSrc.cards.length} 种牌名�
 console.log(`✓ 武将 ${generals.length} 位 / ${skillCount} 个技能词条（不重复技能名 ${skillNames.size} 个）`);
 console.log(`✓ 年份分布 ${JSON.stringify(Object.fromEntries([...yearCount].sort()))}；额外皮肤 ${generals.reduce((sum, g) => sum + g.skins.length, 0)} 张（${generals.filter((g) => g.skins.length > 0).length} 位有）`);
 console.log(`✓ 机制词典 ${generalsSrc.mechanics.length} 条；固定题库 ${questions.length} 道（${questions.filter((q) => q.domain === 'cards').length} 卡牌 / ${questions.filter((q) => q.domain === 'skills').length} 技能）；技能归属与原文题运行时生成`);
-console.log(`✓ 技能原文占位符修复 4 条（矜名 / 思泣 / 理贤 / 元嫡）+ 排版清洗；技能引用解释 ${skillRefCount} 条，覆盖 ${skillsWithRefs} 个技能`);
+console.log(`✓ 技能原文占位符修复 4 条（矜名 / 思泣 / 理贤 / 元嫡）+ 排版清洗；技能引用解释 ${skillRefCount} 条，覆盖 ${skillsWithRefs} 个技能；技能修改后描述 ${skillVariantCount} 条，覆盖 ${skillsWithVariants} 个技能`);
 console.log(`✓ 裴秀十六州地图 ${peixiuSrc.cells.length} 州 / ${peixiuSrc.rewards.length} 条城市技能（官方 PXcell / PXreward）`);
 console.log(`✓ 规则数值百科 ${rulesSrc.values.reduce((n, g) => n + g.items.length, 0)} 条数值 / ${rulesSrc.modes.length} 个模式；社区概念 ${conceptsSrc.concepts.length} 条；方位图 ${chinaMapSrc.provinces.length} 个省级轮廓 + ${chinaMapSrc.inset.paths.length} 个插图要素 / ${chinaMapSrc.states.length} 个点位`);
 console.log(`✓ 已写出 ${path.relative(root, path.join(root, 'js', 'data.js'))}（${(Buffer.byteLength(output) / 1024).toFixed(1)} KB）`);

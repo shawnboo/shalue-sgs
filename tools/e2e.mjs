@@ -305,6 +305,16 @@ async function main() {
   check((await evaluate('document.querySelector(".skill-refs").textContent')).includes('丰积') && (await evaluate('document.querySelector(".skill-refs").textContent')).includes('同将技能') && (await evaluate('document.querySelector(".skill-refs").textContent')).includes('摸牌阶段摸牌数'), '陈登·旋回未加引号提到的同将“丰积”也补上了解释');
   const cleanupAudit = await evaluate(`(() => { const all=window.SGS_DATA.generals; const get=(gid,n)=>{const g=all.find(x=>x.id===gid);return g.skills.find(s=>s.name===n)}; return { liu:get('g507','鬻爵').rule.includes('获得“执笏”。'), mo:get('g742','天启').rule.includes('获得“震寰”。'), guo:get('g662','内训').rule.includes('以“椒遇”声明'), zuo:get('g354','诏颂').rule.includes('锦囊牌（“诔”）'), sun:get('g774','玄白').rule.includes('武器—荡魔；防具—济惠；宝物—霞举。'), brackets:get('g648','保京').rule.includes('（最多减为1）') && get('g756','镇军').rule.includes('至少为1）') && get('g755','泽光').rule.includes('全部重铸）'), noAscii:all.every(g=>g.skills.every(s=>!s.rule.includes('"')&&!s.rule.includes('{')&&!s.rule.includes('<font'))), refsClean:all.every(g=>g.skills.every(s=>(s.references||[]).every(r=>!r.rule.includes('{')&&!r.rule.includes('<font')))) }; })()`);
   check(Object.values(cleanupAudit).every(Boolean), 'v5.2 排版自审：补回丢失引号、统一中英文引号与括号、清理空格并覆盖引用解释', JSON.stringify(cleanupAudit));
+  // v5.3：技能被修改后的描述（官方 ap/aq/ar + 余威/纳降派生）。
+  const variantAudit = await evaluate(`(() => { const all=window.SGS_DATA.generals; const get=(gid,n)=>{const g=all.find(x=>x.id===gid);return g.skills.find(s=>s.name===n)}; const vs=all.flatMap(g=>g.skills.flatMap(s=>s.variants||[])); return {count:vs.length, skills:all.reduce((n,g)=>n+g.skills.filter(s=>(s.variants||[]).length).length,0), fields:vs.every(v=>v.key&&v.label&&v.condition&&v.sourceId&&v.sourceName&&v.rule&&!v.rule.includes('<font')&&!v.rule.includes('{')), jiyu:get('g742','济宇').variants[0].rule.includes('防止此伤害，进行一次【闪电】判定。'), jizhao:get('g726','矫诏').variants.length===2, bixin:get('g516','笔心').variants.length===3, shiyuan:get('g487','诗怨').variants[0].rule.startsWith('每回合每项限两次'), caiwang:get('g7011','才望').variants[0].rule.includes('你可以获得其一张牌'), modifies:get('g742','天启').references.some(r=>r.name==='震寰'&&r.modifies?.some(m=>m.name==='济宇')) }; })()`);
+  check(variantAudit.count === 16 && variantAudit.skills === 12 && variantAudit.fields && variantAudit.jiyu && variantAudit.jizhao && variantAudit.bixin && variantAudit.shiyuan && variantAudit.caiwang && variantAudit.modifies, '技能修改后描述共 16 条 / 覆盖 12 个技能：济宇、矫诏、笔心、诗怨、才望等均有修改后文本', JSON.stringify(variantAudit));
+  await go('#/general/g742', '.general-hero');
+  await waitFor('document.querySelector(".general-hero h1").textContent === "魔张角"', 4000, '进入魔张角详情检查修改后描述');
+  check(await evaluate('document.querySelectorAll(".skill-variants .skill-variant").length === 1 && document.querySelector(".skill-variants").textContent.includes("技能修改后的描述") && document.querySelector(".skill-variants").textContent.includes("震寰 · 修改后") && document.querySelector(".skill-variants").textContent.includes("防止此伤害，进行一次【闪电】判定。") && document.querySelector(".skill-ref-link")?.dataset.scrollTarget === "skill-variant-7178-1"'), '魔张角·济宇在原文下展示“震寰修改后”的实际描述，震寰引用可跳到该版本');
+  await shot('desktop-general-skill-variants.png');
+  await go('#/general/g516', '.general-hero');
+  await waitFor('document.querySelector(".general-hero h1").textContent === "张芝"', 4000, '进入张芝详情检查三次修改后描述');
+  check(await evaluate('document.querySelectorAll(".skill-variants .skill-variant").length === 3 && document.querySelector(".skill-variants").textContent.includes("洗墨 · 第 3 次修改后") && document.querySelectorAll(".skill-variant")[2].textContent.includes("每种类型限3次") && document.querySelectorAll(".skill-variant")[2].textContent.includes("并摸1张牌")'), '张芝·笔心按洗墨顺序列出三个修改后版本，第三次显示数字交换后的描述');
   await go('#/generals', '.general-grid');
   await click('[data-action="set-general-scope"][data-value="note"]');
   await waitFor('document.querySelectorAll(".general-tile").length === 1 && document.querySelector(".gt-name").textContent === "魔孙权"', 4000, '有笔记范围只显示魔孙权');
@@ -592,6 +602,9 @@ async function main() {
   await sleep(180);
   await evaluate('window.scrollTo(0,0)'); await sleep(160);
   await shot('mobile-general-detail.png', { full: true });
+  await go('#/general/g742', '.general-hero');
+  await waitFor('document.querySelector(".general-hero h1").textContent === "魔张角"', 4000, '手机打开魔张角详情检查修改后描述');
+  await assertNoOverflow('武将详情（修改后描述）@390');
   await go('#/quiz', '.quiz-modes');
   await assertNoOverflow('自测起始页 @390');
   await click('[data-action="start-quiz"][data-mode="skills"]');
