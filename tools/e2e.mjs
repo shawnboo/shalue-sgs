@@ -128,7 +128,7 @@ async function main() {
   console.log('[2/9] 首页、牌堆图谱与主题绘卷牌面 …');
   check((await evaluate('document.title')).includes('杀略'), '首页标题正确');
   check((await evaluate('document.querySelectorAll(".desk-card").length')) === 3, '首页三张桌案入口存在');
-  check((await evaluate('document.querySelector(".hero-lead").textContent')).includes('396') && (await evaluate('document.querySelector(".hero-lead").textContent')).includes('842'), 'Hero 展示 396 位近十年武将 / 842 技能词条');
+  check((await evaluate('document.querySelector(".hero-lead").textContent')).includes('613') && (await evaluate('document.querySelector(".hero-lead").textContent')).includes('1246'), 'Hero 展示 613 位全量武将 / 1246 技能词条');
   await waitImages('.hero-mini-card img');
   check(await evaluate('document.querySelector(".hero-mini-card.one img").getAttribute("src").includes("assets/cards/") && document.querySelector(".hero-portrait img").getAttribute("src").includes("g711")'), '首页使用主题绘卷牌面与魔孙权立绘');
   check(await evaluate('!!document.querySelector(".home-tool-promo a[href=\\"#/tools\\"]") && document.querySelector(".home-tool-promo").textContent.includes("十六州")'), '首页提供离线工具入口并提及裴秀十六州');
@@ -148,6 +148,11 @@ async function main() {
   await waitImages('.tile-art-img');
   await click('[data-action="clear-card-search"]');
   await waitFor('document.querySelectorAll(".card-tile").length === 43', 4000, '清空搜索回到 43 种牌名');
+  await setInput('#cardSearch', 'tao');
+  await waitFor('document.querySelectorAll(".card-tile").length === 2 && Array.from(document.querySelectorAll(".tile-name")).map((e) => e.textContent).sort().join("|") === "桃|桃园结义"', 4000, '牌名拼音 tao 命中桃 / 桃园结义');
+  check((await evaluate('Array.from(document.querySelectorAll(".tile-name")).map((e) => e.textContent).sort().join("|")')) === '桃|桃园结义', '卡牌搜索支持全拼（tao → 桃 / 桃园结义）');
+  await click('[data-action="clear-card-search"]');
+  await waitFor('document.querySelectorAll(".card-tile").length === 43', 4000, '清空牌名拼音搜索');
   await waitImages('.tile-art-img');
   check(await evaluate('Array.from(document.querySelectorAll(".tile-art-img")).every(img => img.getAttribute("src").startsWith("assets/cards/")) && document.querySelectorAll(".tile-art-img").length === 43 && Array.from(document.querySelectorAll(".tile-art-img")).every(img => img.naturalWidth === 540 && img.naturalHeight === 756)'), '43 种牌名全部展示 540×756 主题绘卷牌面');
   check((await evaluate('document.querySelector(".card-art-note").textContent')).includes('并非游戏内原版牌面') && (await evaluate('document.querySelector(".card-art-note").textContent')).includes('主题绘卷'), '牌堆图谱明确标注主题绘卷为基于官方武将 / 皮肤原画的重制牌面');
@@ -179,15 +184,15 @@ async function main() {
 
   await go('#/generals', '.general-grid');
   await waitFor('document.querySelectorAll(".general-tile").length === 24', 5000, '武将列表初始加载 24 位');
-  check((await evaluate('document.querySelector(".results-meta").textContent')).includes('396') && (await evaluate('document.querySelector(".results-meta").textContent')).includes('842'), '列表显示 396 位武将 / 842 个技能词条');
-  check((await evaluate('document.querySelector(".library-strip").textContent')).includes('857') && (await evaluate('document.querySelector(".library-strip").textContent')).includes('2017') && (await evaluate('document.querySelector(".library-strip").textContent')).includes('2026'), '概览条展示 2017–2026 十年分布与 857 张额外皮肤');
+  check((await evaluate('document.querySelector(".results-meta").textContent')).includes('613') && (await evaluate('document.querySelector(".results-meta").textContent')).includes('1246'), '列表显示 613 位武将 / 1246 个技能词条');
+  check((await evaluate('document.querySelector(".library-strip").textContent')).includes('857') && (await evaluate('document.querySelector(".library-strip").textContent')).includes('2017') && (await evaluate('document.querySelector(".library-strip").textContent')).includes('2026') && (await evaluate('document.querySelector(".library-strip").textContent')).includes('经典旧将'), '概览条展示全量年份（含经典旧将）与 857 张额外皮肤');
   check((await evaluate('document.querySelector(".general-tile .year-badge").textContent')) === '2026', '武将列表按首发时间由新到旧排列，首屏从 2026 开始');
   await assertNoOverflow('武将列表 @1440');
   await shot('desktop-generals-viewport.png'); await shot('desktop-generals.png', { full: true });
   await click('[data-action="load-more-generals"]');
   await waitFor('document.querySelectorAll(".general-tile").length === 48', 4000, '加载更多到 48 位');
   await click('[data-action="set-general-faction"][data-value="shen"]');
-  await waitFor('document.querySelectorAll(".general-tile").length === 8', 4000, '神势力 8 位');
+  await waitFor('document.querySelectorAll(".general-tile").length === 16', 4000, '神势力 16 位');
   check(await evaluate('Array.from(document.querySelectorAll(".gt-name")).map(e => e.textContent).includes("神黄忠")'), '神势力筛选中包含神黄忠');
   await click('[data-action="reset-general-filters"]');
   await waitFor('document.querySelectorAll(".general-tile").length === 24', 4000, '重置筛选');
@@ -208,7 +213,7 @@ async function main() {
   await click('[data-action="reset-general-filters"]');
   await waitFor('document.querySelectorAll(".general-tile").length === 24', 4000, '重置晋势力筛选');
   await evaluate(`(() => { const s=document.querySelector('#generalRole'); s.value='控制'; s.dispatchEvent(new Event('change',{bubbles:true})); })()`);
-  await waitFor('document.querySelector(".results-meta").textContent.includes("141 位武将")', 4000, '经典定位“控制”共 141 位');
+  await waitFor('document.querySelector(".results-meta").textContent.includes("214 位武将")', 4000, '经典定位“控制”共 214 位');
   await shot('desktop-generals-role.png', { full: true });
   await click('[data-action="reset-general-filters"]');
   await waitFor('document.querySelectorAll(".general-tile").length === 24', 4000, '重置定位筛选');
@@ -223,6 +228,21 @@ async function main() {
   await click('[data-action="clear-general-search"]');
   await waitFor('document.querySelectorAll(".general-tile").length === 24', 4000, '清空武将搜索');
 
+  // v5.5：经典旧将分组 + 拼音首字母 / 全拼模糊搜索
+  await click('[data-action="set-general-year"][data-value="0"]');
+  await waitFor('document.querySelector(".results-meta").textContent.includes("134 位武将")', 5000, '经典旧将（year=0）共 134 位');
+  check(await evaluate('document.querySelectorAll(".general-tile").length === 24 && document.querySelector(".year-badge").textContent === "经典"'), '经典旧将分组首屏展示“经典”徽标（134 位，每批 24）');
+  await click('[data-action="reset-general-filters"]');
+  await waitFor('document.querySelectorAll(".general-tile").length === 24', 4000, '重置经典旧将筛选');
+  await setInput('#generalSearch', 'jwlzgl');
+  await waitFor('document.querySelectorAll(".general-tile").length === 1 && document.querySelector(".gt-name").textContent === "界卧龙诸葛亮"', 4000, '拼音首字母 jwlzgl 命中界卧龙诸葛亮');
+  check((await evaluate('document.querySelectorAll(".general-tile").length')) === 1 && (await evaluate('document.querySelector(".gt-name").textContent')) === '界卧龙诸葛亮', '武将搜索支持拼音首字母（jwlzgl → 界卧龙诸葛亮）');
+  await setInput('#generalSearch', 'wolongzhugeliang');
+  await waitFor('document.querySelectorAll(".general-tile").length === 2 && Array.from(document.querySelectorAll(".gt-name")).some((e) => e.textContent === "卧龙诸葛亮") && Array.from(document.querySelectorAll(".gt-name")).some((e) => e.textContent === "界卧龙诸葛亮")', 4000, '全拼 wolongzhugeliang 命中卧龙诸葛亮 / 界卧龙诸葛亮');
+  check((await evaluate('Array.from(document.querySelectorAll(".gt-name")).map((e) => e.textContent).sort().join("|")')) === '卧龙诸葛亮|界卧龙诸葛亮', '武将搜索支持全拼（wolongzhugeliang → 卧龙诸葛亮 / 界卧龙诸葛亮）');
+  await setInput('#generalSearch', '');
+  await waitFor('document.querySelectorAll(".general-tile").length === 24', 4000, '清空拼音搜索');
+
   console.log('[4/9] 新武将详情：原文、机制词典、皮肤、个人笔记 …');
   await go('#/general/g711', '.general-hero');
   await waitFor('document.querySelector(".general-hero h1").textContent === "魔孙权"', 4000, '进入魔孙权详情');
@@ -230,6 +250,8 @@ async function main() {
   check((await evaluate('document.querySelectorAll(".guide-list li").length')) >= 3, '上手速览至少有 3 条线索');
   check((await evaluate('document.querySelectorAll(".skin-card").length')) === 2, '皮肤区包含经典原画 + 1 张额外皮肤');
   check((await evaluate('document.querySelector(".gh-tagline").textContent')).includes('血铸六剑') && !(await evaluate('!!document.querySelector(".gh-summary")')), 'Hero 标签正确且不重复展示同一段官方评语');
+  const bioAudit = await evaluate(`(() => { const g=window.SGS_DATA.generals.find((x) => x.id === 'g711'); const preview=document.querySelector('.profile-bio-preview').textContent; const d=document.querySelector('.profile-bio-more'); if(!d) return {ok:false}; const rest=d.querySelector('p').textContent; const core=preview.replace(/…$/, ''); return {ok: preview.length>50 && rest.length>0 && rest.length<g.bio.length && !rest.includes(core.slice(0,60)), previewLen:preview.length, restLen:rest.length}; })()`);
+  check(bioAudit.ok, '展开完整小传只追加预览后的剩余片段，不再重复已显示的预览文字', JSON.stringify(bioAudit));
   check((await readStudy()).viewedGenerals.includes('g711'), '浏览新武将计入已读武将');
   await evaluate('Array.from(document.querySelectorAll(".mechanic-box")).find(d => d.textContent.includes("入魔"))?.querySelector("summary")?.click()');
   await sleep(150);
@@ -285,8 +307,8 @@ async function main() {
   await go('#/general/g422', '.general-hero');
   await waitFor('document.querySelector(".general-hero h1").textContent === "唐咨"', 4000, '进入唐咨详情检查技能引用');
   check(await evaluate('document.querySelectorAll(".skill-card").length === 1 && document.querySelector(".skill-refs")?.closest(".skill-card") === document.querySelector(".skill-card") && document.querySelectorAll(".skill-ref-item").length === 1'), '唐咨·兴棹下出现独立的技能引用解释区');
-  check((await evaluate('document.querySelector(".skill-refs").textContent')).includes('技能中提到的技能') && (await evaluate('document.querySelector(".skill-refs").textContent')).includes('恂恂') && (await evaluate('document.querySelector(".skill-refs").textContent')).includes('观看牌堆顶的四张牌') && (await evaluate('document.querySelector(".skill-refs").textContent')).includes('经典技能'), '兴棹引用的“恂恂”附有官方原文解释与经典技能来源');
-  check((await evaluate('window.SGS_DATA.generals.reduce((n,g)=>n+g.skills.reduce((k,s)=>k+(s.references||[]).length,0),0)')) === 144 && (await evaluate('window.SGS_DATA.generals.reduce((n,g)=>n+g.skills.filter(s=>(s.references||[]).length>0).length,0)')) === 100, '技能引用共 144 条、覆盖 100 个技能（来自官方 href/m、引号技能名与同将正文补充）');
+  check((await evaluate('document.querySelector(".skill-refs").textContent')).includes('技能中提到的技能') && (await evaluate('document.querySelector(".skill-refs").textContent')).includes('恂恂') && (await evaluate('document.querySelector(".skill-refs").textContent')).includes('观看牌堆顶的四张牌') && (await evaluate('document.querySelector(".skill-refs").textContent')).includes('李典'), '兴棹引用的“恂恂”附有官方原文解释并归属到旧将李典');
+  check((await evaluate('window.SGS_DATA.generals.reduce((n,g)=>n+g.skills.reduce((k,s)=>k+(s.references||[]).length,0),0)')) === 198 && (await evaluate('window.SGS_DATA.generals.reduce((n,g)=>n+g.skills.filter(s=>(s.references||[]).length>0).length,0)')) === 136, '技能引用共 198 条、覆盖 136 个技能（来自官方 href/m、引号技能名与同将正文补充）');
   await shot('desktop-general-skill-ref.png');
   await go('#/general/g769', '.general-hero');
   await waitFor('document.querySelector(".general-hero h1").textContent === "谢灵毓"', 4000, '进入谢灵毓详情检查元嫡原文');
@@ -307,7 +329,7 @@ async function main() {
   check(Object.values(cleanupAudit).every(Boolean), 'v5.2 排版自审：补回丢失引号、统一中英文引号与括号、清理空格并覆盖引用解释', JSON.stringify(cleanupAudit));
   // v5.3：技能被修改后的描述（官方 ap/aq/ar + 余威/纳降派生）。
   const variantAudit = await evaluate(`(() => { const all=window.SGS_DATA.generals; const get=(gid,n)=>{const g=all.find(x=>x.id===gid);return g.skills.find(s=>s.name===n)}; const vs=all.flatMap(g=>g.skills.flatMap(s=>s.variants||[])); return {count:vs.length, skills:all.reduce((n,g)=>n+g.skills.filter(s=>(s.variants||[]).length).length,0), fields:vs.every(v=>v.key&&v.label&&v.condition&&v.sourceId&&v.sourceName&&v.rule&&!v.rule.includes('<font')&&!v.rule.includes('{')), jiyu:get('g742','济宇').variants[0].rule.includes('防止此伤害，进行一次【闪电】判定。'), jizhao:get('g726','矫诏').variants.length===2, bixin:get('g516','笔心').variants.length===3, shiyuan:get('g487','诗怨').variants[0].rule.startsWith('每回合每项限两次'), caiwang:get('g7011','才望').variants[0].rule.includes('你可以获得其一张牌'), modifies:get('g742','天启').references.some(r=>r.name==='震寰'&&r.modifies?.some(m=>m.name==='济宇')) }; })()`);
-  check(variantAudit.count === 16 && variantAudit.skills === 12 && variantAudit.fields && variantAudit.jiyu && variantAudit.jizhao && variantAudit.bixin && variantAudit.shiyuan && variantAudit.caiwang && variantAudit.modifies, '技能修改后描述共 16 条 / 覆盖 12 个技能：济宇、矫诏、笔心、诗怨、才望等均有修改后文本', JSON.stringify(variantAudit));
+  check(variantAudit.count === 20 && variantAudit.skills === 15 && variantAudit.fields && variantAudit.jiyu && variantAudit.jizhao && variantAudit.bixin && variantAudit.shiyuan && variantAudit.caiwang && variantAudit.modifies, '技能修改后描述共 20 条 / 覆盖 15 个技能：济宇、矫诏、笔心、诗怨、才望、困奋、兴学、旧矫诏等均有修改后文本', JSON.stringify(variantAudit));
   await go('#/general/g742', '.general-hero');
   await waitFor('document.querySelector(".general-hero h1").textContent === "魔张角"', 4000, '进入魔张角详情检查修改后描述');
   check(await evaluate('document.querySelectorAll(".skill-variants .skill-variant").length === 1 && document.querySelector(".skill-variants").textContent.includes("技能修改后的描述") && document.querySelector(".skill-variants").textContent.includes("震寰 · 修改后") && document.querySelector(".skill-variants").textContent.includes("防止此伤害，进行一次【闪电】判定。") && document.querySelector(".skill-ref-link")?.dataset.scrollTarget === "skill-variant-7178-1"'), '魔张角·济宇在原文下展示“震寰修改后”的实际描述，震寰引用可跳到该版本');
@@ -461,7 +483,7 @@ async function main() {
   await click('[data-action="open-about"]');
   await waitFor('!!document.querySelector(".modal-card")', 3000, '打开数据说明');
   const aboutText = await evaluate('document.querySelector(".modal-card").textContent');
-  check(aboutText.includes('396') && aboutText.includes('2017-01-01') && aboutText.includes('BWIKI') && aboutText.includes('localStorage') && aboutText.includes('主题绘卷') && aboutText.includes('并非游戏内原版牌面') && aboutText.includes('裴秀'), '数据说明涵盖近十年武将范围、BWIKI、主题绘卷牌面来源边界、裴秀与本地存储');
+  check(aboutText.includes('613') && aboutText.includes('经典旧将') && aboutText.includes('BWIKI') && aboutText.includes('update_library.py') && aboutText.includes('localStorage') && aboutText.includes('主题绘卷') && aboutText.includes('并非游戏内原版牌面') && aboutText.includes('裴秀'), '数据说明涵盖 613 位全量武将（含经典旧将）、更新工具、BWIKI、主题绘卷边界、裴秀与本地存储');
   await shot('desktop-about.png');
   await cdp.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
   await cdp.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
@@ -517,7 +539,7 @@ async function main() {
   check((await evaluate('document.querySelectorAll(".num-item").length')) === 16, '数值百科展示 16 条核心数值');
   check((await evaluate('document.querySelector("#knowledge").textContent')).includes('手牌上限') && (await evaluate('document.querySelector("#knowledge").textContent')).includes('= 当前体力值') && (await evaluate('document.querySelector("#knowledge").textContent')).includes('濒死求桃'), '数值百科覆盖手牌上限、濒死等核心数值');
   check((await evaluate('document.querySelectorAll(".weapon-table tbody tr").length')) === 5 && (await evaluate('document.querySelector(".weapon-table").textContent')).includes('诸葛连弩') && (await evaluate('document.querySelector(".weapon-table").textContent')).includes('麒麟弓'), '武器攻击范围表覆盖 1–5 并列出军争武器');
-  check((await evaluate('document.querySelector(".gstat-top").textContent')).includes('396') && (await evaluate('document.querySelector(".gstat-top").textContent')).includes('319') && (await evaluate('document.querySelectorAll(".gstat-bar").length')) === 9, '当前武将库的体力 / 技能分布与皮肤覆盖实时统计');
+  check((await evaluate('document.querySelector(".gstat-top").textContent')).includes('613') && (await evaluate('document.querySelector(".gstat-top").textContent')).includes('319') && (await evaluate('document.querySelectorAll(".gstat-bar").length')) === 11, '当前武将库的体力 / 技能分布与皮肤覆盖实时统计');
   check((await evaluate('document.querySelectorAll(".concept-card").length')) === 49 && (await evaluate('document.querySelectorAll(".concept-groups .chip").length')) === 5, 'BWIKI 概念百科展示 49 条 / 4 类（含“全部”）');
   await jumpTo('#knowledge', 86); await sleep(220); await shot('desktop-tools-knowledge.png');
   await setInput('#conceptSearch', '议事');
@@ -548,7 +570,7 @@ async function main() {
   check((await evaluate('document.querySelector(".mode-source-index").textContent')).includes('2025-09-22') && (await evaluate('document.querySelector(".mode-source-index").textContent')).includes('2024-07-29'), '模式面板附官方公告日期与出处');
   // 资料索引：不出现未实际采用的 OLWIKI，新增规则来源与地图底图说明
   const resourcesText = await evaluate('document.querySelector(".resources-section").textContent');
-  check((await evaluate('document.querySelectorAll(".resource-card").length')) === 4 && resourcesText.includes('官方模式介绍') && resourcesText.includes('DataV.GeoAtlas') && !/olwiki/i.test(resourcesText) && (await evaluate('document.querySelectorAll(".resources-section a[href*=\\"olwiki\\"]").length')) === 0, '资料索引已移除未采用的 OLWIKI，并补充规则出处与方位底图来源');
+  check((await evaluate('document.querySelectorAll(".resource-card").length')) === 5 && resourcesText.includes('官方模式介绍') && resourcesText.includes('DataV.GeoAtlas') && resourcesText.includes('使用手册') && resourcesText.includes('olziyuan.hmty.top') && resourcesText.includes('update_library.py') && !/olwiki/i.test(resourcesText) && (await evaluate('document.querySelectorAll(".resources-section a[href*=\\"olwiki\\"]").length')) === 0, '资料索引 5 张卡：已移除 OLWIKI，新增资源站/更新工具手册入口，并保留规则出处与方位底图来源');
 
   console.log('[9/9] 手机端 390 × 844 与多断点巡检 …');
   await setViewport(390, 844, true);

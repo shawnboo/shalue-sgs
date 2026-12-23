@@ -1,7 +1,10 @@
 .git
 .gitignore
 .dockerignore
-docs
+docs/*
+!docs/使用手册.html
+!docs/验证记录.md
+!docs/数据来源.md
 tools
 data-src
 *.zip
@@ -9,3 +12,4 @@ data-src
 README.md
 启动杀略.bat
 __pycache__
+!docs/e2e-full.log

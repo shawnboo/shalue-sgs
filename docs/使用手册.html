@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>杀略 · 使用与更新手册（v5.5）</title>
+<style>
+:root { --ink:#1f2d27; --muted:#647268; --paper:#f6f0e2; --card:#fffdf6; --line:rgba(55,73,59,.16); --red:#9b4032; --green:#26584a; --gold:#9c6e32; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; color:var(--ink); background:linear-gradient(115deg,#f1ead9,#f8f4e9 45%,#ece6d6); font:15px/1.9 "Microsoft YaHei","PingFang SC",sans-serif; }
+main { width:min(1040px,calc(100% - 32px)); margin:0 auto; padding:26px 0 70px; }
+header.hero { position:relative; overflow:hidden; padding:31px 34px 28px; border-radius:23px; background:radial-gradient(circle at 100% 0%,rgba(215,177,114,.19),transparent 40%),linear-gradient(135deg,#192923,#243a31); color:#f4ecdc; box-shadow:0 20px 50px rgba(25,40,32,.16); }
+header.hero .kicker { color:#d7b47a; font:700 11px/1.4 Georgia,serif; letter-spacing:.18em; }
+h1 { margin:8px 0 8px; font:800 clamp(28px,5vw,46px)/1.3 "SimSun","Songti SC",serif; letter-spacing:.04em; }
+header.hero p { max-width:760px; margin:0; color:rgba(248,240,226,.8); }
+.badges { display:flex; flex-wrap:wrap; gap:7px; margin:15px 0 0; }
+.badges span { padding:3px 10px; border:1px solid rgba(234,206,159,.3); border-radius:999px; color:#ead3ae; font-size:12px; }
+nav.toc { display:flex; flex-wrap:wrap; gap:7px 16px; margin:20px 0 0; padding:13px 17px; border:1px solid var(--line); border-radius:13px; background:rgba(255,253,247,.6); }
+a { color:var(--red); text-underline-offset:3px; }
+nav.toc a { color:var(--green); font-weight:700; text-decoration:none; }
+section.card { margin-top:19px; padding:24px 27px 20px; border:1px solid var(--line); border-radius:18px; background:rgba(255,253,247,.86); box-shadow:0 5px 18px rgba(60,52,32,.045); scroll-margin-top:14px; }
+h2 { margin:0 0 10px; font:800 25px/1.45 "SimSun","Songti SC",serif; color:#254b3c; }
+h3 { margin:21px 0 7px; color:var(--green); font-size:16px; }
+p { margin:7px 0; }
+ul,ol { margin:7px 0; padding-left:1.5em; }
+li { margin:3px 0; }
+code { padding:1px 5px; border-radius:5px; background:rgba(39,76,61,.09); font:12.5px/1.5 Consolas,"Cascadia Mono",monospace; overflow-wrap:anywhere; }
+pre { overflow:auto; margin:9px 0 12px; padding:13px 15px; border:1px solid rgba(52,76,65,.2); border-radius:11px; background:#18251f; color:#f2ebdd; font:13px/1.75 Consolas,"Cascadia Mono",monospace; }
+pre code { padding:0; background:transparent; color:inherit; font:inherit; }
+table { width:100%; margin:11px 0 15px; border-collapse:collapse; font-size:13.5px; }
+th,td { padding:8px 10px; border:1px solid var(--line); text-align:left; vertical-align:top; }
+th { background:rgba(40,81,64,.08); color:var(--green); }
+.note { margin:12px 0; padding:11px 14px; border-left:3px solid var(--gold); border-radius:0 9px 9px 0; background:rgba(193,148,72,.1); color:#624b2c; font-size:13.5px; }
+.warn { border-left-color:#a44939; background:rgba(170,73,57,.09); color:#713a2f; }
+.good { border-left-color:#2f806b; background:rgba(47,128,107,.09); color:#285e50; }
+details { margin:9px 0; padding:10px 13px; border:1px solid var(--line); border-radius:10px; background:rgba(255,253,247,.53); }
+summary { cursor:pointer; color:var(--green); font-weight:700; }
+small.muted { color:var(--muted); }
+footer { margin-top:25px; color:var(--muted); font-size:12px; text-align:center; }
+@media (max-width:680px) { main { width:calc(100% - 22px); } header.hero, section.card { padding:19px 16px 17px; border-radius:15px; } table { display:block; overflow-x:auto; } }
+@media print { body { background:#fff; } main { width:100%; padding:0; } header.hero { color:#111; background:#eee; box-shadow:none; } section.card { break-inside:avoid; box-shadow:none; } nav.toc { display:none; } }
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+  <span class="kicker">SHALUE · FIELD MANUAL</span>
+  <h1>杀略 · 使用与更新手册</h1>
+  <p>面向三国杀OL研习台的本地使用、从官方静态配置更新、验证和 GitHub Pages 发布。v5.5 · 2026-12-23。</p>
+  <div class="badges"><span>613 位全量已上线武将</span><span>1246 个技能词条</span><span>含经典旧将</span><span>拼音首字母搜索</span><span>离线可用</span></div>
+</header>
+
+<nav class="toc" aria-label="目录">
+  <a href="#use">日常使用</a><a href="#update">全量更新</a><a href="#verify">验证与本地发布</a><a href="#github">GitHub 链接与 Pages</a><a href="#faq">排障</a><a href="#sources">数据口径</a>
+</nav>
+
+<section class="card" id="use">
+  <h2>一、日常使用</h2>
+  <p>直接双击应用根目录的 <code>index.html</code>，或打开部署地址：</p>
+  <ul>
+    <li>GitHub Pages：<a href="https://shawnboo.github.io/shalue-sgs/">shawnboo.github.io/shalue-sgs/</a></li>
+    <li>本地 Docker：<a href="http://127.0.0.1:8520/">http://127.0.0.1:8520/</a></li>
+    <li>源仓库：<a href="https://github.com/shawnboo/shalue-sgs">github.com/shawnboo/shalue-sgs</a></li>
+  </ul>
+  <h3>搜索</h3>
+  <p>武将档案支持：原文片段、外号 / 称号、技能名、系列或自己的笔记；也可以输入<strong>不含声调的拼音全拼或拼音首字母</strong>。例如：</p>
+  <table>
+    <tr><th>输入</th><th>命中</th></tr>
+    <tr><td><code>jwlzgl</code></td><td>界卧龙诸葛亮（界 卧 龙 诸 葛 亮 的首字母）</td></tr>
+    <tr><td><code>wolongzhugeliang</code></td><td>卧龙诸葛亮、界卧龙诸葛亮等含此拼音的名字</td></tr>
+    <tr><td><code>lejin</code></td><td>乐进（多音字按内置默认读音；姓名/技能/称号/系列参与拼音匹配）</td></tr>
+    <tr><td><code>tao</code>（牌堆图谱）</td><td>桃、桃园结义（牌名拼音匹配；规则正文仍可按中文关键词搜）</td></tr>
+  </table>
+  <p><small class="muted">拼音表为离线字符表，覆盖当前数据中的汉字；同一汉字多音时按默认读音，命中规则与普通子串搜索不同，不会匹配长篇原文的拼音。</small></p>
+  <h3>经典旧将年份</h3>
+  <p>2017 年前上线的武将中，一部分在 BWIKI 有可用于核对的上线日期（2013–2016），会显示对应年份；资料中没有具体日期的武将归入<strong>“经典旧将”</strong>（年份筛选值为 0，卡片显示“经典”）。这些武将仍有完整的官方技能原文与原画。</p>
+  <h3>人物小传</h3>
+  <p>右侧“档案与出处”默认显示短预览。点“展开完整小传”时只追加预览之后的剩余内容，不再重复预览段落。</p>
+  <h3>数据更新提示</h3>
+  <p>页脚与“数据与范围说明”均提供本手册入口；工具页“资料来源与在线参考”中新增了辉弥天野资源站与离线更新工具卡片。</p>
+</section>
+
+<section class="card" id="update">
+  <h2>二、从官方配置更新（核心）</h2>
+  <p>应用本身是纯静态页面，浏览器不能直接改写本机文件，因此更新工具是一个本地 Python CLI。它从三国杀OL公开静态配置重新筛出全量已上线武将，补齐缺失原画并重算所有派生数据。</p>
+  <h3>2.1 环境准备</h3>
+  <ul>
+    <li>Windows 10/11（本仓库命令以 PowerShell 为例），应用根目录有 <code>tools/</code>、<code>data-src/</code>、<code>assets/</code>、<code>node_modules</code> 等。</li>
+    <li>Python 3.10+，需要 <code>Pillow</code>（图像转 WebP）；可选 <code>pypinyin</code>（保持拼音搜索覆盖新字）。</li>
+    <li>Node.js 18+（本环境为 Node 24），用于 <code>tools/build-data.mjs</code> 与 E2E。</li>
+    <li>能访问 <code>web.sanguosha.com</code>（官方配置 / 原画）；不需要单独抓取资源站页面。</li>
+  </ul>
+  <pre><code># 在应用根目录打开 PowerShell
+python -m pip install Pillow pypinyin</code></pre>
+  <h3>2.2 一条龙更新</h3>
+  <pre><code>cd "S:\DSH 工作区\杀略-三国杀OL研习台"
+python tools\update_library.py --refresh
+python tools\build_pinyin_map.py
+node tools\build-data.mjs
+node tools\e2e.mjs</code></pre>
+  <p>如果只是用本机 <code>%TEMP%\shalue-upgrade</code> 里已经下载过的 <code>character.sgs</code> / <code>cha_spell.sgs</code> 重新生成，可加 <code>--offline</code>；如果图片暂时不下载可加 <code>--no-images</code>（随后要补齐才可通过 E2E）。</p>
+  <h3>2.3 更新工具做了什么</h3>
+  <ol>
+    <li>从与 <a href="https://olziyuan.hmty.top/">辉弥天野三国杀OL静态资源站</a>相同的官方入口下载最新配置：
+      <ul>
+        <li><code>https://web.sanguosha.com/220/u3d/AppCfgData/character.sgs</code></li>
+        <li><code>https://web.sanguosha.com/220/u3d/AppCfgData/cha_spell.sgs</code></li>
+      </ul>
+    </li>
+    <li>筛选 <code>GeneralEnable</code> 为 1 或带已排期上线日期、且 <code>Quality</code> 非空的正式武将；排除 6 位守卫剑阁 / 剑阁决战的“英魂”NPC（<code>exType=0</code>），不含未启用或测试中候选。</li>
+    <li>同一显示名的国战 / 1v1 / 3v3 模式版只保留一个主版本：保留既有 396 位的版本；新同名组避开模式类，取最小 id。当前得到 <strong>613 位</strong>（已有 396 + 新增 217）。</li>
+    <li>按最新 <code>cha_spell.sgs</code> 重算每个技能的原文、类型、时机、标签、机制和自动“上手速览”；保留已有武将的称号 / 定位 / 画师 / 小传 / 台词 / 皮肤。</li>
+    <li>新增武将的 BWIKI 字段优先用本地缓存 <code>%TEMP%\shalue-upgrade\wiki_general_pages.json</code>，没有页面的仅用官方配置的姓名、势力、体力、品质等；缺失原画从官方 <code>general/big/static/&lt;id&gt;00.png</code> 下载，失败时尝试资源站同源的第二个图片入口，并压成 640px WebP。</li>
+    <li>调用 <code>enrich_skill_refs.build_references()</code> 重算技能引用（<code>references</code>）、被修改后的描述（<code>variants</code>）、未点名的可获得技能（<code>grantGroups</code>）；调用 <code>tools/build-data.mjs</code> 的完整校验并写出 <code>js/data.js</code>。</li>
+  </ol>
+  <div class="note">备份：每次更新前，旧数据保存在 <code>%TEMP%\shalue-upgrade\generals.before-update.json</code>。原有 <code>assets/skins</code>（857 张额外皮肤）保持不动；本次只为旧将补了经典原画，未批量下载他们的所有额外皮肤。</div>
+  <h3>2.4 本次新增与当前统计</h3>
+  <table>
+    <tr><th>项目</th><th>当前值</th><th>说明</th></tr>
+    <tr><td>武将</td><td>613</td><td>含 217 位新增经典旧将；未知日期 134 位归入“经典旧将”（year=0）</td></tr>
+    <tr><td>技能词条 / 不重复技能名</td><td>1246 / 1048</td><td>来源为最新 <code>cha_spell.sgs</code>（3143 条 spell 中的当前武将主技能）</td></tr>
+    <tr><td>技能引用解释 / 覆盖技能</td><td>198 / 136</td><td>新增旧将加入后，很多以前只显示名称的技能现在可归属到旧将</td></tr>
+    <tr><td>修改后描述 / 覆盖技能</td><td>20 / 15</td><td>在原有 16 条基础上加入了困奋、兴学、旧版矫诏等</td></tr>
+    <tr><td>未点名可获得技能</td><td>3 组 / 129 项</td><td>天启 5 + 许劭世论/濯名各 62 的评鉴池</td></tr>
+    <tr><td>武将原画</td><td>613 张</td><td>旧 396 张 + 本次缺失下载 217 张</td></tr>
+    <tr><td>额外皮肤</td><td>319 位 / 857 张</td><td>沿用已整理的 396 位；其余可在资源站按名字检索头像 / 信息图 / 皮肤</td></tr>
+  </table>
+  <p>更新后若只跑了 <code>update_library.py</code> 而没有跑 <code>build-data.mjs</code>，<code>js/data.js</code> 仍是旧版本；若没有跑 <code>build_pinyin_map.py</code>，搜索仍可用但新出现的汉字可能缺拼音项。</p>
+</section>
+
+<section class="card" id="verify">
+  <h2>三、验证与本地发布</h2>
+  <h3>3.1 校验与 E2E</h3>
+  <pre><code>node tools\build-data.mjs
+node tools\e2e.mjs</code></pre>
+  <p>本版数据校验通过；E2E <strong>204 条断言全部通过</strong>、52 张运行截图。E2E 需要本机 Edge 与 Node（脚本会启动自己的无头 Edge，不影响正常浏览器）。详见 <a href="验证记录.md">验证记录.md</a> 与 <a href="e2e-full.log">e2e-full.log</a>。</p>
+  <h3>3.2 本地 Docker</h3>
+  <pre><code>docker compose up -d --build
+docker compose ps
+# 打开 http://127.0.0.1:8520/ 或 http://192.168.18.29:8520/</code></pre>
+  <p>如浏览器缓存旧数据，按 <code>Ctrl+F5</code> 强制刷新。</p>
+  <h3>3.3 离线压缩包（可选）</h3>
+  <p>仓库根目录上一级的 <code>杀略-三国杀OL研习台.zip</code> 是给离线双击使用的包。重新生成时剔除 <code>docs/shots</code> 与 Python 缓存，再压缩为同名 zip。实际发布只需保证应用目录里的 <code>index.html</code>、<code>js/</code>、<code>css/</code>、<code>assets/</code> 和 <code>docs/使用手册.html</code> 齐全。</p>
+</section>
+
+<section class="card" id="github">
+  <h2>四、更新 GitHub 与原链接</h2>
+  <p>当前仓库：<a href="https://github.com/shawnboo/shalue-sgs">github.com/shawnboo/shalue-sgs</a>；Pages：<a href="https://shawnboo.github.io/shalue-sgs/">shawnboo.github.io/shalue-sgs/</a>。Pages 使用 <code>main</code> 分支根目录、<code>Deploy from a branch</code>；仓库根目录的 <code>.nojekyll</code> 必须保留，否则以 <code>_</code> 开头的文件可能被 Jekyll 忽略。</p>
+  <h3>4.1 用 GitHub Desktop（推荐给本机环境）</h3>
+  <ol>
+    <li>打开 GitHub Desktop → <b>File → Add local repository</b>，选择 <code>S:\DSH 工作区\杀略-三国杀OL研习台</code>（或你解压后的目录）。</li>
+    <li>确认当前分支为 <code>main</code>，远程为 <code>origin</code>。</li>
+    <li>在本机改完并跑过验证后，GitHub Desktop 会列出变更；填写摘要（例如 <code>v5.5: all generals + pinyin + updater</code>），提交并 <b>Push origin</b>。</li>
+    <li>到仓库 <b>Settings → Pages</b> 确认 <b>Source: Deploy from a branch</b>、<b>Branch: main / / (root)</b>。等待 “Your site is live at …” 出现。也可以看最近一次 build 的提交是否是最新 commit。</li>
+  </ol>
+  <h3>4.2 命令行 Git（适用于其他电脑）</h3>
+  <pre><code>git status
+git add -A
+git commit -m "v5.5: 613 位全量武将 + 拼音搜索 + 更新工具"
+git push origin main</code></pre>
+  <p>首次使用 HTTPS 推送时，用 GitHub Desktop 登录、Git Credential Manager 或临时 PAT 认证；<strong>不要把 PAT 写进 README、脚本、环境变量文件或提交记录</strong>。用完可在 GitHub Tokens 设置里撤销。</p>
+  <h3>4.3 如果仓库改名 / 搬家 / 变成自己的 fork</h3>
+  <ol>
+    <li>改本地远程：<code>git remote set-url origin https://github.com/&lt;你的用户名&gt;/&lt;新仓库&gt;.git</code>，然后 <code>git remote -v</code> 核对。</li>
+    <li>推送到新仓库：<code>git push -u origin main</code>。</li>
+    <li>在新仓库 Settings → Pages 里同样设置 <code>main / root</code>。如果新仓库名不是 <code>shalue-sgs</code>，Pages 网址会变成 <code>https://&lt;你的用户名&gt;.github.io/&lt;新仓库&gt;/</code>。</li>
+    <li>在本机目录搜索旧链接并替换：</li>
+  </ol>
+  <pre><code># PowerShell：先看哪里还出现旧链接
+Get-ChildItem -Recurse -File -Include *.md,*.html,*.js,*.py,*.mjs,*.json |
+  Select-String -Pattern 'shawnboo.github.io/shalue-sgs|github.com/shawnboo/shalue-sgs'</code></pre>
+  <ul>
+    <li>主要在 <code>README.md</code>、<code>docs/数据来源.md</code>、<code>docs/使用手册.html</code>、<code>docs/验证记录.md</code>。</li>
+    <li>应用本身使用相对路径与 hash 路由（<code>index.html#/generals</code>），移到 <code>用户名.github.io/任意仓库名/</code> 也能工作；不要写死旧域名的资源路径。</li>
+    <li>更新后按 4.1 / 4.2 再提交推送，并在 Pages 页面确认新链接；旧地址如果不再存在，请同步修改 README / 手册 / 任何外部书签。</li>
+  </ul>
+  <h3>4.4 发布后核对</h3>
+  <pre><code># 浏览器地址栏
+https://shawnboo.github.io/shalue-sgs/?v=20261223#/general/g742
+# 看看：天启 5 个属性牌对应技能、搜索框能输入 jwlzgl、页脚有“更新与使用手册”</code></pre>
+  <p><code>?v=</code> 只是绕过缓存的小技巧，不是路由。若仍看到旧版，可试 <code>Ctrl+F5</code>；GitHub Pages 一般需要几十秒构建。</p>
+</section>
+
+<section class="card" id="faq">
+  <h2>五、常见问题与更新边界</h2>
+  <details><summary>图片下载失败 / 404（例如 4700–4705）</summary><p>4700–4705 是守卫剑阁活动场的“英魂”NPC，不是可获取的正式武将；v5.5 的筛选已把 <code>exType=0</code> 排除。正式武将的新原画如果临时 404，先检查 <code>https://olziyuan.hmty.top/</code> 是否能搜到该武将；再运行 <code>python tools/update_library.py --refresh-images</code> 重试。脚本会先尝试 <code>general/big/static/&lt;id&gt;00.png</code>，再尝试备用图片路径；还失败会列出 id 并以退出码 2 结束，不会写入半份数据。</p></details>
+  <details><summary>新武将缺少称号 / 定位 / 台词 / 皮肤</summary><p>官方 <code>character.sgs</code> 只有姓名、势力、体力、品质、画师、小传等基础字段；称号、经典定位、台词来自本机 BWIKI 缓存。没缓存的武将对应字段留空，<code>roles</code> 为空。可在 <code>data-src/generals.json</code> 针对该 <code>sourceId</code> 手动补，或更新 <code>%TEMP%\shalue-upgrade\wiki_general_pages.json</code> 后再运行更新器。游戏内所有原画形态 / 头像 / 信息图 / 皮肤都可在资源站检索下载；本版只为新增旧将自动保存了经典原画，没有批量下载额外皮肤。</p></details>
+  <details><summary>为什么“全量”是 613，而不是资源站显示的 1661？</summary><p><code>character.sgs</code> 的 1661 行包含同一武将的国战 / 1v1 / 3v3 / 活动模式变体、未启用的测试条目和活动场 NPC。应用按“已启用且有品质”筛出 859 行，再按显示名合并为 619 个名字，排除 6 个守卫剑阁英魂 NPC 后为 613 位主版本。既保留 2017–2026 的 396 位（版本、id、既有资料不动），又补齐 217 位经典旧将。若未来官方开始启用新品，更新器会自动增加。</p></details>
+  <details><summary>拼音搜索不命中 / 新字缺失</summary><p>运行 <code>python tools/build_pinyin_map.py</code> 重建字符表（需要 <code>pip install pypinyin</code>），再 <code>node tools/build-data.mjs</code>。拼音只用于姓名、称号、技能名、系列、定位和牌名，不用于大段规则原文；多音字按单字默认读音。用中文原文片段仍会搜索全部正文、笔记与规则。</p></details>
+  <details><summary>更新后 E2E 报数量不一致</summary><p>测试会对当前数据快照做断言（613 位 / 1246 个词条等）。如果官方更新新增了武将，请同步更新 <code>tools/build-data.mjs</code> 中允许多少武将的阈值、<code>tools/e2e.mjs</code> 的数字断言与本文档的统计数字；<code>build-data.mjs</code> 已把大部分词条 / 引用 / 修改后描述 / 皮肤统计改为与 <code>data-src/generals.json</code> 的 meta 对账，不再硬编码所有细分计数。</p></details>
+  <details><summary>我能直接改 data-src 吗？</summary><p>可以。先编辑 <code>data-src/generals.json</code>（字段见 docs/数据来源.md），然后运行 <code>node tools/build-data.mjs</code>；不要手改 <code>js/data.js</code>。但再运行 <code>update_library.py --refresh</code> 会以官方配置重算技能与武将名单、覆盖这些官方字段；自建武将请使用应用内工坊并导出备份。</p></details>
+  <p class="note warn">安全：不要在聊天、文档或仓库中保存 GitHub token / 密码 / Cookie。认证优先用 GitHub Desktop 的已登录会话或系统凭据管理器；临时令牌用完即撤销。应用完全离线运行，个人笔记只存在浏览器 localStorage。</p>
+</section>
+
+<section class="card" id="sources">
+  <h2>六、数据口径与文件在哪里</h2>
+  <table>
+    <tr><th>文件 / 目录</th><th>作用</th></tr>
+    <tr><td><code>data-src/generals.json</code></td><td>可人工核对的源数据：613 位武将、技能原文、引用解释、修改后描述、可获得技能与 meta 统计</td></tr>
+    <tr><td><code>data-src/pinyin-map.json</code></td><td>3164 个汉字的离线拼音字符表</td></tr>
+    <tr><td><code>js/data.js</code></td><td>由 <code>tools/build-data.mjs</code> 生成的浏览器数据，不要手改</td></tr>
+    <tr><td><code>assets/generals/</code>, <code>assets/skins/</code></td><td>613 张经典原画、857 张额外皮肤（319 位）；新增旧将原画位于 <code>g&lt;sourceId&gt;.webp</code></td></tr>
+    <tr><td><code>tools/update_library.py</code></td><td>全量更新工具（官方配置、筛选、原画下载、引用重算）</td></tr>
+    <tr><td><code>tools/build_pinyin_map.py</code></td><td>重建拼音字符表（需要 pypinyin，仅构建时）</td></tr>
+    <tr><td><code>tools/enrich_skill_refs.py</code></td><td>引用、技能修改后描述、未点名可获得技能的统一规则与校验辅助</td></tr>
+    <tr><td><code>tools/build-data.mjs</code>, <code>tools/e2e.mjs</code></td><td>数据校验与 204 条无头 Edge E2E</td></tr>
+    <tr><td><code>docs/数据来源.md</code>, <code>docs/验证记录.md</code></td><td>字段来源、修复记录、版本边界与测试结果</td></tr>
+  </table>
+  <ul>
+    <li>官方静态配置（通过资源站同源地址）：<code>https://web.sanguosha.com/220/u3d/AppCfgData/character.sgs</code>、<code>.../cha_spell.sgs</code>；原画：<code>https://web.sanguosha.com/220/h5_2/res/runtime/pc/general/big/static/&lt;id&gt;00.png</code>。</li>
+    <li>资源检索站：<a href="https://olziyuan.hmty.top/">olziyuan.hmty.top</a>（可按武将名、拼音、编号检索并下载原画、头像、信息图、皮肤；站点使用上述同源官方配置，本应用没有把它的页面内嵌）。</li>
+    <li>BWIKI 社区资料（称号、定位、画师、故事、台词等）：<a href="https://wiki.biligame.com/sgsol/">wiki.biligame.com/sgsol</a>。</li>
+    <li>旧的 2017–2026 专属说明、排除名单与上一版 396 范围仍保留在 <a href="数据来源.md">数据来源.md</a> 的版本历史中，便于回看每次数据核对。</li>
+  </ul>
+  <p class="note good">本手册与项目文档是离线 HTML/Markdown，可直接双击打开；链接需联网。最新版仓库与 Pages 链接见页首。</p>
+</section>
+
+<footer>杀略 · 三国杀OL研习台 · 使用与更新手册 v5.5 · 2026-12-23 · 仅供个人学习交流；游戏素材与设定版权归权利人所有。</footer>
+</main>
+</body>
+</html>

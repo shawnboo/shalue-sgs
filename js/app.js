@@ -65,6 +65,35 @@
   const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
   const pad2 = (n) => String(n).padStart(2, '0');
   const RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+  const PINYIN_MAP = DATA.pinyinMap || {};
+  function pinyinSearchText(text) {
+    const full = [], initials = [];
+    for (const ch of String(text || '')) {
+      const lower = ch.toLowerCase();
+      if (PINYIN_MAP[ch]) {
+        full.push(PINYIN_MAP[ch]);
+        initials.push(PINYIN_MAP[ch][0]);
+      } else if (/[a-z0-9]/.test(lower)) {
+        full.push(lower);
+        initials.push(lower);
+      }
+    }
+    return { full: full.join(''), initials: initials.join('') };
+  }
+  function fuzzyTextMatch(text, term) {
+    if (!term) return true;
+    const hay = String(text || '').toLowerCase();
+    const parts = term.split(/\s+/).filter(Boolean);
+    return parts.every((part) => hay.includes(part));
+  }
+  function pinyinTargetMatch(targets, term) {
+    const compact = String(term || '').replace(/\s+/g, '').toLowerCase();
+    if (!compact || !/[a-z]/.test(compact)) return false;
+    return targets.some((target) => {
+      const py = pinyinSearchText(target);
+      return py.full.includes(compact) || py.initials.includes(compact);
+    });
+  }
   const SUIT_ORDER = ['heart', 'diamond', 'club', 'spade'];
   const SUIT_META = {
     heart: { glyph: '♥', label: '红桃', color: 'red' },
@@ -99,8 +128,9 @@
 
   const CARD_BY_ID = new Map(cards.map((c) => [c.id, c]));
   const CARD_BY_NAME = new Map(cards.map((c) => [c.name, c]));
-  const BUILTIN_GENERALS = generals.map((g) => ({ ...g, builtin: true })).sort((a, b) => b.releaseDate.localeCompare(a.releaseDate) || a.name.localeCompare(b.name, 'zh-Hans-CN'));
-  // 武将库 = 内置近十年已上线武将 + 用户自建武将；导入/编辑后会随时重建。
+  function yearLabel(year) { return Number(year) === 0 ? '经典旧将' : String(year); }
+  const BUILTIN_GENERALS = generals.map((g) => ({ ...g, builtin: true })).sort((a, b) => (b.year - a.year) || String(b.releaseDate || '').localeCompare(String(a.releaseDate || '')) || a.name.localeCompare(b.name, 'zh-Hans-CN'));
+  // 武将库 = 内置全量已上线武将（含经典旧将）+ 用户自建武将；导入/编辑后会随时重建。
   let GENERALS = [];
   let GENERAL_BY_ID = new Map();
   let GENERAL_VIEW = GENERAL_BY_ID;
@@ -669,8 +699,9 @@
     return `<footer class="site-footer">
       <div class="footer-inner">
         <div class="footer-brand"><b>杀略</b><span>识牌 · 读将 · 练技</span></div>
-        <p class="footer-note">范围：经典军争八人牌堆 160 张（含 43 张主题绘卷牌面）· 2017–2026 年首发的 ${meta.generalCount} 位已上线武将（${meta.skillCount} 个技能词条、${meta.skinImageCount} 张皮肤）· 裴秀十六州离线路线工具。支持导入自建武将与个人心得。资料核对 ${esc(meta.updatedAt)}，游戏素材与设定版权归权利人所有，仅供个人学习交流。</p>
+        <p class="footer-note">范围：经典军争八人牌堆 160 张（含 43 张主题绘卷牌面）· ${meta.generalCount} 位全量已上线武将（含经典旧将；${meta.skillCount} 个技能词条、${meta.skinImageCount} 张皮肤）· 裴秀十六州离线路线工具。支持导入自建武将与个人心得。资料核对 ${esc(meta.updatedAt)}，游戏素材与设定版权归权利人所有，仅供个人学习交流。</p>
         <button type="button" class="footer-btn" data-action="open-about">数据与范围说明 ${icon('arrowUpRight', 14)}</button>
+        <a class="footer-btn" href="docs/使用手册.html" target="_blank" rel="noopener noreferrer">更新与使用手册 ${icon('arrowUpRight', 14)}</a>
       </div>
     </footer>`;
   }
@@ -683,7 +714,7 @@
         <button type="button" class="modal-close" data-action="close-modal" aria-label="关闭数据说明">${icon('close', 20)}</button>
         <span class="kicker">ABOUT THIS EDITION</span>
         <h2 id="aboutTitle">数据与范围说明</h2>
-        <p class="modal-lead">把范围说清楚，比假装无所不包更有用。这一版把时间线拉长到近十年：认清牌堆与主题绘卷牌面、读懂 2017–2026 年首发的 ${meta.generalCount} 位武将、收好皮肤与关键词；还能离线用裴秀十六州路线规划器，把自己的研究和心得写进武将库。</p>
+        <p class="modal-lead">把范围说清楚，比假装无所不包更有用。这一版收录全部 ${meta.generalCount} 位已上线主版本武将（含 2017 年前的经典旧将）：认清牌堆与主题绘卷牌面、读懂武将原文、收好皮肤与关键词；还能离线用裴秀十六州路线规划器，把自己的研究和心得写进武将库。</p>
         <div class="about-grid">
           <section>
             <h3>${icon('cards', 18)} 牌堆范围</h3>
@@ -693,8 +724,8 @@
           </section>
           <section>
             <h3>${icon('generals', 18)} 武将范围</h3>
-            <p>收录 <strong>2017-01-01 至 2026-12-20 首发的 ${meta.generalCount} 位已上线武将</strong>，共 <strong>${meta.skillCount} 个技能词条</strong>（${meta.uniqueSkillCount} 个不重复技能名），覆盖魏、蜀、吴、群、晋、神。名册、上线日期、称号、经典定位、经典画师、形象故事与阵亡台词据三国杀OL BWIKI；技能原文取自 OL 客户端配置 <code>cha_spell.sgs</code>（${esc(meta.updatedAt)} 核对）；机制词典取自同配置的 <code>spellnotes</code>。</p>
-            <p class="source-line">“上手速览”是从技能文本自动摘录的时机、次数与关键词提示，不是高阶实战结论；真正的使用心得请写在“我的理解”里。另有 ${meta.excludedCount || 21} 位不会上线 / 测试中 / 配置未启用的候选没有纳入。裴秀十六州路线工具使用官方 <code>cha_spellextend.sgs</code> 的地图数据。</p>
+            <p>收录 <strong>${meta.generalCount} 位已上线主版本武将（含 2017 年前的经典旧将）</strong>，共 <strong>${meta.skillCount} 个技能词条</strong>（${meta.uniqueSkillCount} 个不重复技能名），覆盖魏、蜀、吴、群、晋、神。技能原文、原画取自三国杀OL公开静态配置 <code>character.sgs</code> / <code>cha_spell.sgs</code> 与官方图片入口（${esc(meta.updatedAt)} 更新，与 olziyuan.hmty.top 资源站同源）；称号、经典定位、经典画师、形象故事与阵亡台词优先沿用 BWIKI 缓存。机制词典取自同配置的 <code>spellnotes</code>。</p>
+            <p class="source-line">“上手速览”是从技能文本自动摘录的时机、次数与关键词提示，不是高阶实战结论；真正的使用心得请写在“我的理解”里。另有 ${meta.excludedCount || 21} 位不会上线 / 测试中 / 配置未启用的候选没有纳入；同名模式版本（国战 / 1v1 / 3v3）、6 位剑阁活动英魂与未启用的测试武将也不作为独立名册。更新方法见 <a href="docs/使用手册.html" target="_blank" rel="noopener noreferrer">使用手册</a>；运行 <code>python tools/update_library.py --refresh</code> 可从官方配置重新同步。裴秀十六州路线工具使用官方 <code>cha_spellextend.sgs</code> 的地图数据。</p>
           </section>
           <section>
             <h3>${icon('eye', 18)} 素材与使用</h3>
@@ -759,7 +790,7 @@
         <div class="hero-copy">
           <div class="hero-eyebrow">${icon('spark', 14)} 三国杀OL · 卡牌与武将研习台</div>
           <h1 id="heroTitle">识牌知将，<br><span class="gold">落子有章。</span></h1>
-          <p class="hero-lead">从 160 张带原画的军争牌堆，到 2017–2026 年首发的 ${meta.generalCount} 位已上线武将、${meta.skillCount} 个技能词条。看图鉴、读原文、收皮肤、记自己的理解，再用自测把知识钉牢。</p>
+          <p class="hero-lead">从 160 张带原画的军争牌堆，到全量 ${meta.generalCount} 位已上线武将（含经典旧将）、${meta.skillCount} 个技能词条。看图鉴、读原文、收皮肤、记自己的理解，再用自测把知识钉牢。</p>
           <div class="hero-actions">
             <button type="button" class="btn btn-primary" data-action="home-cta">${next.label} ${icon('arrowRight', 17)}</button>
             <a class="btn btn-ghost-light" href="#/generals">先看武将档案</a>
@@ -767,7 +798,7 @@
           <div class="hero-stats" aria-label="内容规模">
             <div class="hero-stat"><b>160</b><span>张军争牌</span></div>
             <div class="hero-stat"><b>43</b><span>种牌名</span></div>
-            <div class="hero-stat"><b>${meta.generalCount}</b><span>位近十年上线武将</span></div>
+            <div class="hero-stat"><b>${meta.generalCount}</b><span>位全量已上线武将</span></div>
             <div class="hero-stat"><b>${meta.skillCount}</b><span>个技能词条</span></div>
           </div>
         </div>
@@ -806,7 +837,7 @@
           <a class="desk-card desk-generals" href="#/generals">
             <div class="desk-top"><span class="desk-index">02 / ARCHIVE</span><span class="desk-icon">${icon('generals', 22)}</span></div>
             <h3>武将档案</h3>
-            <p>从一将成名、界限突破到谋定天下、门阀士族与魔系列：近十年 ${meta.generalCount} 位已上线武将，原文、机制词典、皮肤与上手线索都在手边。</p>
+            <p>从标准、神话再临、界系列到谋定天下、门阀士族与魔系列：全量 ${meta.generalCount} 位已上线武将（含经典旧将），原文、机制词典、皮肤与上手线索都在手边。</p>
             <div class="desk-visual" aria-hidden="true">
               <div class="desk-avatars">
                 <span class="da da-1"><img src="assets/generals/g717.webp" alt=""></span>
@@ -816,7 +847,7 @@
               </div>
               <span class="desk-visual-caption">魏 · 蜀 · 吴 · 群 · 神</span>
             </div>
-            <div class="desk-foot"><span><b>${meta.generalCount}</b> 位新将 · <b>${meta.skillCount}</b> 个技能词条</span><span class="desk-go">翻档案 ${icon('arrowRight', 15)}</span></div>
+            <div class="desk-foot"><span><b>${meta.generalCount}</b> 位武将 · <b>${meta.skillCount}</b> 个技能词条</span><span class="desk-go">翻档案 ${icon('arrowRight', 15)}</span></div>
           </a>
           <a class="desk-card desk-quiz" href="#/quiz">
             <div class="desk-top"><span class="desk-index">03 / DRILL</span><span class="desk-icon">${icon('quiz', 22)}</span></div>
@@ -902,8 +933,8 @@
   function toneOf(card) { return groups[card.group].tone; }
   function cardMatches(card, term) {
     if (!term) return true;
-    const hay = [card.name, card.glyph, groupLabelOf(card), card.category === 'basic' ? '基本牌' : card.category === 'trick' ? '锦囊牌' : '装备牌', card.tags.join(' '), card.memory].join(' ').toLowerCase();
-    return term.split(/\s+/).every((part) => hay.includes(part));
+    const hay = [card.name, card.glyph, groupLabelOf(card), card.category === 'basic' ? '基本牌' : card.category === 'trick' ? '锦囊牌' : '装备牌', card.tags.join(' '), card.memory].join(' ');
+    return fuzzyTextMatch(hay, term) || pinyinTargetMatch([card.name], term);
   }
   function getFilteredCards({ withSearch = true } = {}) {
     const term = withSearch ? state.cardSearch.trim().toLowerCase() : '';
@@ -1110,7 +1141,7 @@
           ${tabs.map((t) => `<button type="button" class="seg-btn ${view === t.key ? 'is-active' : ''}" role="tab" aria-selected="${view === t.key}" data-action="set-card-view" data-view="${t.key}">${icon(t.icon, 17)}${t.label}</button>`).join('')}
         </div>
         <div class="toolbar-right">
-          ${view !== 'stats' ? `<div class="search-box">${icon('search', 17)}<input id="cardSearch" type="search" value="${esc(state.cardSearch)}" placeholder="搜牌名或关键词，如：酒 / 判定" autocomplete="off" aria-label="搜索卡牌"><button type="button" id="cardSearchClear" class="search-clear" data-action="clear-card-search" aria-label="清空搜索" ${state.cardSearch ? '' : 'hidden'}>${icon('close', 14)}</button></div>` : '<span class="toolbar-note">统计页展示整副牌 · 不受筛选影响</span>'}
+          ${view !== 'stats' ? `<div class="search-box">${icon('search', 17)}<input id="cardSearch" type="search" value="${esc(state.cardSearch)}" placeholder="搜牌名、关键词或拼音，如：酒 / 判定 / tao" autocomplete="off" aria-label="搜索卡牌"><button type="button" id="cardSearchClear" class="search-clear" data-action="clear-card-search" aria-label="清空搜索" ${state.cardSearch ? '' : 'hidden'}>${icon('close', 14)}</button></div>` : '<span class="toolbar-note">统计页展示整副牌 · 不受筛选影响</span>'}
         </div>
       </div>
       <p class="card-art-note">${icon('info', 14)}<span>牌面为「杀略 · 主题绘卷」重制设计：插画取自本应用已收录的官方武将 / 皮肤原画，<strong>并非游戏内原版牌面</strong>；牌名、张数、花色点数与规则仍按经典军争 160 张牌表。</span></p>
@@ -1182,7 +1213,7 @@
   // ───────────────────────────── 武将档案：列表、筛选、导入个人库 ─────────────────────────────
 
   const GENERAL_FACTION_FILTERS = [{ key: 'all', label: '全部' }, ...Object.entries(factions).map(([key, f]) => ({ key, label: f.label, full: f.full }))];
-  const YEAR_FILTERS = [{ key: 'all', label: '全部年份' }, ...Object.keys(meta.yearCounts).sort().map((year) => ({ key: year, label: year }))];
+  const YEAR_FILTERS = [{ key: 'all', label: '全部上线' }, ...Object.keys(meta.yearCounts).sort().map((year) => ({ key: year, label: yearLabel(year) }))];
   const SCOPE_FILTERS = [{ key: 'all', label: '全部' }, { key: 'note', label: '有笔记' }, { key: 'mastered', label: '已掌握' }, { key: 'custom', label: '我的自建' }];
 
   function generalNote(generalId) { return study.notes[`g:${generalId}`] || ''; }
@@ -1210,8 +1241,9 @@
       if (state.generalScope === 'custom' && !g.custom) return false;
       if (term) {
         const noteText = [generalNote(g.id), ...g.skills.map((s) => skillNote(g.id, s.name))].join(' ');
-        const hay = [g.name, g.honor, g.tagline, g.summary, g.pack, g.family, g.quality, g.year, (g.roles || []).join(' '), g.bio, g.quote, ...g.skills.flatMap((s) => [s.name, s.kind, s.timing, s.tags.join(' '), s.rule, ...(s.mechanics || [])]), noteText].join(' ').toLowerCase();
-        if (!term.split(/\s+/).every((part) => hay.includes(part))) return false;
+        const hay = [g.name, g.honor, g.tagline, g.summary, g.pack, g.family, g.quality, g.year, yearLabel(g.year), (g.roles || []).join(' '), g.bio, g.quote, ...g.skills.flatMap((s) => [s.name, s.kind, s.timing, s.tags.join(' '), s.rule, ...(s.mechanics || [])]), noteText].join(' ').toLowerCase();
+        const pinyinTargets = [g.name, g.honor, g.pack, g.family, g.quality, ...(g.roles || []), ...g.skills.map((s) => s.name)];
+        if (!fuzzyTextMatch(hay, term) && !pinyinTargetMatch(pinyinTargets, term)) return false;
       }
       return true;
     });
@@ -1220,10 +1252,10 @@
     const f = factions[g.faction];
     const mastered = has(study.masteredGenerals, g.id);
     const notes = noteCountFor(g);
-    return `<a class="general-tile faction-${g.faction} ${mastered ? 'is-mastered' : ''}" href="#/general/${g.id}" aria-label="${esc(g.name)}，${esc(f.full)}，${g.hp} 点体力，${g.year} 年首发${g.custom ? '，我的自建' : ''}，技能：${g.skills.map((s) => esc(s.name)).join('、')}">
+    return `<a class="general-tile faction-${g.faction} ${mastered ? 'is-mastered' : ''}" href="#/general/${g.id}" aria-label="${esc(g.name)}，${esc(f.full)}，${g.hp} 点体力，${g.custom ? `${g.year} 年首发` : (g.year ? `${g.year} 年首发` : '经典旧将')}${g.custom ? '，我的自建' : ''}，技能：${g.skills.map((s) => esc(s.name)).join('、')}">
       <img class="gt-art" src="${g.art}" alt="${esc(g.name)}原画">
       <span class="gt-shade" aria-hidden="true"></span>
-      <span class="gt-top"><span class="faction-badge">${f.label}</span><span class="gt-top-right"><span class="year-badge">${g.year}</span>${g.custom ? '<span class="tier-badge tier-custom">自建</span>' : ''}</span></span>
+      <span class="gt-top"><span class="faction-badge">${f.label}</span><span class="gt-top-right"><span class="year-badge">${g.year ? g.year : '经典'}</span>${g.custom ? '<span class="tier-badge tier-custom">自建</span>' : ''}</span></span>
       <span class="gt-flags">${mastered ? `<span class="gt-flag mastered-flag">${icon('check', 11, 2.3)} 已掌握</span>` : ''}${notes ? `<span class="gt-flag note-flag">${icon('note', 11)} ${notes}</span>` : ''}</span>
       <span class="gt-bottom">
         <span class="gt-name-row"><strong class="gt-name">${esc(g.name)}</strong><span class="gt-hp" aria-label="体力上限 ${g.hp}">${'<i></i>'.repeat(Math.min(g.hp, 12))}</span></span>
@@ -1265,10 +1297,10 @@
   }
   function renderGeneralsPage() {
     const customCount = GENERALS.filter((g) => g.custom).length;
-    const yearSpans = Object.keys(meta.yearCounts).sort().map((year) => `<span><b>${meta.yearCounts[year]}</b> ${year}</span>`).join('');
+    const yearSpans = Object.keys(meta.yearCounts).sort().map((year) => `<span><b>${meta.yearCounts[year]}</b> ${yearLabel(year)}</span>`).join('');
     return `<div class="page container generals-page">
       <section class="page-head generals-head">
-        <div><span class="kicker">GENERAL ARCHIVE · 2017–2026 十年武将</span><h1>武将档案</h1><p>近十年 <strong>${meta.generalCount}</strong> 位已上线武将、<strong>${meta.skillCount}</strong> 个技能词条：从一将成名、神话再临、界限突破、文德武备、璀璨星河，到谋、门阀士族、魔、神、SP、祈福、江山如故与界系列。读原文、查机制词典、看皮肤，再写下你自己的理解与使用心得。</p></div>
+        <div><span class="kicker">GENERAL ARCHIVE · ALL GENERALS</span><h1>武将档案</h1><p>全量 <strong>${meta.generalCount}</strong> 位已上线武将、<strong>${meta.skillCount}</strong> 个技能词条：从标准、神话再临、一将成名、界限突破，到文德武备、璀璨星河、门阀士族、谋、魔、神、SP 与祈福。收录 2017 年前的经典旧将；读原文、查机制词典、看皮肤，再写下你自己的理解与使用心得。</p></div>
         <div class="page-head-aside generals-head-actions"><button type="button" class="btn btn-primary btn-small" data-action="open-workshop" data-mode="manual">${icon('plus', 16)} 新建武将</button><button type="button" class="btn btn-outline btn-small" data-action="open-workshop" data-mode="import">${icon('upload', 16)} 导入 / 备份</button></div>
       </section>
       <div class="library-strip" aria-label="武将库概览">
@@ -1277,7 +1309,7 @@
       </div>
       <div class="generals-toolbar">
         <div id="generalFilters">${renderGeneralFilters()}</div>
-        <div class="search-box general-search-box">${icon('search', 17)}<input id="generalSearch" type="search" value="${esc(state.generalSearch)}" placeholder="搜武将、技能、系列或笔记…" autocomplete="off" aria-label="搜索武将、技能或笔记"><button type="button" id="generalSearchClear" class="search-clear" data-action="clear-general-search" aria-label="清空搜索" ${state.generalSearch ? '' : 'hidden'}>${icon('close', 14)}</button></div>
+        <div class="search-box general-search-box">${icon('search', 17)}<input id="generalSearch" type="search" value="${esc(state.generalSearch)}" placeholder="搜武将、技能、系列、笔记或拼音首字母…" autocomplete="off" aria-label="搜索武将、技能、笔记或拼音首字母"><button type="button" id="generalSearchClear" class="search-clear" data-action="clear-general-search" aria-label="清空搜索" ${state.generalSearch ? '' : 'hidden'}>${icon('close', 14)}</button></div>
       </div>
       <div id="generalResults">${renderGeneralResults()}</div>
     </div>`;
@@ -1388,7 +1420,10 @@
     const noteCount = noteCountFor(g);
     const mechNames = [...new Set(g.skills.flatMap((s) => s.mechanics || []))].slice(0, 6);
     const summaryText = g.summary || g.tagline;
-    const bioShort = g.bio.length > 95 ? g.bio.slice(0, 95).replace(/[，。；、“”‘’\s]+$/, '') + '…' : g.bio;
+    const bioHasMore = g.bio.length > 95;
+    const bioShort = bioHasMore ? g.bio.slice(0, 95).replace(/[，。；、“”‘’\s]+$/, '') + '…' : g.bio;
+    // 展开后只追加预览之后的剩余小传，避免把预览段落再重复一遍。
+    const bioRest = bioHasMore ? g.bio.slice(95).replace(/^[，。；、“”‘’\s]+/, '').trim() : '';
     const quoteText = String(g.quote || '').trim();
     const hasQuote = /[\u4e00-\u9fffA-Za-z0-9]/.test(quoteText);
     return `<div class="page container detail-page general-detail ${g.custom ? 'is-custom' : ''}">
@@ -1399,11 +1434,11 @@
       <section class="general-hero" style="--faction-color:${f.color}" aria-labelledby="generalTitle">
         <div class="gh-art"><img src="${esc(g.art)}" alt="${esc(g.name)}${g.custom ? '自建' : '官方'}原画"></div>
         <div class="gh-body">
-          <div class="gh-badges"><span class="gh-faction"><i>${f.label}</i>${f.full}</span><span class="gh-series">${esc(g.pack)}</span><span class="gh-tier">${esc(g.quality)}</span>${g.custom ? '<span class="gh-series gh-custom">我的自建</span>' : `<span class="gh-series">${g.year} 首发</span>`}</div>
+          <div class="gh-badges"><span class="gh-faction"><i>${f.label}</i>${f.full}</span><span class="gh-series">${esc(g.pack)}</span><span class="gh-tier">${esc(g.quality)}</span>${g.custom ? '<span class="gh-series gh-custom">我的自建</span>' : `<span class="gh-series">${g.year ? `${g.year} 首发` : '经典旧将'}</span>`}</div>
           <h1 id="generalTitle">${esc(g.name)}</h1>
           ${g.honor ? `<span class="gh-honor">称号 · ${esc(g.honor)}</span>` : ''}
           <p class="gh-tagline">${esc(g.tagline)}</p>
-          <div class="gh-facts"><span>体力上限 <b>${g.hp}</b></span><span>${esc(g.gender)}</span><span>${g.custom ? '自建武将' : `${esc(g.releaseDate)} 上线`}</span></div>
+          <div class="gh-facts"><span>体力上限 <b>${g.hp}</b></span><span>${esc(g.gender)}</span><span>${g.custom ? '自建武将' : (g.releaseDate ? `${esc(g.releaseDate)} 上线` : '经典旧将')}</span></div>
           ${(g.roles || []).length ? `<div class="gh-roles"><span>经典定位</span>${g.roles.map((r) => `<b>${esc(r)}</b>`).join('')}</div>` : ''}
           ${summaryText && summaryText !== g.tagline ? `<p class="gh-summary">${esc(summaryText)}</p>` : ''}
           <div class="gh-keywords"><span class="gh-keyword-main">${g.skills.map((s) => esc(s.name)).join(' · ')}</span>${mechNames.map((m) => `<span># ${esc(m)}</span>`).join('')}</div>
@@ -1440,17 +1475,17 @@
 
         <aside class="general-aside">
           <div class="side-panel">
-            <span class="kicker">PROFILE</span><h3>档案与出处</h3><p class="profile-bio-preview">${esc(bioShort)}</p>${g.bio.length > 95 ? `<details class="profile-bio-more"><summary>展开人物小传</summary><p>${esc(g.bio)}</p></details>` : ''}
+            <span class="kicker">PROFILE</span><h3>档案与出处</h3><p class="profile-bio-preview">${esc(bioShort)}</p>${bioRest ? `<details class="profile-bio-more"><summary>展开完整小传</summary><p>${esc(bioRest)}</p></details>` : ''}
             ${hasQuote ? `<blockquote class="gh-quote">“${esc(quoteText)}”<small>经典阵亡台词</small></blockquote>` : ''}
             <dl>
               <div><dt>扩展 / 系列</dt><dd>${esc(g.pack)}</dd></div>
-              <div><dt>上线日期</dt><dd>${g.custom ? '自建记录 · ' + esc(g.releaseDate) : esc(g.releaseDate)}</dd></div>
+              <div><dt>上线日期</dt><dd>${g.custom ? '自建记录 · ' + esc(g.releaseDate) : (g.releaseDate ? esc(g.releaseDate) : '经典旧将（具体日期待考）')}</dd></div>
               <div><dt>品质</dt><dd>${esc(g.quality)}</dd></div>
               <div><dt>体力 / 性别</dt><dd>${g.hp} / ${esc(g.gender)}</dd></div>
               <div><dt>原画署名</dt><dd>${esc(g.artist)}</dd></div>
-              <div><dt>来源</dt><dd>${g.custom ? '我的自建武将' : '2017–2026 已上线武将库'}</dd></div>
+              <div><dt>来源</dt><dd>${g.custom ? '我的自建武将' : '全量已上线武将库'}</dd></div>
             </dl>
-            ${g.custom ? '' : `<div class="external-links"><span>在线延伸阅读（需联网）</span><a href="https://wiki.biligame.com/sgsol/${encodeURIComponent(g.wikiTitle || g.name)}" target="_blank" rel="noopener noreferrer">BWIKI 武将页 ${icon('arrowUpRight', 13)}</a></div>`}
+            ${g.custom ? '' : `<div class="external-links"><span>在线延伸阅读（需联网）</span><a href="https://wiki.biligame.com/sgsol/${encodeURIComponent(g.wikiTitle || g.name)}" target="_blank" rel="noopener noreferrer">BWIKI 武将页 ${icon('arrowUpRight', 13)}</a></div><p class="art-source-link">${icon('image', 13)} 更多原画形态 / 头像 / 信息图 / 皮肤：<a href="https://olziyuan.hmty.top/" target="_blank" rel="noopener noreferrer">在辉弥天野资源站搜「${esc(g.name)}」 ${icon('arrowUpRight', 11)}</a></p>`}
           </div>
           <div class="side-panel skill-index-panel">
             <span class="kicker">ON THIS PAGE</span><h3>技能速查</h3>
@@ -1574,7 +1609,7 @@
         <div class="review-answers"><p class="your-wrong"><span>你的答案</span>${letters[a.choice]} · ${esc(q.options[a.choice])}</p><p class="right-answer"><span>正确答案</span>${letters[q.answer]} · ${esc(q.options[q.answer])}</p></div>
         <p class="review-explain">${icon('book', 16)} ${esc(q.explain)}</p>
       </article>`).join('')}
-    </section>` : `<div class="perfect-banner"><span class="perfect-seal">${icon('check', 28, 2.2)}</span><div><b>全对！这一轮没有错题。</b><p>可以换一种模式，或者去武将档案里挑一位近十年武将，读原文、写心得。</p></div></div>`;
+    </section>` : `<div class="perfect-banner"><span class="perfect-seal">${icon('check', 28, 2.2)}</span><div><b>全对！这一轮没有错题。</b><p>可以换一种模式，或者去武将档案里挑一位已上线武将，读原文、写心得。</p></div></div>`;
     return `<div class="page container quiz-results">
       <section class="result-hero" style="--p:${pct * 3.6}deg">
         <div class="result-ring"><div class="result-ring-inner"><b>${score}<small>/${s.questions.length}</small></b><span>本轮答对</span></div></div>
@@ -1773,7 +1808,7 @@
         <button type="button" class="modal-close" data-action="close-modal" aria-label="关闭武将工坊">${icon('close', 20)}</button>
         <span class="kicker">MY GENERAL LIBRARY</span>
         <h2 id="workshopTitle">武将工坊</h2>
-        <p class="modal-lead">导入自己的武将 JSON，或手动新建一位。内置的 ${meta.generalCount} 位近十年已上线武将不会被覆盖；自建武将、图片与笔记都保存到当前浏览器，并可随备份迁移。</p>
+        <p class="modal-lead">导入自己的武将 JSON，或手动新建一位。内置的 ${meta.generalCount} 位全量已上线武将不会被覆盖；自建武将、图片与笔记都保存到当前浏览器，并可随备份迁移。</p>
         <div class="workshop-tabs" role="tablist" aria-label="武将工坊功能">
           <button type="button" class="workshop-tab ${mode === 'import' ? 'is-active' : ''}" role="tab" aria-selected="${mode === 'import'}" data-action="workshop-tab" data-mode="import">${icon('upload', 16)} 导入 / 备份</button>
           <button type="button" class="workshop-tab ${mode === 'manual' ? 'is-active' : ''}" role="tab" aria-selected="${mode === 'manual'}" data-action="workshop-tab" data-mode="manual" ${editId ? `data-edit-id="${esc(editId)}"` : ''}>${icon('edit', 16)} ${editId ? '编辑自建武将' : '手动新建武将'}</button>
@@ -2200,7 +2235,7 @@
 
   function filteredMechanics() {
     const term = state.glossarySearch.trim().toLowerCase();
-    return mechanics.filter((m) => !term || (m.name + ' ' + m.explain).toLowerCase().includes(term));
+    return mechanics.filter((m) => !term || fuzzyTextMatch(m.name + ' ' + m.explain, term) || pinyinTargetMatch([m.name], term));
   }
   function renderGlossaryList() {
     const list = filteredMechanics();
@@ -2247,7 +2282,7 @@
     if (!src) return '';
     const term = state.conceptSearch.trim().toLowerCase();
     const group = state.conceptGroup;
-    const list = src.concepts.filter((c) => (group === 'all' || c.group === group) && (!term || (c.name + ' ' + c.explain + ' ' + c.group).toLowerCase().includes(term)));
+    const list = src.concepts.filter((c) => (group === 'all' || c.group === group) && (!term || fuzzyTextMatch(c.name + ' ' + c.explain + ' ' + c.group, term) || pinyinTargetMatch([c.name], term)));
     if (!list.length) return '<p class="px-empty">没有找到匹配的概念。试试“锁定技”“拼点”“转换技”，或清空搜索。</p>';
     return `<div class="concept-grid">${list.map((c) => `<article class="concept-card"><div class="concept-card-head"><h4>${esc(c.name)}</h4><span class="concept-group-tag">${esc(c.group)}</span></div><p>${esc(c.explain)}</p><a class="concept-src" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${esc(c.source)} ${icon('arrowUpRight', 12)}</a></article>`).join('')}</div>`;
   }
@@ -2329,9 +2364,10 @@
         <div class="section-head"><span class="kicker">SOURCES &amp; FURTHER READING</span><h2 id="resourcesTitle">资料来源与在线参考</h2><p>离线数据与在线延伸阅读分开列出：下载包内的内容无需联网；下面带 ↗ 的链接需要联网才能打开。</p></div>
         <div class="resource-grid">
           <article class="resource-card"><span class="resource-tag">离线 · 官方静态配置</span><h3>游戏原文与地图数据的根</h3><p><code>character.sgs</code>、<code>cha_spell.sgs</code>、<code>list2.sgs</code> 与 <code>cha_spellextend.sgs</code> 是名册、技能原文、皮肤编号和裴秀地图的原始公开配置；应用只保存核对日的整理结果，不依赖联网读取。</p><p class="resource-meta">核对日 ${esc(meta.updatedAt)} · 抓取与字段说明见项目 docs/数据来源.md</p></article>
-          <article class="resource-card"><span class="resource-tag">离线 · BWIKI 字段</span><h3>三国杀OL BWIKI</h3><p>2017–2026 上线日期、武将包、经典品质，以及称号、经典定位、经典画师、形象故事、阵亡台词等字段，来自逐页抓取的 BWIKI 武将页；机制与定位概念 49 条来自 BWIKI 的概念分类页面。原文与字段保真清洗后写入 data-src/ 下的 JSON。</p><a class="text-link" href="https://wiki.biligame.com/sgsol/" target="_blank" rel="noopener noreferrer">打开 BWIKI · 三国杀OL ${icon('arrowUpRight', 14)}</a></article>
+          <article class="resource-card"><span class="resource-tag">离线 · BWIKI 字段</span><h3>三国杀OL BWIKI</h3><p>武将包、经典品质，以及称号、经典定位、经典画师、形象故事、阵亡台词等字段来自逐页抓取的 BWIKI 武将页（经典旧将能匹配到的页面沿用缓存；没有页面的新增旧将留空或回退官方配置）；机制与定位概念 49 条来自 BWIKI 的概念分类页面。原文与字段保真清洗后写入 data-src/ 下的 JSON。</p><a class="text-link" href="https://wiki.biligame.com/sgsol/" target="_blank" rel="noopener noreferrer">打开 BWIKI · 三国杀OL ${icon('arrowUpRight', 14)}</a></article>
           <article class="resource-card"><span class="resource-tag">规则与数值 · 官方公告 + 社区补注</span><h3>游戏模式与数值来源</h3><p>模式规则以三国杀OL官网《模式介绍》与官方公告为主：斗地主（2023-05-19、2025-09-22）、单骑无双（2024-07-29 维护公告）、国战（2018-11-06 基础规则 / 2019-04-19 鏖战）等；单骑部分细节参考 2024-12 社区攻略并在卡片内标注。每个模式卡片底部逐条列出依据与核对日期。</p><a class="text-link" href="https://www.sanguosha.com/mode" target="_blank" rel="noopener noreferrer">打开官方模式介绍 ${icon('arrowUpRight', 14)}</a></article>
           <article class="resource-card"><span class="resource-tag">离线重实现 · 灵感来源</span><h3>裴秀 · 十六州路线</h3><p>社区工具 peixiu.hmty.top 的玩法呈现给了我们很大帮助。本应用没有整站复制它，而是读取官方 <code>PXcell</code> / <code>PXreward</code> 数据，独立实现了离线路线搜索、状态切换与内容格取走逻辑；原站可作对照与补充阅读。方位图的轮廓来自公开的 DataV.GeoAtlas 省级边界数据（简化示意）。</p><a class="text-link" href="https://peixiu.hmty.top/" target="_blank" rel="noopener noreferrer">打开 peixiu.hmty.top ${icon('arrowUpRight', 14)}</a></article>
+          <article class="resource-card"><span class="resource-tag">离线 · 更新工具</span><h3>辉弥天野资源站 · 全量更新</h3><p><a href="https://olziyuan.hmty.top/" target="_blank" rel="noopener noreferrer">olziyuan.hmty.top</a> 展示武将经典原画、头像、信息图与皮肤；本应用使用它同源的官方 <code>character.sgs</code> / <code>cha_spell.sgs</code> 和官方图片入口。全量工具 <code>tools/update_library.py</code> 会筛出正式上线武将（含经典旧将）、同名模式版本只留主版本，补齐缺失原画并重算技能解释。详细步骤、失败处理和 GitHub 链接更换见 <a href="docs/使用手册.html" target="_blank" rel="noopener noreferrer">使用手册</a>。</p><a class="text-link" href="docs/使用手册.html" target="_blank" rel="noopener noreferrer">打开使用手册 ${icon('arrowUpRight', 14)}</a></article>
         </div>
         <p class="resource-note">${icon('info', 15)} 尊重作者与版权：外部网站仅作为参考与链接来源；离线内容取自官方公开静态配置及社区公开 wiki 元数据，仅供个人学习。若需转载、公开分发或商业使用，请先取得相关权利人 / 站点的许可。</p>
       </section>

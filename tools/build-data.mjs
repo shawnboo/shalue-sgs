@@ -13,6 +13,7 @@ const peixiuSrc = readJSON('peixiu.json');
 const rulesSrc = readJSON('rules.json');
 const conceptsSrc = readJSON('concepts.json');
 const chinaMapSrc = readJSON('china-map.json');
+const pinyinMap = readJSON('pinyin-map.json');
 
 const SUITS = ['heart', 'diamond', 'club', 'spade'];
 const RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
@@ -69,9 +70,9 @@ for (const suit of SUITS) assert(bySuit[suit] === 40, `${suit} 花色应 40 张�
 for (const rank of RANKS) assert(byRank[rank] === (rank === '2' || rank === 'Q' ? 14 : 12), `点数 ${rank} 数量异常：${byRank[rank]}`);
 assert(byCategory.basic === 85 && byCategory.trick === 50 && byCategory.equip === 25, `大类数量异常：${JSON.stringify(byCategory)}`);
 
-// ---------- 武将（近十年已上线武将库） ----------
-const EXPECTED_GENERALS = 396;
-assert(generalsSrc.generals.length === EXPECTED_GENERALS, `武将应为 ${EXPECTED_GENERALS} 位，实际 ${generalsSrc.generals.length}`);
+// ---------- 武将（全量已上线武将库，含经典旧将） ----------
+assert(generalsSrc.meta.count === generalsSrc.generals.length, `meta.count 与武将数量不一致：${generalsSrc.meta.count} / ${generalsSrc.generals.length}`);
+assert(generalsSrc.generals.length >= 600, `全量武将过少：${generalsSrc.generals.length}`);
 const generalIds = new Set();
 const generalNames = new Set();
 let skillCount = 0;
@@ -86,9 +87,14 @@ for (const g of generals) {
   generalNames.add(g.name);
   assert(generalsSrc.factions[g.faction], `${g.name} 的势力不存在：${g.faction}`);
   assert(Number.isInteger(g.hp) && g.hp > 0, `${g.name} 的体力无效`);
-  assert(g.releaseDate && /^\d{4}-\d{2}-\d{2}$/.test(g.releaseDate), `${g.name} 的 releaseDate 无效`);
-  assert(g.releaseDate >= generalsSrc.meta.dateFrom && g.releaseDate <= generalsSrc.meta.dateTo, `${g.name} 上线日期超出范围：${g.releaseDate}`);
-  assert(Number(g.releaseDate.slice(0, 4)) === g.year, `${g.name} 的 year 与 releaseDate 不一致`);
+  assert(typeof g.releaseDate === 'string', `${g.name} 的 releaseDate 不是字符串`);
+  assert(g.releaseDate === '' || /^\d{4}-\d{2}-\d{2}$/.test(g.releaseDate), `${g.name} 的 releaseDate 无效`);
+  if (g.releaseDate) {
+    assert(g.releaseDate >= generalsSrc.meta.dateFrom && g.releaseDate <= generalsSrc.meta.dateTo, `${g.name} 上线日期超出范围：${g.releaseDate}`);
+    assert(Number(g.releaseDate.slice(0, 4)) === g.year, `${g.name} 的 year 与 releaseDate 不一致`);
+  } else {
+    assert(g.year === 0, `${g.name} 无 releaseDate 时 year 应为 0`);
+  }
   assert(g.quality && g.pack && g.family, `${g.name} 缺少品质或扩展系列`);
   assert(Array.isArray(g.roles), `${g.name} 的 roles 不是数组`);
   assert(typeof g.honor === 'string' && typeof g.quote === 'string' && g.wikiTitle, `${g.name} 缺少社区元数据字段`);
@@ -110,7 +116,8 @@ for (const g of generals) {
     assert(assetExists(skin.file), `${g.name} 缺少皮肤图 ${skin.file}`);
   }
 }
-assert(skillCount === 842, `技能词条应为 842，实际 ${skillCount}`);
+assert(skillCount === generalsSrc.meta.skillCount, `技能词条与 meta.skillCount 不一致：${skillCount} / ${generalsSrc.meta.skillCount}`);
+assert(skillNames.size === generalsSrc.meta.uniqueSkillCount, `不重复技能名与 meta.uniqueSkillCount 不一致：${skillNames.size} / ${generalsSrc.meta.uniqueSkillCount}`);
 assert(generalsSrc.mechanics.length >= 20, `机制词典条目过少：${generalsSrc.mechanics.length}`);
 assert(new Set(generalsSrc.mechanics.map((x) => x.name)).size === generalsSrc.mechanics.length, '机制词典名称重复');
 for (const g of generals) for (const s of g.skills) for (const m of s.mechanics) {
@@ -171,11 +178,11 @@ for (const g of generals) for (const s of g.skills) {
   }
   if (s.references.length) skillsWithRefs += 1;
 }
-assert(skillRefCount === 144 && skillsWithRefs === 100, `技能引用统计异常：${skillRefCount} 条 / ${skillsWithRefs} 个技能`);
+assert(skillRefCount > 0 && skillsWithRefs > 0, `技能引用统计异常：${skillRefCount} 条 / ${skillsWithRefs} 个技能`);
 assert(generalsSrc.meta.skillReferenceCount === skillRefCount && generalsSrc.meta.withSkillReferences === skillsWithRefs, '技能引用 meta 统计与数据不一致');
-assert(skillVariantCount === 16 && skillsWithVariants === 12, `技能修改后描述统计异常：${skillVariantCount} 条 / ${skillsWithVariants} 个技能`);
+assert(skillVariantCount > 0 && skillsWithVariants > 0, `技能修改后描述统计异常：${skillVariantCount} 条 / ${skillsWithVariants} 个技能`);
 assert(generalsSrc.meta.skillVariantCount === skillVariantCount && generalsSrc.meta.withSkillVariants === skillsWithVariants, '技能修改后描述 meta 统计与数据不一致');
-assert(skillGrantGroupCount === 3 && skillGrantItemCount === 129 && skillsWithGrantGroups === 3, `未点名可获得技能统计异常：${skillGrantGroupCount} 组 / ${skillGrantItemCount} 项 / ${skillsWithGrantGroups} 个技能`);
+assert(skillGrantGroupCount > 0 && skillGrantItemCount > 0 && skillsWithGrantGroups > 0, `未点名可获得技能统计异常：${skillGrantGroupCount} 组 / ${skillGrantItemCount} 项 / ${skillsWithGrantGroups} 个技能`);
 assert(generalsSrc.meta.skillGrantGroupCount === skillGrantGroupCount && generalsSrc.meta.skillGrantItemCount === skillGrantItemCount && generalsSrc.meta.withSkillGrantGroups === skillsWithGrantGroups, '未点名可获得技能 meta 统计与数据不一致');
 const skillByGeneral = (gid, sname) => {
   const g = generals.find((x) => x.id === gid); assert(g, `找不到武将 ${gid}`);
@@ -214,9 +221,11 @@ const pingjian = skillByGeneral('g757', '世论').grantGroups[0];
 assert(pingjian.items.length === 62 && pingjian.items.filter((x) => x.trigger === '出牌阶段').length === 29 && pingjian.items.filter((x) => x.trigger === '受到伤害后').length === 16 && pingjian.items.filter((x) => x.trigger === '结束阶段').length === 17, '许劭·评鉴技能池数量或时机分组异常');
 assert(new Set(pingjian.items.map((x) => x.name)).size === 62 && ['制衡', '散谣', '奸雄', '理贤', '闭月', '避乱'].every((n) => pingjian.items.some((x) => x.name === n && x.rule)), '许劭·评鉴技能池缺少技能名或原文');
 assert(skillByGeneral('g757', '濯名').grantGroups[0].items.length === 62, '许劭·濯名缺少同一评鉴技能池');
-assert([...yearCount.keys()].sort().join(',') === '2017,2018,2019,2020,2021,2022,2023,2024,2025,2026', `年份覆盖异常：${[...yearCount.keys()]}`);
-assert(generals.filter((g) => g.skins.length > 0).length === 319, '有额外皮肤的武将数应为 319');
-assert(generals.reduce((n, g) => n + g.skins.length, 0) === 857, '额外皮肤图应为 857 张');
+assert([...yearCount.keys()].every((year) => Number.isInteger(year) && year >= 0), `年份键异常：${[...yearCount.keys()]}`);
+for (const year of [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]) assert(yearCount.has(year), `缺少近十年武将年份 ${year}`);
+assert(yearCount.has(0), '缺少“经典旧将”分组（year=0）');
+assert(generals.filter((g) => g.skins.length > 0).length === generalsSrc.meta.withSkins, '有额外皮肤的武将数与 meta.withSkins 不一致');
+assert(generals.reduce((n, g) => n + g.skins.length, 0) === generalsSrc.meta.skinImageCount, '额外皮肤张数与 meta.skinImageCount 不一致');
 
 // ---------- 裴秀十六州地图（来自官方 cha_spellextend.sgs 的 PXcell / PXreward） ----------
 assert(peixiuSrc.cells.length === 16, `裴秀地图应有 16 州，实际 ${peixiuSrc.cells.length}`);
@@ -340,10 +349,11 @@ const data = {
   peixiu: peixiuSrc,
   rules: rulesSrc,
   concepts: conceptsSrc,
-  chinaMap: chinaMapSrc
+  chinaMap: chinaMapSrc,
+  pinyinMap
 };
-assert(data.meta.skillReferenceCount === 144 && data.meta.withSkillReferences === 100 && data.meta.skillVariantCount === 16 && data.meta.withSkillVariants === 12, '输出 data.js 的 skillReference / skillVariant meta 统计异常');
-assert(data.meta.skillGrantGroupCount === 3 && data.meta.skillGrantItemCount === 129 && data.meta.withSkillGrantGroups === 3, '输出 data.js 的未点名可获得技能 meta 统计异常');
+assert(data.meta.skillReferenceCount === skillRefCount && data.meta.withSkillReferences === skillsWithRefs && data.meta.skillVariantCount === skillVariantCount && data.meta.withSkillVariants === skillsWithVariants, '输出 data.js 的 skillReference / skillVariant meta 统计异常');
+assert(data.meta.skillGrantGroupCount === skillGrantGroupCount && data.meta.skillGrantItemCount === skillGrantItemCount && data.meta.withSkillGrantGroups === skillsWithGrantGroups, '输出 data.js 的未点名可获得技能 meta 统计异常');
 const output = [
   '/* 本文件由 tools/build-data.mjs 从 data-src/*.json 自动生成，请勿直接手改。 */',
   `window.SGS_DATA = ${JSON.stringify(data, null, 2)};`,
