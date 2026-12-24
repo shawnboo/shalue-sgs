@@ -14,6 +14,7 @@ const rulesSrc = readJSON('rules.json');
 const conceptsSrc = readJSON('concepts.json');
 const chinaMapSrc = readJSON('china-map.json');
 const pinyinMap = readJSON('pinyin-map.json');
+const cultureSrc = readJSON('culture.json');
 
 const SUITS = ['heart', 'diamond', 'club', 'spade'];
 const RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
@@ -280,6 +281,66 @@ for (const s of chinaMapSrc.states) {
   assert(Math.abs(s.xp - s.x / cmW * 100) < 0.1 && Math.abs(s.yp - s.y / cmH * 100) < 0.1, `${s.name} 的百分比坐标与 x/y 不一致`);
 }
 
+// ---------- 三国百科全书 · 文史卷（人工整理；与游戏数据分层的真实史传 / 文学知识） ----------
+assert(Array.isArray(cultureSrc.sources) && cultureSrc.sources.length >= 6, '文史数据缺少书籍来源');
+assert(Array.isArray(cultureSrc.timeline) && cultureSrc.timeline.length >= 18, '文史时间轴节点不足');
+assert(Array.isArray(cultureSrc.themes) && cultureSrc.themes.length >= 8, '文史深度专题不足');
+assert(Array.isArray(cultureSrc.idioms) && cultureSrc.idioms.length >= 14, '典故 / 演义辨析不足');
+assert(Array.isArray(cultureSrc.institutions) && cultureSrc.institutions.length >= 8, '制度词条不足');
+assert(Array.isArray(cultureSrc.authors) && cultureSrc.authors.length >= 6, '史家 / 作者小传不足');
+assert(Array.isArray(cultureSrc.profiles) && cultureSrc.profiles.length >= 24, '人物文史名片不足');
+const cultureSourceIds = new Set();
+for (const s of cultureSrc.sources) {
+  assert(s.id && s.title && s.author && s.era && s.kind && s.note && s.url, `史料来源字段不全：${s.title || s.id}`);
+  assert(!cultureSourceIds.has(s.id), `史料来源 id 重复：${s.id}`);
+  assert(/^https:\/\//.test(s.url), `史料来源链接无效：${s.title}`);
+  cultureSourceIds.add(s.id);
+}
+const cultureSeenIds = { timeline: new Set(), themes: new Set(), idioms: new Set(), institutions: new Set(), authors: new Set(), profiles: new Set() };
+const citeCulture = (owner, ids) => {
+  assert(Array.isArray(ids) && ids.length > 0, `文史条目缺来源：${owner}`);
+  for (const id of ids) assert(cultureSourceIds.has(id), `文史条目引用未知来源 ${id}：${owner}`);
+};
+let previousYear = 0;
+for (const e of cultureSrc.timeline) {
+  assert(/^\d{3,4}$/.test(e.year) && Number(e.year) > previousYear && Number(e.year) <= 280, `时间轴年份无效或未升序：${e.year}`);
+  previousYear = Number(e.year);
+  assert(e.era && e.title && e.summary && e.lesson && Array.isArray(e.figures), `时间轴字段不全：${e.year}`);
+  assert(!cultureSeenIds.timeline.has(e.title), `时间轴标题重复：${e.title}`);
+  cultureSeenIds.timeline.add(e.title);
+  citeCulture(e.title, e.sources);
+}
+for (const e of cultureSrc.themes) {
+  assert(e.id && e.kicker && e.title && e.lead && Array.isArray(e.body) && e.body.length >= 3, `文史专题不完整：${e.title || e.id}`);
+  assert(!cultureSeenIds.themes.has(e.id), `文史专题 id 重复：${e.id}`);
+  cultureSeenIds.themes.add(e.id);
+  citeCulture(e.title, e.sources);
+}
+for (const e of cultureSrc.idioms) {
+  assert(e.id && e.term && e.label && e.story && e.history && e.novel && Array.isArray(e.people), `典故字段不全：${e.term || e.id}`);
+  assert(!cultureSeenIds.idioms.has(e.id), `典故 id 重复：${e.id}`);
+  cultureSeenIds.idioms.add(e.id);
+  citeCulture(e.term, e.sources);
+}
+for (const e of cultureSrc.institutions) {
+  assert(e.term && e.kicker && e.text, `制度词条字段不全：${e.term || '?'}`);
+  assert(!cultureSeenIds.institutions.has(e.term), `制度词条重复：${e.term}`);
+  cultureSeenIds.institutions.add(e.term);
+  citeCulture(e.term, e.sources);
+}
+for (const e of cultureSrc.authors) {
+  assert(e.name && e.era && e.role && e.note, `史家 / 作者字段不全：${e.name || '?'}`);
+  assert(!cultureSeenIds.authors.has(e.name), `史家 / 作者重复：${e.name}`);
+  cultureSeenIds.authors.add(e.name);
+  citeCulture(e.name, e.sources);
+}
+for (const e of cultureSrc.profiles) {
+  assert(e.name && e.life && e.identity && e.history && e.literature, `人物文史名片不全：${e.name || '?'}`);
+  assert(!cultureSeenIds.profiles.has(e.name), `人物文史名片重复：${e.name}`);
+  cultureSeenIds.profiles.add(e.name);
+  citeCulture(e.name, e.sources);
+}
+
 // ---------- 固定题库（卡牌识记；技能题由运行时按当前武将库生成） ----------
 const questions = [];
 const allQuestionIds = new Set();
@@ -304,7 +365,7 @@ assert(questions.filter((q) => q.domain === 'cards').length >= 24, '卡牌固定
 // ---------- 写出浏览器数据 ----------
 const data = {
   meta: {
-    title: '杀略 · 三国杀OL研习台',
+    title: '杀略 · 三国百科全书 · 三国杀OL研习台',
     updatedAt: generalsSrc.meta.updatedAt,
     deckName: cardsSrc.meta.deckName,
     deckShortName: cardsSrc.meta.deckShortName,
@@ -350,7 +411,8 @@ const data = {
   rules: rulesSrc,
   concepts: conceptsSrc,
   chinaMap: chinaMapSrc,
-  pinyinMap
+  pinyinMap,
+  culture: cultureSrc
 };
 assert(data.meta.skillReferenceCount === skillRefCount && data.meta.withSkillReferences === skillsWithRefs && data.meta.skillVariantCount === skillVariantCount && data.meta.withSkillVariants === skillsWithVariants, '输出 data.js 的 skillReference / skillVariant meta 统计异常');
 assert(data.meta.skillGrantGroupCount === skillGrantGroupCount && data.meta.skillGrantItemCount === skillGrantItemCount && data.meta.withSkillGrantGroups === skillsWithGrantGroups, '输出 data.js 的未点名可获得技能 meta 统计异常');
@@ -368,4 +430,5 @@ console.log(`✓ 机制词典 ${generalsSrc.mechanics.length} 条；固定题库
 console.log(`✓ 技能原文占位符修复 4 条（矜名 / 思泣 / 理贤 / 元嫡）+ 排版清洗；技能引用解释 ${skillRefCount} 条，覆盖 ${skillsWithRefs} 个技能；技能修改后描述 ${skillVariantCount} 条，覆盖 ${skillsWithVariants} 个技能；未点名可获得技能 ${skillGrantGroupCount} 组 / ${skillGrantItemCount} 项`);
 console.log(`✓ 裴秀十六州地图 ${peixiuSrc.cells.length} 州 / ${peixiuSrc.rewards.length} 条城市技能（官方 PXcell / PXreward）`);
 console.log(`✓ 规则数值百科 ${rulesSrc.values.reduce((n, g) => n + g.items.length, 0)} 条数值 / ${rulesSrc.modes.length} 个模式；社区概念 ${conceptsSrc.concepts.length} 条；方位图 ${chinaMapSrc.provinces.length} 个省级轮廓 + ${chinaMapSrc.inset.paths.length} 个插图要素 / ${chinaMapSrc.states.length} 个点位`);
+console.log(`✓ 文史百科 ${cultureSrc.timeline.length} 个时间节点 / ${cultureSrc.themes.length} 篇专题 / ${cultureSrc.idioms.length} 个典故辨析 / ${cultureSrc.institutions.length} 个制度词条 / ${cultureSrc.authors.length} 位史家作者 / ${cultureSrc.profiles.length} 张人物文史名片`);
 console.log(`✓ 已写出 ${path.relative(root, path.join(root, 'js', 'data.js'))}（${(Buffer.byteLength(output) / 1024).toFixed(1)} KB）`);

@@ -691,7 +691,7 @@ async function main() {
     if ([1024, 680, 360].includes(width)) await shot(`audit-home-${width}.png`);
     if (width === 360) {
       const fit = await evaluate(`({ nav: Array.from(document.querySelectorAll('.nav-link')).map(el => { const r=el.getBoundingClientRect(); return r.left>=-0.5 && r.right<=window.innerWidth+0.5; }), progress: (() => { const r=document.querySelector('.progress-pill').getBoundingClientRect(); return r.left>=0 && r.right<=window.innerWidth+0.5; })() })`);
-      check(fit.nav.every(Boolean) && fit.progress, '360 宽度下五项导航与进度胶囊都完整可见', JSON.stringify(fit));
+      check(fit.nav.every(Boolean) && fit.progress, '360 宽度下六项导航与进度胶囊都完整可见', JSON.stringify(fit));
     }
     await go('#/cards', '#cardResults');
     if (!(await evaluate('!!document.querySelector(".card-tile")'))) await click('[data-action="set-card-view"][data-view="grid"]');
@@ -727,6 +727,25 @@ async function main() {
   const restoredStudy = await readStudy();
   check(restoredStudy.mistakeCleared === restoreProgressValue.mistakeCleared && Object.keys(restoredStudy.mistakeBook || {}).length === 0 && restoredStudy.quizStats.mixed.sessions === beforeRestore.quizStats.mixed.sessions && restoredStudy.masteredGenerals.includes('g711') && restoredStudy.notes['g:g711'] === beforeRestore.notes['g:g711'] && (await evaluate('document.querySelector("#toast").textContent')).includes('已恢复学习进度与错题本'), '带 progress 的备份可恢复学习进度与错题本，并保留原有个性笔记');
 
+  // v6.0：从游戏研习台扩展为“三国百科全书”：文史卷 + 游戏数据透视。
+  await go('#/encyclopedia', '.encyclopedia-page');
+  check((await evaluate('document.title')) === '文史百科 · 杀略', '文史百科页面与文档标题正确');
+  const encInfo = await evaluate(`({timeline:document.querySelectorAll('.culture-time-item').length,themes:document.querySelectorAll('.culture-theme').length,idioms:document.querySelectorAll('.culture-idiom-card').length,terms:document.querySelectorAll('.culture-term-card').length,profiles:document.querySelectorAll('.culture-person-card').length,authors:document.querySelectorAll('.culture-author-card').length,books:document.querySelectorAll('.culture-book-card').length,game:document.querySelectorAll('.culture-game-card').length,nav:document.querySelectorAll('.nav-link').length,links:document.querySelectorAll('.culture-book-card a').length})`);
+  check(encInfo.timeline === 20 && encInfo.themes === 9 && encInfo.idioms === 15 && encInfo.terms === 8 && encInfo.profiles === 25 && encInfo.authors === 8 && encInfo.books === 7 && encInfo.game === 4 && encInfo.nav === 6 && encInfo.links >= 7, '文史百科含 20 时间节点 / 9 专题 / 15 典故 / 8 制度 / 25 人物 / 8 作者 / 7 史料 / 4 游戏知识卡与六项主导航', JSON.stringify(encInfo));
+  const dailyBefore = await evaluate('document.querySelector(".culture-daily h2").textContent');
+  await click('[data-action="next-culture-idiom"]');
+  await sleep(180);
+  check(dailyBefore !== (await evaluate('document.querySelector(".culture-daily h2").textContent')) && (await evaluate('document.querySelector(".culture-daily .culture-compare").textContent')).includes('史书 / 史料里'), '“换一则”可以轮换每日文史卡，并并列显示史书 / 演义两种视角');
+  await evaluate('document.querySelector(".culture-theme > summary").click()');
+  await sleep(100);
+  check(await evaluate('document.querySelector(".culture-theme").open && document.querySelector(".culture-theme .culture-theme-body p").textContent.includes("三国志") && document.querySelectorAll(".culture-idiom-card .ci-label.is-historical").length>0 && document.querySelectorAll(".culture-idiom-card .ci-label.is-literary").length>0 && document.querySelector("#encyclopediaIdioms").textContent.includes("草船借箭")'), '深度专题可展开阅读；典故卡片以色彩区分史传有据与演义虚构（如草船借箭）');
+  check(await evaluate('document.querySelector("#encyclopediaGame").textContent.includes("马术") && document.querySelector("#encyclopediaGame").textContent.includes("蛮王") && document.querySelector("#encyclopediaGame").textContent.includes("最长的一条技能原文")'), '游戏百科显示同名技能 / 机制热词 / 最长技能原文等数据透视');
+  await shot('desktop-encyclopedia.png', { full: true });
+  await click('[data-action="search-skill-from-encyclopedia"]');
+  await waitFor('location.hash === "#/generals" && document.querySelector(".results-meta").textContent.includes("技能名匹配")', 5000, '从游戏百科最长技能跳到武将搜索');
+  check((await evaluate('document.querySelector(".results-meta").textContent.includes("蛮王") && document.querySelector(".gt-name").textContent.includes("孟获")')), '“到武将档案搜这条技能”按钮能把最长技能直接带入搜索并命中 SP孟获');
+  await go('#/general/g1', '.general-hero');
+  check(await evaluate('!!document.querySelector("#heritageNotes") && document.querySelector(".heritage-facts").textContent.includes("玄德") && document.querySelector("#heritageNotes").textContent.includes("三顾茅庐") && document.querySelector("#heritageNotes").textContent.includes("桃园结义") && !!document.querySelector("#heritageNotes a[href=\\"#/encyclopedia\\"]")'), '刘备等有专门文史资料的武将详情页显示“文史里的TA”及史传/演义对读、相关典故与百科入口');
   const relevantConsoleErrors = consoleErrors.filter((t) => !/favicon|ERR_ABORTED|Failed to load resource.*ERR_FILE_NOT_FOUND/i.test(t));
   check(pageErrors.length === 0, '页面无未捕获异常', pageErrors.join(' | '));
   check(relevantConsoleErrors.length === 0, '控制台无报错', relevantConsoleErrors.join(' | '));
