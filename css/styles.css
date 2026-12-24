@@ -2235,3 +2235,5 @@ a.footer-btn { text-decoration: none; }
 .art-source-link .icon { flex-shrink: 0; margin-top: 3px; }
 .art-source-link a { color: var(--cinnabar-deep); font-weight: 600; text-decoration: none; }
 .art-source-link a:hover { text-decoration: underline; }
+/* v5.6 分层搜索的命中类型标签（名称 / 称号 / 技能名 / 全文） */
+.search-mode { display: inline-block; margin-left: 6px; padding: 1px 7px; border: 1px solid rgba(70, 97, 80, .16); border-radius: 999px; background: rgba(70, 97, 80, .06); color: var(--ink-mute); font-size: 10px; font-weight: 600; white-space: nowrap; }

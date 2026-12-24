@@ -240,6 +240,28 @@ async function main() {
   await setInput('#generalSearch', 'wolongzhugeliang');
   await waitFor('document.querySelectorAll(".general-tile").length === 2 && Array.from(document.querySelectorAll(".gt-name")).some((e) => e.textContent === "卧龙诸葛亮") && Array.from(document.querySelectorAll(".gt-name")).some((e) => e.textContent === "界卧龙诸葛亮")', 4000, '全拼 wolongzhugeliang 命中卧龙诸葛亮 / 界卧龙诸葛亮');
   check((await evaluate('Array.from(document.querySelectorAll(".gt-name")).map((e) => e.textContent).sort().join("|")')) === '卧龙诸葛亮|界卧龙诸葛亮', '武将搜索支持全拼（wolongzhugeliang → 卧龙诸葛亮 / 界卧龙诸葛亮）');
+  // v5.6：全名 / 名字中的字 / 拼音首字母精确回归 + 分层搜索避免技能等拼音噪音
+  await setInput('#generalSearch', 'sly');
+  await waitFor('document.querySelectorAll(".general-tile").length === 1 && document.querySelector(".gt-name").textContent === "孙鲁育" && document.querySelector(".results-meta").textContent.includes("名称匹配")', 4000, '拼音首字母 sly 命中孙鲁育');
+  check((await evaluate('document.querySelector(".gt-name").textContent')) === '孙鲁育' && (await evaluate('document.querySelector(".results-meta").textContent')).includes('名称匹配'), '首字母 sly → 孙鲁育（只显示名称匹配，不带出技能 / 称号等无关拼音命中）');
+  await setInput('#generalSearch', '鲁育');
+  await waitFor('document.querySelectorAll(".general-tile").length === 1 && document.querySelector(".gt-name").textContent === "孙鲁育"', 4000, '名字中的字“鲁育”命中孙鲁育');
+  check((await evaluate('document.querySelectorAll(".general-tile").length')) === 1 && (await evaluate('document.querySelector(".gt-name").textContent')) === '孙鲁育', '名字中的字搜索：鲁育 → 孙鲁育（不再混入正文提到该名字的其他武将）');
+  await setInput('#generalSearch', '育');
+  await waitFor('document.querySelectorAll(".general-tile").length === 1 && document.querySelector(".gt-name").textContent === "孙鲁育"', 4000, '名字中的单字“育”命中孙鲁育');
+  check((await evaluate('document.querySelector(".gt-name").textContent')) === '孙鲁育', '单字搜索：育 → 孙鲁育');
+  await setInput('#generalSearch', 'lb');
+  await waitFor('document.querySelectorAll(".general-tile").length === 6', 4000, '首字母 lb 只命中刘备、吕布等名称匹配');
+  check(await evaluate('(() => { const n=Array.from(document.querySelectorAll(".gt-name")).map((e)=>e.textContent); return n.includes("刘备") && n.includes("吕布") && !n.includes("孙鲁班"); })()'), '首字母 lb 不再把“孙鲁班”这类后半段包含 lb 的名字当命中');
+  await setInput('#generalSearch', '连营');
+  await waitFor('document.querySelectorAll(".general-tile").length === 2 && document.querySelector(".results-meta").textContent.includes("技能名匹配")', 4000, '技能名“连营”命中界陆逊 / 陆逊');
+  check((await evaluate('Array.from(document.querySelectorAll(".gt-name")).map((e) => e.textContent).sort().join("|")')) === '界陆逊|陆逊', '技能名搜索：连营 → 界陆逊 / 陆逊（高于全文匹配）');
+  await setInput('#generalSearch', 'lianying');
+  await waitFor('document.querySelectorAll(".general-tile").length === 2 && document.querySelector(".results-meta").textContent.includes("技能名匹配")', 4000, '技能名拼音 lianying 命中界陆逊 / 陆逊');
+  check((await evaluate('Array.from(document.querySelectorAll(".gt-name")).map((e) => e.textContent).sort().join("|")')) === '界陆逊|陆逊', '技能名拼音搜索：lianying → 界陆逊 / 陆逊');
+  await setInput('#generalSearch', 'tao');
+  await waitFor('document.querySelectorAll(".general-tile").length === 1 && document.querySelector(".gt-name").textContent === "陶谦"', 4000, '拼音 tao 只命中名称陶谦而不是技能 / 称号噪音');
+  check((await evaluate('document.querySelector(".gt-name").textContent')) === '陶谦' && (await evaluate('document.querySelector(".results-meta").textContent')).includes('名称匹配'), '拼音 tao → 陶谦（此前被技能 / 称号等拼音噪声淹没的问题修复）');
   await setInput('#generalSearch', '');
   await waitFor('document.querySelectorAll(".general-tile").length === 24', 4000, '清空拼音搜索');
 

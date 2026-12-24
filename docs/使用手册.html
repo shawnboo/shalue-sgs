@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>杀略 · 使用与更新手册（v5.5）</title>
+<title>杀略 · 使用与更新手册（v5.6）</title>
 <style>
 :root { --ink:#1f2d27; --muted:#647268; --paper:#f6f0e2; --card:#fffdf6; --line:rgba(55,73,59,.16); --red:#9b4032; --green:#26584a; --gold:#9c6e32; }
 * { box-sizing:border-box; }
@@ -47,8 +47,8 @@ footer { margin-top:25px; color:var(--muted); font-size:12px; text-align:center;
 <header class="hero">
   <span class="kicker">SHALUE · FIELD MANUAL</span>
   <h1>杀略 · 使用与更新手册</h1>
-  <p>面向三国杀OL研习台的本地使用、从官方静态配置更新、验证和 GitHub Pages 发布。v5.5 · 2026-12-23。</p>
-  <div class="badges"><span>613 位全量已上线武将</span><span>1246 个技能词条</span><span>含经典旧将</span><span>拼音首字母搜索</span><span>离线可用</span></div>
+  <p>面向三国杀OL研习台的本地使用、从官方静态配置更新、验证和 GitHub Pages 发布。v5.6 · 2026-12-24。</p>
+  <div class="badges"><span>613 位全量已上线武将</span><span>1246 个技能词条</span><span>含经典旧将</span><span>名称优先分层搜索</span><span>离线可用</span></div>
 </header>
 
 <nav class="toc" aria-label="目录">
@@ -63,16 +63,26 @@ footer { margin-top:25px; color:var(--muted); font-size:12px; text-align:center;
     <li>本地 Docker：<a href="http://127.0.0.1:8520/">http://127.0.0.1:8520/</a></li>
     <li>源仓库：<a href="https://github.com/shawnboo/shalue-sgs">github.com/shawnboo/shalue-sgs</a></li>
   </ul>
-  <h3>搜索</h3>
-  <p>武将档案支持：原文片段、外号 / 称号、技能名、系列或自己的笔记；也可以输入<strong>不含声调的拼音全拼或拼音首字母</strong>。例如：</p>
+  <h3>搜索：名称优先的分层匹配</h3>
+  <p>搜索从高到低分四层：<strong>武将名称 → 称号 → 技能名 → 全文（技能原文、背景、系列、定位、笔记等）</strong>。只要上一层有结果，就不再显示下一层，避免拼音首字母因为技能名 / 称号的相近读音混入无关武将。</p>
+  <ul>
+    <li><strong>全名 / 名字中的字</strong>：输入完整名字或任意连续片段。例如 <code>孙鲁育</code>、<code>鲁育</code>、<code>育</code> 都只命中孙鲁育。</li>
+    <li><strong>名字拼音全拼 / 首字母</strong>：<code>sly</code>、<code>sunluyu</code> → 孙鲁育；<code>wolongzhugeliang</code> → 卧龙诸葛亮、界卧龙诸葛亮。支持首字母与全拼混输（如 <code>slyu</code>）。首字母缩写<strong>只从名字开头匹配</strong>：<code>lb</code> 命中刘备、吕布等，不会命中“孙鲁班”。</li>
+    <li><strong>技能名（中文或拼音）</strong>：<code>连营</code>、<code>lianying</code> → 界陆逊、陆逊。技能名命中后不会继续用技能正文的无关字词凑数。</li>
+    <li><strong>称号</strong>：<code>舍身饲虎</code>、<code>sssh</code> → 孙鲁育。</li>
+    <li><strong>全文回退</strong>：以上都没有直接命中时，才搜技能原文、小传、系列、定位、机制、自己的笔记。比如 <code>我的连招</code> 可以找到写了这条笔记的武将。</li>
+  </ul>
   <table>
-    <tr><th>输入</th><th>命中</th></tr>
-    <tr><td><code>jwlzgl</code></td><td>界卧龙诸葛亮（界 卧 龙 诸 葛 亮 的首字母）</td></tr>
-    <tr><td><code>wolongzhugeliang</code></td><td>卧龙诸葛亮、界卧龙诸葛亮等含此拼音的名字</td></tr>
-    <tr><td><code>lejin</code></td><td>乐进（多音字按内置默认读音；姓名/技能/称号/系列参与拼音匹配）</td></tr>
-    <tr><td><code>tao</code>（牌堆图谱）</td><td>桃、桃园结义（牌名拼音匹配；规则正文仍可按中文关键词搜）</td></tr>
+    <tr><th>输入</th><th>当前结果</th><th>命中层</th></tr>
+    <tr><td><code>sly</code> / <code>sunluyu</code></td><td>孙鲁育</td><td>名称（首字母 / 全拼）</td></tr>
+    <tr><td><code>鲁育</code> / <code>育</code></td><td>孙鲁育</td><td>名称中的字</td></tr>
+    <tr><td><code>lb</code></td><td>刘备、吕布、刘表、刘辩、刘巴、吕伯奢</td><td>名称（首字母前缀）</td></tr>
+    <tr><td><code>连营</code> / <code>lianying</code></td><td>界陆逊、陆逊</td><td>技能名</td></tr>
+    <tr><td><code>tao</code></td><td>陶谦（不再被技能 / 称号拼音淹没）</td><td>名称（全拼）</td></tr>
+    <tr><td><code>我的连招</code>（在魔孙权笔记中）</td><td>魔孙权</td><td>全文 / 笔记回退</td></tr>
   </table>
-  <p><small class="muted">拼音表为离线字符表，覆盖当前数据中的汉字；同一汉字多音时按默认读音，命中规则与普通子串搜索不同，不会匹配长篇原文的拼音。</small></p>
+  <p>结果计数旁会显示 <strong>名称匹配 / 称号匹配 / 技能名匹配 / 全文匹配</strong> 标签，便于确认是哪一层命中。牌堆图谱的牌名搜索仍支持中文与拼音（<code>tao</code> → 桃、桃园结义）；机制词典 / 概念百科的中文名称也支持拼音。</p>
+  <p><small class="muted">拼音采用离线字符表（3164 字）与逐音节组合匹配；多音字按内置默认读音，支持全拼、首字母、两者混输。当前 <code>index.html</code> 的 CSS / JS 地址已带 <code>?v=5.6.0</code>，避免浏览器继续命中旧版搜索脚本；如果仍看到旧行为，请 <code>Ctrl+F5</code> 强制刷新。</small></p>
   <h3>经典旧将年份</h3>
   <p>2017 年前上线的武将中，一部分在 BWIKI 有可用于核对的上线日期（2013–2016），会显示对应年份；资料中没有具体日期的武将归入<strong>“经典旧将”</strong>（年份筛选值为 0，卡片显示“经典”）。这些武将仍有完整的官方技能原文与原画。</p>
   <h3>人物小传</h3>
@@ -134,7 +144,7 @@ node tools\e2e.mjs</code></pre>
   <h3>3.1 校验与 E2E</h3>
   <pre><code>node tools\build-data.mjs
 node tools\e2e.mjs</code></pre>
-  <p>本版数据校验通过；E2E <strong>204 条断言全部通过</strong>、52 张运行截图。E2E 需要本机 Edge 与 Node（脚本会启动自己的无头 Edge，不影响正常浏览器）。详见 <a href="验证记录.md">验证记录.md</a> 与 <a href="e2e-full.log">e2e-full.log</a>。</p>
+  <p>本版数据校验通过；E2E <strong>211 条断言全部通过</strong>、52 张运行截图。E2E 需要本机 Edge 与 Node（脚本会启动自己的无头 Edge，不影响正常浏览器）。详见 <a href="验证记录.md">验证记录.md</a> 与 <a href="e2e-full.log">e2e-full.log</a>。</p>
   <h3>3.2 本地 Docker</h3>
   <pre><code>docker compose up -d --build
 docker compose ps
@@ -151,13 +161,13 @@ docker compose ps
   <ol>
     <li>打开 GitHub Desktop → <b>File → Add local repository</b>，选择 <code>S:\DSH 工作区\杀略-三国杀OL研习台</code>（或你解压后的目录）。</li>
     <li>确认当前分支为 <code>main</code>，远程为 <code>origin</code>。</li>
-    <li>在本机改完并跑过验证后，GitHub Desktop 会列出变更；填写摘要（例如 <code>v5.5: all generals + pinyin + updater</code>），提交并 <b>Push origin</b>。</li>
+    <li>在本机改完并跑过验证后，GitHub Desktop 会列出变更；填写摘要（例如 <code>v5.6: layered search fixes + cache-busting</code>），提交并 <b>Push origin</b>。</li>
     <li>到仓库 <b>Settings → Pages</b> 确认 <b>Source: Deploy from a branch</b>、<b>Branch: main / / (root)</b>。等待 “Your site is live at …” 出现。也可以看最近一次 build 的提交是否是最新 commit。</li>
   </ol>
   <h3>4.2 命令行 Git（适用于其他电脑）</h3>
   <pre><code>git status
 git add -A
-git commit -m "v5.5: 613 位全量武将 + 拼音搜索 + 更新工具"
+git commit -m "v5.6: 搜索修复与名称优先分层"
 git push origin main</code></pre>
   <p>首次使用 HTTPS 推送时，用 GitHub Desktop 登录、Git Credential Manager 或临时 PAT 认证；<strong>不要把 PAT 写进 README、脚本、环境变量文件或提交记录</strong>。用完可在 GitHub Tokens 设置里撤销。</p>
   <h3>4.3 如果仓库改名 / 搬家 / 变成自己的 fork</h3>
@@ -204,7 +214,7 @@ https://shawnboo.github.io/shalue-sgs/?v=20261223#/general/g742
     <tr><td><code>tools/update_library.py</code></td><td>全量更新工具（官方配置、筛选、原画下载、引用重算）</td></tr>
     <tr><td><code>tools/build_pinyin_map.py</code></td><td>重建拼音字符表（需要 pypinyin，仅构建时）</td></tr>
     <tr><td><code>tools/enrich_skill_refs.py</code></td><td>引用、技能修改后描述、未点名可获得技能的统一规则与校验辅助</td></tr>
-    <tr><td><code>tools/build-data.mjs</code>, <code>tools/e2e.mjs</code></td><td>数据校验与 204 条无头 Edge E2E</td></tr>
+    <tr><td><code>tools/build-data.mjs</code>, <code>tools/e2e.mjs</code></td><td>数据校验与 211 条无头 Edge E2E</td></tr>
     <tr><td><code>docs/数据来源.md</code>, <code>docs/验证记录.md</code></td><td>字段来源、修复记录、版本边界与测试结果</td></tr>
   </table>
   <ul>
@@ -216,7 +226,7 @@ https://shawnboo.github.io/shalue-sgs/?v=20261223#/general/g742
   <p class="note good">本手册与项目文档是离线 HTML/Markdown，可直接双击打开；链接需联网。最新版仓库与 Pages 链接见页首。</p>
 </section>
 
-<footer>杀略 · 三国杀OL研习台 · 使用与更新手册 v5.5 · 2026-12-23 · 仅供个人学习交流；游戏素材与设定版权归权利人所有。</footer>
+<footer>杀略 · 三国杀OL研习台 · 使用与更新手册 v5.6 · 2026-12-24 · 仅供个人学习交流；游戏素材与设定版权归权利人所有。</footer>
 </main>
 </body>
 </html>

@@ -94,6 +94,74 @@
       return py.full.includes(compact) || py.initials.includes(compact);
     });
   }
+  // 武将搜索用的拼音音节：每个汉字一个音节，连续拉丁字母/数字（如 SP）合成一个音节。
+  // 支持“全拼 / 全首字母 / 首字母与全拼混输”，并只从姓名开头匹配缩写（避免 lb 命中孙鲁班）。
+  function pinyinSyllables(text) {
+    const parts = [];
+    let ascii = '';
+    const flush = () => { if (ascii) { parts.push(ascii); ascii = ''; } };
+    for (const ch of String(text || '').toLowerCase()) {
+      if (PINYIN_MAP[ch]) { flush(); parts.push(PINYIN_MAP[ch]); }
+      else if (/[a-z0-9]/.test(ch)) ascii += ch;
+      else flush();
+    }
+    flush();
+    return parts;
+  }
+  function pinyinSegmentsMatch(parts, q) {
+    let positions = new Set([0]);
+    for (const syllable of parts) {
+      const next = new Set();
+      for (const at of positions) {
+        if (q.startsWith(syllable, at)) next.add(at + syllable.length);
+        if (q[at] === syllable[0]) next.add(at + 1);
+      }
+      if (next.has(q.length)) return true;
+      if (!next.size) return false;
+      positions = next;
+    }
+    return positions.has(q.length);
+  }
+  function pinyinNameScore(text, q) {
+    if (!q || !/^[a-z0-9]+$/.test(q)) return 0;
+    const parts = pinyinSyllables(text);
+    if (!parts.length) return 0;
+    const full = parts.join('');
+    const initials = parts.map((part) => part[0]).join('');
+    if (initials === q) return 1000;
+    if (full === q) return 990;
+    if (initials.startsWith(q)) return 940;
+    if (full.startsWith(q)) return 930;
+    if (pinyinSegmentsMatch(parts, q)) return 900;
+    // 完整的长全拼可以匹配去掉“界 / 神 / SP / 族 / 谋”等前缀后的名字；短缩写只从开头匹配。
+    if (q.length >= 4) {
+      for (let start = 1; start < parts.length; start += 1) {
+        if (pinyinSegmentsMatch(parts.slice(start), q)) return 850;
+      }
+    }
+    return 0;
+  }
+  function nameTextScore(name, q) {
+    const n = String(name || '').toLowerCase();
+    if (!q) return 0;
+    if (n === q) return 1010;
+    if (n.startsWith(q)) return 960;
+    if (n.includes(q)) return 900;
+    return 0;
+  }
+  function generalNameScore(g, q) {
+    return Math.max(nameTextScore(g.name, q), pinyinNameScore(g.name, q));
+  }
+  function generalHonorScore(g, q) {
+    const h = String(g.honor || '').toLowerCase();
+    if (!h) return 0;
+    return Math.max(nameTextScore(h, q), pinyinNameScore(h, q));
+  }
+  function generalSkillScore(g, q) {
+    let best = 0;
+    for (const s of g.skills) best = Math.max(best, nameTextScore(s.name, q), pinyinNameScore(s.name, q));
+    return best;
+  }
   const SUIT_ORDER = ['heart', 'diamond', 'club', 'spade'];
   const SUIT_META = {
     heart: { glyph: '♥', label: '红桃', color: 'red' },
@@ -1229,9 +1297,12 @@
     GENERALS.forEach((g) => { if (g.family !== '我的自建') counts.set(g.family, (counts.get(g.family) || 0) + 1); });
     return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'zh-Hans-CN'));
   }
+  let generalSearchMode = '';
+  const GENERAL_SEARCH_MODE_LABEL = { name: '名称匹配', honor: '称号匹配', skill: '技能名匹配', text: '全文匹配' };
   function getFilteredGenerals() {
     const term = state.generalSearch.trim().toLowerCase();
-    return GENERALS.filter((g) => {
+    generalSearchMode = '';
+    const base = GENERALS.filter((g) => {
       if (state.generalFaction !== 'all' && g.faction !== state.generalFaction) return false;
       if (state.generalYear !== 'all' && String(g.year) !== state.generalYear) return false;
       if (state.generalFamily !== 'all' && g.family !== state.generalFamily) return false;
@@ -1239,14 +1310,47 @@
       if (state.generalScope === 'note' && noteCountFor(g) === 0) return false;
       if (state.generalScope === 'mastered' && !has(study.masteredGenerals, g.id)) return false;
       if (state.generalScope === 'custom' && !g.custom) return false;
-      if (term) {
-        const noteText = [generalNote(g.id), ...g.skills.map((s) => skillNote(g.id, s.name))].join(' ');
-        const hay = [g.name, g.honor, g.tagline, g.summary, g.pack, g.family, g.quality, g.year, yearLabel(g.year), (g.roles || []).join(' '), g.bio, g.quote, ...g.skills.flatMap((s) => [s.name, s.kind, s.timing, s.tags.join(' '), s.rule, ...(s.mechanics || [])]), noteText].join(' ').toLowerCase();
-        const pinyinTargets = [g.name, g.honor, g.pack, g.family, g.quality, ...(g.roles || []), ...g.skills.map((s) => s.name)];
-        if (!fuzzyTextMatch(hay, term) && !pinyinTargetMatch(pinyinTargets, term)) return false;
-      }
       return true;
     });
+    if (!term) return base;
+    const compact = term.replace(/\s+/g, '');
+    // 分层检索：名称 → 称号 → 技能名 → 技能原文 / 背景 / 系列定位 / 笔记。
+    // 只有上一层完全没有结果才下沉；这样 sly 不会因为技能或称号的拼音而带出无关武将，
+    // 而“连营”“回合”等不是武将名的关键词仍能通过技能名 / 全文找到对应武将。
+    const nameHits = [];
+    for (const g of base) {
+      const score = generalNameScore(g, compact);
+      if (score) nameHits.push({ g, score });
+    }
+    if (nameHits.length) {
+      generalSearchMode = 'name';
+      return nameHits.sort((a, b) => b.score - a.score).map((x) => x.g);
+    }
+    const honorHits = [];
+    for (const g of base) {
+      const score = generalHonorScore(g, compact);
+      if (score) honorHits.push({ g, score });
+    }
+    if (honorHits.length) {
+      generalSearchMode = 'honor';
+      return honorHits.sort((a, b) => b.score - a.score).map((x) => x.g);
+    }
+    const skillHits = [];
+    for (const g of base) {
+      const score = generalSkillScore(g, compact);
+      if (score) skillHits.push({ g, score });
+    }
+    if (skillHits.length) {
+      generalSearchMode = 'skill';
+      return skillHits.sort((a, b) => b.score - a.score).map((x) => x.g);
+    }
+    const textHits = base.filter((g) => {
+      const noteText = [generalNote(g.id), ...g.skills.map((s) => skillNote(g.id, s.name))].join(' ');
+      const hay = [g.name, g.honor, g.tagline, g.summary, g.pack, g.family, g.quality, g.year, yearLabel(g.year), (g.roles || []).join(' '), g.bio, g.quote, ...g.skills.flatMap((s) => [s.name, s.kind, s.timing, s.tags.join(' '), s.rule, ...(s.mechanics || [])]), noteText].join(' ').toLowerCase();
+      return fuzzyTextMatch(hay, term);
+    });
+    if (textHits.length) generalSearchMode = 'text';
+    return textHits;
   }
   function renderGeneralTile(g) {
     const f = factions[g.faction];
@@ -1288,9 +1392,10 @@
     const visible = list.slice(0, state.generalLimit);
     const skillCount = list.reduce((sum, g) => sum + g.skills.length, 0);
     const filtered = state.generalFaction !== 'all' || state.generalYear !== 'all' || state.generalFamily !== 'all' || state.generalRole !== 'all' || state.generalScope !== 'all' || state.generalSearch.trim();
-    const metaHtml = `<div class="results-meta"><p><b>${list.length}</b> 位武将 <span class="dot-sep">·</span> <b>${skillCount}</b> 个技能词条${state.generalSearch.trim() ? ` <span class="search-term">含“${esc(state.generalSearch.trim())}”</span>` : ''}${list.length > visible.length ? ` <span class="dot-sep">·</span> 当前显示 ${visible.length}` : ''}</p>${filtered ? `<button type="button" class="quiet-btn" data-action="reset-general-filters">${icon('rotate', 14)} 清空筛选</button>` : ''}</div>`;
+    const searchModeLabel = state.generalSearch.trim() ? GENERAL_SEARCH_MODE_LABEL[generalSearchMode] : '';
+    const metaHtml = `<div class="results-meta"><p><b>${list.length}</b> 位武将 <span class="dot-sep">·</span> <b>${skillCount}</b> 个技能词条${state.generalSearch.trim() ? ` <span class="search-term">含“${esc(state.generalSearch.trim())}”</span>${searchModeLabel ? ` <span class="search-mode">${searchModeLabel}</span>` : ''}` : ''}${list.length > visible.length ? ` <span class="dot-sep">·</span> 当前显示 ${visible.length}` : ''}</p>${filtered ? `<button type="button" class="quiet-btn" data-action="reset-general-filters">${icon('rotate', 14)} 清空筛选</button>` : ''}</div>`;
     if (!list.length) {
-      const text = state.generalScope === 'custom' && !GENERALS.some((g) => g.custom) ? '还没有自建武将。点右上角“新建武将”或“导入 / 备份”，把你的研究加进来。' : '换一个技能名、称号、势力、年份、系列或定位；也可以试试只搜你自己的笔记。';
+      const text = state.generalScope === 'custom' && !GENERALS.some((g) => g.custom) ? '还没有自建武将。点右上角“新建武将”或“导入 / 备份”，把你的研究加进来。' : '先试完整武将名、名字中的字、拼音全名 / 首字母，或技能名（如“连营”）；也可以搜称号、技能原文、势力、年份、系列、定位或自己的笔记。';
       return metaHtml + emptyState('没有找到符合条件的武将', text, 'reset-general-filters', '清空筛选');
     }
     return metaHtml + `<div class="general-grid">${visible.map(renderGeneralTile).join('')}</div>` + (list.length > visible.length ? `<div class="load-more-wrap"><button type="button" class="btn btn-outline" data-action="load-more-generals">加载更多 <span>还有 ${list.length - visible.length} 位</span></button></div>` : '');
@@ -1309,7 +1414,7 @@
       </div>
       <div class="generals-toolbar">
         <div id="generalFilters">${renderGeneralFilters()}</div>
-        <div class="search-box general-search-box">${icon('search', 17)}<input id="generalSearch" type="search" value="${esc(state.generalSearch)}" placeholder="搜武将、技能、系列、笔记或拼音首字母…" autocomplete="off" aria-label="搜索武将、技能、笔记或拼音首字母"><button type="button" id="generalSearchClear" class="search-clear" data-action="clear-general-search" aria-label="清空搜索" ${state.generalSearch ? '' : 'hidden'}>${icon('close', 14)}</button></div>
+        <div class="search-box general-search-box">${icon('search', 17)}<input id="generalSearch" type="search" value="${esc(state.generalSearch)}" placeholder="搜全名 / 名字中的字 / 拼音首字母 / 技能…" autocomplete="off" aria-label="搜索武将全名、名字中的字、拼音全名或首字母、技能名、技能原文或笔记"><button type="button" id="generalSearchClear" class="search-clear" data-action="clear-general-search" aria-label="清空搜索" ${state.generalSearch ? '' : 'hidden'}>${icon('close', 14)}</button></div>
       </div>
       <div id="generalResults">${renderGeneralResults()}</div>
     </div>`;
