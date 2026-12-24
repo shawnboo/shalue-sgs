@@ -1422,6 +1422,270 @@
 
   // ───────────────────────────── 武将详情：原文、机制词典、皮肤、个人笔记 ─────────────────────────────
 
+  // 武将评价及技巧：完全由已核对的技能原文、经典定位、体力与标签在本地推断。
+  // 不是胜率、梯度或官方攻略；模式适配采用透明的定位拟合表，方便自行调整。
+  const BATTLE_MODES = [
+    { key: 'landlord', label: '地主', hint: '斗地主 · 地主：看回合内爆发、过牌与滚雪球。' },
+    { key: 'farmer', label: '农民', hint: '斗地主 · 农民：保核、限制地主、残局配合。' },
+    { key: 'first', label: '排位先手', hint: '排位先手：抢节奏、先手压制与打开局面。' },
+    { key: 'second', label: '排位后手', hint: '排位后手：抗压、反打、补位与续航。' },
+    { key: 'lord', label: '主公', hint: '身份场 · 主公：抗集火与带着忠臣打节奏。' },
+    { key: 'loyal', label: '忠臣', hint: '身份场 · 忠臣：保主、开团、补输出。' },
+    { key: 'renegade', label: '内奸', hint: '身份场 · 内奸：自保、蓄力与残局单挑。' },
+    { key: 'rebel', label: '反贼', hint: '身份场 · 反贼：集火主忠、爆发与团队收益。' }
+  ];
+  // 行=经典定位，列=上表 8 个位置。数字是适配度（0–1），不是胜率。
+  const BATTLE_ROLE_FITS = {
+    '攻击': [0.86, 0.58, 0.90, 0.62, 0.50, 0.88, 0.55, 0.92],
+    '爆发': [0.96, 0.62, 0.94, 0.55, 0.60, 0.88, 0.70, 0.92],
+    '控制': [0.58, 0.84, 0.82, 0.86, 0.75, 0.84, 0.70, 0.86],
+    '过牌': [0.62, 0.70, 0.76, 0.75, 0.67, 0.76, 0.72, 0.76],
+    '防御': [0.42, 0.84, 0.55, 0.92, 0.90, 0.66, 0.92, 0.55],
+    '续航': [0.46, 0.80, 0.50, 0.86, 0.90, 0.62, 0.98, 0.50],
+    '辅助': [0.20, 0.94, 0.55, 0.86, 0.80, 0.96, 0.25, 0.70],
+    '全能': [0.65, 0.78, 0.72, 0.82, 0.85, 0.82, 0.90, 0.82],
+    '卖血': [0.40, 0.70, 0.45, 0.85, 0.72, 0.60, 0.76, 0.55],
+    '生存': [0.40, 0.78, 0.55, 0.86, 0.86, 0.58, 0.94, 0.50],
+    '单挑': [0.75, 0.35, 0.75, 0.58, 0.55, 0.45, 0.95, 0.62],
+    '保护': [0.25, 0.90, 0.45, 0.88, 0.82, 0.84, 0.35, 0.58],
+    '发育': [0.60, 0.55, 0.55, 0.62, 0.60, 0.45, 0.82, 0.50],
+    '回复': [0.35, 0.82, 0.52, 0.85, 0.86, 0.76, 0.92, 0.60],
+    '爆破': [0.90, 0.65, 0.88, 0.68, 0.60, 0.85, 0.55, 0.95],
+    '均衡': [0.55, 0.65, 0.60, 0.65, 0.70, 0.72, 0.72, 0.68]
+  };
+  const BATTLE_ROLE_STRENGTH = {
+    '攻击': '输出压制：能把伤害稳定压到关键目标身上。',
+    '爆发': '回合爆发：有机会在一个行动窗口集中输出或拉开牌差。',
+    '控制': '控制与干扰：能拆牌、限制出牌或压缩对手的操作空间。',
+    '过牌': '手牌循环：能补牌 / 过牌，更容易找到需要的牌。',
+    '防御': '防守反打：面对集火时有周旋余地，能等对手先露破绽。',
+    '续航': '持久作战：有回复或持续过牌，残局耐心更足。',
+    '辅助': '团队增益：能补牌、给牌或保护，把队友的核心抬起来。',
+    '全能': '功能全面：能按将池切换节奏，补位容错较高。',
+    '卖血': '受伤有收益：对手打你也要算代价，但必须管好自己的血线。',
+    '生存': '生存能力强：残局和拉锯战里更耐耗。',
+    '单挑': '残局单挑：一对一更敢打，适合把局面拖进收尾。',
+    '保护': '保护队友：能替队伍核心分担压力。',
+    '发育': '成长曲线：越能稳住前期，后续技能的价值越大。',
+    '回复': '回复能力：能把体力当资源，反复换取技能收益。',
+    '爆破': '破局输出：有高上限的瞬间伤害。',
+    '均衡': '没有明显偏科，适合根据将池补位。'
+  };
+  const BATTLE_TAG_STRENGTH = {
+    '过牌': '技能组带过牌：手牌选择多，注意先打会卡手的牌，别让手牌溢出。',
+    '伤害': '技能组带伤害：不是纯辅助，关键时刻能补刀或打断对手。',
+    '转化': '技能组能转化：冗余牌的利用率高，别急着把同色 / 多余牌弃掉。',
+    '回复': '技能组有回复：体力可以当资源用，但别为了贪回复拖慢自己的节奏。',
+    '判定': '技能组能利用判定：顺风可以扩大收益，逆风要留备用方案。'
+  };
+
+  function battleRoles(g) {
+    const explicit = [...new Set((g.roles || []).filter((r) => BATTLE_ROLE_FITS[r]))];
+    if (explicit.length) return explicit;
+    const tags = new Set((g.skills || []).flatMap((s) => s.tags || []));
+    const inferred = [];
+    if (tags.has('伤害')) inferred.push('攻击');
+    if (tags.has('拆牌') || tags.has('过牌') || tags.has('判定')) inferred.push('控制');
+    if (tags.has('回复')) inferred.push('辅助');
+    if (tags.has('转化')) inferred.push('爆发');
+    return inferred.length ? inferred : ['均衡'];
+  }
+  function battleModeScores(g, roles) {
+    const tags = new Set((g.skills || []).flatMap((s) => s.tags || []));
+    const hasLordSkill = (g.skills || []).some((s) => String(s.kind || '').includes('主公技'));
+    const defensive = roles.some((r) => ['防御', '续航', '生存', '保护'].includes(r)) || tags.has('回复');
+    return BATTLE_MODES.map((mode, i) => {
+      let score = 0;
+      for (const role of roles) score += BATTLE_ROLE_FITS[role][i];
+      score /= roles.length;
+      if (hasLordSkill && mode.key === 'lord') score += 0.22;
+      if (Number(g.hp) >= 4 && ['lord', 'renegade', 'farmer', 'second'].includes(mode.key)) score += 0.03;
+      if (Number(g.hp) <= 3 && ['lord', 'renegade', 'farmer', 'second'].includes(mode.key) && !defensive) score -= 0.04;
+      score = Math.max(0, Math.min(1, score));
+      const rating = score >= 0.80 ? '推荐' : score >= 0.65 ? '适合' : score >= 0.48 ? '看阵容' : '慎选';
+      const level = score >= 0.80 ? 'best' : score >= 0.65 ? 'good' : score >= 0.48 ? 'mid' : 'low';
+      return { ...mode, score: Math.round(score * 100) / 100, rating, level };
+    });
+  }
+  function battleCombos(g, roles) {
+    const rules = (g.skills || []).map((s) => s.rule || '').join(' ');
+    const suggestions = [
+      {
+        title: '给输出位打辅助', when: roles.some((r) => ['攻击', '爆发', '爆破'].includes(r)),
+        roles: ['辅助', '控制', '保护', '续航'],
+        why: '你偏输出 / 爆发：搭配能补牌、拆牌或保护的人，帮你过牌、拆防、续航，才更容易把伤害打实。'
+      },
+      {
+        title: '补一个能收尾的队友', when: roles.some((r) => ['辅助', '防御', '续航', '控制', '保护', '卖血', '生存'].includes(r)),
+        roles: ['攻击', '爆发', '爆破'],
+        why: '你更擅长辅助、控场或稳住局面：配攻击 / 爆发 / 爆破位，才能把拉扯出的优势转成击杀。'
+      },
+      {
+        title: '把受伤变成收益', when: roles.includes('卖血') || /受到.{0,4}伤害/.test(rules),
+        roles: ['回复', '辅助', '续航', '保护'],
+        why: '你有受伤 / 卖血收益：配回复、辅助或续航位，能更安全地反复触发，不至于被集火带走了。'
+      },
+      {
+        title: '控制后的爆发接应', when: roles.includes('控制'),
+        roles: ['爆发', '攻击', '爆破'],
+        why: '你有控制 / 拆牌：队友选爆发 / 攻击位，等你拆掉关键牌后集中输出，别让优势只停在场面上。'
+      }
+    ];
+    const used = new Set();
+    const combos = [];
+    for (const rule of suggestions) {
+      if (!rule.when) continue;
+      const need = new Set(rule.roles);
+      const candidates = [];
+      for (const x of GENERALS) {
+        if (x.id === g.id || x.custom) continue;
+        const xr = battleRoles(x);
+        const overlap = xr.filter((r) => need.has(r)).length;
+        if (overlap > 0) candidates.push({ x, overlap, same: x.faction === g.faction });
+      }
+      candidates.sort((a, b) => (Number(b.same) - Number(a.same)) || (b.overlap - a.overlap) || a.x.name.localeCompare(b.x.name, 'zh-Hans-CN'));
+      const picked = candidates.filter((c) => !used.has(c.x.id)).slice(0, 3);
+      if (picked.length) {
+        picked.forEach((p) => used.add(p.x.id));
+        combos.push({ title: rule.title, why: rule.why, need: rule.roles.join(' / '), examples: picked.map((p) => p.x) });
+      }
+      if (combos.length >= 3) break;
+    }
+    if (!combos.length) {
+      const candidates = GENERALS.filter((x) => x.id !== g.id && !x.custom && battleRoles(x).some((r) => ['辅助', '控制', '保护'].includes(r))).sort((a, b) => Number(b.faction === g.faction) - Number(a.faction === g.faction) || a.name.localeCompare(b.name, 'zh-Hans-CN')).slice(0, 3);
+      if (candidates.length) combos.push({ title: '通用补位搭档', why: '可优先找能补牌、拆牌或保护的人，让技能收益更容易落地。', need: '辅助 / 控制 / 保护', examples: candidates });
+    }
+    return combos;
+  }
+  function battleCautions(g, roles, tags, rules) {
+    const out = [];
+    const defensive = roles.some((r) => ['防御', '续航', '生存', '保护'].includes(r)) || tags.has('回复');
+    if (Number(g.hp) <= 3 && !defensive) out.push('体力上限只有 3，定位里也缺少防御 / 回复，容易被集火；尽量后置，靠队友保护，手里留住【闪】或【桃】。');
+    if (roles.includes('辅助')) out.push('辅助收益要看队友：队友被拆牌或阵亡时自己可能接不上输出；给牌 / 保护前先看谁马上能动。');
+    if (roles.includes('攻击') || roles.includes('爆发')) out.push('进攻节奏怕被【闪】、控制或拆牌打断：先算好距离和关键牌，不要把资源全压在同一个回合。');
+    if (roles.includes('控制')) out.push('控制要把优势兑现：只拆牌不压血线，可能给对手喘息；最好让队友在你之后接输出。');
+    if (/失去.{0,5}体力|翻面/.test(rules)) out.push('技能有失去体力 / 翻面的代价：先确认自己承受得起，留好回复或后手，不要为了收益把自己送进斩杀线。');
+    if (tags.has('拼点')) out.push('涉及拼点：留大点，同时准备拼输的兜底，不要只按赢来规划。');
+    if ((g.skills || []).some((s) => String(s.kind || '').includes('限定技') || String(s.kind || '').includes('觉醒技'))) out.push('含限定技 / 觉醒技：不要为了“亮技能”提前交，等能满足条件且收益确定的回合。');
+    if (!out.length) out.push('先按原文准备发动条件：距离、目标、手牌 / 装备区的牌型都要提前留；不需要每回合都发动。');
+    return [...new Set(out)].slice(0, 3);
+  }
+  function battleCardTips(g, roles, tags, rules) {
+    const tips = [];
+    const add = (text) => { if (text && !tips.includes(text)) tips.push(text); };
+    const namesByTag = (tag) => (g.skills || []).filter((s) => (s.tags || []).includes(tag)).map((s) => `「${s.name}」`).slice(0, 3).join('、');
+    // 只使用已经由原文提取的标签 / 明确结构，不因“不能使用【杀】”这类负面提及而给出反向建议。
+    if (tags.has('转化')) add(`${namesByTag('转化')}的核心是“转化”：平时多留能被转化利用的牌（花色、颜色或点数），别把多余牌先弃光。`);
+    if (tags.has('伤害') || roles.some((r) => ['攻击', '爆发', '爆破'].includes(r))) add('输出牌尽量集中到同一目标：先拆能挡住伤害的防具 / 手牌，再考虑压血线。如果技能依赖【杀】，还要预留攻击范围和出杀次数。');
+    if (tags.has('拼点')) add('涉及拼点：手里留一张大点牌，先算对手可能用什么来拼；拼输的代价也要能承受。');
+    if (tags.has('判定')) add('涉及判定：结果有随机性；有改判或控顶手段时，把能改判的牌留到关键判定再交。');
+    if (tags.has('回复')) add(`${namesByTag('回复')}有回复收益：体力本身也是资源，但血量危险时先活下来，别为了贪一次收益把自己送进斩杀线。`);
+    if (roles.includes('控制')) add('控制 / 拆牌不要见牌就拆：优先拆关键装备、最后一张手牌或判定区的延时锦囊；拆完记得让队友接输出。');
+    if (roles.includes('辅助')) add('给牌 / 保护前先看行动顺序：优先帮马上能行动、或本回合已经亮出爆发的队友，别把关键牌交给会被立刻集火的人。');
+    if (roles.includes('爆发')) add('爆发资源尽量留在能击杀或压残核心的回合；先确认对方【闪】、防具和手牌再一次性交牌，不要每个回合都梭哈。');
+    if (roles.includes('卖血') || roles.includes('生存')) add('防守 / 卖血时，【闪】和【桃】是启动资源：不要为了省一张牌硬吃伤害，但也要留牌防对手强命或拆牌。');
+    if (/装备|武器|防具/.test(rules)) add('和装备区互动的技能：先保自己的关键武器 / 防具；拆对手的攻击范围或防具，往往比单纯掉血更卡节奏。');
+    if (/所有其他角色|所有角色/.test(rules)) add('技能会影响全场时，先看队友的手牌与关键装备；群伤 / 全场效果有时会误伤或干扰己方节奏。');
+    if (/延时锦囊|乐不思蜀|兵粮寸断|闪电/.test(rules)) add('延时锦囊相关：留意判定区的牌；关键回合的一张【无懈可击】可能比多摸一张更有价值。');
+    if (tags.has('过牌')) add('过牌 / 手牌上限是你的资源：先想好怎么把摸到的牌打出去，别因为贪技能把防御牌打空。');
+    if (roles.includes('防御') || roles.includes('续航')) add('把防御牌和回复留到对手先交关键牌之后：能活到下一轮，才有机会把手牌优势滚起来。');
+    if (!tips.length) add('先按原文准备发动条件，再决定是否交关键牌；有距离或目标要求时，起手就要预留。');
+    add(Number(g.hp) <= 3 ? '3 体力最怕集火：至少给自己留一张【闪】或【桃】，别在回合外裸着手牌。' : '每次发动前先算清代价与收益，不要把全部手牌压在同一轮；能留住防御牌，就有下一回合。');
+    return tips.slice(0, 5);
+  }
+  function battleSkillTips(s) {
+    const tips = [];
+    const add = (text) => { if (text && !tips.includes(text)) tips.push(text); };
+    const r = s.rule || '';
+    const kind = String(s.kind || '');
+    if (s.strategy) add(s.strategy);
+    if (/每回合(每项)?限一次|出牌阶段限一次|每项各限一次/.test(r)) add('每回合 / 每阶段次数有限：把机会留给最赚的目标，不要只因为能发动就空放。');
+    if (kind.includes('锁定技')) add('锁定技无法关闭：收益和副作用同时生效，留牌、选目标时先算进去。');
+    if (kind.includes('限定技')) add('限定技整局通常一次：尽量等能击杀、翻盘或稳住局面的回合再交。');
+    if (kind.includes('觉醒技')) add('觉醒技要先满足条件：觉醒前为条件铺路，觉醒后再把资源集中到关键回合。');
+    if (kind.includes('主公技')) add('主公技只在主公身份时是稳定收益，其他身份不要按有主公技来估强度。');
+    if (kind.includes('转换技')) add('转换技有阴阳状态：注意当前状态，别在错的形态下交出关键牌。');
+    if (/其他角色.{0,8}(回合|出牌阶段|阶段)开始时/.test(r)) add('这是其他角色回合也能发动的技能：留意他们的出牌阶段与攻击范围，别错过回合外窗口。');
+    if (/不能使用或打出/.test(r)) add('可能附带不能使用或打出的限制：发动前看本回合还要不要出【杀】或使用其他牌。');
+    if (/受到.{0,4}伤害/.test(r)) add('这是受伤后收益：不要主动把自己卖进危险血线，先确保有【桃】、回复或队友接应。');
+    if (/弃置/.test(r)) add('需要弃置牌：先想好弃什么，优先给可替代的牌，别拆自己的关键装备或最后的防御牌。');
+    if (/失去.{0,5}体力/.test(r)) add('会失去体力：先看血线和回复，别让技能代价把你送进对手的斩杀线。');
+    if (/翻面/.test(r)) add('会翻面：确认自己能承受空过一回合，尽量在收益已经拿到或残局时再用。');
+    if (/造成.{0,6}伤害/.test(r)) add('伤害尽量集中：先压残或集火能击杀、能拆核心的目标，不要平均分摊。');
+    if (/判定/.test(r)) add('涉及判定：先处理能改判的牌或牌堆顶；自然判定的收益可控性较低。');
+    if (/拼点/.test(r)) add('拼点比点数：留大点，同时准备拼输的兜底。');
+    if (/无距离限制|距离限制无效/.test(r)) add('可无视距离限制：出手前仍要确认目标合法、次数与牌型要求。');
+    else if (/攻击范围|距离/.test(r)) add('留意距离 / 攻击范围：先保证目标在范围内，再交牌。');
+    if (!tips.length) add(kind.includes('主动技') ? '轮到出牌阶段先看收益最大的目标，不要为了亮技能而发动。' : '按原文时机触发；条件不成熟时不要为了贪收益牺牲保命牌。');
+    return tips.slice(0, 2);
+  }
+  function buildBattleProfile(g) {
+    const roles = battleRoles(g);
+    const rolesInferred = !(g.roles || []).some((r) => BATTLE_ROLE_FITS[r]);
+    const tags = new Set((g.skills || []).flatMap((s) => s.tags || []));
+    const rules = (g.skills || []).map((s) => s.rule || '').join('\n');
+    const modes = battleModeScores(g, roles);
+    const strengths = roles.map((r) => BATTLE_ROLE_STRENGTH[r]).filter(Boolean).slice(0, 3);
+    for (const tag of ['过牌', '伤害', '回复', '转化', '判定']) {
+      if (strengths.length >= 3) break;
+      if (tags.has(tag)) strengths.push(BATTLE_TAG_STRENGTH[tag]);
+    }
+    if (!strengths.length) strengths.push(BATTLE_ROLE_STRENGTH['均衡']);
+    const seenSkillTips = new Set();
+    const skillTips = (g.skills || []).map((s) => {
+      let tips = battleSkillTips(s).filter((tip) => !seenSkillTips.has(tip));
+      if (!tips.length) tips = [`「${s.name}」按原文的时机与条件取舍；没把握时先留好防御牌，不要硬凑发动条件。`];
+      tips.forEach((tip) => seenSkillTips.add(tip));
+      return { name: s.name, timing: s.timing || '按技能原文', tips };
+    });
+    return {
+      roles, rolesInferred, modes, strengths: [...new Set(strengths)],
+      cautions: battleCautions(g, roles, tags, rules),
+      combos: battleCombos(g, roles),
+      cardTips: battleCardTips(g, roles, tags, rules),
+      skillTips
+    };
+  }
+  function renderBattleEvaluation(g) {
+    const p = buildBattleProfile(g);
+    const best = p.modes.filter((m) => m.rating === '推荐').map((m) => m.label);
+    const weak = p.modes.filter((m) => m.rating === '慎选').map((m) => m.label);
+    const verdict = `以「${p.roles.join(' / ')}」的${p.rolesInferred ? '技能画像' : '经典定位'}看，${best.length ? `推荐场景是 ${best.join('、')}` : '没有特别突出的推荐场景，更适合按将池补位'}${weak.length ? `；${weak.join('、')}需谨慎，等队友或将池补足短板再选` : ''}。`;
+    return `<section class="battle-eval" id="battleEval" aria-labelledby="battleEvalTitle">
+      <div class="section-head battle-eval-head">
+        <span class="kicker">BATTLE NOTES · TOOL-GENERATED</span>
+        <h2 id="battleEvalTitle">武将评价及技巧</h2>
+        <p>这一栏是本工具按<strong>技能原文、经典定位、体力与标签</strong>自动归纳的“先怎么想、再怎么打”：模式适配、配合思路、用牌与发动时机。它不是官方攻略、胜率、将池梯度或高分段共识；将池、队友、座位和对手不同，结论都要重新判断。</p>
+      </div>
+      <div class="battle-overview">
+        <div class="battle-verdict"><h3>工具评价</h3><p>${esc(verdict)}</p><p class="battle-basis">依据：${p.rolesInferred ? '由技能标签推断的画像' : '经典定位'}「${esc(p.roles.join(' / '))}」 · 体力 ${g.hp} · 技能标签 ${esc([...new Set(g.skills.flatMap((s) => s.tags || []))].join(' / ') || '无')}。没有使用胜率或玩家战绩。</p></div>
+        <div class="battle-mini"><h3>优势</h3><ul>${p.strengths.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+        <div class="battle-mini battle-caution"><h3>注意</h3><ul>${p.cautions.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+      </div>
+      <div class="battle-subsection">
+        <h3>模式适配参考 <small>按定位与技能机制拟合 · 非胜率</small></h3>
+        <div class="battle-mode-grid">${p.modes.map((m) => `<div class="battle-mode" title="${esc(m.hint)}" aria-label="${esc(m.label)}：${esc(m.rating)}。${esc(m.hint)}"><span>${esc(m.label)}</span><b class="battle-rating is-${m.level}">${esc(m.rating)}</b></div>`).join('')}</div>
+        <p class="battle-note">适配度是定位与技能机制的匹配程度，不等于模式胜率，也不包含具体版本环境、将池与对手水平。拿不准时，先看技能原文，再结合自己的笔记判断。</p>
+      </div>
+      <div class="battle-two-col">
+        <div class="battle-subsection">
+          <h3>配合思路 <small>按互补定位自动找搭档</small></h3>
+          <div class="battle-combos">${p.combos.map((c) => `<div class="battle-combo"><b>${esc(c.title)}</b><p>${esc(c.why)}</p><div class="battle-partners"><span>可优先考虑</span>${c.examples.map((x) => `<a href="#/general/${x.id}">${esc(x.name)}</a>`).join('')}</div><small>需要的定位：${esc(c.need)}</small></div>`).join('')}</div>
+          <p class="battle-note">搭档示例是从本库中按定位标签筛选并让同势力优先，不代表固定最强组合或真实的克制关系。</p>
+        </div>
+        <div class="battle-subsection">
+          <h3>用牌技巧</h3>
+          <ul class="battle-tip-list">${p.cardTips.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+        </div>
+      </div>
+      <div class="battle-subsection battle-skill-tips">
+        <h3>技能发动时机 / 技巧</h3>
+        <div class="battle-skill-list">${p.skillTips.map((s) => `<div class="battle-skill-row"><div class="battle-skill-head"><b>${esc(s.name)}</b><span>${esc(s.timing)}</span></div><ul>${s.tips.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>
+      </div>
+      <p class="battle-disclaimer">以上全部为工具规则生成：${g.custom ? '基于你输入的技能原文与字段。' : '技能原文与定位来自应用内固定快照。'}没有官方策略字段时不会编造来源；若要修正或补充，请写进下方“我的理解”并自行验证。</p>
+    </section>`;
+  }
+
   function renderSkillVariants(g, skill) {
     const variants = Array.isArray(skill.variants) ? skill.variants : [];
     if (!variants.length) return '';
@@ -1566,6 +1830,8 @@
             <p class="guide-disclaimer">${g.custom ? '这是按你提供的技能原文整理的自建武将。' : '速览由技能原文自动摘录，只帮你定位“何时、几次、哪些关键词”，不是高阶实战结论。真正的取舍与配合，请读原文后写在“我的理解”里。'}</p>
           </section>
 
+          ${renderBattleEvaluation(g)}
+
           <section class="skills-section" id="skillsSection" aria-labelledby="skillsTitle">
             <div class="section-head"><span class="kicker">SKILL TEXT & MY NOTES</span><h2 id="skillsTitle">技能原文与我的理解</h2><p>每个技能都保留官方原文；关键词可以点开查解释，原文里提到的其他技能会在下方附上对应原文（如“兴棹”提到的“恂恂”）。会被其他技能修改的技能，还列出修改后的描述与触发条件（如“震寰”修改后的“济宇”）；“获得对应技能”这类没点名的，也按官方对应表 / 技能池列出名单与原文（如“天启”的 5 种属性牌对应技能）。下方文本框是只属于你的笔记，自动保存在本机。</p></div>
             ${g.skills.map((s, i) => renderSkillCard(g, s, i)).join('')}
@@ -1594,6 +1860,7 @@
           </div>
           <div class="side-panel skill-index-panel">
             <span class="kicker">ON THIS PAGE</span><h3>技能速查</h3>
+            <a class="skill-index-row battle-index-row" href="#battleEval" data-scroll-target="battleEval"><span><b>评价与技巧</b><small>模式 · 配合 · 用牌</small></span><span class="skill-index-mark">${icon('arrowRight', 14)}</span></a>
             ${g.skills.map((s, i) => `<a class="skill-index-row" href="#skill-${i + 1}" data-scroll-target="skill-${i + 1}"><span><b>${esc(s.name)}</b><small>${esc(s.timing)}</small></span><span class="skill-index-mark" data-skill-mark="${i}">${skillNote(g.id, s.name).trim() ? `<em>${icon('note', 12)} 有笔记</em>` : icon('arrowRight', 14)}</span></a>`).join('')}
             <div class="skill-index-foot">${icon('note', 14)} 已记录 <b data-note-count="${g.id}">${noteCount}</b> 条个人笔记</div>
           </div>

@@ -2237,3 +2237,57 @@ a.footer-btn { text-decoration: none; }
 .art-source-link a:hover { text-decoration: underline; }
 /* v5.6 分层搜索的命中类型标签（名称 / 称号 / 技能名 / 全文） */
 .search-mode { display: inline-block; margin-left: 6px; padding: 1px 7px; border: 1px solid rgba(70, 97, 80, .16); border-radius: 999px; background: rgba(70, 97, 80, .06); color: var(--ink-mute); font-size: 10px; font-weight: 600; white-space: nowrap; }
+
+/* v5.7 武将评价及技巧：工具按技能原文 / 定位机械归纳，离线可读 */
+.battle-eval { scroll-margin-top: 96px; margin-bottom: 18px; padding: 22px 25px 20px; border: 1px solid var(--line); border-radius: 22px; background: linear-gradient(140deg, #fffdf5 0%, #f5eddf 100%); box-shadow: var(--shadow-sm); }
+.battle-eval .section-head { margin-bottom: 13px; }
+.battle-eval .section-head .kicker { display: block; margin-bottom: 4px; color: var(--cinnabar-deep); font-size: 10.5px; letter-spacing: .12em; }
+.battle-eval .section-head h2 { margin: 0 0 5px; font-size: 25px; }
+.battle-eval .section-head p { font-size: 11.5px; line-height: 1.85; }
+.battle-overview { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: 9px; }
+.battle-verdict, .battle-mini { min-width: 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255, 253, 248, .64); }
+.battle-verdict { grid-row: span 2; }
+.battle-verdict h3, .battle-mini h3 { margin: 0 0 5px; font-family: var(--font-serif); font-size: 14px; color: var(--cinnabar-deep); }
+.battle-verdict p { margin: 0; color: var(--ink-soft); font-size: 12px; line-height: 1.85; }
+.battle-verdict .battle-basis { margin-top: 8px; padding-top: 7px; border-top: 1px dashed var(--line); color: var(--ink-mute); font-size: 10.5px; line-height: 1.75; }
+.battle-mini ul, .battle-tip-list { margin: 0; padding-left: 1.2em; color: var(--ink-soft); font-size: 11.5px; line-height: 1.8; }
+.battle-mini li, .battle-tip-list li { margin: 3px 0; }
+.battle-caution h3 { color: #8d4b2e; }
+.battle-subsection { margin-top: 15px; }
+.battle-subsection h3 { margin: 0 0 7px; color: var(--ink); font: 800 17px/1.45 var(--font-serif); }
+.battle-subsection h3 small { margin-left: 6px; color: var(--ink-mute); font: 500 10px/1.5 var(--font-body); }
+.battle-mode-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+.battle-mode { display: flex; align-items: center; justify-content: space-between; gap: 4px; min-width: 0; padding: 7px 9px; border: 1px solid var(--line); border-radius: 10px; background: rgba(255, 253, 247, .7); }
+.battle-mode > span { overflow: hidden; color: var(--ink-soft); font-size: 11.5px; font-weight: 600; white-space: nowrap; text-overflow: ellipsis; }
+.battle-rating { flex-shrink: 0; padding: 1px 6px; border: 1px solid transparent; border-radius: 999px; font-size: 10.5px; font-weight: 700; white-space: nowrap; }
+.battle-rating.is-best { border-color: rgba(47, 115, 104, .24); background: rgba(47, 115, 104, .13); color: #235e50; }
+.battle-rating.is-good { border-color: rgba(54, 93, 121, .18); background: rgba(54, 93, 121, .09); color: #385f79; }
+.battle-rating.is-mid { border-color: rgba(173, 117, 37, .23); background: rgba(173, 117, 37, .1); color: #886024; }
+.battle-rating.is-low { border-color: rgba(168, 59, 46, .2); background: rgba(168, 59, 46, .08); color: #9b3d30; }
+.battle-note { margin: 7px 0 0; color: var(--ink-mute); font-size: 10.5px; line-height: 1.75; }
+.battle-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; align-items: start; }
+.battle-combo { margin-bottom: 9px; padding-bottom: 9px; border-bottom: 1px dashed var(--line); }
+.battle-combo:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
+.battle-combo > b { display: block; color: var(--ink); font-family: var(--font-serif); font-size: 13px; }
+.battle-combo p { margin: 3px 0 0; color: var(--ink-soft); font-size: 11.5px; line-height: 1.8; }
+.battle-partners { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 5px 0 3px; }
+.battle-partners span { color: var(--ink-mute); font-size: 10px; }
+.battle-partners a { padding: 1px 7px; border-radius: 999px; background: rgba(47, 115, 104, .09); color: #265e50; font-size: 10.5px; font-weight: 600; text-decoration: none; }
+.battle-partners a:hover { text-decoration: underline; }
+.battle-combo small { color: var(--ink-mute); font-size: 10px; }
+.battle-skill-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.battle-skill-row { min-width: 0; padding: 9px 12px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255, 252, 246, .58); }
+.battle-skill-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.battle-skill-head b { color: var(--ink); font-family: var(--font-serif); font-size: 14px; }
+.battle-skill-head span { color: var(--ink-mute); font-size: 10px; line-height: 1.5; text-align: right; }
+.battle-skill-row ul { margin: 5px 0 0; padding-left: 1.25em; color: var(--ink-soft); font-size: 11.5px; line-height: 1.8; }
+.battle-disclaimer { margin: 14px 0 0; padding-top: 10px; border-top: 1px dashed var(--line); color: var(--ink-mute); font-size: 10.5px; line-height: 1.8; }
+.battle-index-row { border-left: 2px solid rgba(168, 59, 46, .45); background: rgba(168, 59, 46, .045); }
+@media (max-width: 760px) {
+  .battle-eval { padding: 17px 15px 16px; border-radius: 17px; }
+  .battle-overview, .battle-two-col { grid-template-columns: 1fr; }
+  .battle-verdict { grid-row: auto; }
+  .battle-mode-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .battle-skill-list { grid-template-columns: 1fr; }
+  .battle-subsection h3 small { display: block; margin: 2px 0 0; }
+}
