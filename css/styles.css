@@ -2291,3 +2291,25 @@ a.footer-btn { text-decoration: none; }
   .battle-skill-list { grid-template-columns: 1fr; }
   .battle-subsection h3 small { display: block; margin: 2px 0 0; }
 }
+
+/* v5.8 持久错题本：答错自动收录、重练答对移出、随备份迁移 */
+.mistake-book-card { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px 20px; margin-top: 18px; padding: 19px 23px; border: 1px solid rgba(168, 59, 46, .24); border-radius: 20px; background: linear-gradient(120deg, rgba(253, 246, 235, .92), rgba(248, 235, 218, .68)); box-shadow: var(--shadow-sm); }
+.mistake-book-main { flex: 1 1 420px; min-width: 0; }
+.mistake-book-main .kicker { display: block; margin-bottom: 3px; color: var(--cinnabar-deep); font-size: 10px; letter-spacing: .13em; }
+.mistake-book-main h2 { margin: 0 0 4px; font-family: var(--font-serif); font-size: 22px; font-weight: 800; line-height: 1.4; }
+.mistake-book-main p { margin: 0; color: var(--ink-soft); font-size: 11.5px; line-height: 1.8; }
+.mistake-book-main .mistake-book-empty { color: var(--ink-mute); }
+.mistake-book-stats { display: flex; flex-wrap: wrap; gap: 6px 8px; margin-top: 9px; }
+.mistake-book-stats span { padding: 2px 9px; border: 1px solid rgba(168, 59, 46, .16); border-radius: 999px; background: rgba(255, 252, 246, .5); color: var(--ink-mute); font-size: 10px; }
+.mistake-book-stats b { color: var(--cinnabar-deep); font-size: 12px; }
+.mistake-book-actions { display: flex; flex-direction: column; align-items: stretch; flex-shrink: 0; gap: 6px; min-width: 178px; }
+.mistake-book-actions .btn { justify-content: center; }
+.mistake-clear-btn { justify-content: center; width: 100%; font-size: 10.5px; }
+.btn:disabled { opacity: .46; cursor: not-allowed; }
+.qf-mistake { display: inline-flex; align-items: center; gap: 5px; margin-top: 9px; padding: 3px 9px; border-radius: 7px; background: rgba(168, 59, 46, .08); color: var(--cinnabar-deep); font-size: 10.5px; font-weight: 600; }
+.qf-mistake.is-cleared { background: rgba(47, 115, 104, .1); color: #276153; }
+@media (max-width: 680px) {
+  .mistake-book-card { align-items: stretch; padding: 16px 15px; }
+  .mistake-book-main { flex-basis: 100%; }
+  .mistake-book-actions { flex-basis: 100%; min-width: 0; }
+}

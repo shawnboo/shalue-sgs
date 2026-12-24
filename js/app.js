@@ -17,7 +17,8 @@
   const MODE_META = {
     cards: { label: '卡牌识记', short: '只练牌堆', icon: 'cards', desc: '牌堆结构、花色点数与卡牌规则，8 题一轮。' },
     skills: { label: '技能理解', short: '只练技能', icon: 'generals', desc: '从界限突破到魔系列，技能归属、原文识别与关键词，8 题一轮。' },
-    mixed: { label: '综合演练', short: '卡牌 + 技能', icon: 'target', desc: '卡牌 4 题 + 技能 4 题，检验综合记忆。' }
+    mixed: { label: '综合演练', short: '卡牌 + 技能', icon: 'target', desc: '卡牌 4 题 + 技能 4 题，检验综合记忆。' },
+    mistakes: { label: '错题重练', short: '只练错题', icon: 'book', desc: '从错题本中按错次与时间抽题，答对即移出，最多 8 题。' }
   };
 
   // ───────────────────────────── 基础常量、图标 ─────────────────────────────
@@ -272,9 +273,9 @@
   function defaultStudy() {
     return {
       viewedCards: [], masteredCards: [], viewedGenerals: [], masteredGenerals: [],
-      inlineAnswers: {}, quizStats: { cards: freshStats(), skills: freshStats(), mixed: freshStats() },
+      inlineAnswers: {}, quizStats: { cards: freshStats(), skills: freshStats(), mixed: freshStats(), mistakes: freshStats() },
       lastVisited: null, daily: defaultDaily(), anchorIndex: 0,
-      customGenerals: [], notes: {}
+      customGenerals: [], notes: {}, mistakeBook: {}, mistakeCleared: 0
     };
   }
   function loadStudy() {
@@ -291,7 +292,9 @@
       s.inlineAnswers = parsed.inlineAnswers && typeof parsed.inlineAnswers === 'object' ? parsed.inlineAnswers : {};
       s.customGenerals = Array.isArray(parsed.customGenerals) ? parsed.customGenerals : [];
       s.notes = parsed.notes && typeof parsed.notes === 'object' && !Array.isArray(parsed.notes) ? parsed.notes : {};
-      for (const mode of MODES) s.quizStats[mode] = { ...freshStats(), ...(parsed.quizStats && parsed.quizStats[mode] ? parsed.quizStats[mode] : {}) };
+      s.mistakeBook = parsed.mistakeBook && typeof parsed.mistakeBook === 'object' && !Array.isArray(parsed.mistakeBook) ? parsed.mistakeBook : {};
+      s.mistakeCleared = Math.max(0, Math.floor(Number(parsed.mistakeCleared) || 0));
+      for (const mode of Object.keys(MODE_META)) s.quizStats[mode] = { ...freshStats(), ...(parsed.quizStats && parsed.quizStats[mode] ? parsed.quizStats[mode] : {}) };
       s.lastVisited = parsed.lastVisited && typeof parsed.lastVisited === 'object' ? parsed.lastVisited : null;
       s.anchorIndex = Number.isInteger(parsed.anchorIndex) ? parsed.anchorIndex : 0;
       s.daily = parsed.daily && typeof parsed.daily === 'object' ? parsed.daily : defaultDaily();
@@ -341,7 +344,7 @@
   }
   function overallStats() {
     let answered = 0, correct = 0, sessions = 0;
-    for (const mode of MODES) {
+    for (const mode of Object.keys(study.quizStats)) {
       answered += study.quizStats[mode].answered || 0;
       correct += study.quizStats[mode].correct || 0;
       sessions += study.quizStats[mode].sessions || 0;
@@ -602,7 +605,42 @@
     const options = shuffle(q.options.map((text, i) => ({ text, correct: i === q.answer })));
     return { ...q, options: options.map((o) => o.text), answer: options.findIndex((o) => o.correct) };
   }
+  function validStoredQuestion(rec) {
+    return !!(rec && typeof rec.id === 'string' && typeof rec.prompt === 'string' && Array.isArray(rec.options) && rec.options.length >= 2 && Number.isInteger(rec.answer) && rec.answer >= 0 && rec.answer < rec.options.length);
+  }
+  function mistakeEntries() { return Object.values(study.mistakeBook || {}).filter(validStoredQuestion); }
+  function mistakeCount() { return mistakeEntries().length; }
+  function recordMistake(q, choice, mode) {
+    if (!study.mistakeBook) study.mistakeBook = {};
+    const old = study.mistakeBook[q.id] || {};
+    study.mistakeBook[q.id] = {
+      id: q.id, domain: q.domain, topic: q.topic, prompt: q.prompt,
+      options: q.options.slice(), answer: q.answer, explain: q.explain,
+      wrongCount: (old.wrongCount || 0) + 1,
+      lastChoiceText: q.options[choice],
+      lastWrongAt: new Date().toISOString(),
+      lastMode: mode
+    };
+  }
+  function startMistakeQuiz() {
+    const bank = new Map([...QUESTION_BANK.cards, ...QUESTION_BANK.skills].map((q) => [q.id, q]));
+    const entries = mistakeEntries().sort((a, b) => (b.wrongCount || 0) - (a.wrongCount || 0) || String(a.lastWrongAt || '').localeCompare(String(b.lastWrongAt || '')));
+    if (!entries.length) {
+      state.quizSession = null;
+      if (currentRoute().name === 'quiz') renderApp({ scrollTop: true });
+      showToast('错题本还是空的，先做一轮普通自测。');
+      return;
+    }
+    const picked = entries.slice(0, 8).map((rec) => bank.get(rec.id) || rec);
+    state.quizSession = {
+      mode: 'mistakes', questions: picked.map(prepareQuizQuestion), index: 0,
+      answers: Array.from({ length: picked.length }, () => null), completed: false, score: 0
+    };
+    if (currentRoute().name === 'quiz') renderApp({ scrollTop: true });
+    else location.hash = '#/quiz';
+  }
   function startQuiz(mode) {
+    if (mode === 'mistakes') { startMistakeQuiz(); return; }
     if (!MODES.includes(mode)) mode = 'mixed';
     let picked;
     if (mode === 'mixed') picked = shuffle([...sample(QUESTION_BANK.cards, 4), ...sample(QUESTION_BANK.skills, 4)]);
@@ -620,7 +658,16 @@
     if (s.answers[s.index]) return;
     const q = s.questions[s.index];
     const correct = choice === q.answer;
-    s.answers[s.index] = { choice, correct };
+    const wasMistake = !!(study.mistakeBook && study.mistakeBook[q.id]);
+    if (correct) {
+      if (wasMistake) {
+        delete study.mistakeBook[q.id];
+        study.mistakeCleared = (study.mistakeCleared || 0) + 1;
+      }
+    } else {
+      recordMistake(q, choice, s.mode);
+    }
+    s.answers[s.index] = { choice, correct, clearedMistake: correct && wasMistake, recordedMistake: !correct };
     const st = study.quizStats[s.mode];
     st.answered += 1;
     if (correct) st.correct += 1;
@@ -1881,6 +1928,10 @@
   function renderQuizLanding() {
     const modeIcons = { cards: 'cards', skills: 'spark', mixed: 'target' };
     const overall = overallStats();
+    const mistakes = mistakeEntries();
+    const mistakeCards = mistakes.filter((m) => m.domain === 'cards').length;
+    const mistakeSkills = mistakes.length - mistakeCards;
+    const repeatedMistakes = mistakes.filter((m) => (m.wrongCount || 0) >= 2).length;
     const modeCards = MODES.map((mode) => {
       const st = study.quizStats[mode];
       const acc = st.answered ? `${Math.round((st.correct / st.answered) * 100)}%` : '—';
@@ -1899,6 +1950,18 @@
         <div class="page-head-aside"><div class="page-stamp"><b>8</b><span>题一轮</span></div></div>
       </section>
       <div class="quiz-modes">${modeCards}</div>
+      <section class="mistake-book-card" aria-labelledby="mistakeBookTitle">
+        <div class="mistake-book-main">
+          <span class="kicker">REVIEW QUEUE · 错题本</span>
+          <h2 id="mistakeBookTitle">${mistakes.length ? `还有 ${mistakes.length} 道错题待巩固` : '错题本还是空的'}</h2>
+          <p>任一模式答错，自动收进错题本；重练时答对即移出。重练会优先抽错得最多、最早没订正的题，每次最多 8 题。已累计订正 <b>${study.mistakeCleared || 0}</b> 题。</p>
+          ${mistakes.length ? `<div class="mistake-book-stats"><span>牌堆 <b>${mistakeCards}</b></span><span>技能 <b>${mistakeSkills}</b></span><span>错 ≥2 次 <b>${repeatedMistakes}</b></span></div>` : '<p class="mistake-book-empty">先做任意一轮自测，答错的题会自动保存到这里；换设备前要连学习进度一起导出备份。</p>'}
+        </div>
+        <div class="mistake-book-actions">
+          <button type="button" class="btn btn-primary" data-action="start-quiz" data-mode="mistakes" ${mistakes.length ? '' : 'disabled'}>错题重练 ${mistakes.length ? `（${Math.min(8, mistakes.length)} 题）` : ''} ${icon('rotate', 16)}</button>
+          ${mistakes.length ? `<button type="button" class="quiet-btn mistake-clear-btn" data-action="clear-mistake-book">清空错题本</button>` : ''}
+        </div>
+      </section>
       <div class="quiz-info-grid">
         <section class="quiz-info-card">
           <span class="kicker">YOUR RECORD</span><h3>我的自测记录</h3>
@@ -1915,7 +1978,7 @@
           <ol>
             <li><b>先认牌阵，再做卡牌题。</b>卡牌题多来自花色、点数与数量的对应关系。</li>
             <li><b>技能题先想“时机 + 代价”。</b>看到技能名，先在心里补全：什么时候、弃什么、得到什么。</li>
-            <li><b>错题别只记答案。</b>回到对应武将页，展开关键词词典，把技能原文和你的理解对照读一遍。</li>
+            <li><b>错题别只记答案。</b>答错会自动进错题本；到上方“错题重练”再做一轮，答对就会移出。之后回到武将页核对原文与关键词。</li>
           </ol>
         </section>
       </div>
@@ -1943,6 +2006,7 @@
       <div class="qf-title"><span class="qf-icon">${icon(answer.correct ? 'check' : 'close', 20, 2.2)}</span><div><b>${answer.correct ? '答对了，这一分拿下。' : '差一点，把这条规则收进错题本。'}</b><small>${answer.correct ? '思路正确，继续下一题。' : `正确答案是 ${letters[q.answer]}：${esc(q.options[q.answer])}`}</small></div></div>
       <p>${esc(q.explain)}</p>
       ${wrongChoice !== null ? `<div class="qf-answer"><span>你选了 ${letters[wrongChoice]}</span><span>正确 ${letters[q.answer]}</span></div>` : ''}
+      ${answer.clearedMistake ? `<div class="qf-mistake is-cleared">${icon('check', 14)} 已从错题本移出</div>` : answer.recordedMistake ? `<div class="qf-mistake">${icon('book', 14)} 已收入错题本，可在自测页“错题重练”再做</div>` : ''}
     </div>
     <div class="quiz-feedback-actions"><button type="button" class="btn btn-primary" data-action="next-quiz" id="nextQuizBtn">${s.index === s.questions.length - 1 ? '查看本轮成绩' : '下一题'} ${icon('arrowRight', 17)}</button></div>` : '';
     return `<div class="quiz-shell container">
@@ -1973,7 +2037,12 @@
     const pct = Math.round((score / s.questions.length) * 100);
     const wrong = s.questions.map((q, i) => ({ q, a: s.answers[i], i })).filter((x) => x.a && !x.a.correct);
     const headline = pct >= 88 ? '这一轮，稳稳拿下。' : pct >= 63 ? '已经摸到门道了。' : '再认一轮，就熟了。';
-    const summary = pct >= 88 ? '识牌读将的节奏都在点上。换一个模式，或者去挑战综合演练。' : pct >= 63 ? '大方向已经对了，把错题里的细节再抠一遍，下一轮会更稳。' : '别急，错题回看比分数更重要。读一遍解析，再开一轮就会不一样。';
+    const summary = s.mode === 'mistakes'
+      ? (wrong.length ? `答对了 ${score} 题，已从错题本移出；剩下 ${wrong.length} 题已重新记下，下一次重练会优先出现。` : '这一轮的错题全部订正，已经移出错题本。可以回普通自测继续积累新的错题。')
+      : (pct >= 88 ? '识牌读将的节奏都在点上。换一个模式，或者去挑战综合演练。' : pct >= 63 ? '大方向已经对了，把错题里的细节再抠一遍，下一轮会更稳。' : '别急，错题回看比分数更重要。读一遍解析，再开一轮就会不一样。');
+    const statsHtml = s.mode === 'mistakes'
+      ? `<span>本轮复习 <b>${s.questions.length}</b> 题</span><span>本轮订正 <b>${score}</b> 题</span><span>错题本剩 <b>${mistakeCount()}</b> 题</span>`
+      : `<span>正确率 <b>${pct}%</b></span><span>最佳成绩 <b>${study.quizStats[s.mode].best}/${s.questions.length}</b></span><span>累计完成 <b>${study.quizStats[s.mode].sessions} 轮</b></span>`;
     const wrongHtml = wrong.length ? `<section class="quiz-review" aria-labelledby="reviewTitle"><div class="review-head"><div><span class="kicker">REVIEW</span><h2 id="reviewTitle">错题回看 <small>${wrong.length} 题</small></h2></div><p>先读解析，再回到武将或牌堆里核对原文。</p></div>
       ${wrong.map(({ q, a, i }) => `<article class="review-card">
         <div class="review-top"><span class="q-domain ${q.domain === 'cards' ? 'is-cards' : 'is-skills'}">${icon(q.domain === 'cards' ? 'cards' : 'spark', 14)} ${q.domain === 'cards' ? '牌堆识记' : '武将技能'}</span><span class="q-topic">${esc(q.topic)}</span><span class="q-index">第 ${i + 1} 题</span></div>
@@ -1989,7 +2058,7 @@
           <span class="kicker">ROUND COMPLETE · ${MODE_META[s.mode].label.toUpperCase()}</span>
           <h1>${headline}</h1>
           <p>${summary}</p>
-          <div class="result-stats"><span>正确率 <b>${pct}%</b></span><span>最佳成绩 <b>${study.quizStats[s.mode].best}/8</b></span><span>累计完成 <b>${study.quizStats[s.mode].sessions} 轮</b></span></div>
+          <div class="result-stats">${statsHtml}</div>
           <div class="result-actions"><button type="button" class="btn btn-primary" data-action="restart-quiz">再来一轮 ${icon('rotate', 16)}</button><button type="button" class="btn btn-outline" data-action="leave-quiz">换一种模式</button><a class="btn btn-text" href="#/home">回到首页 ${icon('arrowRight', 15)}</a></div>
         </div>
       </section>
@@ -2071,17 +2140,67 @@
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1500);
   }
+  function backupProgress() {
+    return {
+      viewedCards: study.viewedCards, masteredCards: study.masteredCards,
+      viewedGenerals: study.viewedGenerals, masteredGenerals: study.masteredGenerals,
+      inlineAnswers: study.inlineAnswers, quizStats: study.quizStats,
+      mistakeBook: study.mistakeBook, mistakeCleared: study.mistakeCleared || 0
+    };
+  }
+  function restoreProgress(progress) {
+    if (!progress || typeof progress !== 'object' || Array.isArray(progress)) return false;
+    let changed = false;
+    for (const key of ['viewedCards', 'masteredCards']) {
+      if (!Array.isArray(progress[key])) continue;
+      study[key] = Array.from(new Set(progress[key].filter((id) => typeof id === 'string' && CARD_BY_ID.has(id))));
+      changed = true;
+    }
+    // 自建武将可能和进度在同一次备份里导入；先接受字符串 id，随后 rebuildLibrary() 会过滤不存在的条目。
+    for (const key of ['viewedGenerals', 'masteredGenerals']) {
+      if (!Array.isArray(progress[key])) continue;
+      study[key] = Array.from(new Set(progress[key].filter((id) => typeof id === 'string')));
+      changed = true;
+    }
+    if (progress.inlineAnswers && typeof progress.inlineAnswers === 'object' && !Array.isArray(progress.inlineAnswers)) {
+      study.inlineAnswers = { ...progress.inlineAnswers };
+      changed = true;
+    }
+    if (progress.quizStats && typeof progress.quizStats === 'object') {
+      for (const mode of Object.keys(MODE_META)) {
+        const src = progress.quizStats[mode];
+        if (!src || typeof src !== 'object') continue;
+        const num = (v) => Math.max(0, Math.floor(Number(v) || 0));
+        study.quizStats[mode] = { answered: num(src.answered), correct: Math.min(num(src.correct), num(src.answered)), sessions: num(src.sessions), best: num(src.best) };
+      }
+      changed = true;
+    }
+    if (progress.mistakeBook && typeof progress.mistakeBook === 'object' && !Array.isArray(progress.mistakeBook)) {
+      const book = {};
+      for (const rec of Object.values(progress.mistakeBook)) {
+        if (validStoredQuestion(rec)) book[rec.id] = rec;
+      }
+      study.mistakeBook = book;
+      changed = true;
+    }
+    if (Number.isFinite(Number(progress.mistakeCleared))) {
+      study.mistakeCleared = Math.max(0, Math.floor(Number(progress.mistakeCleared)));
+      changed = true;
+    }
+    return changed;
+  }
   function backupPayload() {
     return {
-      format: 'shalue-sgs-backup', version: 2, exportedAt: new Date().toISOString(),
+      format: 'shalue-sgs-backup', version: 3, exportedAt: new Date().toISOString(),
       app: '杀略 · 三国杀OL研习台',
       notes: study.notes,
-      customGenerals: study.customGenerals
+      customGenerals: study.customGenerals,
+      progress: backupProgress()
     };
   }
   function downloadBackup() {
     downloadBlob(`杀略-武将库备份-${todayKey()}.json`, JSON.stringify(backupPayload(), null, 2));
-    showToast('已导出备份：自建武将 + 全部个人笔记');
+    showToast('已导出备份：自建武将 + 笔记 + 学习进度与错题本');
   }
   function makeExampleGeneral() {
     return {
@@ -2102,19 +2221,21 @@
     let obj;
     try { obj = JSON.parse(String(text || '').trim()); }
     catch (err) { throw new Error('不是合法的 JSON：' + err.message); }
-    if (Array.isArray(obj)) return { list: obj, notes: {}, backup: false };
-    if (obj && typeof obj === 'object' && Array.isArray(obj.customGenerals)) return { list: obj.customGenerals, notes: obj.notes && typeof obj.notes === 'object' ? obj.notes : {}, backup: true };
-    if (obj && typeof obj === 'object' && Array.isArray(obj.generals)) return { list: obj.generals, notes: obj.notes && typeof obj.notes === 'object' ? obj.notes : {}, backup: false };
-    if (obj && typeof obj === 'object' && obj.name) return { list: [obj], notes: {}, backup: false };
+    if (Array.isArray(obj)) return { list: obj, notes: {}, backup: false, progress: null };
+    if (obj && typeof obj === 'object' && Array.isArray(obj.customGenerals)) {
+      const progress = obj.progress && typeof obj.progress === 'object' && !Array.isArray(obj.progress) ? obj.progress : null;
+      return { list: obj.customGenerals, notes: obj.notes && typeof obj.notes === 'object' ? obj.notes : {}, backup: true, progress };
+    }
+    if (obj && typeof obj === 'object' && Array.isArray(obj.generals)) return { list: obj.generals, notes: obj.notes && typeof obj.notes === 'object' ? obj.notes : {}, backup: false, progress: null };
+    if (obj && typeof obj === 'object' && obj.name) return { list: [obj], notes: {}, backup: false, progress: null };
     throw new Error('JSON 需要是单个武将对象、武将数组，或带有 customGenerals / generals 的备份对象');
   }
   function importLibraryPayload(payload, { replaceExisting = true } = {}) {
     if (!Array.isArray(payload.list)) throw new Error('武将列表格式无效');
-    if (!payload.list.length && !Object.keys(payload.notes || {}).length) throw new Error('没有可导入的武将或笔记条目');
+    if (!payload.list.length && !Object.keys(payload.notes || {}).length && !payload.progress) throw new Error('没有可导入的武将、笔记或学习进度');
     if (payload.list.length > 300) throw new Error('一次最多导入 300 位武将');
-    const snapshot = JSON.stringify({ customGenerals: study.customGenerals, notes: study.notes });
-    const beforeNotes = JSON.parse(snapshot);
-    const result = { added: 0, updated: 0, renamed: 0, notesMerged: 0, errors: [] };
+    const beforeStudy = JSON.stringify(study);
+    const result = { added: 0, updated: 0, renamed: 0, notesMerged: 0, progressRestored: false, errors: [] };
     const seen = new Set();
     payload.list.forEach((raw, i) => {
       try {
@@ -2142,13 +2263,14 @@
         study.notes[k] = v.slice(0, 20000); result.notesMerged += 1;
       }
     }
-    if (result.added || result.updated || result.notesMerged) {
+    if (payload.progress) result.progressRestored = restoreProgress(payload.progress);
+    if (result.added || result.updated || result.notesMerged || result.progressRestored) {
       if (!saveStudy()) {
-        study.customGenerals = beforeNotes.customGenerals; study.notes = beforeNotes.notes;
+        study = JSON.parse(beforeStudy);
         rebuildLibrary(); saveStudy();
         throw new Error(lastSaveError || '写入本地存储失败，已撤销本次导入');
       }
-      if (result.added || result.updated) rebuildLibrary();
+      if (result.added || result.updated || result.progressRestored) rebuildLibrary();
     }
     return result;
   }
@@ -2180,7 +2302,7 @@
         <button type="button" class="modal-close" data-action="close-modal" aria-label="关闭武将工坊">${icon('close', 20)}</button>
         <span class="kicker">MY GENERAL LIBRARY</span>
         <h2 id="workshopTitle">武将工坊</h2>
-        <p class="modal-lead">导入自己的武将 JSON，或手动新建一位。内置的 ${meta.generalCount} 位全量已上线武将不会被覆盖；自建武将、图片与笔记都保存到当前浏览器，并可随备份迁移。</p>
+        <p class="modal-lead">导入自己的武将 JSON，或手动新建一位。内置的 ${meta.generalCount} 位全量已上线武将不会被覆盖；自建武将、图片、笔记、学习进度与错题本都保存到当前浏览器，并可随备份迁移。</p>
         <div class="workshop-tabs" role="tablist" aria-label="武将工坊功能">
           <button type="button" class="workshop-tab ${mode === 'import' ? 'is-active' : ''}" role="tab" aria-selected="${mode === 'import'}" data-action="workshop-tab" data-mode="import">${icon('upload', 16)} 导入 / 备份</button>
           <button type="button" class="workshop-tab ${mode === 'manual' ? 'is-active' : ''}" role="tab" aria-selected="${mode === 'manual'}" data-action="workshop-tab" data-mode="manual" ${editId ? `data-edit-id="${esc(editId)}"` : ''}>${icon('edit', 16)} ${editId ? '编辑自建武将' : '手动新建武将'}</button>
@@ -2196,18 +2318,18 @@
     return `<div class="import-layout">
       <section class="workshop-panel">
         <div class="workshop-panel-head"><h3>粘贴 JSON 或选择文件</h3><span class="workshop-pill">当前自建 ${customCount} 位</span></div>
-        <p class="workshop-hint">支持单个武将对象、武将数组，或本应用导出的备份。导入的条目会进入“我的自建”；同 id 的自建条目默认覆盖更新，与内置 / 其他已有 id 冲突时会自动重新编号。</p>
+        <p class="workshop-hint">支持单个武将对象、武将数组，或本应用导出的备份。导入的条目会进入“我的自建”；同 id 的自建条目默认覆盖更新，与内置 / 其他已有 id 冲突时会自动重新编号。带 <code>progress</code> 的备份还会恢复已阅 / 已掌握、自测统计、笔记与错题本（覆盖当前学习进度）；普通武将 / 笔记 JSON 不会改动学习进度。</p>
         <div class="workshop-file-row"><label class="btn btn-outline btn-small file-btn">${icon('upload', 15)} 选择 JSON 文件<input type="file" id="importFile" accept=".json,application/json" hidden></label><button type="button" class="btn btn-outline btn-small" data-action="fill-import-template">${icon('book', 15)} 填入示例模板</button><span id="importFileInfo" class="file-info">未选择文件</span></div>
         <textarea id="importText" class="workshop-textarea" rows="11" spellcheck="false" placeholder="在这里粘贴 JSON…&#10;&#10;可以点“填入示例模板”看一份最小可用的武将数据。"></textarea>
         <div class="workshop-row"><label class="checkbox-label"><input type="checkbox" id="importReplace" checked> 同 id 的已有自建武将用新内容覆盖（恢复备份时建议勾选）</label></div>
-        <div class="workshop-actions"><button type="button" class="btn btn-primary" data-action="run-import">${icon('plus', 16)} 导入到我的武将库</button><button type="button" class="btn btn-outline" data-action="download-backup">${icon('download', 16)} 导出备份（含笔记）</button></div>
+        <div class="workshop-actions"><button type="button" class="btn btn-primary" data-action="run-import">${icon('plus', 16)} 导入到我的武将库</button><button type="button" class="btn btn-outline" data-action="download-backup">${icon('download', 16)} 导出备份（含笔记与进度）</button></div>
       </section>
       <aside class="workshop-aside">
         <h3>JSON 字段速查</h3>
         <p><b>必填：</b><code>name</code> 武将名、<code>faction</code>（魏 / 蜀 / 吴 / 群 / 神，或 wei/shu/wu/qun/shen）、<code>hp</code> 体力上限、<code>skills[]</code>（至少 1 个技能）。每个技能至少有 <code>name</code> 与 <code>rule</code> 技能原文。</p>
         <p><b>可选：</b><code>id</code>、<code>quality</code>、<code>releaseDate</code>、<code>tagline</code>、<code>summary</code>、<code>bio</code>、<code>portrait</code>（图片地址或 data URL）、<code>skins[{name,image}]</code>、<code>notes</code> 初始总体心得。</p>
         <p>技能还可带 <code>kind</code>、<code>timing</code>、<code>tags</code>（数组或“过牌、伤害”）与 <code>strategy</code>。完整的字段说明与示例见项目里的 <code>docs/导入格式.md</code>。</p>
-        <p class="source-line">备份包含：所有自建武将（含原画 / 皮肤 data URL 与技能）+ 全部个人笔记。内置武将数据不放进备份；恢复时也不会被改动。</p>
+        <p class="source-line">备份包含：所有自建武将（含原画 / 皮肤 data URL 与技能）+ 全部个人笔记 + 学习进度（已阅 / 已掌握 / 自测统计 / 错题本 / 已订正数）。内置武将数据不放进备份；恢复时也不会被改动。</p>
       </aside>
     </div>`;
   }
@@ -2298,13 +2420,16 @@
         const payload = parseImportPayload(ta.value);
         const replace = !!document.getElementById('importReplace')?.checked;
         const res = importLibraryPayload(payload, { replaceExisting: replace });
-        if (!res.added && !res.updated && !res.notesMerged) throw new Error(res.errors.join('；') || '没有导入任何有效条目');
+        if (!res.added && !res.updated && !res.notesMerged && !res.progressRestored) throw new Error(res.errors.join('；') || '没有导入任何有效条目');
         closeModal();
         state.generalLimit = Math.max(24, state.generalLimit);
         if (currentRoute().name === 'general' || currentRoute().name === 'generals') rerenderPreserve(); else renderApp({ preserveScroll: true });
-        let msg = res.added || res.updated ? `已导入：新增 ${res.added}、更新 ${res.updated}` : `已合并个人笔记 ${res.notesMerged} 条`;
+        const msgParts = [];
+        if (res.added || res.updated) msgParts.push(`已导入：新增 ${res.added}、更新 ${res.updated}`);
+        if (res.notesMerged) msgParts.push(`合并个人笔记 ${res.notesMerged} 条`);
+        if (res.progressRestored) msgParts.push('已恢复学习进度与错题本');
+        let msg = msgParts.join('，') || '导入完成';
         if (res.renamed) msg += `，重编号 ${res.renamed}`;
-        if (res.notesMerged && (res.added || res.updated)) msg += `，合并笔记 ${res.notesMerged} 条`;
         if (res.errors.length) msg += `；${res.errors.length} 条跳过（${res.errors[0]}）`;
         showToast(msg);
       } catch (err) { showToast(`导入失败：${err.message}`); }
@@ -2919,6 +3044,14 @@
       case 'next-quiz': nextQuiz(); break;
       case 'restart-quiz': if (state.quizSession) startQuiz(state.quizSession.mode); break;
       case 'leave-quiz': state.quizSession = null; rerenderTop(); break;
+      case 'clear-mistake-book':
+        if (window.confirm('确定清空错题本？这不会清除自测统计、笔记或已掌握标记。')) {
+          study.mistakeBook = {};
+          saveStudy();
+          rerenderTop();
+          showToast('错题本已清空');
+        }
+        break;
       default: break;
     }
   });

@@ -476,8 +476,25 @@ async function main() {
   check((await readStudy()).daily.quiz === true && study.quizStats.mixed.correct === ringScore, '综合自测完成今日任务');
   const wrongCards = await evaluate('document.querySelectorAll(".review-card").length');
   check(wrongCards === 8 - ringScore, '错题回看数量 = 8 − 得分', `${wrongCards} vs ${8 - ringScore}`);
+  study = await readStudy();
+  const storedMistakes = Object.values(study.mistakeBook || {});
+  check(storedMistakes.length === wrongCards && storedMistakes.every((m) => m.wrongCount === 1 && m.id && Array.isArray(m.options) && Number.isInteger(m.answer)), '答错自动收入持久错题本，保存题目快照与错次', `${storedMistakes.length} vs ${wrongCards}`);
   await click('[data-action="leave-quiz"]');
   await waitFor('!!document.querySelector(".quiz-modes")', 4000, '返回自测模式选择');
+  check(await evaluate('!!document.querySelector(".mistake-book-card") && document.querySelector(".mistake-book-main h2").textContent.includes(String(Object.keys(JSON.parse(localStorage.getItem("shalue.sgs.study.v1")).mistakeBook || {}).length)) || document.querySelector(".mistake-book-main h2").textContent.includes("错题本还是空的")'), '自测起始页显示持久错题本数量与说明');
+  if (wrongCards > 0) {
+    await click('[data-action="start-quiz"][data-mode="mistakes"]');
+    await waitFor('!!document.querySelector(".quiz-card") && document.querySelector(".quiz-progress-label").textContent.includes("错题重练")', 4000, '从错题本进入错题重练');
+    const firstMistake = await evaluate(`(() => { const st=JSON.parse(localStorage.getItem("shalue.sgs.study.v1")); const vals=Object.values(st.mistakeBook || {}).sort((a,b)=>(b.wrongCount||0)-(a.wrongCount||0)||String(a.lastWrongAt||"").localeCompare(String(b.lastWrongAt||""))); const r=vals[0]; return r ? { id:r.id, correct:r.options[r.answer], wrongCount:r.wrongCount } : null; })()`);
+    const chosen = await evaluate(`(() => { const target=${JSON.stringify(firstMistake.correct)}.replace(/\\s+/g, " ").trim(); const opts=Array.from(document.querySelectorAll(".quiz-option")); const el=opts.find((o)=>o.querySelector(".quiz-option-text").textContent.replace(/\\s+/g, " ").trim()===target); if(!el)return false; el.click(); return true; })()`);
+    check(chosen, '错题重练展示原题，并按保存的正确答案完成订正');
+    await waitFor('!!document.querySelector(".quiz-feedback.is-correct") && !!document.querySelector(".qf-mistake.is-cleared")', 4000, '错题答对后提示从错题本移出');
+    study = await readStudy();
+    check(!study.mistakeBook[firstMistake.id] && study.mistakeCleared === 1 && (await evaluate('document.querySelector(".qf-mistake.is-cleared").textContent')).includes('已从错题本移出'), '重练答对即从错题本移出并累计已订正数');
+    await click('[data-action="leave-quiz"]');
+    await waitFor('!!document.querySelector(".quiz-modes")', 4000, '退出错题重练返回自测入口');
+    check(Object.keys((await readStudy()).mistakeBook || {}).length === wrongCards - 1 && (await evaluate('document.querySelector(".mistake-book-main h2").textContent')).includes('待巩固'), '错题本剩余数量即时减少');
+  }
   await click('[data-action="start-quiz"][data-mode="cards"]');
   await waitFor('!!document.querySelector(".quiz-card") && document.querySelector(".quiz-progress-label").textContent.includes("卡牌识记")', 4000, '卡牌识记模式');
   await click('.quiz-option[data-choice="0"]');
@@ -694,6 +711,21 @@ async function main() {
   await go('#/home', '.hero');
   await sleep(200);
   await shot('desktop-home-final.png', { full: true });
+
+  // v5.8：导出的备份包含学习进度与错题本；只有 progress 的备份也能恢复进度、保留笔记。
+  await go('#/generals', '.general-grid');
+  await click('[data-action="open-workshop"][data-mode="import"]');
+  await waitFor('!!document.querySelector(".workshop-card")', 3000, '打开进度备份测试工坊');
+  const exportedBackup = await evaluate(`new Promise((resolve) => { const original=URL.createObjectURL; let captured=null; URL.createObjectURL=(blob)=>{ captured=blob; return original.call(URL, blob); }; document.querySelector('[data-action="download-backup"]').click(); setTimeout(async()=>{ URL.createObjectURL=original; resolve(captured ? await captured.text() : ''); }, 250); })`);
+  let backupJson = null; try { backupJson = JSON.parse(exportedBackup); } catch { /* check reports */ }
+  check(!!(backupJson && backupJson.version === 3 && backupJson.progress && Array.isArray(backupJson.progress.viewedGenerals) && backupJson.progress.mistakeBook && backupJson.progress.quizStats && typeof backupJson.progress.mistakeCleared === 'number'), '导出的 v3 备份包含已阅 / 已掌握 / 自测统计 / 错题本 / 已订正数');
+  const beforeRestore = await readStudy();
+  const restoreProgressValue = { ...backupJson.progress, mistakeCleared: (beforeRestore.mistakeCleared || 0) + 5, mistakeBook: {} };
+  await setInput('#importText', JSON.stringify({ format: 'shalue-sgs-backup', version: 3, notes: {}, customGenerals: [], progress: restoreProgressValue }));
+  await click('[data-action="run-import"]');
+  await waitFor('!document.querySelector(".workshop-card")', 5000, 'progress-only 备份导入后关闭工坊');
+  const restoredStudy = await readStudy();
+  check(restoredStudy.mistakeCleared === restoreProgressValue.mistakeCleared && Object.keys(restoredStudy.mistakeBook || {}).length === 0 && restoredStudy.quizStats.mixed.sessions === beforeRestore.quizStats.mixed.sessions && restoredStudy.masteredGenerals.includes('g711') && restoredStudy.notes['g:g711'] === beforeRestore.notes['g:g711'] && (await evaluate('document.querySelector("#toast").textContent')).includes('已恢复学习进度与错题本'), '带 progress 的备份可恢复学习进度与错题本，并保留原有个性笔记');
 
   const relevantConsoleErrors = consoleErrors.filter((t) => !/favicon|ERR_ABORTED|Failed to load resource.*ERR_FILE_NOT_FOUND/i.test(t));
   check(pageErrors.length === 0, '页面无未捕获异常', pageErrors.join(' | '));

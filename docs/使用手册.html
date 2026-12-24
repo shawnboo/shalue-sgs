@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>杀略 · 使用与更新手册（v5.7）</title>
+<title>杀略 · 使用与更新手册（v5.8）</title>
 <style>
 :root { --ink:#1f2d27; --muted:#647268; --paper:#f6f0e2; --card:#fffdf6; --line:rgba(55,73,59,.16); --red:#9b4032; --green:#26584a; --gold:#9c6e32; }
 * { box-sizing:border-box; }
@@ -47,7 +47,7 @@ footer { margin-top:25px; color:var(--muted); font-size:12px; text-align:center;
 <header class="hero">
   <span class="kicker">SHALUE · FIELD MANUAL</span>
   <h1>杀略 · 使用与更新手册</h1>
-  <p>面向三国杀OL研习台的本地使用、从官方静态配置更新、验证和 GitHub Pages 发布。v5.7 · 2026-12-24。</p>
+  <p>面向三国杀OL研习台的本地使用、从官方静态配置更新、验证和 GitHub Pages 发布。v5.8 · 2026-12-24。</p>
   <div class="badges"><span>613 位全量已上线武将</span><span>1246 个技能词条</span><span>含经典旧将</span><span>名称优先分层搜索</span><span>离线可用</span></div>
 </header>
 
@@ -82,7 +82,7 @@ footer { margin-top:25px; color:var(--muted); font-size:12px; text-align:center;
     <tr><td><code>我的连招</code>（在魔孙权笔记中）</td><td>魔孙权</td><td>全文 / 笔记回退</td></tr>
   </table>
   <p>结果计数旁会显示 <strong>名称匹配 / 称号匹配 / 技能名匹配 / 全文匹配</strong> 标签，便于确认是哪一层命中。牌堆图谱的牌名搜索仍支持中文与拼音（<code>tao</code> → 桃、桃园结义）；机制词典 / 概念百科的中文名称也支持拼音。</p>
-  <p><small class="muted">拼音采用离线字符表（3164 字）与逐音节组合匹配；多音字按内置默认读音，支持全拼、首字母、两者混输。当前 <code>index.html</code> 的 CSS / JS 地址已带 <code>?v=5.7.0</code>，避免浏览器继续命中旧版搜索脚本；如果仍看到旧行为，请 <code>Ctrl+F5</code> 强制刷新。</small></p>
+  <p><small class="muted">拼音采用离线字符表（3164 字）与逐音节组合匹配；多音字按内置默认读音，支持全拼、首字母、两者混输。当前 <code>index.html</code> 的 CSS / JS 地址已带 <code>?v=5.8.0</code>，避免浏览器继续命中旧版搜索脚本；如果仍看到旧行为，请 <code>Ctrl+F5</code> 强制刷新。</small></p>
   <h3>经典旧将年份</h3>
   <p>2017 年前上线的武将中，一部分在 BWIKI 有可用于核对的上线日期（2013–2016），会显示对应年份；资料中没有具体日期的武将归入<strong>“经典旧将”</strong>（年份筛选值为 0，卡片显示“经典”）。这些武将仍有完整的官方技能原文与原画。</p>
   <h3>人物小传</h3>
@@ -97,6 +97,10 @@ footer { margin-top:25px; color:var(--muted); font-size:12px; text-align:center;
     <li><strong>技能发动时机 / 技巧</strong>：逐技能列出时机与注意点，例如锁定技、限定 / 觉醒技、每回合限一次、翻面 / 失去体力代价、其他角色回合可发动、不能使用【杀】的限制等。</li>
   </ul>
   <p><small class="muted">这一栏是工具按技能原文与公开字段在浏览器内<strong>自动推演</strong>的备考笔记：不是官方攻略、胜率或高分段共识；没有使用玩家战绩或梯度榜。模式分数只是“定位—位置”的启发式拟合，搭档示例只是与定位互补的候选，最终请以技能原文和实战为准。没有 BWIKI 经典定位的武将，会用技能标签推断画像并明确标注“技能画像”。</small></p>
+  <h3>错题本与学习进度备份（v5.8）</h3>
+  <p>自测演练的任意模式答错后，题目会自动进入本机<strong>错题本</strong>。自测起始页现在有一张错题本卡片：显示牌堆 / 技能错题数与错 ≥2 次的数量；按钮<strong>错题重练</strong>最多抽 8 题，优先抽错得最多 / 最早没订正的题，并随机打乱选项。重练时答对即从错题本移出，累计“已订正”；再答错会重新记下并增加错次。可手动清空错题本（不影响自测统计 / 笔记 / 已掌握）。</p>
+  <p><strong>备份升级为 v3</strong>：从“武将工坊 → 导入 / 备份 → 导出备份（含笔记与进度）”现在同时保存已阅 / 已掌握牌将、自测统计、笔记、自建武将、错题本和已订正数。恢复含 <code>progress</code> 的备份会覆盖当前学习进度；只包含武将 / 笔记的普通 JSON 不会改动学习进度。清缓存或换设备前建议先导出。</p>
+  <p><small class="muted">错题本与学习进度仍然只存在当前浏览器 localStorage，不联网同步；保存的题目快照用于在新数据更新后仍可重练原错题。模式统计里的“累计作答 / 完成轮数”会把错题重练也算入；原三张模式卡只看各自模式。</small></p>
   <h3>数据更新提示</h3>
   <p>页脚与“数据与范围说明”均提供本手册入口；工具页“资料来源与在线参考”中新增了辉弥天野资源站与离线更新工具卡片。</p>
 </section>
@@ -154,7 +158,7 @@ node tools\e2e.mjs</code></pre>
   <h3>3.1 校验与 E2E</h3>
   <pre><code>node tools\build-data.mjs
 node tools\e2e.mjs</code></pre>
-  <p>本版数据校验通过；E2E <strong>212 条断言全部通过</strong>、52 张运行截图。E2E 需要本机 Edge 与 Node（脚本会启动自己的无头 Edge，不影响正常浏览器）。详见 <a href="验证记录.md">验证记录.md</a> 与 <a href="e2e-full.log">e2e-full.log</a>。</p>
+  <p>本版数据校验通过；E2E <strong>219 条断言全部通过</strong>、52 张运行截图。E2E 需要本机 Edge 与 Node（脚本会启动自己的无头 Edge，不影响正常浏览器）。详见 <a href="验证记录.md">验证记录.md</a> 与 <a href="e2e-full.log">e2e-full.log</a>。</p>
   <h3>3.2 本地 Docker</h3>
   <pre><code>docker compose up -d --build
 docker compose ps
@@ -171,13 +175,13 @@ docker compose ps
   <ol>
     <li>打开 GitHub Desktop → <b>File → Add local repository</b>，选择 <code>S:\DSH 工作区\杀略-三国杀OL研习台</code>（或你解压后的目录）。</li>
     <li>确认当前分支为 <code>main</code>，远程为 <code>origin</code>。</li>
-    <li>在本机改完并跑过验证后，GitHub Desktop 会列出变更；填写摘要（例如 <code>v5.7: per-general battle notes</code>），提交并 <b>Push origin</b>。</li>
+    <li>在本机改完并跑过验证后，GitHub Desktop 会列出变更；填写摘要（例如 <code>v5.8: persistent mistake book + progress backup</code>），提交并 <b>Push origin</b>。</li>
     <li>到仓库 <b>Settings → Pages</b> 确认 <b>Source: Deploy from a branch</b>、<b>Branch: main / / (root)</b>。等待 “Your site is live at …” 出现。也可以看最近一次 build 的提交是否是最新 commit。</li>
   </ol>
   <h3>4.2 命令行 Git（适用于其他电脑）</h3>
   <pre><code>git status
 git add -A
-git commit -m "v5.7: 每位武将的武将评价及技巧"
+git commit -m "v5.8: 持久错题本与学习进度备份"
 git push origin main</code></pre>
   <p>首次使用 HTTPS 推送时，用 GitHub Desktop 登录、Git Credential Manager 或临时 PAT 认证；<strong>不要把 PAT 写进 README、脚本、环境变量文件或提交记录</strong>。用完可在 GitHub Tokens 设置里撤销。</p>
   <h3>4.3 如果仓库改名 / 搬家 / 变成自己的 fork</h3>
@@ -224,7 +228,7 @@ https://shawnboo.github.io/shalue-sgs/?v=20261223#/general/g742
     <tr><td><code>tools/update_library.py</code></td><td>全量更新工具（官方配置、筛选、原画下载、引用重算）</td></tr>
     <tr><td><code>tools/build_pinyin_map.py</code></td><td>重建拼音字符表（需要 pypinyin，仅构建时）</td></tr>
     <tr><td><code>tools/enrich_skill_refs.py</code></td><td>引用、技能修改后描述、未点名可获得技能的统一规则与校验辅助</td></tr>
-    <tr><td><code>tools/build-data.mjs</code>, <code>tools/e2e.mjs</code></td><td>数据校验与 212 条无头 Edge E2E</td></tr>
+    <tr><td><code>tools/build-data.mjs</code>, <code>tools/e2e.mjs</code></td><td>数据校验与 219 条无头 Edge E2E</td></tr>
     <tr><td><code>docs/数据来源.md</code>, <code>docs/验证记录.md</code></td><td>字段来源、修复记录、版本边界与测试结果</td></tr>
   </table>
   <ul>
@@ -236,7 +240,7 @@ https://shawnboo.github.io/shalue-sgs/?v=20261223#/general/g742
   <p class="note good">本手册与项目文档是离线 HTML/Markdown，可直接双击打开；链接需联网。最新版仓库与 Pages 链接见页首。</p>
 </section>
 
-<footer>杀略 · 三国杀OL研习台 · 使用与更新手册 v5.7 · 2026-12-24 · 仅供个人学习交流；游戏素材与设定版权归权利人所有。</footer>
+<footer>杀略 · 三国杀OL研习台 · 使用与更新手册 v5.8 · 2026-12-24 · 仅供个人学习交流；游戏素材与设定版权归权利人所有。</footer>
 </main>
 </body>
 </html>
