@@ -371,8 +371,12 @@
     conceptGroup: 'all',
     modeTab: 'identity',
     peixiu: { mapId: null, start: null, removed: [] },
-    quizSession: null
+    quizSession: null,
+    cultureSearch: '',
+    toolsSearch: ''
   };
+  let encyclopediaSearchRecords = [];
+  let toolsSearchRecords = [];
 
   function parseRoute() {
     const raw = location.hash.replace(/^#\/?/, '');
@@ -880,6 +884,133 @@
     toastTimer = setTimeout(() => toastEl.classList.remove('is-show'), 2200);
   }
 
+  // ───────────────────────────── 通用：浮动目录 / 页面检索 / 滚动定位 ─────────────────────────────
+
+  function renderFloatingToc(items, label = '本页目录') {
+    if (!items || !items.length) return '';
+    return `<nav class="page-toc" aria-label="${esc(label)}">
+      <span class="page-toc-title">${icon('layers', 14)}<span>本页目录</span></span>
+      <div class="page-toc-links">${items.map((it) => `<a href="#${esc(it.id)}" data-toc-target="${esc(it.id)}">${esc(it.label)}</a>`).join('')}</div>
+      <button type="button" class="page-toc-top" data-action="scroll-top" aria-label="回到本页顶部">↑ 顶部</button>
+    </nav>`;
+  }
+  function measureStickyChrome() {
+    const topbar = document.querySelector('.topbar');
+    const toc = document.querySelector('.page-toc');
+    document.documentElement.style.setProperty('--topbar-live-h', `${topbar ? topbar.getBoundingClientRect().height : 76}px`);
+    document.documentElement.style.setProperty('--page-toc-live-h', `${toc ? toc.getBoundingClientRect().height : 0}px`);
+  }
+  function revealAncestors(el) {
+    let node = el;
+    while (node) {
+      if (node.tagName === 'DETAILS') node.open = true;
+      node = node.parentElement;
+    }
+  }
+  function scrollToSection(el) {
+    if (!el) return;
+    revealAncestors(el);
+    // 等 details 展开后的布局落定，再按实际吸顶高度计算偏移
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      const topbar = document.querySelector('.topbar');
+      const toc = document.querySelector('.page-toc');
+      const offset = (topbar ? topbar.getBoundingClientRect().height : 0) + (toc ? toc.getBoundingClientRect().height + 10 : 0) + 14;
+      const top = Math.max(0, el.getBoundingClientRect().top + (window.scrollY || window.pageYOffset) - offset);
+      window.scrollTo({ top, behavior: 'smooth' });
+    }));
+  }
+  let tocUpdateFrame = 0;
+  function updateTocActive() {
+    const toc = document.querySelector('.page-toc');
+    if (!toc) return;
+    const links = [...toc.querySelectorAll('[data-toc-target]')];
+    if (!links.length) return;
+    const topbar = document.querySelector('.topbar');
+    const offset = (topbar ? topbar.getBoundingClientRect().height : 0) + toc.getBoundingClientRect().height + 30;
+    let active = links[0];
+    let lastTop = -Infinity;
+    for (const link of links) {
+      const target = document.getElementById(link.dataset.tocTarget);
+      if (target) {
+        const top = target.getBoundingClientRect().top;
+        if (top <= offset && top > lastTop) { active = link; lastTop = top; }
+      }
+    }
+    for (const link of links) {
+      const on = link === active;
+      link.classList.toggle('is-active', on);
+      if (on) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current');
+    }
+  }
+  function queueTocUpdate() {
+    if (tocUpdateFrame) return;
+    tocUpdateFrame = requestAnimationFrame(() => { tocUpdateFrame = 0; updateTocActive(); });
+  }
+  function clipText(text, max = 120) {
+    const s = String(text || '').replace(/\s+/g, ' ').trim();
+    return s.length > max ? `${s.slice(0, max)}…` : s;
+  }
+  function scoreSearchRecord(record, q) {
+    const title = record.title.toLowerCase();
+    let score = 0;
+    if (title === q) score += 100;
+    else if (title.startsWith(q)) score += 55;
+    else if (title.includes(q)) score += 35;
+    if (record.type === '栏目') score -= 18;
+    score += Math.min(18, Math.max(0, record.hay.split(q).length - 1) * 2);
+    return score;
+  }
+  function renderCultureSearchResults(query) {
+    const box = document.getElementById('cultureSearchResults');
+    if (!box) return;
+    const q = String(query || '').trim().toLowerCase();
+    if (!q) { box.hidden = true; box.innerHTML = ''; return; }
+    const tokens = q.split(/\s+/).filter(Boolean);
+    const matched = encyclopediaSearchRecords
+      .map((r, i) => (tokens.every((t) => r.hay.includes(t)) ? { r, i, score: scoreSearchRecord(r, q) } : null))
+      .filter(Boolean)
+      .sort((a, b) => b.score - a.score || a.i - b.i);
+    const shown = matched.slice(0, 30);
+    box.hidden = false;
+    if (!shown.length) {
+      box.innerHTML = `<div class="search-panel-head"><span>没有找到“${esc(query.trim())}”</span></div><p class="search-empty">试试典故名、人物、事件、书名或关键词，例如：草船借箭 / 马伯庸 / 诸葛亮 / 官渡。</p>`;
+      return;
+    }
+    box.innerHTML = `<div class="search-panel-head"><span>找到 <b>${matched.length}</b> 条内容${matched.length > shown.length ? ` · 显示前 ${shown.length} 条` : ''}</span><button type="button" class="quiet-btn" data-action="close-culture-search">收起结果</button></div>
+      <div class="search-result-list">${shown.map(({ r }) => `<button type="button" class="search-result-item" data-culture-jump="${esc(r.target)}"><span class="search-result-kind">${esc(r.type)}</span><span class="search-result-copy"><b>${esc(r.title)}</b><small>${esc(clipText(r.detail, 130))}</small></span><span class="search-result-go">定位 ${icon('arrowRight', 12)}</span></button>`).join('')}</div>`;
+  }
+  function renderToolsSearchResults(query) {
+    const box = document.getElementById('toolsSearchResults');
+    if (!box) return;
+    const q = String(query || '').trim().toLowerCase();
+    if (!q) { box.hidden = true; box.innerHTML = ''; return; }
+    const tokens = q.split(/\s+/).filter(Boolean);
+    const matched = toolsSearchRecords
+      .map((r, i) => (tokens.every((t) => r.hay.includes(t)) ? { r, i, score: scoreSearchRecord(r, q) } : null))
+      .filter(Boolean)
+      .sort((a, b) => b.score - a.score || a.i - b.i);
+    const shown = matched.slice(0, 30);
+    box.hidden = false;
+    if (!shown.length) {
+      box.innerHTML = `<div class="search-panel-head"><span>没有找到“${esc(query.trim())}”</span></div><p class="search-empty">可搜机制（入魔 / 拼点）、概念（锁定技）、数值（初始手牌）、模式（斗地主 / 单骑）或工具名（裴秀 / 方位图）。</p>`;
+      return;
+    }
+    box.innerHTML = `<div class="search-panel-head"><span>找到 <b>${matched.length}</b> 条工具 / 知识${matched.length > shown.length ? ` · 显示前 ${shown.length} 条` : ''}</span><button type="button" class="quiet-btn" data-action="close-tools-search">收起结果</button></div>
+      <div class="search-result-list">${shown.map(({ r }) => `<button type="button" class="search-result-item" data-tools-jump="1" data-tool-kind="${esc(r.kind || 'section')}" data-tool-value="${esc(r.value || '')}" data-tool-target="${esc(r.target)}"><span class="search-result-kind">${esc(r.type)}</span><span class="search-result-copy"><b>${esc(r.title)}</b><small>${esc(clipText(r.detail, 130))}</small></span><span class="search-result-go">定位 ${icon('arrowRight', 12)}</span></button>`).join('')}</div>`;
+  }
+  function initPageFeatures() {
+    measureStickyChrome();
+    const cInput = document.getElementById('cultureSearch');
+    if (cInput) {
+      if (state.cultureSearch) { cInput.value = state.cultureSearch; const clear = document.getElementById('cultureSearchClear'); if (clear) clear.hidden = false; renderCultureSearchResults(state.cultureSearch); }
+    }
+    const tInput = document.getElementById('toolsQuickSearch');
+    if (tInput) {
+      if (state.toolsSearch) { tInput.value = state.toolsSearch; const clear = document.getElementById('toolsQuickSearchClear'); if (clear) clear.hidden = false; renderToolsSearchResults(state.toolsSearch); }
+    }
+    queueTocUpdate();
+  }
+
   // ───────────────────────────── 首页 ─────────────────────────────
 
   function renderHome() {
@@ -898,9 +1029,17 @@
       const card = CARD_BY_NAME.get(name);
       return `<div class="hero-mini-card ${suit === 'spade' ? 'two' : 'one'}" aria-hidden="true"><img src="${card.art}" alt=""></div>`;
     };
+    const homeToc = [
+      { id: 'homeHero', label: '首屏总览' },
+      { id: 'homeDesks', label: '三张桌案' },
+      { id: 'homeCulture', label: '文史百科' },
+      { id: 'homeTools', label: '离线工具' },
+      { id: 'homeStudy', label: '今日一诀 · 研习册' }
+    ];
 
     return `<div class="home-page container">
-      <section class="hero" aria-labelledby="heroTitle">
+      ${renderFloatingToc(homeToc, '首页目录')}
+      <section class="hero" id="homeHero" aria-labelledby="heroTitle">
         <div class="hero-ridges" aria-hidden="true">
           <svg viewBox="0 0 820 600" preserveAspectRatio="none"><path d="M0 470 C120 380 180 430 280 330 C360 250 450 360 540 290 C640 220 720 300 820 190 L820 600 L0 600 Z" fill="rgba(202,176,128,.055)"/><path d="M0 540 C150 470 250 520 370 420 C470 350 560 440 660 370 C730 320 770 350 820 310 L820 600 L0 600 Z" fill="rgba(8,14,12,.26)"/></svg>
         </div>
@@ -931,7 +1070,7 @@
         </div>
       </section>
 
-      <section class="home-section" aria-labelledby="desksTitle">
+      <section class="home-section" id="homeDesks" aria-labelledby="desksTitle">
         <div class="section-heading-row">
           <div><span class="kicker">THREE DESKS</span><h2 id="desksTitle">三张桌案，循序研习</h2></div>
           <p class="section-side-note">先认清结构，再读懂技能，最后用自测把记忆钉牢。</p>
@@ -984,7 +1123,7 @@
         </div>
       </section>
 
-      <section class="home-tool-promo" aria-labelledby="toolPromoTitle">
+      <section class="home-tool-promo" id="homeTools" aria-labelledby="toolPromoTitle">
         <div class="htp-seal" aria-hidden="true">${icon('compass', 32, 1.5)}</div>
         <div class="htp-copy">
           <span class="kicker">OFFLINE TOOLBOX · 离线工具</span>
@@ -996,7 +1135,7 @@
 
       ${renderHomeCulturePromo()}
 
-      <section class="home-lower" aria-label="每日记忆与研习进度">
+      <section class="home-lower" id="homeStudy" aria-label="每日记忆与研习进度">
         <article class="anchor-card">
           <div class="anchor-top">
             <div class="anchor-tag"><span class="anchor-dot"></span>今日一诀 · 记牌锚点 <b>${pad2(anchorIndex + 1)} / ${pad2(ANCHORS.length)}</b></div>
@@ -1274,6 +1413,12 @@
 
   function renderCardsPage() {
     const view = state.cardView;
+    const cardsToc = [
+      { id: 'cardsOverview', label: '牌堆概览' },
+      { id: 'cardsToolbar', label: '视图与搜索' },
+      { id: 'cardRhymes', label: '记忆顺口溜' },
+      { id: 'cardResults', label: '当前结果' }
+    ];
     const tabs = [
       { key: 'grid', label: '图鉴', icon: 'cards' },
       { key: 'matrix', label: '牌阵', icon: 'grid' },
@@ -1284,7 +1429,8 @@
         <div><span class="kicker">CARD ATLAS · 经典军争</span><h1>牌堆图谱</h1><p>160 张牌，43 种牌名。先用图鉴认牌名与规则，再到牌阵里把花色点数摆清楚，最后用统计把整副牌收进记忆。新牌面采用<strong>「杀略 · 主题绘卷」</strong>：用已收录的官方武将 / 皮肤原画重新设计成收藏卡，牌名、张数与规则不变。</p></div>
         <div class="page-head-aside"><div class="page-stamp"><b>160</b><span>军争牌</span></div></div>
       </section>
-      <section class="overview-bar" aria-label="牌堆概览">
+      ${renderFloatingToc(cardsToc, '牌堆图谱目录')}
+      <section class="overview-bar" id="cardsOverview" aria-label="牌堆概览">
         <div class="overview-main">
           <div class="overview-total"><b>160</b><span>张 · 经典军争</span></div>
           <div class="overview-mix">
@@ -1296,7 +1442,7 @@
           ${SUIT_ORDER.map((s) => `<span class="suit-mini ${SUIT_META[s].color}"><i>${SUIT_META[s].glyph}</i>${SUIT_META[s].label}<b>${DECK_STATS.bySuit[s]}</b></span>`).join('')}
         </div>
       </section>
-      <div class="cards-toolbar">
+      <div class="cards-toolbar" id="cardsToolbar">
         <div class="segmented" role="tablist" aria-label="牌堆图谱查看方式">
           ${tabs.map((t) => `<button type="button" class="seg-btn ${view === t.key ? 'is-active' : ''}" role="tab" aria-selected="${view === t.key}" data-action="set-card-view" data-view="${t.key}">${icon(t.icon, 17)}${t.label}</button>`).join('')}
         </div>
@@ -1499,16 +1645,23 @@
   function renderGeneralsPage() {
     const customCount = GENERALS.filter((g) => g.custom).length;
     const yearSpans = Object.keys(meta.yearCounts).sort().map((year) => `<span><b>${meta.yearCounts[year]}</b> ${yearLabel(year)}</span>`).join('');
+    const generalsToc = [
+      { id: 'generalsHead', label: '页面说明' },
+      { id: 'generalsOverview', label: '武将库概览' },
+      { id: 'generalsToolbar', label: '筛选与搜索' },
+      { id: 'generalResults', label: '武将列表' }
+    ];
     return `<div class="page container generals-page">
-      <section class="page-head generals-head">
+      <section class="page-head generals-head" id="generalsHead">
         <div><span class="kicker">GENERAL ARCHIVE · ALL GENERALS</span><h1>武将档案</h1><p>全量 <strong>${meta.generalCount}</strong> 位已上线武将、<strong>${meta.skillCount}</strong> 个技能词条：从标准、神话再临、一将成名、界限突破，到文德武备、璀璨星河、门阀士族、谋、魔、神、SP 与祈福。收录 2017 年前的经典旧将；读原文、查机制词典、看皮肤，再写下你自己的理解与使用心得。</p></div>
         <div class="page-head-aside generals-head-actions"><button type="button" class="btn btn-primary btn-small" data-action="open-workshop" data-mode="manual">${icon('plus', 16)} 新建武将</button><button type="button" class="btn btn-outline btn-small" data-action="open-workshop" data-mode="import">${icon('upload', 16)} 导入 / 备份</button></div>
       </section>
-      <div class="library-strip" aria-label="武将库概览">
+      ${renderFloatingToc(generalsToc, '武将档案目录')}
+      <div class="library-strip" id="generalsOverview" aria-label="武将库概览">
         <div class="library-strip-main">${yearSpans}<span><b>${meta.skinImageCount}</b> 张额外皮肤</span></div>
         <div class="library-strip-mine"><span>${icon('note', 14)} 我的笔记 <b>${totalNotes()}</b> 条</span><span>${icon('plus', 14)} 我的自建 <b>${customCount}</b> 位</span></div>
       </div>
-      <div class="generals-toolbar">
+      <div class="generals-toolbar" id="generalsToolbar">
         <div id="generalFilters">${renderGeneralFilters()}</div>
         <div class="search-box general-search-box">${icon('search', 17)}<input id="generalSearch" type="search" value="${esc(state.generalSearch)}" placeholder="搜全名 / 名字中的字 / 拼音首字母 / 技能…" autocomplete="off" aria-label="搜索武将全名、名字中的字、拼音全名或首字母、技能名、技能原文或笔记"><button type="button" id="generalSearchClear" class="search-clear" data-action="clear-general-search" aria-label="清空搜索" ${state.generalSearch ? '' : 'hidden'}>${icon('close', 14)}</button></div>
       </div>
@@ -2007,6 +2160,11 @@
     const mistakeCards = mistakes.filter((m) => m.domain === 'cards').length;
     const mistakeSkills = mistakes.length - mistakeCards;
     const repeatedMistakes = mistakes.filter((m) => (m.wrongCount || 0) >= 2).length;
+    const quizToc = [
+      { id: 'quizModes', label: '选择模式' },
+      { id: 'quizMistakes', label: '错题本' },
+      { id: 'quizGuide', label: '自测记录与说明' }
+    ];
     const modeCards = MODES.map((mode) => {
       const st = study.quizStats[mode];
       const acc = st.answered ? `${Math.round((st.correct / st.answered) * 100)}%` : '—';
@@ -2024,8 +2182,9 @@
         <div><span class="kicker">QUIZ & DRILL · 自测演练</span><h1>把看过的，变成答得出的。</h1><p>每轮 8 题，答完立即看解析。题库由 ${meta.questionCount} 道固定牌堆题 + 按当前 ${GENERALS.length} 位武将库实时生成的技能归属 / 原文识别题组成；你自建并导入技能的武将也会进入题池。</p></div>
         <div class="page-head-aside"><div class="page-stamp"><b>8</b><span>题一轮</span></div></div>
       </section>
-      <div class="quiz-modes">${modeCards}</div>
-      <section class="mistake-book-card" aria-labelledby="mistakeBookTitle">
+      ${renderFloatingToc(quizToc, '自测演练目录')}
+      <div class="quiz-modes" id="quizModes">${modeCards}</div>
+      <section class="mistake-book-card" id="quizMistakes" aria-labelledby="mistakeBookTitle">
         <div class="mistake-book-main">
           <span class="kicker">REVIEW QUEUE · 错题本</span>
           <h2 id="mistakeBookTitle">${mistakes.length ? `还有 ${mistakes.length} 道错题待巩固` : '错题本还是空的'}</h2>
@@ -2037,7 +2196,7 @@
           ${mistakes.length ? `<button type="button" class="quiet-btn mistake-clear-btn" data-action="clear-mistake-book">清空错题本</button>` : ''}
         </div>
       </section>
-      <div class="quiz-info-grid">
+      <div class="quiz-info-grid" id="quizGuide">
         <section class="quiz-info-card">
           <span class="kicker">YOUR RECORD</span><h3>我的自测记录</h3>
           <div class="record-grid">
@@ -2974,7 +3133,7 @@
     const c = DATA.culture;
     const d = currentCultureIdiom();
     if (!c || !d) return '';
-    return `<section class="home-culture-promo" aria-labelledby="homeCultureTitle">
+    return `<section class="home-culture-promo" id="homeCulture" aria-labelledby="homeCultureTitle">
       <div class="hcp-copy">
         <span class="kicker">ENCYCLOPEDIA · 文史百科</span>
         <h2 id="homeCultureTitle">从牌桌，走进三国。</h2>
@@ -3016,6 +3175,32 @@
     const topShared = [...shared.entries()].filter(([name, n]) => n > 1).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'zh-Hans-CN')).slice(0, 5);
     const topMech = [...mechCount.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6);
     const hpTop = [...hpCount.entries()].sort((a, b) => b[1] - a[1]).slice(0, 2);
+    const tocItems = [
+      { id: 'encyclopediaDaily', label: '今日文史卡', keywords: '每日 文史卡 换一换 翻牌' },
+      { id: 'encyclopediaTimeline', label: '时间轴', keywords: '历史 年代 184 280 黄巾 官渡 赤壁 五丈原 归晋' },
+      { id: 'encyclopediaThemes', label: '深度专题', keywords: '专题 导读 史书 演义 制度 地理 女性 名 字' },
+      { id: 'encyclopediaIdioms', label: '典故辨析', keywords: '史记 史料 演义 文学 虚实 成语 典故' },
+      { id: 'encyclopediaInstitutions', label: '制度称谓', keywords: '州牧 刺史 丞相 九品 屯田 假节 都督 谥号' },
+      { id: 'encyclopediaPeople', label: '文史人物', keywords: '人物志 全量 武将 小传 深度名片 游戏之外' },
+      { id: 'encyclopediaAuthors', label: '史家作者', keywords: '陈寿 裴松之 罗贯中 范晔 司马光 作者 史家' },
+      { id: 'encyclopediaGame', label: '游戏百科', keywords: '游戏 数据 同名技能 机制 热词 最长技能 体力' },
+      { id: 'encyclopediaSources', label: '史料书架', keywords: '出处 史书 书籍 原典 三国志 后汉书 资治通鉴 演义 世说新语 晋书' },
+      { id: 'encyclopediaModern', label: '当代重述', keywords: '小说 影视 漫画 游戏 现代 IP 马伯庸 风起陇西' }
+    ];
+    const searchRecords = [];
+    const addSearch = (type, title, detail, target, extra = '') => {
+      searchRecords.push({ type, title, detail, target, hay: [type, title, detail, extra].join(' ').toLowerCase() });
+    };
+    for (const it of tocItems) addSearch('栏目', it.label, it.keywords || '', it.id, it.keywords || '');
+    for (const e of c.timeline) addSearch('历史节点', `${e.year} ${e.title}`, `${e.summary} ${e.lesson || ''}`, `timeline-${e.year}`, (e.figures || []).join(' '));
+    for (const e of c.themes) addSearch('深度专题', e.title, `${e.kicker} · ${e.lead}`, `theme-${e.id}`, `${(e.body || []).join(' ')} ${(e.related || []).join(' ')}`);
+    for (const e of c.idioms) addSearch('典故辨析', e.term, `${e.label} · ${e.story}`, `idiom-${e.id}`, `${e.pinyin || ''} ${e.history} ${e.novel} ${(e.people || []).join(' ')}`);
+    c.institutions.forEach((e, i) => addSearch('制度称谓', e.term, `${e.kicker} · ${e.text}`, `institution-${i}`));
+    c.authors.forEach((e, i) => addSearch('史家作者', e.name, `${e.era} · ${e.role} · ${e.note}`, `culture-author-${i}`, `${e.life || ''}`));
+    c.profiles.forEach((e, i) => addSearch('深度人物', e.historicalName || e.name, `${e.identity} · ${e.history}`, `culture-profile-${i}`, `${e.courtesy || ''} ${e.life} ${e.origin || ''} ${e.literature}`));
+    c.modernWorks.forEach((e) => addSearch('当代重述', e.title, `${e.creator} · ${e.year} · ${e.kind} · ${e.summary}`, `culture-modern-${e.id}`, e.note));
+    simpleGroups.forEach((g, i) => addSearch('全量人物', g.name, g.bio, `culture-figure-${i}`, g.members.map((m) => m.name).join(' ')));
+    encyclopediaSearchRecords = searchRecords;
     return `<div class="page container encyclopedia-page">
       <section class="page-head encyclopedia-head">
         <div>
@@ -3026,18 +3211,12 @@
         <div class="page-head-aside"><div class="page-stamp"><b>${c.timeline.length}</b><span>个历史节点</span></div></div>
       </section>
 
-      <nav class="encyclopedia-nav" aria-label="文史百科目录">
-        <a href="#encyclopediaDaily" data-scroll-target="encyclopediaDaily">今日文史卡</a>
-        <a href="#encyclopediaTimeline" data-scroll-target="encyclopediaTimeline">历史时间轴</a>
-        <a href="#encyclopediaThemes" data-scroll-target="encyclopediaThemes">深度专题</a>
-        <a href="#encyclopediaIdioms" data-scroll-target="encyclopediaIdioms">典故与演义</a>
-        <a href="#encyclopediaInstitutions" data-scroll-target="encyclopediaInstitutions">制度与称谓</a>
-        <a href="#encyclopediaPeople" data-scroll-target="encyclopediaPeople">文史人物</a>
-        <a href="#encyclopediaAuthors" data-scroll-target="encyclopediaAuthors">史家与作者</a>
-        <a href="#encyclopediaGame" data-scroll-target="encyclopediaGame">游戏百科</a>
-        <a href="#encyclopediaSources" data-scroll-target="encyclopediaSources">史料书架</a>
-        <a href="#encyclopediaModern" data-scroll-target="encyclopediaModern">当代重述</a>
-      </nav>
+      ${renderFloatingToc(tocItems, '文史百科目录')}
+      <section class="page-search culture-search" id="cultureSearchPanel" aria-label="文史百科检索">
+        <div class="page-search-row">${icon('search', 19)}<input id="cultureSearch" type="search" value="${esc(state.cultureSearch)}" placeholder="搜典故、人物、事件、书名… 如：草船借箭 / 马伯庸 / 诸葛亮 / 官渡" autocomplete="off" aria-label="跨栏目检索文史百科"><button type="button" id="cultureSearchClear" class="search-clear" data-action="clear-culture-search" aria-label="清空文史搜索" ${state.cultureSearch ? '' : 'hidden'}>${icon('close', 14)}</button></div>
+        <p class="page-search-hint">跨栏目搜索：历史节点 · 9 篇专题 · ${c.idioms.length} 则典故 · 制度 · 深度人物 · 全量人物志 · 史家作者 · 当代重述。点结果会自动打开折叠卡片并定位。</p>
+        <div id="cultureSearchResults" class="page-search-results" role="region" aria-live="polite" hidden></div>
+      </section>
 
       ${daily ? `<section class="culture-daily" id="encyclopediaDaily" aria-labelledby="cultureDailyTitle">
         <div class="culture-daily-top"><span class="kicker">DAILY CULTURE CARD</span><span class="culture-label">${esc(daily.label)}</span></div>
@@ -3053,7 +3232,7 @@
 
       <section class="encyclopedia-block" id="encyclopediaTimeline" aria-labelledby="encTimelineTitle">
         <div class="section-head"><span class="kicker">TIMELINE · 184—280</span><h2 id="encTimelineTitle">历史时间轴 <small>${c.timeline.length} 个节点</small></h2><p>从黄巾起义到西晋灭吴。每个节点附一条“为什么重要”和出处；先记大脉络，再回人物本传看细节。</p></div>
-        <div class="culture-timeline">${c.timeline.map((e) => `<article class="culture-time-item">
+        <div class="culture-timeline">${c.timeline.map((e) => `<article class="culture-time-item" id="timeline-${e.year}">
           <div class="ct-year"><b>${esc(e.year)}</b><span>${esc(e.era)}</span></div>
           <div class="ct-body"><h3>${esc(e.title)}</h3><p>${esc(e.summary)}</p>${e.lesson ? `<p class="ct-lesson">${icon('spark', 13)} ${esc(e.lesson)}</p>` : ''}${renderCultureMeta(e.figures, e.sources)}</div>
         </article>`).join('')}</div>
@@ -3061,7 +3240,7 @@
 
       <section class="encyclopedia-block" id="encyclopediaThemes" aria-labelledby="encThemesTitle">
         <div class="section-head"><span class="kicker">DEEP READING · 文史专题</span><h2 id="encThemesTitle">把知识点连成理解 <small>${c.themes.length} 篇</small></h2><p>不是“记住哪一年”，而是理解一批人物与事件为何会那样发生。点开任意专题阅读，出处可点开核对。</p></div>
-        <div class="culture-theme-list">${c.themes.map((e, i) => `<details class="culture-theme">
+        <div class="culture-theme-list">${c.themes.map((e, i) => `<details class="culture-theme" id="theme-${e.id}">
           <summary><span class="ct-index">${pad2(i + 1)}</span><span class="ct-title"><small>${esc(e.kicker)}</small><b>${esc(e.title)}</b><em>${esc(e.lead)}</em></span></summary>
           <div class="culture-theme-body">${e.body.map((p) => `<p>${esc(p)}</p>`).join('')}${renderCultureMeta(e.related, e.sources)}</div>
         </details>`).join('')}</div>
@@ -3077,12 +3256,12 @@
 
       <section class="encyclopedia-block" id="encyclopediaInstitutions" aria-labelledby="encInstitutionsTitle">
         <div class="section-head"><span class="kicker">INSTITUTIONS · 制度与称谓</span><h2 id="encInstitutionsTitle">读懂官名背后的权力 <small>${c.institutions.length} 条</small></h2><p>“州牧”“假节”“都督”不是称号皮肤：它们关系到谁能管兵、管粮、管地方。游戏里的官职与门阀想象，也能在这里找到历史背景。</p></div>
-        <div class="culture-term-grid">${c.institutions.map((e) => `<article class="culture-term-card"><span>${esc(e.kicker)}</span><h3>${esc(e.term)}</h3><p>${esc(e.text)}</p>${renderCultureMeta([], e.sources)}</article>`).join('')}</div>
+        <div class="culture-term-grid">${c.institutions.map((e, i) => `<article class="culture-term-card" id="institution-${i}"><span>${esc(e.kicker)}</span><h3>${esc(e.term)}</h3><p>${esc(e.text)}</p>${renderCultureMeta([], e.sources)}</article>`).join('')}</div>
       </section>
 
       <section class="encyclopedia-block" id="encyclopediaPeople" aria-labelledby="encPeopleTitle">
         <div class="section-head"><span class="kicker">LIVES · 人物文史名片</span><h2 id="encPeopleTitle">游戏之外，他们是谁 <small>${c.profiles.length} 张深度名片 · 覆盖 ${coveredCount} / ${generals.length} 位</small></h2><p>上方是 ${c.profiles.length} 张重点人物的深度文史名片；下方“全量人物志”把同一人物的不同游戏版本合并成组（如曹操、界曹操、神曹操、魔曹操），加上深度名片共覆盖全部 ${generals.length} 位已发布主版本武将。深度名片区分史传与演义；简明小传来自游戏人物设定素材，引用前仍应回原典核对。</p></div>
-        <div class="culture-person-grid">${c.profiles.map((e) => `<details class="culture-person-card">
+        <div class="culture-person-grid">${c.profiles.map((e, i) => `<details class="culture-person-card" id="culture-profile-${i}">
           <summary><span><b>${esc(e.historicalName || e.name)}</b>${e.courtesy ? `<small>字 ${esc(e.courtesy)}</small>` : ''}</span><em>${esc(e.life)}</em><span class="cp-identity">${esc(e.identity)}</span></summary>
           <div class="culture-person-body"><p class="cp-meta">${e.origin ? `籍贯 / 出处：${esc(e.origin)}` : ''}</p><p><b>史传里的 TA</b>${esc(e.history)}</p><p><b>演义 / 文学里的 TA</b>${esc(e.literature)}</p>${renderCultureMeta([], e.sources)}</div>
         </details>`).join('')}</div>
@@ -3091,7 +3270,7 @@
           <div class="culture-all-people-body">
             <p class="culture-all-note">这里只做“认识人物”的简明入门：同一人物的界、谋、SP、神、族、魔、闪、晋、将等版本合并成一组，小传取组内最完整的游戏人物设定文本。它可能混有史传、演义与游戏再创作，史料边界请以上方历史时间轴、典故辨析与出处书架为准。</p>
             <div class="culture-person-filter"><label for="culturePersonFilter">${icon('search', 15)} 全量人物检索</label><input id="culturePersonFilter" type="search" placeholder="搜人物名 / 游戏版本 / 小传关键词，如：乐进、族王明山、五虎将" autocomplete="off"><span id="culturePersonCount">显示 ${simpleGroups.length} 组 / 共 ${simpleCoveredCount} 个版本</span></div>
-            <div class="culture-person-grid" id="cultureAllPeopleGrid">${simpleGroups.map((g) => `<details class="culture-person-card culture-person-mini" data-figure-card data-figure-search="${esc(g.search)}">
+            <div class="culture-person-grid" id="cultureAllPeopleGrid">${simpleGroups.map((g, i) => `<details class="culture-person-card culture-person-mini" id="culture-figure-${i}" data-figure-card data-figure-search="${esc(g.search)}">
               <summary><span><b>${esc(g.name)}</b>${g.honor ? `<small>${esc(g.honor)}</small>` : ''}</span><em>${g.members.length > 1 ? `${g.members.length} 个版本` : ''}</em><span class="cp-identity">${esc(g.members.map((m) => m.name).join(' / '))}</span></summary>
               <div class="culture-person-body"><p class="cp-meta">游戏内版本：${esc(g.members.map((m) => m.name).join(' / '))}</p><p>${esc(g.bio || '暂未收录该人物的小传。')}</p><p class="cp-meta">人物小传取自游戏人物设定素材（可能合并史传、演义与游戏叙事）。</p></div>
             </details>`).join('')}</div>
@@ -3101,7 +3280,7 @@
 
       <section class="encyclopedia-block" id="encyclopediaAuthors" aria-labelledby="encAuthorsTitle">
         <div class="section-head"><span class="kicker">WRITERS & HISTORIANS</span><h2 id="encAuthorsTitle">写下三国的人 <small>${c.authors.length} 位</small></h2><p>《三国志》《三国演义》不是从天上掉下来的：史家、注家、小说家与评点家一层层塑造了我们今天看到的三国。</p></div>
-        <div class="culture-author-grid">${c.authors.map((e) => `<article class="culture-author-card"><span class="ca-era">${esc(e.era)} · ${esc(e.life || '')}</span><h3>${esc(e.name)}</h3><p class="ca-role">${esc(e.role)}</p><p>${esc(e.note)}</p>${renderCultureMeta([], e.sources)}</article>`).join('')}</div>
+        <div class="culture-author-grid">${c.authors.map((e, i) => `<article class="culture-author-card" id="culture-author-${i}"><span class="ca-era">${esc(e.era)} · ${esc(e.life || '')}</span><h3>${esc(e.name)}</h3><p class="ca-role">${esc(e.role)}</p><p>${esc(e.note)}</p>${renderCultureMeta([], e.sources)}</article>`).join('')}</div>
       </section>
 
       <section class="encyclopedia-block" id="encyclopediaGame" aria-labelledby="encGameTitle">
@@ -3121,7 +3300,7 @@
         <p class="culture-reader-note"><b>怎么读：</b>先读《三国志》本传与裴注，再读《资治通鉴》确定时间线，最后把《三国演义》当文学经典来欣赏其叙事与人物塑造。遇到“史书没写、演义有”的精彩桥段，先问：它是文学创作、后世传说，还是确有史料来源？</p>
         <div class="culture-modern" id="encyclopediaModern" aria-labelledby="encModernTitle">
           <div class="culture-modern-head"><span class="kicker">MODERN AFTERLIVES · 当代重述 / 跨媒介</span><h3 id="encModernTitle">除了原典与古典小说，三国还在被不断重写</h3><p>${esc(c.modernNote || '')}</p></div>
-          <div class="culture-modern-grid">${c.modernWorks.map((w) => `<article class="culture-modern-card">
+          <div class="culture-modern-grid">${c.modernWorks.map((w) => `<article class="culture-modern-card" id="culture-modern-${w.id}">
             <span class="cm-kind">${esc(w.kind)}</span>
             <h4>${esc(w.title)}</h4>
             <p class="cm-credit">${esc(w.creator)} <small>${esc(w.year)}</small></p>
@@ -3168,24 +3347,45 @@
     </section>`;
   }
 
+  function buildToolsSearchRecords(tocItems) {
+    const records = [];
+    const add = (type, title, detail, target, kind = '', value = '', extra = '') => {
+      records.push({ type, title, detail, target, kind, value, hay: [type, title, detail, extra].join(' ').toLowerCase() });
+    };
+    for (const it of tocItems) add('栏目', it.label, it.keywords || '', it.id, 'section', '', it.keywords || '');
+    for (const m of mechanics) add('机制', m.name, m.explain, 'glossary', 'mechanic', m.name);
+    for (const c of (DATA.concepts && DATA.concepts.concepts) || []) add('概念', c.name, c.explain, 'concepts', 'concept', c.name, c.group);
+    for (const g of (DATA.rules && DATA.rules.values) || []) for (const item of g.items || []) add('数值', item.label, `${item.value} · ${item.note}`, 'knowledge', 'section', '', g.group);
+    for (const m of (DATA.rules && DATA.rules.modes) || []) add('模式', m.name, `${m.subtitle || ''} · ${m.intro || ''}`, 'modes', 'mode', m.id, `${m.badge || ''} ${Array.isArray(m.rules) ? m.rules.join(' ') : ''}`);
+    return records;
+  }
+
   function renderToolsPage() {
     const pxCount = DATA.peixiu ? DATA.peixiu.cells.length : 0;
     const modeCount = DATA.rules ? DATA.rules.modes.length : 0;
     const conceptCount = DATA.concepts ? DATA.concepts.concepts.length : 0;
     const valueCount = DATA.rules ? DATA.rules.values.reduce((n, g) => n + g.items.length, 0) : 0;
+    const toolsToc = [
+      { id: 'peixiuTool', label: '裴秀十六州', keywords: '路线规划 十六州 棋盘 最优路线 司州 并州' },
+      { id: 'peixiuMnemonic', label: '口诀与助记图', keywords: '裴秀走地图顺口溜 羊上蚁下 徐娘 青眼 私域流量 州名 谐音 助记图' },
+      { id: 'pxGeo', label: '今日方位图', keywords: '中国地图 方位 罗盘 省份 禹贡 九州' },
+      { id: 'glossary', label: '官方机制词典', keywords: 'spellnotes 机制 关键词' },
+      { id: 'knowledge', label: '数值与概念百科', keywords: '数值 武器 范围 概念 锁定技 技能类型' },
+      { id: 'modes', label: '模式规则', keywords: '身份场 斗地主 单骑 国战 排位 欢乐成双 统率三军 山河图' },
+      { id: 'resources', label: '资料来源', keywords: '出处 在线参考 BWIKI 官方公告' }
+    ];
+    toolsSearchRecords = buildToolsSearchRecords(toolsToc);
     return `<div class="page container tools-page">
       <section class="page-head">
         <div><span class="kicker">TOOLBOX &amp; OFFLINE REFERENCE · 研习工具</span><h1>工具与资料，收进本机。</h1><p>这里放着不依赖外站也能用的研习工具与离线资料：<strong>裴秀十六州路线规划器</strong>、${valueCount} 条数值速查、${conceptCount} 条机制概念、${mechanics.length} 条官方机制词典、${modeCount} 种游戏模式规则，以及数据来源索引。外站打不开时，工具和知识点仍然在这里。</p></div>
         <div class="page-head-aside"><div class="page-stamp"><b>${pxCount || '—'}</b><span>州地图</span></div></div>
       </section>
-      <nav class="tools-jump-nav" aria-label="工具页目录">
-        <a href="#peixiuTool" data-scroll-target="peixiuTool">${icon('map', 15)} 裴秀十六州</a>
-        <a href="#pxGeo" data-scroll-target="pxGeo">${icon('compass', 15)} 今日方位图</a>
-        <a href="#glossary" data-scroll-target="glossary">${icon('book', 15)} 官方机制词典</a>
-        <a href="#knowledge" data-scroll-target="knowledge">${icon('stats', 15)} 数值与概念百科</a>
-        <a href="#modes" data-scroll-target="modes">${icon('target', 15)} 模式规则</a>
-        <a href="#resources" data-scroll-target="resources">${icon('info', 15)} 资料来源</a>
-      </nav>
+      ${renderFloatingToc(toolsToc, '工具与资料目录')}
+      <section class="page-search" id="toolsSearchPanel" aria-label="全工具检索">
+        <div class="page-search-row">${icon('search', 19)}<input id="toolsQuickSearch" type="search" value="${esc(state.toolsSearch)}" placeholder="全工具搜索：入魔 / 飞扬 / 初始手牌 / 单骑 / 裴秀…" autocomplete="off" aria-label="检索机制、概念、数值、模式与工具"><button type="button" id="toolsQuickSearchClear" class="search-clear" data-action="clear-tools-search" aria-label="清空工具搜索" ${state.toolsSearch ? '' : 'hidden'}>${icon('close', 14)}</button></div>
+        <p class="page-search-hint">可检索全页的机制释义、概念词条、规则数值、游戏模式与工具栏目；结果会带你定位到对应卡片。</p>
+        <div id="toolsSearchResults" class="page-search-results" role="region" aria-live="polite" hidden></div>
+      </section>
       ${renderPeixiuTool()}
       <section class="tool-section glossary-section" id="glossary" aria-labelledby="glossaryTitle">
         <div class="section-head-row"><div class="section-head"><span class="kicker">MECHANICS GLOSSARY · OFFLINE</span><h2 id="glossaryTitle">官方机制词典 · 离线速查 <small>${mechanics.length} 条</small></h2><p>来自 OL 客户端 <code>cha_spell.sgs</code> 的 <code>spellnotes</code>，已清洗为纯文本。技能卡中出现的机制也会自动挂到对应释义。下面的“机制与定位概念”是补充的社区整理素材。</p></div><div class="search-box glossary-search-box">${icon('search', 17)}<input id="glossarySearch" type="search" value="${esc(state.glossarySearch)}" placeholder="搜机制，例如：入魔、拼点…" autocomplete="off" aria-label="搜索机制词典"></div></div>
@@ -3254,8 +3454,11 @@
     else if (r.name === 'tools') document.title = '研习工具 · 杀略';
     else if (r.name === 'quiz') document.title = '自测演练 · 杀略';
     else document.title = '未找到页面 · 杀略';
-    if (scrollTop) window.scrollTo(0, 0);
-    else if (preserveScroll) window.scrollTo(0, previousScroll);
+    // 路由切换 / 保留滚动位置应是即时的；否则全站 `scroll-behavior: smooth`
+    // 会在长页切换时留下“反向滚动”动画，甚至把新页面带离顶部。
+    if (scrollTop) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    else if (preserveScroll) window.scrollTo({ top: previousScroll, left: 0, behavior: 'instant' });
+    initPageFeatures();
   }
 
   function rerenderPreserve() { renderApp({ preserveScroll: true }); }
@@ -3292,11 +3495,53 @@
       return;
     }
 
+    const tocLink = target.closest('[data-toc-target]');
+    if (tocLink) {
+      event.preventDefault();
+      const el = document.getElementById(tocLink.dataset.tocTarget);
+      if (el) {
+        scrollToSection(el);
+        for (const link of document.querySelectorAll('.page-toc [data-toc-target]')) {
+          const on = link === tocLink;
+          link.classList.toggle('is-active', on);
+          if (on) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current');
+        }
+      }
+      return;
+    }
+
+    const cultureJump = target.closest('[data-culture-jump]');
+    if (cultureJump) {
+      event.preventDefault();
+      const el = document.getElementById(cultureJump.dataset.cultureJump);
+      if (el) scrollToSection(el);
+      return;
+    }
+
+    const toolJump = target.closest('[data-tools-jump]');
+    if (toolJump) {
+      event.preventDefault();
+      const kind = toolJump.dataset.toolKind || '';
+      const value = toolJump.dataset.toolValue || '';
+      let rerender = false;
+      if (kind === 'mechanic' && mechanics.some((m) => m.name === value)) { state.glossarySearch = value; rerender = true; }
+      else if (kind === 'concept') { state.conceptSearch = value; state.conceptGroup = 'all'; rerender = true; }
+      else if (kind === 'mode') { state.modeTab = value; rerender = true; }
+      if (rerender) {
+        renderApp({ preserveScroll: true });
+        window.setTimeout(() => { const el = document.getElementById(toolJump.dataset.toolTarget); if (el) scrollToSection(el); }, 60);
+      } else {
+        const el = document.getElementById(toolJump.dataset.toolTarget);
+        if (el) scrollToSection(el);
+      }
+      return;
+    }
+
     const scrollLink = target.closest('[data-scroll-target]');
     if (scrollLink) {
       event.preventDefault();
       const el = document.getElementById(scrollLink.dataset.scrollTarget);
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (el) scrollToSection(el);
       return;
     }
 
@@ -3306,6 +3551,35 @@
     switch (action) {
       case 'open-about': openAbout(); break;
       case 'close-modal': closeModal(); break;
+      case 'scroll-top': window.scrollTo({ top: 0, behavior: 'smooth' }); break;
+      case 'clear-culture-search': {
+        state.cultureSearch = '';
+        const input = document.getElementById('cultureSearch');
+        if (input) { input.value = ''; input.focus({ preventScroll: true }); }
+        const clear = document.getElementById('cultureSearchClear');
+        if (clear) clear.hidden = true;
+        renderCultureSearchResults('');
+        break;
+      }
+      case 'close-culture-search': {
+        const box = document.getElementById('cultureSearchResults');
+        if (box) box.hidden = true;
+        break;
+      }
+      case 'clear-tools-search': {
+        state.toolsSearch = '';
+        const input = document.getElementById('toolsQuickSearch');
+        if (input) { input.value = ''; input.focus({ preventScroll: true }); }
+        const clear = document.getElementById('toolsQuickSearchClear');
+        if (clear) clear.hidden = true;
+        renderToolsSearchResults('');
+        break;
+      }
+      case 'close-tools-search': {
+        const box = document.getElementById('toolsSearchResults');
+        if (box) box.hidden = true;
+        break;
+      }
       case 'home-cta': doHomeAction(nextHomeAction().type); break;
       case 'home-quiz': startQuiz('mixed'); break;
       case 'anchor-prev': study.anchorIndex = (study.anchorIndex - 1 + ANCHORS.length) % ANCHORS.length; saveStudy(); rerenderPreserve(); break;
@@ -3327,7 +3601,7 @@
       case 'set-general-year': state.generalYear = actionEl.dataset.value || 'all'; state.generalLimit = 24; rerenderPreserve(); break;
       case 'set-general-scope': state.generalScope = actionEl.dataset.value || 'all'; state.generalLimit = 24; rerenderPreserve(); break;
       case 'peixiu-state': state.peixiu = { mapId: Number(actionEl.dataset.map), start: null, removed: [] }; rerenderPreserve(); break;
-      case 'peixiu-geo': state.peixiu = { mapId: Number(actionEl.dataset.map), start: null, removed: [] }; rerenderPreserve(); window.setTimeout(() => { const el = document.getElementById('peixiuTool'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 0); break;
+      case 'peixiu-geo': state.peixiu = { mapId: Number(actionEl.dataset.map), start: null, removed: [] }; rerenderPreserve(); window.setTimeout(() => { const el = document.getElementById('peixiuTool'); if (el) scrollToSection(el); }, 0); break;
       case 'set-concept-group': state.conceptGroup = actionEl.dataset.value || 'all'; rerenderPreserve(); break;
       case 'set-mode-tab': state.modeTab = actionEl.dataset.mode || 'identity'; rerenderPreserve(); break;
       case 'peixiu-reset': state.peixiu.start = null; state.peixiu.removed = []; rerenderPreserve(); break;
@@ -3424,7 +3698,17 @@
       return;
     }
     if (!(target instanceof HTMLInputElement)) return;
-    if (target.id === 'cardSearch') {
+    if (target.id === 'cultureSearch') {
+      state.cultureSearch = target.value;
+      const clear = document.getElementById('cultureSearchClear');
+      if (clear) clear.hidden = !target.value;
+      renderCultureSearchResults(target.value);
+    } else if (target.id === 'toolsQuickSearch') {
+      state.toolsSearch = target.value;
+      const clear = document.getElementById('toolsQuickSearchClear');
+      if (clear) clear.hidden = !target.value;
+      renderToolsSearchResults(target.value);
+    } else if (target.id === 'cardSearch') {
       state.cardSearch = target.value;
       const clear = document.getElementById('cardSearchClear');
       if (clear) clear.hidden = !target.value;
@@ -3473,7 +3757,14 @@
         state.cardSearch = ''; input.value = ''; const clear = document.getElementById('cardSearchClear'); if (clear) clear.hidden = true; updateCardResultsDom();
       } else if (input instanceof HTMLInputElement && input.id === 'generalSearch' && input.value) {
         state.generalSearch = ''; state.generalLimit = 24; input.value = ''; const clear = document.getElementById('generalSearchClear'); if (clear) clear.hidden = true; updateGeneralResultsDom();
+      } else if (input instanceof HTMLInputElement && input.id === 'cultureSearch' && input.value) {
+        state.cultureSearch = ''; input.value = ''; const clear = document.getElementById('cultureSearchClear'); if (clear) clear.hidden = true; renderCultureSearchResults('');
+      } else if (input instanceof HTMLInputElement && input.id === 'toolsQuickSearch' && input.value) {
+        state.toolsSearch = ''; input.value = ''; const clear = document.getElementById('toolsQuickSearchClear'); if (clear) clear.hidden = true; renderToolsSearchResults('');
       }
+    } else if (event.key === 'Enter' && event.target instanceof HTMLInputElement && (event.target.id === 'cultureSearch' || event.target.id === 'toolsQuickSearch')) {
+      const first = document.querySelector(event.target.id === 'cultureSearch' ? '#cultureSearchResults .search-result-item' : '#toolsSearchResults .search-result-item');
+      if (first) { event.preventDefault(); first.click(); }
     }
   });
 
@@ -3559,6 +3850,8 @@
     }
   });
 
+  window.addEventListener('scroll', queueTocUpdate, { passive: true });
+  window.addEventListener('resize', () => { measureStickyChrome(); queueTocUpdate(); }, { passive: true });
   window.addEventListener('hashchange', () => { closeModal(); renderApp({ scrollTop: true }); });
 
   // 初次进入：没有 hash 时落在首页

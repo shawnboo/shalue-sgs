@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>杀略 · 使用与更新手册（v6.1）</title>
+<title>杀略 · 使用与更新手册（v6.2）</title>
 <style>
 :root { --ink:#1f2d27; --muted:#647268; --paper:#f6f0e2; --card:#fffdf6; --line:rgba(55,73,59,.16); --red:#9b4032; --green:#26584a; --gold:#9c6e32; }
 * { box-sizing:border-box; }
@@ -47,8 +47,8 @@ footer { margin-top:25px; color:var(--muted); font-size:12px; text-align:center;
 <header class="hero">
   <span class="kicker">SHALUE · FIELD MANUAL</span>
   <h1>杀略 · 使用与更新手册</h1>
-  <p>面向三国杀OL研习台的本地使用、从官方静态配置更新、验证和 GitHub Pages 发布。v6.1 · 2026-12-25。</p>
-  <div class="badges"><span>613 位全量已上线武将</span><span>1246 个技能词条</span><span>含经典旧将</span><span>模式雷达图</span><span>42 典故 / 全量人物志</span><span>名称优先分层搜索</span><span>离线可用</span></div>
+  <p>面向三国杀OL研习台的本地使用、从官方静态配置更新、验证和 GitHub Pages 发布。v6.2 · 2026-12-25。</p>
+  <div class="badges"><span>613 位全量已上线武将</span><span>1246 个技能词条</span><span>含经典旧将</span><span>吸顶浮动目录</span><span>全页检索</span><span>模式雷达图</span><span>42 典故 / 全量人物志</span><span>名称优先分层搜索</span><span>离线可用</span></div>
 </header>
 
 <nav class="toc" aria-label="目录">
@@ -82,7 +82,7 @@ footer { margin-top:25px; color:var(--muted); font-size:12px; text-align:center;
     <tr><td><code>我的连招</code>（在魔孙权笔记中）</td><td>魔孙权</td><td>全文 / 笔记回退</td></tr>
   </table>
   <p>结果计数旁会显示 <strong>名称匹配 / 称号匹配 / 技能名匹配 / 称号 / 技能名匹配 / 全文匹配</strong> 标签，便于确认是哪一层命中。牌堆图谱的牌名搜索仍支持中文与拼音（<code>tao</code> → 桃、桃园结义）；机制词典 / 概念百科的中文名称也支持拼音。</p>
-  <p><small class="muted">拼音采用离线字符表（3164 字）与逐音节组合匹配；多音字按内置默认读音，支持全拼、首字母、两者混输。当前 <code>index.html</code> 的 CSS / JS 地址已带 <code>?v=6.1.0</code>，避免浏览器继续命中旧版搜索脚本；如果仍看到旧行为，请 <code>Ctrl+F5</code> 强制刷新。</small></p>
+  <p><small class="muted">拼音采用离线字符表（3164 字）与逐音节组合匹配；多音字按内置默认读音，支持全拼、首字母、两者混输。当前 <code>index.html</code> 的 CSS / JS 地址已带 <code>?v=6.2.0</code>，避免浏览器继续命中旧版搜索脚本；如果仍看到旧行为，请 <code>Ctrl+F5</code> 强制刷新。</small></p>
   <h3>经典旧将年份</h3>
   <p>2017 年前上线的武将中，一部分在 BWIKI 有可用于核对的上线日期（2013–2016），会显示对应年份；资料中没有具体日期的武将归入<strong>“经典旧将”</strong>（年份筛选值为 0，卡片显示“经典”）。这些武将仍有完整的官方技能原文与原画。</p>
   <h3>人物小传</h3>
@@ -117,6 +117,15 @@ footer { margin-top:25px; color:var(--muted); font-size:12px; text-align:center;
     <li><strong>牌堆记忆顺口溜</strong>：进入“牌堆图谱”，在概览条下方点开“牌堆记忆顺口溜”，有总览 / 基本牌 / 锦囊牌 / 装备牌 / 花色规律 5 组；基本牌、锦囊牌、装备牌另有花色或坐骑补充。</li>
     <li><strong>裴秀走地图顺口溜 + 助记图</strong>：进入“工具 → 裴秀 · 十六州路线规划器”，地图选择器上方有“羊上蚁下，拉着徐娘一路向西……”及 9 个州名谐音对照；右边是重制的助记图，点图可看 1480×1060 大图。原图为 `裴秀走地图助记图.jpg`，站点使用 `assets/peixiu/peixiu-map-mnemonic.webp`。</li>
     <li><strong>维护</strong>：改口诀后运行 <code>python tools/build_rhymes.py</code>，改原图后运行 <code>python tools/build_peixiu_mnemonic_image.py</code>，再运行 <code>node tools/build-data.mjs</code>。两份口诀源文件在应用根目录。</li>
+  </ul>
+  <h3>浮动目录与全页检索（v6.2）</h3>
+  <ul>
+    <li><strong>浮动目录</strong>：首页、牌堆图谱、武将档案、研习工具、自测演练、文史百科六个大模块，页面标题下都有“本页目录”。目录为吸顶浮动条：向下滚动时贴在顶栏下方，当前章节高亮；横向可滑动，小屏不挤压页面。点条目跳到对应部分，点“顶部”回到页首。</li>
+    <li><strong>点击目录自动处理</strong>：如“记忆顺口溜”原本是折叠卡片，点目录会先展开再定位；定位时按实际顶栏 + 目录高度计算偏移，不会被浮动目录挡住。</li>
+    <li><strong>文史全页搜索</strong>：文史页标题与目录下有搜索框，可搜历史节点、9 篇专题、42 则典故、8 条制度、25 张深度名片、410 组全量人物志（613 位）、8 位史家作者、12 项当代重述和 10 个栏目，共 544 条索引。示例：搜“草船借箭”定位典故，搜“马伯庸”跨到当代重述，搜“族王明山”定位全量人物志。搜索结果会显示类型与摘要，点结果自动展开并定位；支持清空、收起、Esc 清空、Enter 打开首条。</li>
+    <li><strong>工具全页搜索</strong>：工具页新增搜索框，覆盖 31 条机制、49 条概念、16 条数值、8 个模式与 7 个栏目，共 111 条索引。示例：搜“入魔”会打开机制词典并只留下对应词条；搜“斗地主”会切换到斗地主模式标签并定位；搜“裴秀”可找到路线工具 / 口诀与助记图。</li>
+    <li><strong>既有专属搜索保留</strong>：牌堆图谱的牌名搜索、武将档案的姓名 / 技能 / 拼音搜索、机制词典与概念百科的独立搜索，以及全量人物志里的人物过滤都继续可用。</li>
+    <li><strong>顺带修复</strong>：路由切换回顶部 / 保留当前滚动位置改为即时滚动，不再受全站 smooth 动画影响而出现反向滚动；返回顶部按钮与目录高亮使用同一套偏移。</li>
   </ul>
   <h3>数据更新提示</h3>
   <p>页脚与“数据与范围说明”均提供本手册入口；工具页“资料来源与在线参考”中新增了辉弥天野资源站与离线更新工具卡片。</p>
@@ -175,7 +184,7 @@ node tools\e2e.mjs</code></pre>
   <h3>3.1 校验与 E2E</h3>
   <pre><code>node tools\build-data.mjs
 node tools\e2e.mjs</code></pre>
-  <p>本版数据校验通过；E2E <strong>239 条断言全部通过</strong>、55 张运行截图。E2E 需要本机 Edge 与 Node（脚本会启动自己的无头 Edge，不影响正常浏览器）。详见 <a href="验证记录.md">验证记录.md</a> 与 <a href="e2e-full.log">e2e-full.log</a>。</p>
+  <p>本版数据校验通过；E2E <strong>257 条断言全部通过</strong>、57 张运行截图。E2E 需要本机 Edge 与 Node（脚本会启动自己的无头 Edge，不影响正常浏览器）。详见 <a href="验证记录.md">验证记录.md</a> 与 <a href="e2e-full.log">e2e-full.log</a>。</p>
   <h3>3.2 本地 Docker</h3>
   <pre><code>docker compose up -d --build
 docker compose ps
@@ -198,7 +207,7 @@ docker compose ps
   <h3>4.2 命令行 Git（适用于其他电脑）</h3>
   <pre><code>git status
 git add -A
-git commit -m "v6.1: 雷达图、全量人物志、顺口溜与助记图"
+git commit -m "v6.2: 浮动目录与全页检索"
 git push origin main</code></pre>
   <p>首次使用 HTTPS 推送时，用 GitHub Desktop 登录、Git Credential Manager 或临时 PAT 认证；<strong>不要把 PAT 写进 README、脚本、环境变量文件或提交记录</strong>。用完可在 GitHub Tokens 设置里撤销。</p>
   <h3>4.3 如果仓库改名 / 搬家 / 变成自己的 fork</h3>
@@ -245,7 +254,7 @@ https://shawnboo.github.io/shalue-sgs/?v=20261223#/general/g742
     <tr><td><code>tools/update_library.py</code></td><td>全量更新工具（官方配置、筛选、原画下载、引用重算）</td></tr>
     <tr><td><code>tools/build_pinyin_map.py</code></td><td>重建拼音字符表（需要 pypinyin，仅构建时）</td></tr>
     <tr><td><code>tools/enrich_skill_refs.py</code></td><td>引用、技能修改后描述、未点名可获得技能的统一规则与校验辅助</td></tr>
-    <tr><td><code>tools/build-data.mjs</code>, <code>tools/e2e.mjs</code></td><td>数据校验与 239 条无头 Edge E2E</td></tr>
+    <tr><td><code>tools/build-data.mjs</code>, <code>tools/e2e.mjs</code></td><td>数据校验与 257 条无头 Edge E2E</td></tr>
     <tr><td><code>docs/数据来源.md</code>, <code>docs/验证记录.md</code></td><td>字段来源、修复记录、版本边界与测试结果</td></tr>
   </table>
   <ul>
@@ -257,7 +266,7 @@ https://shawnboo.github.io/shalue-sgs/?v=20261223#/general/g742
   <p class="note good">本手册与项目文档是离线 HTML/Markdown，可直接双击打开；链接需联网。最新版仓库与 Pages 链接见页首。</p>
 </section>
 
-<footer>杀略 · 三国杀OL研习台 · 使用与更新手册 v6.1 · 2026-12-25 · 仅供个人学习交流；游戏素材与设定版权归权利人所有。</footer>
+<footer>杀略 · 三国杀OL研习台 · 使用与更新手册 v6.2 · 2026-12-25 · 仅供个人学习交流；游戏素材与设定版权归权利人所有。</footer>
 </main>
 </body>
 </html>

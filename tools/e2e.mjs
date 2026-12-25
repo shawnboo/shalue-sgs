@@ -771,6 +771,67 @@ async function main() {
   await evaluate('document.querySelector("#encyclopediaAllPeople > summary").click()'); await sleep(300);
   await assertNoOverflow('全量人物志展开 @360');
   await setViewport(1440, 900);
+
+  // v6.2：每个大模块的吸顶浮动目录与页面内检索。
+  const tocRoutes = [
+    ['#/home', '.page-toc', 5, '首页'],
+    ['#/cards', '.page-toc', 4, '牌堆图谱'],
+    ['#/generals', '.page-toc', 4, '武将档案'],
+    ['#/tools', '.page-toc', 7, '工具页'],
+    ['#/quiz', '.page-toc', 3, '自测演练'],
+    ['#/encyclopedia', '.page-toc', 10, '文史百科']
+  ];
+  for (const [hash, waitSel, count, label] of tocRoutes) {
+    await go(hash, waitSel);
+    const audit = await evaluate(`(() => { const toc=document.querySelector('.page-toc'); if(!toc) return {ok:false, why:'no toc'}; const links=[...toc.querySelectorAll('[data-toc-target]')]; const missing=links.filter(a=>!document.getElementById(a.dataset.tocTarget)).map(a=>a.dataset.tocTarget); return {ok:links.length===${count} && missing.length===0 && getComputedStyle(toc).position==='sticky', count:links.length, missing, position:getComputedStyle(toc).position}; })()`);
+    check(audit.ok, `${label}有吸顶浮动目录（${count} 项），所有锚点都存在`, JSON.stringify(audit));
+  }
+
+  await go('#/encyclopedia', '.page-toc');
+  await evaluate('window.scrollTo({top:1600,behavior:"instant"})'); await sleep(300);
+  const stickyAudit = await evaluate(`(() => { const toc=document.querySelector('.page-toc'), topbar=document.querySelector('.topbar'); return {top:Math.round(toc.getBoundingClientRect().top), expected:Math.round(topbar.getBoundingClientRect().bottom+8), active:toc.querySelector('a.is-active')?.dataset.tocTarget||''}; })()`);
+  check(stickyAudit.top === stickyAudit.expected && !!stickyAudit.active, '浮动目录滚动后吸附在顶栏下，scroll-spy 会高亮当前章节', JSON.stringify(stickyAudit));
+
+  await go('#/cards', '.page-toc');
+  await click('.page-toc [data-toc-target="cardRhymes"]'); await sleep(850);
+  const tocRhymeAudit = await evaluate(`(() => { const el=document.getElementById('cardRhymes'), topbar=document.querySelector('.topbar'), toc=document.querySelector('.page-toc'); const wanted=topbar.getBoundingClientRect().height+toc.getBoundingClientRect().height+24; return {open:el.open, active:document.querySelector('.page-toc a.is-active')?.dataset.tocTarget||'', top:Math.round(el.getBoundingClientRect().top), wanted:Math.round(wanted)}; })()`);
+  check(tocRhymeAudit.open && tocRhymeAudit.active === 'cardRhymes' && Math.abs(tocRhymeAudit.top - tocRhymeAudit.wanted) <= 3, '点目录“记忆顺口溜”会自动展开折叠卡片、定位到吸顶目录下方并高亮该项', JSON.stringify(tocRhymeAudit));
+
+  await go('#/encyclopedia', '.culture-search');
+  await setInput('#cultureSearch', '草船借箭'); await sleep(160);
+  const cultureHit = await evaluate(`(() => { const box=document.querySelector('#cultureSearchResults'); const first=box.querySelector('.search-result-item'); return {hidden:box.hidden, count:box.querySelectorAll('.search-result-item').length, kind:first?.querySelector('.search-result-kind')?.textContent||'', title:first?.querySelector('b')?.textContent||''}; })()`);
+  check(!cultureHit.hidden && cultureHit.count >= 1 && cultureHit.kind === '典故辨析' && cultureHit.title === '草船借箭', '文史全页搜索“草船借箭”命中典故辨析，并显示类型 / 摘要 / 定位结果', JSON.stringify(cultureHit));
+  await shot('desktop-culture-search.png');
+  await click('#cultureSearchResults .search-result-item');
+  await waitFor(`(() => { const el=document.getElementById('idiom-caochuan'), topbar=document.querySelector('.topbar'), toc=document.querySelector('.page-toc'); return el.open && Math.abs(el.getBoundingClientRect().top - (topbar.getBoundingClientRect().height + toc.getBoundingClientRect().height + 24)) <= 4; })()`, 5000, '文史搜索定位到草船借箭');
+  const cultureJump = await evaluate(`(() => { const el=document.getElementById('idiom-caochuan'), topbar=document.querySelector('.topbar'), toc=document.querySelector('.page-toc'); const wanted=topbar.getBoundingClientRect().height+toc.getBoundingClientRect().height+24; return {open:el.open, top:Math.round(el.getBoundingClientRect().top), wanted:Math.round(wanted), hash:location.hash}; })()`);
+  check(cultureJump.open && cultureJump.hash === '#/encyclopedia' && Math.abs(cultureJump.top - cultureJump.wanted) <= 4, '点击文史搜索结果会自动展开对应典故，保留当前路由并定位到目录下方', JSON.stringify(cultureJump));
+  await setInput('#cultureSearch', '马伯庸'); await sleep(160);
+  check(await evaluate('!document.querySelector("#cultureSearchResults").hidden && document.querySelector("#cultureSearchResults").textContent.includes("风起陇西") && document.querySelector("#cultureSearchResults").textContent.includes("三国机密") && Array.from(document.querySelectorAll("#cultureSearchResults .search-result-kind")).filter(x=>x.textContent==="当代重述").length>=3'), '文史搜索“马伯庸”能跨到当代重述书架，命中《风起陇西》《三国机密》《三国配角演义》');
+  await setInput('#cultureSearch', '族王明山'); await sleep(160);
+  const figureHit = await evaluate(`(() => { const first=document.querySelector('#cultureSearchResults .search-result-item'); return {kind:first?.querySelector('.search-result-kind')?.textContent||'', title:first?.querySelector('b')?.textContent||'', target:first?.dataset.cultureJump||''}; })()`);
+  check(figureHit.kind === '全量人物' && figureHit.title === '王明山' && !!figureHit.target, '文史全页搜索也能按版本名“族王明山”命中全量人物志的简明小传', JSON.stringify(figureHit));
+  await click('#cultureSearchResults .search-result-item'); await sleep(500);
+  check(await evaluate(`document.querySelector('#encyclopediaAllPeople').open && document.getElementById(${JSON.stringify(figureHit.target)}).open`), '点击全量人物搜索结果会自动展开外层人物志与对应人物卡');
+  await click('#cultureSearchClear'); await sleep(100);
+  check(await evaluate('document.querySelector("#cultureSearch").value==="" && document.querySelector("#cultureSearchResults").hidden'), '文史搜索清空按钮会同时清空搜索词并收起结果');
+
+  await go('#/tools', '#toolsQuickSearch');
+  await setInput('#toolsQuickSearch', '入魔'); await sleep(180);
+  const toolHit = await evaluate(`(() => { const first=document.querySelector('#toolsSearchResults .search-result-item'); return {kind:first?.querySelector('.search-result-kind')?.textContent||'', title:first?.querySelector('b')?.textContent||''}; })()`);
+  check(toolHit.kind === '机制' && toolHit.title.includes('入魔'), '工具页全页搜索“入魔”命中官方机制词典条目', JSON.stringify(toolHit));
+  await shot('desktop-tools-search.png');
+  await click('#toolsSearchResults .search-result-item');
+  await waitFor(`(() => { const el=document.getElementById('glossary'), topbar=document.querySelector('.topbar'), toc=document.querySelector('.page-toc'); return document.querySelector('#glossarySearch')?.value==='入魔' && Math.abs(el.getBoundingClientRect().top - (topbar.getBoundingClientRect().height + toc.getBoundingClientRect().height + 24)) <= 4; })()`, 5000, '工具搜索定位到官方机制词典');
+  const toolMechanic = await evaluate(`(() => { const input=document.querySelector('#glossarySearch'), list=document.querySelector('#glossaryList'), el=document.getElementById('glossary'), topbar=document.querySelector('.topbar'), toc=document.querySelector('.page-toc'); const wanted=topbar.getBoundingClientRect().height+toc.getBoundingClientRect().height+24; return {hash:location.hash, query:input?.value||'', cards:list?.querySelectorAll('.glossary-card').length||0, has:list?.textContent.includes('入魔')||false, top:Math.round(el.getBoundingClientRect().top), wanted:Math.round(wanted)}; })()`);
+  check(toolMechanic.hash === '#/tools' && toolMechanic.query === '入魔' && toolMechanic.cards >= 1 && toolMechanic.has && Math.abs(toolMechanic.top - toolMechanic.wanted) <= 4, '点击工具搜索结果会自动带入机制词典筛选，并定位到“官方机制词典”对应词条', JSON.stringify(toolMechanic));
+  await setInput('#toolsQuickSearch', '斗地主'); await sleep(180);
+  const modeHit = await evaluate(`(() => { const first=document.querySelector('#toolsSearchResults .search-result-item'); return {kind:first?.querySelector('.search-result-kind')?.textContent||'', title:first?.querySelector('b')?.textContent||''}; })()`);
+  check(modeHit.kind === '模式' && modeHit.title.includes('斗地主'), '工具全页搜索“斗地主”命中模式规则条目', JSON.stringify(modeHit));
+  await click('#toolsSearchResults .search-result-item');
+  await waitFor('document.querySelector(".mode-tab-btn.is-active")?.textContent.includes("斗地主") && document.querySelector("#modePanel").textContent.includes("地主")', 5000, '工具搜索定位到斗地主模式');
+  check(await evaluate('document.querySelector(".mode-tab-btn.is-active")?.textContent.includes("斗地主") && document.querySelector("#modePanel").textContent.includes("地主")'), '点击模式搜索结果会切换到对应模式标签并定位到模式规则区');
+
   const relevantConsoleErrors = consoleErrors.filter((t) => !/favicon|ERR_ABORTED|Failed to load resource.*ERR_FILE_NOT_FOUND/i.test(t));
   check(pageErrors.length === 0, '页面无未捕获异常', pageErrors.join(' | '));
   check(relevantConsoleErrors.length === 0, '控制台无报错', relevantConsoleErrors.join(' | '));
