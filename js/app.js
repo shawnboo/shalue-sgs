@@ -356,6 +356,7 @@
 
   const state = {
     cardView: 'grid',
+    cardMatrixMode: 'board',
     cardCategory: 'all',
     cardGroup: 'all',
     cardSearch: '',
@@ -1258,7 +1259,61 @@
     return metaHtml + `<div class="card-grid">${list.map(renderCardTile).join('')}</div>`;
   }
 
+  function renderMatrixModeSwitch() {
+    const byCard = state.cardMatrixMode === 'by-card';
+    return `<div class="matrix-mode-row">
+      <span class="matrix-mode-label">${icon('layers', 14)} 牌阵视角</span>
+      <div class="matrix-mode-switch" role="group" aria-label="牌阵视角">
+        <button type="button" class="matrix-mode-btn ${byCard ? '' : 'is-active'}" data-action="set-matrix-mode" data-value="board" aria-pressed="${!byCard}">按位置看牌</button>
+        <button type="button" class="matrix-mode-btn ${byCard ? 'is-active' : ''}" data-action="set-matrix-mode" data-value="by-card" aria-pressed="${byCard}">按牌名看花色点数</button>
+      </div>
+      <span class="matrix-mode-hint">${byCard ? '从牌名出发：列出它出现在哪些花色与点数；×2 / ×3 表示同花色同点数有多张。' : '从牌阵出发：十三点 × 四花色，每格是落在该位置的牌名。'}</span>
+    </div>`;
+  }
+  function renderCardMatrixByCard() {
+    const filtered = getFilteredCards({ withSearch: false });
+    const visibleIds = new Set(filtered.map((c) => c.id));
+    const visibleCards = cards.filter((c) => visibleIds.has(c.id));
+    const visibleCount = visibleCards.reduce((n, c) => n + c.count, 0);
+    const term = state.cardSearch.trim().toLowerCase();
+    const rows = visibleCards.map((card) => {
+      const st = CARD_STATS.get(card.id);
+      const presentSuits = SUIT_ORDER.filter((suit) => st.suits[suit] > 0);
+      const suitRows = presentSuits.map((suit) => {
+        const sm = SUIT_META[suit];
+        const counts = new Map();
+        for (const rank of st.bySuit[suit]) counts.set(rank, (counts.get(rank) || 0) + 1);
+        const chips = RANKS.filter((rank) => counts.has(rank)).map((rank) => {
+          const n = counts.get(rank);
+          return `<span class="shape-rank ${n > 1 ? 'is-multi' : ''}" title="${sm.label} ${rank} · ${n} 张">${rank}${n > 1 ? `<b>×${n}</b>` : ''}</span>`;
+        }).join('');
+        return `<div class="shape-suit-line ${sm.color}" data-suit="${suit}"><span class="shape-suit-label"><i>${sm.glyph}</i>${sm.label}<small>${st.suits[suit]} 张</small></span><div class="shape-rank-list">${chips}</div></div>`;
+      }).join('');
+      const match = !term || cardMatches(card, term);
+      return `<article class="card-shape-card tone-${toneOf(card)} ${term ? (match ? 'is-match' : 'is-dim') : ''}" data-shape-card="${esc(card.name)}">
+        <a class="shape-card-head" href="#/card/${card.id}" aria-label="${esc(card.name)}，${esc(groupLabelOf(card))}，共 ${card.count} 张，查看牌名详情">
+          <span class="shape-card-title"><span class="shape-card-category">${esc(groupLabelOf(card))}</span><h4>${esc(card.name)}</h4></span>
+          <span class="shape-card-count"><b>${card.count}</b><small>张</small><em>${presentSuits.length} 种花色</em></span>
+          <span class="shape-card-go">${icon('arrowUpRight', 15)}</span>
+        </a>
+        <div class="shape-card-body">${suitRows}</div>
+      </article>`;
+    }).join('');
+    return `<div class="matrix-card matrix-card-by-name">
+      ${renderMatrixModeSwitch()}
+      <div class="matrix-head">
+        <div><h3>按牌名看：花色与点数</h3><p>每种牌名一张卡：先看它出现在哪些花色，再按 A → K 看点数。只列出现的花色；同一行标 ×2 / ×3 表示同花色同点数有多张牌。</p></div>
+        <span class="matrix-count">当前显示 <b>${visibleCards.length}</b> 种 / ${visibleCount} 张${term ? ' · 搜索仅高亮' : ''}</span>
+      </div>
+      ${visibleCards.length ? `<div class="shape-card-grid">${rows}</div>` : emptyState('没有找到符合条件的牌', '换一个关键词，或者清空筛选看看完整的 160 张牌。', 'reset-card-filters', '清空筛选')}
+      <div class="matrix-foot">
+        <span class="matrix-note">${icon('spark', 14)} 例：杀占四个花色、共 30 张；无懈可击四个花色齐全，但每种花色数量较少。点牌名进入牌名详情。</span>
+        <span class="shape-card-tip">同一格 ×2 = 同花色同点数有 2 张</span>
+      </div>
+    </div>`;
+  }
   function renderCardMatrix() {
+    if (state.cardMatrixMode === 'by-card') return renderCardMatrixByCard();
     const visible = getVisibleDeck();
     const term = state.cardSearch.trim().toLowerCase();
     const grouped = new Map();
@@ -1288,6 +1343,7 @@
       return `<div class="matrix-suit-head ${sm.color}" role="columnheader"><i>${sm.glyph}</i>${sm.label}<small>${suitTotals[s]} 张</small></div>`;
     }).join('');
     return `<div class="matrix-card">
+      ${renderMatrixModeSwitch()}
       <div class="matrix-head">
         <div><h3>十三点 × 四花色 · 牌阵</h3><p>横着看点数，竖着看花色；行首是这一行在牌堆里的张数。单击任意牌名查看规则。</p></div>
         <span class="matrix-count">当前显示 <b>${visible.length}</b> 张 / 160 张${term ? ' · 搜索仅高亮' : ''}</span>
@@ -1339,7 +1395,9 @@
     const maxRank = Math.max(...RANKS.map((r) => DECK_STATS.byRank[r]));
     const rankBars = RANKS.map((r) => {
       const count = DECK_STATS.byRank[r];
-      return `<div class="rank-col ${count > 12 ? 'is-special' : ''}"><span class="rank-num">${count}</span><span class="rank-bar" style="height:${(count / maxRank) * 100}%"></span><span class="rank-label">${r}</span></div>`;
+      // 柱高用像素而不是容器百分比：点数 14 的柱子若占满 172px 容器，数字和横轴会 overflow 压到上方标题。
+      const barHeight = Math.max(8, Math.round((count / maxRank) * 132));
+      return `<div class="rank-col ${count > 12 ? 'is-special' : ''}"><span class="rank-num">${count}</span><span class="rank-bar" style="height:${barHeight}px"></span><span class="rank-label">${r}</span></div>`;
     }).join('');
     return `<div class="stats-layout">
       <section class="stat-panel" aria-labelledby="overviewTitle">
@@ -3774,6 +3832,7 @@
     const linkWithView = target.closest('a[data-card-view]');
     if (linkWithView) {
       state.cardView = ['grid', 'matrix', 'stats'].includes(linkWithView.dataset.cardView) ? linkWithView.dataset.cardView : 'grid';
+      if (state.cardView === 'matrix') state.cardMatrixMode = 'board';
       if (linkWithView.dataset.resetFilters === '1') {
         state.cardCategory = 'all'; state.cardGroup = 'all'; state.cardSearch = '';
       }
@@ -3906,6 +3965,7 @@
       case 'anchor-prev': study.anchorIndex = (study.anchorIndex - 1 + ANCHORS.length) % ANCHORS.length; saveStudy(); rerenderPreserve(); break;
       case 'anchor-next': study.anchorIndex = (study.anchorIndex + 1) % ANCHORS.length; saveStudy(); rerenderPreserve(); break;
       case 'set-card-view': state.cardView = actionEl.dataset.view || 'grid'; rerenderPreserve(); break;
+      case 'set-matrix-mode': state.cardMatrixMode = actionEl.dataset.value === 'by-card' ? 'by-card' : 'board'; updateCardResultsDom(); break;
       case 'set-card-category': state.cardCategory = actionEl.dataset.value || 'all'; state.cardGroup = 'all'; rerenderPreserve(); break;
       case 'set-card-group': state.cardGroup = actionEl.dataset.value || 'all'; rerenderPreserve(); break;
       case 'reset-card-filters': state.cardCategory = 'all'; state.cardGroup = 'all'; state.cardSearch = ''; rerenderPreserve(); break;
