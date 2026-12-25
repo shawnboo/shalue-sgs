@@ -882,6 +882,31 @@ async function main() {
   const skillJump = await evaluate(`(() => { const el=document.getElementById('skillAtlas'), topbar=document.querySelector('.topbar'), toc=document.querySelector('.page-toc'); const wanted=topbar.getBoundingClientRect().height+toc.getBoundingClientRect().height+24; return {hash:location.hash, search:document.querySelector('#skillSearch')?.value||'', first:document.querySelector('#skillAtlasResults .skill-atlas-card')?.dataset.skillCard||'', top:Math.round(el.getBoundingClientRect().top), wanted:Math.round(wanted)}; })()`);
   check(skillJump.hash === '#/tools' && skillJump.search === '权御' && skillJump.first === '权御' && Math.abs(skillJump.top - skillJump.wanted) <= 6, '从工具全页搜索点技能结果，会自动带入技能搜索并定位到技能图谱', JSON.stringify(skillJump));
 
+  // v6.5：技能卡摘要的武将名直接链接到档案；“技阵”看类型 × 标签分布。
+  const ownerLinkAudit = await evaluate(`(() => { const card=document.querySelector('#skillAtlasResults .skill-atlas-card[data-skill-card="权御"]'); const links=[...card.querySelectorAll('.skill-atlas-owners a')]; return {count:links.length, text:links[0]?.textContent||'', href:links[0]?.getAttribute('href')||'', inSummary:!!links[0]?.closest('summary')}; })()`);
+  check(ownerLinkAudit.count === 1 && ownerLinkAudit.text === '魔孙权' && ownerLinkAudit.href === '#/general/g711' && ownerLinkAudit.inSummary, '技能卡摘要旁的相关武将名已链接到武将档案（权御 → 魔孙权 #/general/g711）', JSON.stringify(ownerLinkAudit));
+  await click('#skillAtlasResults .skill-atlas-card[data-skill-card="权御"] .skill-atlas-owners a');
+  await waitFor('location.hash === "#/general/g711" && document.querySelector(".general-hero h1")?.textContent === "魔孙权"', 5000, '技能卡摘要武将名进入武将档案');
+  check(await evaluate('location.hash === "#/general/g711" && document.querySelector(".general-hero h1")?.textContent === "魔孙权" && !!document.querySelector(".skill-card")'), '点击技能卡摘要里的“魔孙权”直接进入对应武将档案，不用先展开技能卡');
+  await go('#/tools', '#skillAtlas');
+  await click('[data-action="set-skill-atlas-view"][data-view="matrix"]');
+  await waitFor('document.querySelectorAll(".skill-matrix-cell").length === 130 && !!document.querySelector(".skill-matrix-table")', 5000, '技阵渲染');
+  const matrixAudit = await evaluate(`(() => { const cells=[...document.querySelectorAll('.skill-matrix-cell')]; const cell=(k,t)=>document.querySelector('.skill-matrix-cell[data-kind="'+k+'"][data-tag="'+t+'"]'); const txt=(sel)=>document.querySelector(sel)?.textContent.trim()||''; return {rows:document.querySelectorAll('.skill-matrix-table tbody tr').length, cols:document.querySelectorAll('.skill-matrix-table thead .matrix-tag-head').length, cells:cells.length, zero:cells.filter((x)=>x.disabled).length, nonzero:cells.filter((x)=>!x.disabled).length, triggerWine:cell('触发技','过牌')?.textContent.trim()||'', activeWine:cell('主动技','拆牌')?.textContent.trim()||'', triggerTotal:txt('[data-matrix-row-total="触发技"]'), wineTotal:txt('[data-matrix-col-total="过牌"]'), top:document.querySelector('.skill-matrix-summary')?.textContent||'', hasSearch:!!document.querySelector('#skillSearch'), viewActive:document.querySelector('.skill-view-btn.is-active')?.dataset.view||''}; })()`);
+  check(matrixAudit.rows === 10 && matrixAudit.cols === 13 && matrixAudit.cells === 130 && matrixAudit.zero === 39 && matrixAudit.nonzero === 91 && matrixAudit.triggerWine === '136' && matrixAudit.activeWine === '136' && matrixAudit.triggerTotal === '361' && matrixAudit.wineTotal === '349' && matrixAudit.top.includes('1048') && matrixAudit.viewActive === 'matrix' && !matrixAudit.hasSearch, '技阵：10 类型 × 13 标签 = 130 格（39 空格 / 91 非空），触发技×过牌、主动技×拆牌各 136；行合计触发技 361、列合计过牌 349，统计全部 1048 个技能名', JSON.stringify(matrixAudit));
+  await assertNoOverflow('技阵 @1440');
+  await jumpTo('.skill-matrix-wrap', 125); await sleep(200);
+  await shot('desktop-skill-matrix.png');
+  await click('.skill-matrix-cell[data-kind="触发技"][data-tag="过牌"]');
+  await waitFor(`document.querySelector('#skillKindFilter')?.value==='触发技' && document.querySelector('#skillTagFilter')?.value==='过牌' && (document.querySelector('.skill-atlas-status')?.textContent||'').includes('136')`, 6000, '技阵交叉格跳到筛选后的技能卡');
+  const crossAudit = await evaluate(`(() => { const cards=[...document.querySelectorAll('#skillAtlasResults .skill-atlas-card')]; return {kind:document.querySelector('#skillKindFilter')?.value||'', tag:document.querySelector('#skillTagFilter')?.value||'', cards:cards.length, status:document.querySelector('.skill-atlas-status')?.textContent||'', allMatch:cards.every((c)=>c.querySelector('.skill-atlas-kinds')?.textContent.includes('触发技') && c.querySelector('.skill-atlas-tags')?.textContent.includes('过牌'))}; })()`);
+  check(crossAudit.kind === '触发技' && crossAudit.tag === '过牌' && crossAudit.cards === 12 && crossAudit.status.includes('136') && crossAudit.allMatch, '点击技阵“触发技 × 过牌 136”会回到技能卡并自动设置类型 + 标签筛选，12 张可见卡都同时带该类型与标签', JSON.stringify(crossAudit));
+  await setViewport(390, 844, true); await sleep(150);
+  await click('[data-action="set-skill-atlas-view"][data-view="matrix"]');
+  await waitFor('!!document.querySelector(".skill-matrix-table")', 4000, '技阵 @390');
+  await assertNoOverflow('技阵 @390');
+  check(await evaluate('document.querySelector(".skill-matrix-scroll").scrollWidth > document.querySelector(".skill-matrix-scroll").clientWidth'), '技阵窄屏只在自身表格容器内横向滚动，不把页面撑宽');
+  await setViewport(1440, 900, false); await sleep(150);
+
   const relevantConsoleErrors = consoleErrors.filter((t) => !/favicon|ERR_ABORTED|Failed to load resource.*ERR_FILE_NOT_FOUND/i.test(t));
   check(pageErrors.length === 0, '页面无未捕获异常', pageErrors.join(' | '));
   check(relevantConsoleErrors.length === 0, '控制台无报错', relevantConsoleErrors.join(' | '));

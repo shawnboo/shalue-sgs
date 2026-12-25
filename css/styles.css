@@ -2819,3 +2819,57 @@ a.footer-btn { text-decoration: none; }
   .matrix-mode-hint { flex-basis: 100%; }
   .shape-card-tip { white-space: normal; }
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   v6.5 技能图谱：技阵（类型 × 标签）+ 技能卡摘要武将链接
+   ═══════════════════════════════════════════════════════════════ */
+.skill-atlas-owners a { color: var(--cinnabar-deep); font-weight: 700; text-decoration: none; border-bottom: 1px dotted rgba(168, 59, 46, .48); }
+.skill-atlas-owners a:hover { border-bottom-style: solid; color: #7e2f25; }
+
+.skill-view-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 9px; margin: 12px 0 10px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 13px; background: rgba(255, 252, 245, .64); }
+.skill-view-label { display: inline-flex; align-items: center; gap: 4px; color: #2d6657; font-size: 10px; font-weight: 800; white-space: nowrap; }
+.skill-view-label .icon { color: var(--cinnabar-deep); }
+.skill-view-switch { display: inline-flex; align-items: center; padding: 2px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 253, 247, .8); }
+.skill-view-btn { appearance: none; padding: 4px 11px; border: 0; border-radius: 999px; background: transparent; color: var(--ink-soft); font: inherit; font-size: 10.5px; font-weight: 700; line-height: 1.6; white-space: nowrap; cursor: pointer; }
+.skill-view-btn:hover { color: var(--cinnabar-deep); background: rgba(168, 59, 46, .06); }
+.skill-view-btn.is-active { background: linear-gradient(135deg, #254a3c, #315c4e); color: #fff3dc; box-shadow: 0 2px 6px rgba(25, 50, 42, .2); }
+.skill-view-hint { flex: 1 1 260px; min-width: 0; color: var(--ink-mute); font-size: 10px; line-height: 1.65; }
+
+.skill-matrix-wrap { padding: 13px 13px 11px; border: 1px solid var(--line); border-radius: 15px; background: rgba(255, 253, 247, .68); }
+.skill-matrix-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 12px; margin-bottom: 2px; color: var(--ink-mute); font-size: 10px; line-height: 1.7; }
+.skill-matrix-chip { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border-radius: 999px; background: rgba(47, 111, 93, .1); color: #2a6253; font-weight: 700; }
+.skill-matrix-summary b { color: var(--ink); font-weight: 700; }
+.skill-matrix-scroll { max-width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: rgba(255, 253, 247, .56); outline: none; }
+.skill-matrix-scroll:focus-visible { box-shadow: 0 0 0 2px rgba(47, 111, 93, .28); }
+.skill-matrix-table { width: 100%; min-width: 1010px; border-collapse: separate; border-spacing: 0; }
+.skill-matrix-caption { caption-side: top; padding: 8px 10px 10px; color: var(--ink-mute); font-size: 9.5px; line-height: 1.75; text-align: left; }
+.skill-matrix-table thead th { padding: 2px 2px 7px; border-bottom: 1px solid var(--line); vertical-align: bottom; }
+.skill-matrix-corner { padding-left: 8px !important; color: var(--ink-mute); font-family: var(--font-body); font-size: 9.5px; font-weight: 400; text-align: left; white-space: nowrap; }
+.skill-matrix-head { appearance: none; padding: 3px 5px; border: 0; border-radius: 6px; background: transparent; color: var(--ink-soft); font: inherit; font-size: 10px; font-weight: 700; line-height: 1.4; cursor: pointer; }
+.skill-matrix-head:hover { background: rgba(47, 111, 93, .09); color: #245b4d; }
+.skill-matrix-head small { display: block; margin-top: 1px; color: var(--ink-mute); font-size: 8.5px; font-weight: 400; line-height: 1.4; }
+.matrix-tag-head { display: flex; flex-direction: column; align-items: center; width: 100%; white-space: nowrap; }
+.matrix-kind-head { display: inline-flex; align-items: baseline; gap: 2px; min-width: 80px; text-align: left; white-space: nowrap; }
+.matrix-kind-head small { display: inline; margin-left: 1px; }
+.skill-matrix-table tbody th { padding: 2px 3px; text-align: left; white-space: nowrap; }
+.skill-matrix-table tbody td { padding: 2px; text-align: center; }
+.skill-matrix-cell { display: block; width: 100%; min-width: 45px; height: 34px; padding: 0; border: 1px solid rgba(54, 88, 70, .09); border-radius: 7px; background: rgba(58, 78, 66, .035); color: var(--ink-mute); font: 700 10.5px/1 Georgia, serif; cursor: pointer; transition: transform .12s ease, box-shadow .12s ease, filter .12s ease; }
+.skill-matrix-cell span { display: inline-block; min-width: 20px; }
+.skill-matrix-cell.is-l1 { background: #edf4ec; color: #49624f; }
+.skill-matrix-cell.is-l2 { background: #d9e9dd; color: #2f5948; }
+.skill-matrix-cell.is-l3 { background: #b5d3c1; color: #164b3a; }
+.skill-matrix-cell.is-l4 { background: #3c7460; color: #fff7e7; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .15); }
+.skill-matrix-cell:not(:disabled):hover { transform: translateY(-1px); filter: saturate(1.08); box-shadow: 0 2px 7px rgba(30, 67, 53, .18); }
+.skill-matrix-cell:not(:disabled):focus-visible { outline: 2px solid var(--cinnabar); outline-offset: 1px; }
+.skill-matrix-cell:disabled { cursor: default; opacity: 1; color: rgba(73, 87, 76, .32); }
+.skill-matrix-total { padding: 3px 5px; color: var(--ink-soft); font: 700 10.5px/1.4 var(--font-serif); text-align: center; }
+.skill-matrix-table tfoot th, .skill-matrix-table tfoot td { padding-top: 7px; border-top: 1px solid var(--line); background: rgba(189, 146, 77, .045); color: var(--ink-mute); font-size: 9.5px; }
+.skill-matrix-table tfoot th { padding-left: 8px; text-align: left; font-family: var(--font-body); font-weight: 700; }
+.skill-matrix-total.is-grand { color: var(--cinnabar-deep); font-size: 12px; }
+.skill-matrix-tip { margin: 8px 1px 0; color: var(--ink-mute); font-size: 9.5px; line-height: 1.75; }
+@media (max-width: 680px) {
+  .skill-view-hint { flex-basis: 100%; }
+  .skill-matrix-wrap { padding: 10px 8px 9px; }
+  .skill-matrix-summary { font-size: 9.5px; }
+  .skill-matrix-chip { flex-basis: auto; }
+}

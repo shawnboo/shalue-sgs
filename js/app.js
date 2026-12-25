@@ -378,7 +378,8 @@
     skillSearch: '',
     skillKind: 'all',
     skillTag: 'all',
-    skillAtlasLimit: 12
+    skillAtlasLimit: 12,
+    skillAtlasView: 'cards'
   };
   let encyclopediaSearchRecords = [];
   let toolsSearchRecords = [];
@@ -3639,7 +3640,7 @@
     const synergyHtml = synergy.length ? `<ul class="skill-ref-list">${synergy.map((x) => `<li><button type="button" class="skill-ref-name" data-skill-query="${esc(x.family.name)}">${esc(x.family.name)}</button><span class="skill-ref-owner">${skillOwnerLinks(x.family.owners.slice(0, 2))}${x.family.owners.length > 2 ? ' …' : ''}</span><small>互补标签：${esc(x.hits.join(' / '))}</small></li>`).join('')}</ul>` : '<p class="skill-ref-empty">标签较少，暂无可靠的标签互补候选。</p>';
     const sameHtml = same.length ? `<ul class="skill-ref-list same-kit">${same.map((x) => `<li><span class="skill-ref-owner"><a href="#/general/${x.general.id}">${esc(x.general.name)}</a></span><button type="button" class="skill-ref-name" data-skill-query="${esc(x.skill.name)}">${esc(x.skill.name)}</button><small>${esc(x.skill.timing || '同将技能')}</small></li>`).join('')}</ul>` : '<p class="skill-ref-empty">这是该武将唯一的技能，或没有可列出的同将技能。</p>';
     return `<details class="skill-atlas-card" id="skill-atlas-${family.index}" data-skill-card="${esc(family.name)}">
-      <summary><span class="skill-atlas-name">${esc(family.name)}</span><span class="skill-atlas-kinds">${family.kindTokens.map((k) => `<i>${esc(k)}</i>`).join('')}</span><span class="skill-atlas-owners">${esc(family.ownerNames.join(' / '))}</span><span class="skill-atlas-tags">${family.tags.map((t) => `<em>${esc(t)}</em>`).join('')}</span></summary>
+      <summary><span class="skill-atlas-name">${esc(family.name)}</span><span class="skill-atlas-kinds">${family.kindTokens.map((k) => `<i>${esc(k)}</i>`).join('')}</span><span class="skill-atlas-owners">${family.owners.map((g) => `<a href="#/general/${g.id}">${esc(g.name)}</a>`).join(' / ')}</span><span class="skill-atlas-tags">${family.tags.map((t) => `<em>${esc(t)}</em>`).join('')}</span></summary>
       <div class="skill-atlas-body">
         <div class="skill-atlas-section"><h4>技能原文 · ${family.variants.length} 个版本</h4>${variants}${family.mechanics.length ? `<p class="skill-atlas-mechanics">机制关键词：${family.mechanics.map((m) => `<span>${esc(m)}</span>`).join(' ')}</p>` : ''}</div>
         <div class="skill-atlas-two-col">
@@ -3672,6 +3673,44 @@
     const clear = document.getElementById('skillSearchClear');
     if (clear) clear.hidden = !state.skillSearch;
   }
+  function renderSkillAtlasViewSwitch() {
+    const matrix = state.skillAtlasView === 'matrix';
+    return `<div class="skill-view-bar"><span class="skill-view-label">${icon('grid', 14)} 技能图谱视图</span><div class="skill-view-switch" role="group" aria-label="技能图谱视图"><button type="button" class="skill-view-btn ${matrix ? '' : 'is-active'}" data-action="set-skill-atlas-view" data-view="cards" aria-pressed="${!matrix}">技能卡</button><button type="button" class="skill-view-btn ${matrix ? 'is-active' : ''}" data-action="set-skill-atlas-view" data-view="matrix" aria-pressed="${matrix}">技阵 · 类型 × 标签</button></div><span class="skill-view-hint">${matrix ? '把技能名放到“类型 × 标签”的格子里：看分布、找交叉；点击数字可跳到对应技能卡列表。' : '按技能名展开原文、优劣、相似与配合；可搜索 / 按类型与标签筛选。'}</span></div>`;
+  }
+  function renderSkillAtlasMatrix() {
+    const families = getSkillFamilies();
+    const kindTotals = new Map();
+    const tagTotals = new Map();
+    for (const f of families) {
+      for (const k of f.kindTokens) kindTotals.set(k, (kindTotals.get(k) || 0) + 1);
+      for (const t of f.tags) tagTotals.set(t, (tagTotals.get(t) || 0) + 1);
+    }
+    const kinds = SKILL_KIND_ORDER.filter((k) => kindTotals.has(k));
+    const tags = [...tagTotals.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'zh-Hans-CN')).map(([t]) => t);
+    const cellCount = new Map();
+    let maxCell = 0;
+    for (const kind of kinds) for (const tag of tags) {
+      const n = families.filter((f) => f.kindTokens.includes(kind) && f.tags.includes(tag)).length;
+      cellCount.set(`${kind}\u0001${tag}`, n);
+      if (n > maxCell) maxCell = n;
+    }
+    const topCells = [...cellCount.entries()].filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([key, n]) => ({ kind: key.split('\u0001')[0], tag: key.split('\u0001')[1], n }));
+    const levelOf = (n) => (n ? Math.max(1, Math.min(4, Math.ceil((n / maxCell) * 4))) : 0);
+    const headCells = tags.map((tag) => `<th scope="col"><button type="button" class="skill-matrix-head matrix-tag-head" data-action="skill-matrix-pick" data-kind="" data-tag="${esc(tag)}" data-matrix-tag="${esc(tag)}" aria-label="只看带“${esc(tag)}”标签的技能">${esc(tag)}<small>${tagTotals.get(tag)}</small></button></th>`).join('');
+    const bodyRows = kinds.map((kind) => `<tr><th scope="row"><button type="button" class="skill-matrix-head matrix-kind-head" data-action="skill-matrix-pick" data-kind="${esc(kind)}" data-tag="" data-matrix-kind="${esc(kind)}" aria-label="只看“${esc(kind)}”类型的技能">${esc(kind)}<small>${kindTotals.get(kind)}</small></button></th>${tags.map((tag) => { const n = cellCount.get(`${kind}\u0001${tag}`); return `<td><button type="button" class="skill-matrix-cell is-l${levelOf(n)}" data-action="skill-matrix-pick" data-kind="${esc(kind)}" data-tag="${esc(tag)}" data-matrix-cell="1" aria-label="${esc(kind)} × ${esc(tag)}：${n} 个技能名${n ? '，点击查看' : ''}" ${n ? '' : 'disabled'}><span>${n || '·'}</span></button></td>`; }).join('')}<td class="skill-matrix-total" data-matrix-row-total="${esc(kind)}">${kindTotals.get(kind)}</td></tr>`).join('');
+    return `<div class="skill-matrix-wrap" id="skillAtlasMatrix">
+      <div class="skill-matrix-summary"><span class="skill-matrix-chip">${icon('stats', 14)} ${families.length} 个技能名</span><span>${kinds.length} 种类型 × ${tags.length} 个标签</span><span>最密集交叉：${topCells.map((x) => `<b>${esc(x.kind)} × ${esc(x.tag)}</b>（${x.n}）`).join('；')}</span></div>
+      <div class="skill-matrix-scroll" role="region" aria-label="技阵：技能类型 × 标签分布；可横向滚动" tabindex="0">
+        <table class="skill-matrix-table">
+          <caption class="skill-matrix-caption">行 = 技能类型，列 = 标签；数字为同时带该类型与标签的技能名数。一个技能可有多个类型 / 标签，因此可重复计数，行列合计相加不等于 1048。颜色越深表示该格越多；“·”表示 0 个技能名。</caption>
+          <thead><tr><th scope="col" class="skill-matrix-corner">类型 ＼ 标签</th>${headCells}<th scope="col">行合计</th></tr></thead>
+          <tbody>${bodyRows}</tbody>
+          <tfoot><tr><th scope="row">列合计</th>${tags.map((tag) => `<td class="skill-matrix-total" data-matrix-col-total="${esc(tag)}">${tagTotals.get(tag)}</td>`).join('')}<td class="skill-matrix-total is-grand">${families.length}</td></tr></tfoot>
+        </table>
+      </div>
+      <p class="skill-matrix-tip">${icon('info', 13)} 点击任意非空数字 → 带着“类型 + 标签”筛选回到技能卡；点击行标题 / 列标题 → 只看该类型 / 该标签。技阵统计全部 1048 个技能名，不受技能卡搜索词影响。</p>
+    </div>`;
+  }
   function renderSkillAtlasSection() {
     const families = getSkillFamilies();
     const kindCounts = new Map();
@@ -3682,14 +3721,19 @@
     }
     const kindOptions = SKILL_KIND_ORDER.filter((k) => kindCounts.has(k)).map((k) => `<option value="${esc(k)}" ${state.skillKind === k ? 'selected' : ''}>${esc(k)} · ${kindCounts.get(k)}</option>`).join('');
     const tagOptions = [...tagCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'zh-Hans-CN')).map(([t, n]) => `<option value="${esc(t)}" ${state.skillTag === t ? 'selected' : ''}>${esc(t)} · ${n}</option>`).join('');
+    const viewSwitch = renderSkillAtlasViewSwitch();
+    const viewBody = state.skillAtlasView === 'matrix'
+      ? renderSkillAtlasMatrix()
+      : `<div class="skill-atlas-controls">
+          <div class="search-box skill-atlas-search">${icon('search', 17)}<input id="skillSearch" type="search" value="${esc(state.skillSearch)}" placeholder="搜技能名 / 原文 / 武将 / 标签… 如：权御、孙权、过牌、摸牌" autocomplete="off" aria-label="搜索技能名、技能原文、所属武将与标签"><button type="button" id="skillSearchClear" class="search-clear" data-action="clear-skill-search" aria-label="清空技能搜索" ${state.skillSearch ? '' : 'hidden'}>${icon('close', 14)}</button></div>
+          <label class="skill-atlas-select"><span>类型</span><select id="skillKindFilter"><option value="all">全部类型</option>${kindOptions}</select></label>
+          <label class="skill-atlas-select"><span>标签</span><select id="skillTagFilter"><option value="all">全部标签</option>${tagOptions}</select></label>
+        </div>
+        <div id="skillAtlasResults">${renderSkillAtlasResults()}</div>`;
     return `<section class="tool-section skill-atlas-section" id="skillAtlas" aria-labelledby="skillAtlasTitle">
       <div class="section-head"><span class="kicker">SKILL ATLAS · 技能第一视角</span><h2 id="skillAtlasTitle">技能图谱 <small>${families.length} 个技能名 / ${generals.reduce((n, g) => n + g.skills.length, 0)} 条词条</small></h2><p>武将档案是“从将对技能”，这里反过来：<strong>以技能名为主角</strong>。同名、同文的技能合并成一张卡，同名不同版本分别列出原文；每张卡自动归纳可取之处 / 注意代价、相似技能与互补配合，并链接到对应武将。分析是规则推演，不是官方强度榜或胜率。</p></div>
-      <div class="skill-atlas-controls">
-        <div class="search-box skill-atlas-search">${icon('search', 17)}<input id="skillSearch" type="search" value="${esc(state.skillSearch)}" placeholder="搜技能名 / 原文 / 武将 / 标签… 如：权御、孙权、过牌、摸牌" autocomplete="off" aria-label="搜索技能名、技能原文、所属武将与标签"><button type="button" id="skillSearchClear" class="search-clear" data-action="clear-skill-search" aria-label="清空技能搜索" ${state.skillSearch ? '' : 'hidden'}>${icon('close', 14)}</button></div>
-        <label class="skill-atlas-select"><span>类型</span><select id="skillKindFilter"><option value="all">全部类型</option>${kindOptions}</select></label>
-        <label class="skill-atlas-select"><span>标签</span><select id="skillTagFilter"><option value="all">全部标签</option>${tagOptions}</select></label>
-      </div>
-      <div id="skillAtlasResults">${renderSkillAtlasResults()}</div>
+      ${viewSwitch}
+      ${viewBody}
     </section>`;
   }
 
@@ -3828,6 +3872,15 @@
     const target = event.target instanceof Element ? event.target : null;
     if (!target) return;
 
+    // 技能卡摘要里的武将名也是档案链接：阻止 <summary> 顺带折叠，直接进入武将档案。
+    const skillSummaryOwner = target.closest('.skill-atlas-owners a');
+    if (skillSummaryOwner) {
+      event.preventDefault();
+      const href = skillSummaryOwner.getAttribute('href');
+      if (href) navigate(href);
+      return;
+    }
+
     // 带视图切换的导航链接（例如：去牌阵里核对、打开图鉴）
     const linkWithView = target.closest('a[data-card-view]');
     if (linkWithView) {
@@ -3873,7 +3926,7 @@
     if (skillQueryLink) {
       event.preventDefault();
       state.skillSearch = skillQueryLink.dataset.skillQuery || '';
-      state.skillKind = 'all'; state.skillTag = 'all'; state.skillAtlasLimit = 12;
+      state.skillKind = 'all'; state.skillTag = 'all'; state.skillAtlasLimit = 12; state.skillAtlasView = 'cards';
       renderApp({ preserveScroll: true });
       window.setTimeout(() => {
         const el = document.getElementById('skillAtlas');
@@ -3893,7 +3946,7 @@
       if (kind === 'mechanic' && mechanics.some((m) => m.name === value)) { state.glossarySearch = value; rerender = true; }
       else if (kind === 'concept') { state.conceptSearch = value; state.conceptGroup = 'all'; rerender = true; }
       else if (kind === 'mode') { state.modeTab = value; rerender = true; }
-      else if (kind === 'skill') { state.skillSearch = value; state.skillKind = 'all'; state.skillTag = 'all'; state.skillAtlasLimit = 12; rerender = true; }
+      else if (kind === 'skill') { state.skillSearch = value; state.skillKind = 'all'; state.skillTag = 'all'; state.skillAtlasLimit = 12; state.skillAtlasView = 'cards'; rerender = true; }
       if (rerender) {
         renderApp({ preserveScroll: true });
         window.setTimeout(() => { const el = document.getElementById(toolJump.dataset.toolTarget); if (el) scrollToSection(el); }, 60);
@@ -3966,6 +4019,16 @@
       case 'anchor-next': study.anchorIndex = (study.anchorIndex + 1) % ANCHORS.length; saveStudy(); rerenderPreserve(); break;
       case 'set-card-view': state.cardView = actionEl.dataset.view || 'grid'; rerenderPreserve(); break;
       case 'set-matrix-mode': state.cardMatrixMode = actionEl.dataset.value === 'by-card' ? 'by-card' : 'board'; updateCardResultsDom(); break;
+      case 'set-skill-atlas-view': state.skillAtlasView = actionEl.dataset.view === 'matrix' ? 'matrix' : 'cards'; rerenderPreserve(); break;
+      case 'skill-matrix-pick': {
+        state.skillAtlasView = 'cards';
+        state.skillKind = actionEl.dataset.kind || 'all';
+        state.skillTag = actionEl.dataset.tag || 'all';
+        state.skillSearch = ''; state.skillAtlasLimit = 12;
+        renderApp({ preserveScroll: true });
+        window.setTimeout(() => { const el = document.getElementById('skillAtlasResults'); if (el) scrollToSection(el); }, 50);
+        break;
+      }
       case 'set-card-category': state.cardCategory = actionEl.dataset.value || 'all'; state.cardGroup = 'all'; rerenderPreserve(); break;
       case 'set-card-group': state.cardGroup = actionEl.dataset.value || 'all'; rerenderPreserve(); break;
       case 'reset-card-filters': state.cardCategory = 'all'; state.cardGroup = 'all'; state.cardSearch = ''; rerenderPreserve(); break;

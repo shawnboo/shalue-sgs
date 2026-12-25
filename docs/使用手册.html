@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>杀略 · 使用与更新手册（v6.4）</title>
+<title>杀略 · 使用与更新手册（v6.5）</title>
 <style>
 :root { --ink:#1f2d27; --muted:#647268; --paper:#f6f0e2; --card:#fffdf6; --line:rgba(55,73,59,.16); --red:#9b4032; --green:#26584a; --gold:#9c6e32; }
 * { box-sizing:border-box; }
@@ -47,8 +47,8 @@ footer { margin-top:25px; color:var(--muted); font-size:12px; text-align:center;
 <header class="hero">
   <span class="kicker">SHALUE · FIELD MANUAL</span>
   <h1>杀略 · 使用与更新手册</h1>
-  <p>面向三国杀OL研习台的本地使用、从官方静态配置更新、验证和 GitHub Pages 发布。v6.4 · 2026-12-25。</p>
-  <div class="badges"><span>613 位全量已上线武将</span><span>1246 个技能词条</span><span>含经典旧将</span><span>牌阵双视角</span><span>技能图谱</span><span>吸顶浮动目录</span><span>全页检索</span><span>模式雷达图</span><span>42 典故 / 全量人物志</span><span>名称优先分层搜索</span><span>离线可用</span></div>
+  <p>面向三国杀OL研习台的本地使用、从官方静态配置更新、验证和 GitHub Pages 发布。v6.5 · 2026-12-25。</p>
+  <div class="badges"><span>613 位全量已上线武将</span><span>1246 个技能词条</span><span>含经典旧将</span><span>技阵</span><span>牌阵双视角</span><span>技能图谱</span><span>吸顶浮动目录</span><span>全页检索</span><span>模式雷达图</span><span>42 典故 / 全量人物志</span><span>名称优先分层搜索</span><span>离线可用</span></div>
 </header>
 
 <nav class="toc" aria-label="目录">
@@ -82,7 +82,7 @@ footer { margin-top:25px; color:var(--muted); font-size:12px; text-align:center;
     <tr><td><code>我的连招</code>（在魔孙权笔记中）</td><td>魔孙权</td><td>全文 / 笔记回退</td></tr>
   </table>
   <p>结果计数旁会显示 <strong>名称匹配 / 称号匹配 / 技能名匹配 / 称号 / 技能名匹配 / 全文匹配</strong> 标签，便于确认是哪一层命中。牌堆图谱的牌名搜索仍支持中文与拼音（<code>tao</code> → 桃、桃园结义）；机制词典 / 概念百科的中文名称也支持拼音。</p>
-  <p><small class="muted">拼音采用离线字符表（3164 字）与逐音节组合匹配；多音字按内置默认读音，支持全拼、首字母、两者混输。当前 <code>index.html</code> 的 CSS / JS 地址已带 <code>?v=6.4.0</code>，避免浏览器继续命中旧版搜索脚本；如果仍看到旧行为，请 <code>Ctrl+F5</code> 强制刷新。</small></p>
+  <p><small class="muted">拼音采用离线字符表（3164 字）与逐音节组合匹配；多音字按内置默认读音，支持全拼、首字母、两者混输。当前 <code>index.html</code> 的 CSS / JS 地址已带 <code>?v=6.5.0</code>，避免浏览器继续命中旧版搜索脚本；如果仍看到旧行为，请 <code>Ctrl+F5</code> 强制刷新。</small></p>
   <h3>经典旧将年份</h3>
   <p>2017 年前上线的武将中，一部分在 BWIKI 有可用于核对的上线日期（2013–2016），会显示对应年份；资料中没有具体日期的武将归入<strong>“经典旧将”</strong>（年份筛选值为 0，卡片显示“经典”）。这些武将仍有完整的官方技能原文与原画。</p>
   <h3>人物小传</h3>
@@ -134,7 +134,7 @@ footer { margin-top:25px; color:var(--muted); font-size:12px; text-align:center;
     <li><strong>展开一张技能卡</strong>：看技能原文（多版本各自标出所属武将、类型、时机）、可取之处、注意与代价、使用提示；以及三类关联：<strong>同将技能</strong>（同一武将的其它技能）、<strong>类似技能</strong>（共享标签 / 机制 / 原文关键词）、<strong>可配合的技能</strong>（按标签互补筛选，标注“示例”）。</li>
     <li><strong>互查与跳转</strong>：点击“类似 / 可配合”里的技能名会把技能搜索切到该技能并回到技能图谱顶部；点击技能卡内的武将名进入武将档案。工具页的全页搜索搜“权御”也会把技能结果带进技能图谱。</li>
     <li><strong>分析口径</strong>：优劣 / 类似 / 配合全部由技能类型、标签、时机与原文关键词在本机自动归纳，是规则推演，不是官方强度榜、胜率或固定组合表；配合还受座次、牌序、将池影响。页面每张卡底部都有这条提醒。</li>
-    <li><strong>更新工具</strong>：技能图谱的唯一数据源仍是 <code>data-src/generals.json</code> 的 <code>generals[].skills</code>，技能更新后运行 <code>node tools/build-data.mjs</code> 自动反映；<code>tools/update_library.py</code> 现在也会输出技能图谱输入摘要（技能名 / 词条 / 同名不同文组数）并校验技能名与原文不缺，<code>updateNote</code> 说明自动重建口径。</li>
+    <li><strong>更新工具</strong>：技能图谱的唯一数据源仍是 <code>data-src/generals.json</code> 的 <code>generals[].skills</code>，技能更新后运行 <code>node tools/build-data.mjs</code> 自动反映；<code>tools/update_library.py</code> 现在也会输出技能图谱输入摘要（技能名 / 词条 / 同名不同文组数）并校验技能名与原文不缺，<code>updateNote</code> 说明自动重建口径。v6.5 起，更新脚本还会输出“技阵输入：10 类型 × 13 标签”（kind 按“·”拆分），与技能卡共用技能名集合。</li>
   </ul>
   <h3>牌阵双视角与统计图修复（v6.4）</h3>
   <ul>
@@ -142,6 +142,14 @@ footer { margin-top:25px; color:var(--muted); font-size:12px; text-align:center;
     <li><strong>筛选与搜索</strong>：牌类 / 细分筛选同时作用于两种牌阵视角；牌名搜索（中文或拼音，如“酒”“tao”）只高亮命中的牌名并压暗其余。点任意牌卡进入牌名详情；切换视角不丢筛选与搜索。</li>
     <li><strong>统计图不再重叠</strong>：统计页“点数分布”的点数柱现在用像素高度（最大 132px）而不是撑满容器，柱顶数字、柱体与横轴不会再压到“点数分布 2 与 Q…”的小标题；14 张的 2/Q 仍保持最高。</li>
     <li><strong>更新工具</strong>：本轮没有改牌堆 / 武将数据，也不新增字段；牌阵双视角和统计高度均由 <code>data-src/cards.json</code> + <code>deck</code> 在浏览器运行时派生，<code>tools/update_library.py</code> 无需改动（上一版技能图谱统计继续保留）。</li>
+  </ul>
+  <h3>技阵与技能卡武将直达（v6.5）</h3>
+  <ul>
+    <li><strong>技阵入口</strong>：工具 → 技能图谱，在“技能图谱视图”切换 <strong>技能卡 / 技阵 · 类型 × 标签</strong>。技阵把 <strong>1048 个技能名</strong>放到 10 种类型 × 13 个标签的 <strong>130 格热力表</strong>里：越深表示该交叉格的技能名越多；“·”表示 0 个。行 / 列标题带合计：触发技 361、主动技 340、锁定技 237…；过牌 349、拆牌 348、伤害 323…；最密集交叉是 <strong>触发技 × 过牌 136</strong>、<strong>主动技 × 拆牌 136</strong>。</li>
+    <li><strong>计数口径</strong>：格内为同时带该类型与标签的“技能名”数（同名多武将合并计一次）。同一个技能可有多个类型（如宗族技 · 锁定技）和多个标签，因此会重复落格，行合计 / 列合计不能简单相加；右下角总技能名为 1048。技阵固定统计全部 1048 个技能名，不受技能卡搜索词影响。</li>
+    <li><strong>点击钻取</strong>：点任意非空数字（例如触发技 × 过牌 136）→ 自动回到技能卡并设置“类型 = 触发技、标签 = 过牌”，显示 136 个匹配技能名；点行标题只看该类型，点列标题只看该标签。窄屏时只让技阵表格自身横向滚动，不撑宽页面。</li>
+    <li><strong>武将直达链接</strong>：技能卡摘要中技能名旁的每个相关武将名（如权御旁的“魔孙权”、仁德旁的“刘备 / 界刘备”）现在都是 <code>#/general/&lt;id&gt;</code> 链接；点击直接进入对应武将档案，不用先展开技能卡。卡片展开后的原文归属、同将、类似 / 配合的武将链接继续可用。</li>
+    <li><strong>更新工具</strong>：<code>tools/update_library.py</code> 的 <code>skill_atlas_coverage()</code> 同步增加 <code>kindCount=10</code> / <code>tagCount=13</code>，更新摘要新增“技阵输入：10 类型 × 13 标签”；<code>updateNote</code> 与提示说明技能卡和技阵共用同一批 <code>generals[].skills</code> 自动重建，没有新增数据文件。</li>
   </ul>
   <h3>数据更新提示</h3>
   <p>页脚与“数据与范围说明”均提供本手册入口；工具页“资料来源与在线参考”中新增了辉弥天野资源站与离线更新工具卡片。</p>
@@ -200,7 +208,7 @@ node tools\e2e.mjs</code></pre>
   <h3>3.1 校验与 E2E</h3>
   <pre><code>node tools\build-data.mjs
 node tools\e2e.mjs</code></pre>
-  <p>本版数据校验通过；E2E <strong>270 条断言全部通过</strong>、59 张运行截图。E2E 需要本机 Edge 与 Node（脚本会启动自己的无头 Edge，不影响正常浏览器）。详见 <a href="验证记录.md">验证记录.md</a> 与 <a href="e2e-full.log">e2e-full.log</a>。</p>
+  <p>本版数据校验通过；E2E <strong>277 条断言全部通过</strong>、60 张运行截图。E2E 需要本机 Edge 与 Node（脚本会启动自己的无头 Edge，不影响正常浏览器）。详见 <a href="验证记录.md">验证记录.md</a> 与 <a href="e2e-full.log">e2e-full.log</a>。</p>
   <h3>3.2 本地 Docker</h3>
   <pre><code>docker compose up -d --build
 docker compose ps
@@ -223,7 +231,7 @@ docker compose ps
   <h3>4.2 命令行 Git（适用于其他电脑）</h3>
   <pre><code>git status
 git add -A
-git commit -m "v6.4: 牌阵按牌名看花色点数 + 统计防重叠"
+git commit -m "v6.5: 技阵与技能卡武将链接"
 git push origin main</code></pre>
   <p>首次使用 HTTPS 推送时，用 GitHub Desktop 登录、Git Credential Manager 或临时 PAT 认证；<strong>不要把 PAT 写进 README、脚本、环境变量文件或提交记录</strong>。用完可在 GitHub Tokens 设置里撤销。</p>
   <h3>4.3 如果仓库改名 / 搬家 / 变成自己的 fork</h3>
@@ -270,7 +278,7 @@ https://shawnboo.github.io/shalue-sgs/?v=20261223#/general/g742
     <tr><td><code>tools/update_library.py</code></td><td>全量更新工具（官方配置、筛选、原画下载、引用重算）</td></tr>
     <tr><td><code>tools/build_pinyin_map.py</code></td><td>重建拼音字符表（需要 pypinyin，仅构建时）</td></tr>
     <tr><td><code>tools/enrich_skill_refs.py</code></td><td>引用、技能修改后描述、未点名可获得技能的统一规则与校验辅助</td></tr>
-    <tr><td><code>tools/build-data.mjs</code>, <code>tools/e2e.mjs</code></td><td>数据校验与 270 条无头 Edge E2E</td></tr>
+    <tr><td><code>tools/build-data.mjs</code>, <code>tools/e2e.mjs</code></td><td>数据校验与 277 条无头 Edge E2E</td></tr>
     <tr><td><code>docs/数据来源.md</code>, <code>docs/验证记录.md</code></td><td>字段来源、修复记录、版本边界与测试结果</td></tr>
   </table>
   <ul>
@@ -282,7 +290,7 @@ https://shawnboo.github.io/shalue-sgs/?v=20261223#/general/g742
   <p class="note good">本手册与项目文档是离线 HTML/Markdown，可直接双击打开；链接需联网。最新版仓库与 Pages 链接见页首。</p>
 </section>
 
-<footer>杀略 · 三国杀OL研习台 · 使用与更新手册 v6.4 · 2026-12-25 · 仅供个人学习交流；游戏素材与设定版权归权利人所有。</footer>
+<footer>杀略 · 三国杀OL研习台 · 使用与更新手册 v6.5 · 2026-12-25 · 仅供个人学习交流；游戏素材与设定版权归权利人所有。</footer>
 </main>
 </body>
 </html>

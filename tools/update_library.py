@@ -14,8 +14,9 @@
      下载缺失的经典原画并转 WebP；现有武将保留人工整理资料与皮肤，只刷新技能原文。
   3. 调用 enrich_skill_refs.build_references 重算技能引用、修改后描述、可获得技能，
      再调用 node tools/build-data.mjs 生成 js/data.js。
-  4. 工具页“技能图谱”不再需要另一个抓取源：它由 js/app.js 从更新后的
-     generals[].skills 实时派生（技能名分组、原文版本、标签推演、相似 / 互补）。
+  4. 工具页“技能图谱”不再需要另一个抓取源：它的“技能卡”和“技阵”
+     （类型 × 标签分布）都由 js/app.js 从更新后的 generals[].skills 实时派生
+     （技能名分组、原文版本、标签推演、相似 / 互补、类型 / 标签去重计数）。
      本脚本只统计这些输入并确认可被发现；更新技能后仍走 build-data 即可。
   
 常用：
@@ -292,16 +293,22 @@ def fetch_art(gid: int, dest: pathlib.Path, force: bool = False) -> tuple[int, s
 def skill_atlas_coverage(generals: list[dict]) -> dict:
     """技能图谱所需的只读统计；图谱本身在浏览器运行时从 generals[].skills 派生。
 
-    - 技能名（families）是“技能第一视角”的主卡片单位。
+    - 技能名（families）是“技能第一视角”的主卡片单位，也是“技阵”的计数单位。
     - name + rule 的精确组合是不同原文版本数；同名不同文会分开展示。
+    - kindCount / tagCount 是技阵的矩阵行列数：kind 按“·”拆分，同一技能的
+      多个类型 / 标签可重复计数（所以行列合计不可简单相加）。
     不写回 generals.json，避免更新链引入第二份可能过期的技能数据。
     """
     by_name: dict[str, list[dict]] = defaultdict(list)
+    kinds: set[str] = set()
+    tags: set[str] = set()
     for g in generals:
         for s in g.get("skills", []):
             if not s.get("name") or not s.get("rule"):
                 raise ValueError(f"技能名或原文缺失：{g.get('name')} / {s.get('name', '?')}")
             by_name[s["name"]].append(s)
+            kinds.update(k.strip() for k in s.get("kind", "").split("·") if k.strip())
+            tags.update(s.get("tags", []))
     entries = [s for group in by_name.values() for s in group]
     return {
         "families": len(by_name),
@@ -309,6 +316,8 @@ def skill_atlas_coverage(generals: list[dict]) -> dict:
         "nameRule": len({(s["name"], s["rule"]) for s in entries}),
         "sharedNames": sum(1 for group in by_name.values() if len(group) > 1),
         "multiRuleNames": sum(1 for group in by_name.values() if len({s["rule"] for s in group}) > 1),
+        "kindCount": len(kinds),
+        "tagCount": len(tags),
     }
 
 
@@ -429,7 +438,7 @@ def main(argv=None) -> int:
         "skillGrantGroupCount": stats["grantGroups"],
         "skillGrantItemCount": stats["grantItems"],
         "withSkillGrantGroups": stats["withGrantGroups"],
-        "updateNote": "运行 python tools/update_library.py --refresh 可重新抓取官方配置；工具页“技能图谱”会随更新的 generals[].skills 自动重建；详细步骤见 docs/使用手册.html。",
+        "updateNote": "运行 python tools/update_library.py --refresh 可重新抓取官方配置；工具页“技能图谱”的技能卡与“技阵”（类型 × 标签）都会随更新的 generals[].skills 自动重建；详细步骤见 docs/使用手册.html。",
     })
     # 旧 excluded 是 2017–2026 范围的候选说明，保留原记录但注明新口径。
     meta["excluded"] = old_data.get("meta", {}).get("excluded", [])
@@ -446,7 +455,8 @@ def main(argv=None) -> int:
     print(f"✓ 日期范围 {meta['dateFrom']} ~ {meta['dateTo']}；未知上线年份（经典旧将）{sum(1 for g in out if g['year']==0)} 位")
     atlas = skill_atlas_coverage(out)
     print(f"✓ 技能图谱输入：{atlas['families']} 个技能名 / {atlas['entries']} 条技能词条 / {atlas['nameRule']} 个名称+原文版本；同名共享 {atlas['sharedNames']} 组、同名不同文 {atlas['multiRuleNames']} 组")
-    print("下一步：node tools/build-data.mjs（技能图谱会由 js/app.js 从新的 generals[].skills 自动重建）；如已安装 pypinyin，再运行 python tools/build_pinyin_map.py（建议在改词条/新增武将后运行）")
+    print(f"✓ 技阵输入：{atlas['kindCount']} 类型 × {atlas['tagCount']} 标签；与技能卡共用同一批技能名，类型 / 标签可重叠计数，无需额外导出")
+    print("下一步：node tools/build-data.mjs（技能卡与技阵会由 js/app.js 从新的 generals[].skills 自动重建）；如已安装 pypinyin，再运行 python tools/build_pinyin_map.py（建议在改词条/新增武将后运行）")
     return 0
 
 
