@@ -2694,3 +2694,80 @@ a.footer-btn { text-decoration: none; }
 @media print {
   .page-toc, .page-search { display: none !important; }
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   v6.3 技能图谱：技能第一视角 + 优劣 / 相似 / 配合
+   ═══════════════════════════════════════════════════════════════ */
+.skill-atlas-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; margin: 12px 0 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255, 253, 247, .65); }
+.skill-atlas-search { flex: 1 1 310px; min-width: 230px !important; }
+.skill-atlas-select { display: flex; flex-direction: column; gap: 2px; flex: 0 1 150px; min-width: 115px; color: var(--ink-mute); font-size: 9.5px; }
+.skill-atlas-select select { height: 35px; padding: 0 8px; border: 1px solid var(--line); border-radius: 9px; background: #fffdf7; color: var(--ink); font: inherit; font-size: 11px; }
+.skill-atlas-status { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; min-height: 24px; margin: 8px 0 10px; color: var(--ink-mute); font-size: 10.5px; }
+.skill-atlas-status p { margin: 0; }
+.skill-atlas-status b { color: var(--cinnabar-deep); font-size: 12px; }
+.skill-atlas-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; align-items: start; }
+.skill-atlas-card { min-width: 0; border: 1px solid var(--line); border-radius: 14px; background: rgba(255, 253, 247, .67); overflow: hidden; scroll-margin-top: 130px; }
+.skill-atlas-card[open] { border-color: rgba(46, 100, 83, .29); box-shadow: 0 5px 16px rgba(48, 41, 26, .08); }
+.skill-atlas-card > summary { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 5px 7px; padding: 11px 32px 11px 13px; cursor: pointer; list-style: none; }
+.skill-atlas-card > summary::-webkit-details-marker { display: none; }
+.skill-atlas-card > summary::after { content: "＋"; position: absolute; right: 12px; top: 10px; color: var(--cinnabar-deep); font-size: 16px; }
+.skill-atlas-card[open] > summary::after { content: "－"; }
+.skill-atlas-card[open] > summary { border-bottom: 1px dashed var(--line); }
+.skill-atlas-name { color: var(--ink); font-family: var(--font-serif); font-size: 19px; font-weight: 800; line-height: 1.35; }
+.skill-atlas-kinds { display: inline-flex; flex-wrap: wrap; gap: 3px; }
+.skill-atlas-kinds i { padding: 1px 6px; border: 1px solid rgba(154, 114, 47, .2); border-radius: 999px; background: rgba(154, 114, 47, .07); color: #765723; font-size: 9px; font-style: normal; font-weight: 700; line-height: 1.65; }
+.skill-atlas-owners { color: var(--ink-soft); font-size: 10px; line-height: 1.7; }
+.skill-atlas-tags { display: flex; flex-wrap: wrap; flex-basis: 100%; gap: 3px; }
+.skill-atlas-tags em { padding: 0 5px; border-radius: 4px; background: rgba(47, 115, 104, .085); color: #2d6657; font-size: 9px; font-style: normal; font-weight: 600; line-height: 1.65; }
+.skill-atlas-body { padding: 1px 13px 13px; }
+.skill-atlas-body h4 { margin: 10px 0 5px; color: var(--ink); font-family: var(--font-serif); font-size: 13px; line-height: 1.5; }
+.skill-atlas-body h4 small { margin-left: 4px; color: var(--ink-mute); font-family: var(--font-body); font-size: 9px; font-weight: 400; }
+.skill-variant-block { padding: 7px 0; border-top: 1px dashed var(--line); }
+.skill-variant-block:first-of-type { border-top: 0; padding-top: 0; }
+.skill-variant-owners { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 7px; color: var(--ink-mute); font-size: 10px; line-height: 1.65; }
+.skill-variant-owners a { color: var(--cinnabar-deep); font-weight: 700; text-decoration: none; border-bottom: 1px dotted rgba(168, 59, 46, .4); }
+.skill-variant-owners a:hover { border-bottom-style: solid; }
+.skill-variant-owners span { color: var(--ink-mute); }
+.skill-variant-block p { margin: 4px 0 0; color: var(--ink); font-size: 11.5px; line-height: 1.9; }
+.skill-atlas-mechanics { margin: 4px 0 0; color: var(--ink-mute); font-size: 10px; line-height: 1.8; }
+.skill-atlas-mechanics span { display: inline-block; margin: 1px 3px 1px 0; padding: 0 5px; border-radius: 4px; background: rgba(66, 79, 65, .07); color: var(--green); font-size: 9.5px; }
+.skill-atlas-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 4px; }
+.skill-atlas-analysis { padding: 2px 10px 6px; border: 1px solid rgba(46, 100, 83, .15); border-radius: 11px; background: rgba(246, 250, 244, .68); }
+.skill-atlas-analysis.is-caution { border-color: rgba(168, 59, 46, .14); background: rgba(255, 248, 240, .66); }
+.skill-atlas-analysis h4 { margin-top: 7px; color: #2d6657; font-size: 12px; }
+.skill-atlas-analysis.is-caution h4 { color: var(--cinnabar-deep); }
+.skill-atlas-analysis ul, .skill-atlas-tips ul { margin: 0; padding-left: 1.2em; color: var(--ink-soft); font-size: 10.5px; line-height: 1.8; }
+.skill-atlas-analysis li, .skill-atlas-tips li { margin: 3px 0; }
+.skill-atlas-tips { margin-top: 8px; padding: 0 10px 6px; border: 1px dashed var(--line); border-radius: 10px; background: rgba(189, 146, 77, .055); }
+.skill-atlas-related { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 7px; }
+.skill-atlas-related > section { min-width: 0; }
+.skill-atlas-related > section:last-child { grid-column: 1 / -1; }
+.skill-ref-list { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.skill-ref-list li { padding: 5px 7px; border: 1px solid var(--line); border-radius: 8px; background: rgba(255, 253, 247, .58); }
+.skill-ref-name { appearance: none; padding: 0; border: 0; background: transparent; color: var(--cinnabar-deep); font: inherit; font-size: 11.5px; font-weight: 700; line-height: 1.55; cursor: pointer; border-bottom: 1px dotted rgba(168, 59, 46, .42); }
+.skill-ref-name:hover { color: #7e2f25; border-bottom-style: solid; }
+.skill-ref-owner { color: var(--ink-soft); font-size: 10px; line-height: 1.65; }
+.skill-ref-owner a { color: var(--ink-soft); text-decoration: none; border-bottom: 1px dotted var(--line); }
+.skill-ref-owner a:hover { color: var(--cinnabar-deep); }
+.skill-ref-list small { display: block; margin-top: 2px; color: var(--ink-mute); font-size: 9.5px; line-height: 1.6; }
+.skill-ref-list.same-kit { gap: 3px; }
+.skill-ref-empty { margin: 2px 0 0; color: var(--ink-mute); font-size: 10px; line-height: 1.75; }
+.skill-atlas-disclaimer { margin: 10px 0 0; padding-top: 8px; border-top: 1px dashed var(--line); color: var(--ink-mute); font-size: 9.5px; line-height: 1.75; }
+.skill-atlas-more { display: flex; justify-content: center; margin-top: 13px; }
+.skill-atlas-more span { margin-left: 4px; color: var(--ink-mute); font-size: 10px; }
+.skill-atlas-empty { padding: 22px 15px; border: 1px dashed var(--line); border-radius: 14px; text-align: center; color: var(--ink-mute); }
+.skill-atlas-empty b { color: var(--ink); font-family: var(--font-serif); font-size: 17px; }
+.skill-atlas-empty p { margin: 5px 0 0; font-size: 10.5px; line-height: 1.8; }
+@media (max-width: 900px) {
+  .skill-atlas-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+  .skill-atlas-controls { padding: 8px 9px; }
+  .skill-atlas-search { flex-basis: 100%; }
+  .skill-atlas-select { flex: 1 1 135px; }
+  .skill-atlas-two-col, .skill-atlas-related { grid-template-columns: 1fr; }
+  .skill-atlas-related > section:last-child { grid-column: auto; }
+  .skill-atlas-card > summary { padding: 10px 30px 10px 11px; }
+  .skill-atlas-body { padding: 1px 11px 11px; }
+  .skill-atlas-name { font-size: 17px; }
+}

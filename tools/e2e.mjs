@@ -777,7 +777,7 @@ async function main() {
     ['#/home', '.page-toc', 5, '首页'],
     ['#/cards', '.page-toc', 4, '牌堆图谱'],
     ['#/generals', '.page-toc', 4, '武将档案'],
-    ['#/tools', '.page-toc', 7, '工具页'],
+    ['#/tools', '.page-toc', 8, '工具页'],
     ['#/quiz', '.page-toc', 3, '自测演练'],
     ['#/encyclopedia', '.page-toc', 10, '文史百科']
   ];
@@ -831,6 +831,40 @@ async function main() {
   await click('#toolsSearchResults .search-result-item');
   await waitFor('document.querySelector(".mode-tab-btn.is-active")?.textContent.includes("斗地主") && document.querySelector("#modePanel").textContent.includes("地主")', 5000, '工具搜索定位到斗地主模式');
   check(await evaluate('document.querySelector(".mode-tab-btn.is-active")?.textContent.includes("斗地主") && document.querySelector("#modePanel").textContent.includes("地主")'), '点击模式搜索结果会切换到对应模式标签并定位到模式规则区');
+
+  // v6.3：工具页新增“技能图谱”，以技能名为主角；优劣 / 类似 / 配合 / 链接武将。
+  await click('#toolsQuickSearchClear'); await sleep(120);
+  await go('#/tools', '#skillAtlas');
+  await jumpTo('#skillAtlas', 82);
+  const skillBaseAudit = await evaluate(`(() => { const cards=document.querySelectorAll('#skillAtlasResults .skill-atlas-card'); const status=document.querySelector('.skill-atlas-status')?.textContent||''; return {cards:cards.length, statusHasNames:status.includes('1048'), statusHasEntries:status.includes('1246'), kindOpts:document.querySelectorAll('#skillKindFilter option').length, tagOpts:document.querySelectorAll('#skillTagFilter option').length}; })()`);
+  check(skillBaseAudit.cards === 12 && skillBaseAudit.statusHasNames && skillBaseAudit.statusHasEntries && skillBaseAudit.kindOpts >= 11 && skillBaseAudit.tagOpts >= 14, '工具页新增“技能图谱”：1048 个技能名 / 1246 条词条，默认 12 张技能卡，带类型与标签筛选', JSON.stringify(skillBaseAudit));
+  await setInput('#skillSearch', '权御'); await sleep(180);
+  const skillSearchAudit = await evaluate(`(() => { const cards=[...document.querySelectorAll('#skillAtlasResults .skill-atlas-card')].map((x)=>x.dataset.skillCard); return {cards, status:document.querySelector('.skill-atlas-status')?.textContent||''}; })()`);
+  check(skillSearchAudit.cards[0] === '权御' && skillSearchAudit.cards.includes('乾纲') && skillSearchAudit.cards.includes('天恩') && skillSearchAudit.status.includes('匹配'), '技能图谱按技能名 / 原文检索：搜“权御”把同名技能排最前，也找出原文提到它的同将技能', JSON.stringify(skillSearchAudit));
+  await evaluate('document.querySelector(`#skillAtlasResults .skill-atlas-card[data-skill-card="权御"] summary`).click()'); await sleep(220);
+  const skillOpen = await evaluate(`(() => { const c=document.querySelector('#skillAtlasResults .skill-atlas-card[data-skill-card="权御"]'); const rel=[...c.querySelectorAll('.skill-atlas-related > section')]; const names=(s)=>[...s.querySelectorAll('.skill-ref-name')].map((x)=>x.textContent); return {open:c.open, pros:c.querySelector('.skill-atlas-analysis:not(.is-caution)')?.textContent.includes('过牌 / 补牌')||false, cons:c.textContent.includes('锁定效果不能关闭'), same:names(rel[0]), similar:names(rel[1]), synergy:names(rel[2]), ownerHref:c.querySelector('.skill-variant-owners a')?.getAttribute('href')||'', relatedOwnerLinks:c.querySelectorAll('.skill-atlas-related .skill-ref-owner a[href^="#/general/"]').length}; })()`);
+  check(skillOpen.open && skillOpen.pros && skillOpen.cons && skillOpen.same.includes('天恩') && skillOpen.same.includes('乾纲') && skillOpen.similar.length >= 1 && skillOpen.synergy.length >= 1 && skillOpen.ownerHref === '#/general/g711' && skillOpen.relatedOwnerLinks >= 2, '展开技能“权御”：原文、可取之处、注意代价、同将技能 / 类似技能 / 标签互补技能齐全，并都链接到武将', JSON.stringify(skillOpen));
+  await jumpTo('#skillAtlasResults .skill-atlas-card[data-skill-card="权御"]', 168); await sleep(200);
+  await shot('desktop-skill-atlas.png');
+  const similarName = skillOpen.similar[0];
+  await click('#skillAtlasResults .skill-atlas-card[data-skill-card="权御"] .skill-atlas-related > section:nth-of-type(2) .skill-ref-name');
+  await waitFor(`document.querySelector('#skillSearch')?.value===${JSON.stringify(similarName)} && document.querySelector('#skillAtlasResults .skill-atlas-card')?.dataset.skillCard===${JSON.stringify(similarName)}`, 5000, '点击类似技能回查技能图谱');
+  check(await evaluate(`document.querySelector('#skillSearch').value===${JSON.stringify(similarName)} && document.querySelector('#skillAtlasResults .skill-atlas-card').dataset.skillCard===${JSON.stringify(similarName)}`), '点“类似技能”的技能名会把技能搜索切到该技能并回到图谱顶部，实现技能之间互查');
+  await click('#skillSearchClear'); await sleep(160);
+  await click('[data-action="load-more-skills"]'); await sleep(160);
+  check(await evaluate('document.querySelectorAll("#skillAtlasResults .skill-atlas-card").length===24'), '技能图谱“加载更多技能”按每批 12 个展开，当前从 12 增至 24 张卡');
+  await evaluate('(() => { const s=document.querySelector("#skillKindFilter"); s.value="锁定技"; s.dispatchEvent(new Event("change",{bubbles:true})); return true; })()'); await sleep(180);
+  const lockAudit = await evaluate(`({cards:document.querySelectorAll('#skillAtlasResults .skill-atlas-card').length,status:document.querySelector('.skill-atlas-status')?.textContent||'',allLocked:[...document.querySelectorAll('#skillAtlasResults .skill-atlas-kinds')].every((e)=>e.textContent.includes('锁定技'))})`);
+  check(lockAudit.cards === 12 && lockAudit.status.includes('匹配') && lockAudit.allLocked, '技能图谱可按类型筛选：选择“锁定技”后 12 张可见技能卡都带该类型，计数更新为匹配结果', JSON.stringify(lockAudit));
+  await click('[data-action="reset-skill-filters"]'); await sleep(160);
+  check(await evaluate('document.querySelector("#skillKindFilter").value==="all" && document.querySelector("#skillTagFilter").value==="all" && document.querySelector("#skillSearch").value==="" && document.querySelectorAll("#skillAtlasResults .skill-atlas-card").length===12 && document.querySelector(".skill-atlas-status").textContent.includes("1048")'), '技能图谱“清空筛选”恢复全部 1048 个技能名与默认 12 条展示');
+  await setInput('#toolsQuickSearch', '权御'); await sleep(180);
+  const skillToolHit = await evaluate(`(() => { const first=document.querySelector('#toolsSearchResults .search-result-item'); return {kind:first?.querySelector('.search-result-kind')?.textContent||'', title:first?.querySelector('b')?.textContent||''}; })()`);
+  check(skillToolHit.kind === '技能' && skillToolHit.title === '权御', '工具页全页搜索也会命中“技能图谱”条目（搜“权御”首条为技能）', JSON.stringify(skillToolHit));
+  await click('#toolsSearchResults .search-result-item');
+  await waitFor(`(() => { const el=document.getElementById('skillAtlas'), topbar=document.querySelector('.topbar'), toc=document.querySelector('.page-toc'); return document.querySelector('#skillSearch')?.value==='权御' && document.querySelector('#skillAtlasResults .skill-atlas-card')?.dataset.skillCard==='权御' && Math.abs(el.getBoundingClientRect().top - (topbar.getBoundingClientRect().height + toc.getBoundingClientRect().height + 24)) <= 6; })()`, 5000, '工具全页搜索跳到技能图谱');
+  const skillJump = await evaluate(`(() => { const el=document.getElementById('skillAtlas'), topbar=document.querySelector('.topbar'), toc=document.querySelector('.page-toc'); const wanted=topbar.getBoundingClientRect().height+toc.getBoundingClientRect().height+24; return {hash:location.hash, search:document.querySelector('#skillSearch')?.value||'', first:document.querySelector('#skillAtlasResults .skill-atlas-card')?.dataset.skillCard||'', top:Math.round(el.getBoundingClientRect().top), wanted:Math.round(wanted)}; })()`);
+  check(skillJump.hash === '#/tools' && skillJump.search === '权御' && skillJump.first === '权御' && Math.abs(skillJump.top - skillJump.wanted) <= 6, '从工具全页搜索点技能结果，会自动带入技能搜索并定位到技能图谱', JSON.stringify(skillJump));
 
   const relevantConsoleErrors = consoleErrors.filter((t) => !/favicon|ERR_ABORTED|Failed to load resource.*ERR_FILE_NOT_FOUND/i.test(t));
   check(pageErrors.length === 0, '页面无未捕获异常', pageErrors.join(' | '));

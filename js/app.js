@@ -373,7 +373,11 @@
     peixiu: { mapId: null, start: null, removed: [] },
     quizSession: null,
     cultureSearch: '',
-    toolsSearch: ''
+    toolsSearch: '',
+    skillSearch: '',
+    skillKind: 'all',
+    skillTag: 'all',
+    skillAtlasLimit: 12
   };
   let encyclopediaSearchRecords = [];
   let toolsSearchRecords = [];
@@ -3347,6 +3351,290 @@
     </section>`;
   }
 
+  // ───────────────────────────── 技能图谱：以技能为第一视角 ─────────────────────────────
+
+  let skillFamiliesCache = null;
+  const SKILL_KIND_ORDER = ['主动技', '触发技', '锁定技', '限定技', '觉醒技', '主公技', '转换技', '宗族技', '阵法技', '势力技'];
+  const SKILL_TAG_PROS = {
+    '过牌': '过牌 / 补牌：能摸牌或循环手牌，更容易找到需要的牌；也要防手牌溢出与贪牌。',
+    '拆牌': '弃牌 / 拆牌：围绕弃置或拆解牌做文章，能消耗牌资源；实际是拆自己还是对手以原文为准。',
+    '伤害': '伤害：有直接或转化后的伤害手段，能压血线、补刀或打断对手节奏。',
+    '牌差': '牌差：通过摸牌、给牌、弃牌或交换形成资源差，牌差能滚成后续优势。',
+    '技能': '技能向：涉及获得、修改或利用其他技能，玩法空间大，理解与记忆成本也更高。',
+    '回复': '回复 / 续航：能回复体力或放大回复收益，容错与拉锯能力更强。',
+    '转化': '转化：能把冗余牌当作另一种牌使用，降低卡手、提高牌利用率。',
+    '次数/距离': '次数 / 距离：影响出杀次数、攻击范围或距离，会改变进攻节奏与可及目标。',
+    '限定': '限定收益：常与一次性或次数受限的大效果有关，单次上限值得留意。',
+    '形态': '形态变化：能按阶段 / 条件切换形态，适应面广，但需要记住各形态效果。',
+    '拼点': '拼点：通过点数比较博弈，赢点有额外收益，留大点与备好拼输方案都重要。',
+    '翻面': '翻面：能翻转武将牌，打乱行动节奏或换取效果，适合围绕翻面时机做文章。',
+    '判定': '判定：围绕判定结果触发或改变效果，能利用牌堆信息与改判空间。'
+  };
+  const SKILL_TAG_SYNERGY = {
+    '过牌': ['伤害', '转化', '次数/距离', '牌差'],
+    '伤害': ['过牌', '拆牌', '次数/距离', '转化'],
+    '拆牌': ['伤害', '过牌', '牌差'],
+    '回复': ['伤害', '转化', '次数/距离'],
+    '转化': ['过牌', '伤害', '次数/距离'],
+    '判定': ['过牌', '回复', '牌差'],
+    '拼点': ['过牌', '牌差', '次数/距离'],
+    '次数/距离': ['伤害', '过牌', '转化'],
+    '翻面': ['伤害', '回复', '限定'],
+    '牌差': ['伤害', '次数/距离', '转化'],
+    '技能': ['过牌', '牌差', '伤害'],
+    '限定': ['过牌', '伤害', '牌差'],
+    '形态': ['伤害', '过牌', '回复']
+  };
+  function skillFeatureSet(family) {
+    if (family._features) return family._features;
+    const set = new Set();
+    for (const t of family.tags) set.add(`t:${t}`);
+    for (const m of family.mechanics) set.add(`m:${m}`);
+    const rules = family.ruleText;
+    const patterns = [
+      ['摸牌', /摸.{0,5}张牌|观看牌堆顶|获得.{0,5}张牌/],
+      ['弃置', /弃置|弃牌/],
+      ['伤害', /伤害/],
+      ['回复', /回复|恢复/],
+      ['失去体力', /失去.{0,4}体力/],
+      ['判定', /判定/],
+      ['拼点', /拼点/],
+      ['翻面', /翻面/],
+      ['视为使用', /视为使用|当【/],
+      ['距离', /距离|攻击范围/],
+      ['次数', /次数|限一次|每回合/],
+      ['装备', /装备/],
+      ['锦囊', /锦囊/],
+      ['杀', /【杀】/],
+      ['闪', /【闪】/],
+      ['桃', /【桃】/],
+      ['酒', /【酒】/],
+      ['技能', /技能/]
+    ];
+    for (const [key, re] of patterns) if (re.test(rules)) set.add(`k:${key}`);
+    family._features = set;
+    return set;
+  }
+  function skillSimilarity(a, b) {
+    const A = skillFeatureSet(a), B = skillFeatureSet(b);
+    let inter = 0, union = 0;
+    for (const x of new Set([...A, ...B])) {
+      const weight = x.startsWith('t:') ? 1.15 : x.startsWith('m:') ? 0.8 : 0.45;
+      union += weight;
+      if (A.has(x) && B.has(x)) inter += weight;
+    }
+    return union ? inter / union : 0;
+  }
+  function skillFamilyPros(family) {
+    const out = [];
+    for (const tag of ['过牌', '拆牌', '伤害', '牌差', '技能', '回复', '转化', '次数/距离', '限定', '形态', '拼点', '翻面', '判定']) {
+      if (family.tags.includes(tag) && SKILL_TAG_PROS[tag]) out.push(SKILL_TAG_PROS[tag]);
+      if (out.length >= 3) break;
+    }
+    if (!out.length) out.push('自动标签较少：请以技能原文与所属武将的实际定位为准。');
+    return out;
+  }
+  function skillFamilyCons(family) {
+    const out = [];
+    const kinds = family.kindTokens;
+    const rules = family.ruleText;
+    if (kinds.includes('锁定技')) out.push('锁定效果不能关闭：收益与副作用会一起生效。');
+    if (kinds.includes('限定技')) out.push('限定技通常整局只能发动一次：关键回合再交。');
+    if (kinds.includes('觉醒技')) out.push('觉醒技要先满足条件：觉醒前要为条件铺路。');
+    if (kinds.includes('主公技')) out.push('主公技只在主公身份时稳定生效：其他身份不要按满收益估计。');
+    if (kinds.includes('转换技')) out.push('转换技有阴阳形态：先确认当前形态，别在错的形态交出关键牌。');
+    if (/失去.{0,4}体力/.test(rules)) out.push('有失去体力的代价：先看血线与回复，不要把自己送进对手的斩杀线。');
+    if (/翻面/.test(rules)) out.push('涉及翻面：要能承受少一回合行动的代价。');
+    if (/拼点/.test(rules)) out.push('涉及拼点：留大点，同时准备拼输的兜底。');
+    if (/判定/.test(rules)) out.push('涉及判定：结果有牌堆随机性，关键时先准备后手。');
+    if (/每回合.{0,4}限一次|每项各限一次|每阶段.{0,4}限一次/.test(rules)) out.push('有每回合 / 每阶段的次数上限：并非每回合都能拿满收益。');
+    if (/弃置/.test(rules)) out.push('需要弃置牌：先想好弃什么，别拆到自己的关键防御。');
+    if (family.variants.some((v) => v.rule.length > 90)) out.push('原文分支较多，实战容易漏算时机、目标与限制。');
+    if (!out.length && kinds.includes('触发技')) out.push('触发技要等条件出现：对手可以绕开时，收益不一定稳定。');
+    if (out.length < 3 && kinds.includes('主动技')) out.push('主动技需要占出牌阶段与牌序：空放收益通常有限。');
+    if (!out.length) out.push('自动分析只依据标签与原文关键词，具体强弱要结合将池、座次与牌序判断。');
+    return [...new Set(out)].slice(0, 3);
+  }
+  function getSkillFamilies() {
+    if (skillFamiliesCache) return skillFamiliesCache;
+    const map = new Map();
+    for (const g of generals) {
+      for (const s of g.skills) {
+        let family = map.get(s.name);
+        if (!family) {
+          family = { name: s.name, entries: [], owners: [], ownerIds: [], kindTokens: [], tags: [], mechanics: [], variants: [], ruleText: '', searchText: '', pros: [], cons: [], tips: [] };
+          map.set(s.name, family);
+        }
+        family.entries.push({ general: g, skill: s });
+      }
+    }
+    const families = [...map.values()];
+    for (const family of families) {
+      const ownerMap = new Map();
+      for (const entry of family.entries) if (!ownerMap.has(entry.general.id)) ownerMap.set(entry.general.id, entry.general);
+      family.owners = [...ownerMap.values()];
+      family.ownerIds = family.owners.map((g) => g.id);
+      family.ownerNames = family.owners.map((g) => g.name);
+      family.kindTokens = [...new Set(family.entries.flatMap((e) => String(e.skill.kind || '').split(/\s*·\s*/).filter(Boolean)))];
+      family.tags = [...new Set(family.entries.flatMap((e) => e.skill.tags || []))];
+      family.mechanics = [...new Set(family.entries.flatMap((e) => e.skill.mechanics || []))];
+      const variantMap = new Map();
+      for (const entry of family.entries) {
+        const s = entry.skill;
+        const rule = s.rule || '';
+        if (!variantMap.has(rule)) variantMap.set(rule, { rule, owners: [], kinds: [], timings: [] });
+        const v = variantMap.get(rule);
+        if (!v.owners.some((g) => g.id === entry.general.id)) v.owners.push(entry.general);
+        v.kinds.push(s.kind || '');
+        v.timings.push(s.timing || '按技能原文');
+      }
+      family.variants = [...variantMap.values()];
+      family.ruleText = family.variants.map((v) => v.rule).join('\n');
+      family.searchText = [family.name, ...family.ownerNames, ...family.tags, ...family.mechanics, ...family.kindTokens, ...family.variants.map((v) => v.rule), ...family.variants.flatMap((v) => v.timings)].join(' ').toLowerCase();
+      family.pros = skillFamilyPros(family);
+      family.cons = skillFamilyCons(family);
+      family.tips = battleSkillTips({ rule: family.ruleText, kind: family.kindTokens.join(' · '), timing: [...new Set(family.variants.flatMap((v) => v.timings))].join(' / ') })
+        .filter((tip) => !/^(锁定技|限定技|觉醒技|主公技|转换技)/.test(tip)).slice(0, 2);
+    }
+    families.sort((a, b) => a.name.localeCompare(b.name, 'zh-Hans-CN'));
+    families.forEach((f, i) => { f.index = i; });
+    skillFamiliesCache = families;
+    return families;
+  }
+  function getSimilarSkillFamilies(family) {
+    if (family._similar) return family._similar;
+    const rows = [];
+    for (const other of getSkillFamilies()) {
+      if (other === family) continue;
+      const score = skillSimilarity(family, other);
+      if (score < 0.16) continue;
+      const sharedTags = family.tags.filter((t) => other.tags.includes(t));
+      const sharedMechanics = family.mechanics.filter((m) => other.mechanics.includes(m));
+      const sharedKeywords = [...skillFeatureSet(family)].filter((x) => x.startsWith('k:') && skillFeatureSet(other).has(x)).map((x) => x.slice(2));
+      if (!sharedTags.length && sharedMechanics.length < 2 && sharedKeywords.length < 2) continue;
+      rows.push({ family: other, score, sharedTags, sharedMechanics, sharedKeywords });
+    }
+    rows.sort((a, b) => b.score - a.score || a.family.name.localeCompare(b.family.name, 'zh-Hans-CN'));
+    family._similar = rows.slice(0, 3);
+    return family._similar;
+  }
+  function getSynergySkillFamilies(family) {
+    if (family._synergy) return family._synergy;
+    const wanted = new Set();
+    for (const tag of family.tags) for (const target of SKILL_TAG_SYNERGY[tag] || []) wanted.add(target);
+    const rows = [];
+    for (const other of getSkillFamilies()) {
+      if (other === family) continue;
+      if (other.ownerIds.some((id) => family.ownerIds.includes(id))) continue;
+      const hits = [...wanted].filter((t) => other.tags.includes(t));
+      if (!hits.length) continue;
+      rows.push({ family: other, hits, score: hits.length });
+    }
+    rows.sort((a, b) => b.score - a.score || a.family.name.localeCompare(b.family.name, 'zh-Hans-CN'));
+    family._synergy = rows.slice(0, 4);
+    return family._synergy;
+  }
+  function getSameGeneralSkills(family) {
+    if (family._same) return family._same;
+    const rows = [];
+    const seen = new Set();
+    for (const entry of family.entries) {
+      for (const s of entry.general.skills) {
+        if (s.name === family.name) continue;
+        const key = `${entry.general.id}|${s.name}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        rows.push({ general: entry.general, skill: s });
+      }
+    }
+    family._same = rows.slice(0, 4);
+    return family._same;
+  }
+  function scoreSkillFamilySearch(family, query) {
+    const q = query.toLowerCase();
+    const name = family.name.toLowerCase();
+    let score = 0;
+    if (name === q) score += 1000;
+    else if (name.startsWith(q)) score += 520;
+    else if (name.includes(q)) score += 320;
+    if (family.ownerNames.some((n) => n.toLowerCase().includes(q))) score += 90;
+    if (family.tags.some((t) => t.toLowerCase().includes(q))) score += 70;
+    if (family.mechanics.some((m) => m.toLowerCase().includes(q))) score += 50;
+    return score;
+  }
+  function filteredSkillFamilies() {
+    const query = state.skillSearch.trim().toLowerCase();
+    const tokens = query ? query.split(/\s+/).filter(Boolean) : [];
+    const list = getSkillFamilies().filter((f) => (state.skillKind === 'all' || f.kindTokens.includes(state.skillKind)) && (state.skillTag === 'all' || f.tags.includes(state.skillTag)) && (!tokens.length || tokens.every((t) => f.searchText.includes(t))));
+    if (query) list.sort((a, b) => scoreSkillFamilySearch(b, query) - scoreSkillFamilySearch(a, query) || a.name.localeCompare(b.name, 'zh-Hans-CN'));
+    return list;
+  }
+  function skillOwnerLinks(owners) {
+    return owners.map((g) => `<a class="skill-owner-link" href="#/general/${g.id}">${esc(g.name)}</a>`).join(' / ');
+  }
+  function renderSkillAtlasCard(family) {
+    const similar = getSimilarSkillFamilies(family);
+    const synergy = getSynergySkillFamilies(family);
+    const same = getSameGeneralSkills(family);
+    const variants = family.variants.map((v) => `<div class="skill-variant-block"><div class="skill-variant-owners">${v.owners.map((g) => `<a href="#/general/${g.id}">${esc(g.name)}</a>`).join('')}<span>${esc([...new Set(v.kinds.filter(Boolean))].join(' · '))} · ${esc([...new Set(v.timings)].join(' / '))}</span></div><p>${esc(v.rule)}</p></div>`).join('');
+    const similarHtml = similar.length ? `<ul class="skill-ref-list">${similar.map((x) => `<li><button type="button" class="skill-ref-name" data-skill-query="${esc(x.family.name)}">${esc(x.family.name)}</button><span class="skill-ref-owner">${skillOwnerLinks(x.family.owners.slice(0, 3))}${x.family.owners.length > 3 ? ' …' : ''}</span><small>${esc(x.sharedTags.length ? `同带：${x.sharedTags.join(' / ')}` : x.sharedMechanics.length ? `同机制：${x.sharedMechanics.join(' / ')}` : `同关键词：${x.sharedKeywords.join(' / ')}`)}</small></li>`).join('')}</ul>` : '<p class="skill-ref-empty">暂未找到足够相似的技能，可点开原文与其他技能名对照。</p>';
+    const synergyHtml = synergy.length ? `<ul class="skill-ref-list">${synergy.map((x) => `<li><button type="button" class="skill-ref-name" data-skill-query="${esc(x.family.name)}">${esc(x.family.name)}</button><span class="skill-ref-owner">${skillOwnerLinks(x.family.owners.slice(0, 2))}${x.family.owners.length > 2 ? ' …' : ''}</span><small>互补标签：${esc(x.hits.join(' / '))}</small></li>`).join('')}</ul>` : '<p class="skill-ref-empty">标签较少，暂无可靠的标签互补候选。</p>';
+    const sameHtml = same.length ? `<ul class="skill-ref-list same-kit">${same.map((x) => `<li><span class="skill-ref-owner"><a href="#/general/${x.general.id}">${esc(x.general.name)}</a></span><button type="button" class="skill-ref-name" data-skill-query="${esc(x.skill.name)}">${esc(x.skill.name)}</button><small>${esc(x.skill.timing || '同将技能')}</small></li>`).join('')}</ul>` : '<p class="skill-ref-empty">这是该武将唯一的技能，或没有可列出的同将技能。</p>';
+    return `<details class="skill-atlas-card" id="skill-atlas-${family.index}" data-skill-card="${esc(family.name)}">
+      <summary><span class="skill-atlas-name">${esc(family.name)}</span><span class="skill-atlas-kinds">${family.kindTokens.map((k) => `<i>${esc(k)}</i>`).join('')}</span><span class="skill-atlas-owners">${esc(family.ownerNames.join(' / '))}</span><span class="skill-atlas-tags">${family.tags.map((t) => `<em>${esc(t)}</em>`).join('')}</span></summary>
+      <div class="skill-atlas-body">
+        <div class="skill-atlas-section"><h4>技能原文 · ${family.variants.length} 个版本</h4>${variants}${family.mechanics.length ? `<p class="skill-atlas-mechanics">机制关键词：${family.mechanics.map((m) => `<span>${esc(m)}</span>`).join(' ')}</p>` : ''}</div>
+        <div class="skill-atlas-two-col">
+          <section class="skill-atlas-analysis"><h4>可取之处</h4><ul>${family.pros.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></section>
+          <section class="skill-atlas-analysis is-caution"><h4>注意与代价</h4><ul>${family.cons.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></section>
+        </div>
+        ${family.tips.length ? `<div class="skill-atlas-tips"><h4>使用提示</h4><ul>${family.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>` : ''}
+        <div class="skill-atlas-related">
+          <section><h4>同将技能</h4>${sameHtml}</section>
+          <section><h4>类似技能</h4>${similarHtml}</section>
+          <section><h4>可配合的技能 <small>按标签互补筛选 · 示例</small></h4>${synergyHtml}</section>
+        </div>
+        <p class="skill-atlas-disclaimer">以上“可取之处 / 注意 / 类似 / 配合”由技能类型、标签、时机与原文关键词在本地自动归纳，不是官方强度评价、胜率或固定组合表。配合也受座次、牌序与将池影响；点技能名可在技能图谱中查它，点武将名进入武将档案。</p>
+      </div>
+    </details>`;
+  }
+  function renderSkillAtlasResults() {
+    const all = getSkillFamilies();
+    const list = filteredSkillFamilies();
+    const shown = list.slice(0, state.skillAtlasLimit);
+    const activeFilter = state.skillSearch.trim() || state.skillKind !== 'all' || state.skillTag !== 'all';
+    const summary = activeFilter ? `匹配 <b>${list.length}</b> 个技能名 / 当前显示 ${shown.length} 个` : `共 <b>${all.length}</b> 个技能名，覆盖 <b>${generals.reduce((n, g) => n + g.skills.length, 0)}</b> 条技能词条 · 当前显示 ${shown.length} 个`;
+    return `<div class="skill-atlas-status"><p>${summary}</p>${activeFilter ? '<button type="button" class="quiet-btn" data-action="reset-skill-filters">清空筛选</button>' : ''}</div>
+      ${shown.length ? `<div class="skill-atlas-grid">${shown.map(renderSkillAtlasCard).join('')}</div>` : '<div class="skill-atlas-empty"><b>没有找到匹配的技能</b><p>试试技能名中的字、武将名、标签或原文关键词，例如：权御 / 孙权 / 过牌 / 摸牌 / 拼点。</p></div>'}
+      ${list.length > shown.length ? `<div class="skill-atlas-more"><button type="button" class="btn btn-outline btn-small" data-action="load-more-skills">加载更多技能 <span>还有 ${list.length - shown.length} 个</span></button></div>` : ''}`;
+  }
+  function updateSkillAtlasResultsDom() {
+    const target = document.getElementById('skillAtlasResults');
+    if (target) target.innerHTML = renderSkillAtlasResults();
+    const clear = document.getElementById('skillSearchClear');
+    if (clear) clear.hidden = !state.skillSearch;
+  }
+  function renderSkillAtlasSection() {
+    const families = getSkillFamilies();
+    const kindCounts = new Map();
+    const tagCounts = new Map();
+    for (const f of families) {
+      for (const k of f.kindTokens) kindCounts.set(k, (kindCounts.get(k) || 0) + 1);
+      for (const t of f.tags) tagCounts.set(t, (tagCounts.get(t) || 0) + 1);
+    }
+    const kindOptions = SKILL_KIND_ORDER.filter((k) => kindCounts.has(k)).map((k) => `<option value="${esc(k)}" ${state.skillKind === k ? 'selected' : ''}>${esc(k)} · ${kindCounts.get(k)}</option>`).join('');
+    const tagOptions = [...tagCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'zh-Hans-CN')).map(([t, n]) => `<option value="${esc(t)}" ${state.skillTag === t ? 'selected' : ''}>${esc(t)} · ${n}</option>`).join('');
+    return `<section class="tool-section skill-atlas-section" id="skillAtlas" aria-labelledby="skillAtlasTitle">
+      <div class="section-head"><span class="kicker">SKILL ATLAS · 技能第一视角</span><h2 id="skillAtlasTitle">技能图谱 <small>${families.length} 个技能名 / ${generals.reduce((n, g) => n + g.skills.length, 0)} 条词条</small></h2><p>武将档案是“从将对技能”，这里反过来：<strong>以技能名为主角</strong>。同名、同文的技能合并成一张卡，同名不同版本分别列出原文；每张卡自动归纳可取之处 / 注意代价、相似技能与互补配合，并链接到对应武将。分析是规则推演，不是官方强度榜或胜率。</p></div>
+      <div class="skill-atlas-controls">
+        <div class="search-box skill-atlas-search">${icon('search', 17)}<input id="skillSearch" type="search" value="${esc(state.skillSearch)}" placeholder="搜技能名 / 原文 / 武将 / 标签… 如：权御、孙权、过牌、摸牌" autocomplete="off" aria-label="搜索技能名、技能原文、所属武将与标签"><button type="button" id="skillSearchClear" class="search-clear" data-action="clear-skill-search" aria-label="清空技能搜索" ${state.skillSearch ? '' : 'hidden'}>${icon('close', 14)}</button></div>
+        <label class="skill-atlas-select"><span>类型</span><select id="skillKindFilter"><option value="all">全部类型</option>${kindOptions}</select></label>
+        <label class="skill-atlas-select"><span>标签</span><select id="skillTagFilter"><option value="all">全部标签</option>${tagOptions}</select></label>
+      </div>
+      <div id="skillAtlasResults">${renderSkillAtlasResults()}</div>
+    </section>`;
+  }
+
   function buildToolsSearchRecords(tocItems) {
     const records = [];
     const add = (type, title, detail, target, kind = '', value = '', extra = '') => {
@@ -3357,6 +3645,7 @@
     for (const c of (DATA.concepts && DATA.concepts.concepts) || []) add('概念', c.name, c.explain, 'concepts', 'concept', c.name, c.group);
     for (const g of (DATA.rules && DATA.rules.values) || []) for (const item of g.items || []) add('数值', item.label, `${item.value} · ${item.note}`, 'knowledge', 'section', '', g.group);
     for (const m of (DATA.rules && DATA.rules.modes) || []) add('模式', m.name, `${m.subtitle || ''} · ${m.intro || ''}`, 'modes', 'mode', m.id, `${m.badge || ''} ${Array.isArray(m.rules) ? m.rules.join(' ') : ''}`);
+    for (const f of getSkillFamilies()) add('技能', f.name, `${f.ownerNames.join(' / ')} · ${f.tags.join(' / ') || '技能'} · ${f.variants[0] ? f.variants[0].rule : ''}`, 'skillAtlas', 'skill', f.name, `${f.kindTokens.join(' ')} ${f.mechanics.join(' ')} ${f.ruleText}`);
     return records;
   }
 
@@ -3365,7 +3654,9 @@
     const modeCount = DATA.rules ? DATA.rules.modes.length : 0;
     const conceptCount = DATA.concepts ? DATA.concepts.concepts.length : 0;
     const valueCount = DATA.rules ? DATA.rules.values.reduce((n, g) => n + g.items.length, 0) : 0;
+    const skillFamilies = getSkillFamilies();
     const toolsToc = [
+      { id: 'skillAtlas', label: '技能图谱', keywords: '技能 词条 原文 优劣 类似 配合 武将 同将' },
       { id: 'peixiuTool', label: '裴秀十六州', keywords: '路线规划 十六州 棋盘 最优路线 司州 并州' },
       { id: 'peixiuMnemonic', label: '口诀与助记图', keywords: '裴秀走地图顺口溜 羊上蚁下 徐娘 青眼 私域流量 州名 谐音 助记图' },
       { id: 'pxGeo', label: '今日方位图', keywords: '中国地图 方位 罗盘 省份 禹贡 九州' },
@@ -3377,15 +3668,16 @@
     toolsSearchRecords = buildToolsSearchRecords(toolsToc);
     return `<div class="page container tools-page">
       <section class="page-head">
-        <div><span class="kicker">TOOLBOX &amp; OFFLINE REFERENCE · 研习工具</span><h1>工具与资料，收进本机。</h1><p>这里放着不依赖外站也能用的研习工具与离线资料：<strong>裴秀十六州路线规划器</strong>、${valueCount} 条数值速查、${conceptCount} 条机制概念、${mechanics.length} 条官方机制词典、${modeCount} 种游戏模式规则，以及数据来源索引。外站打不开时，工具和知识点仍然在这里。</p></div>
+        <div><span class="kicker">TOOLBOX &amp; OFFLINE REFERENCE · 研习工具</span><h1>工具与资料，收进本机。</h1><p>这里放着不依赖外站也能用的研习工具与离线资料：<strong>技能图谱</strong>（${skillFamilies.length} 个技能名，按技能看原文 / 优劣 / 相似 / 配合）、<strong>裴秀十六州路线规划器</strong>、${valueCount} 条数值速查、${conceptCount} 条机制概念、${mechanics.length} 条官方机制词典、${modeCount} 种游戏模式规则，以及数据来源索引。外站打不开时，工具和知识点仍然在这里。</p></div>
         <div class="page-head-aside"><div class="page-stamp"><b>${pxCount || '—'}</b><span>州地图</span></div></div>
       </section>
       ${renderFloatingToc(toolsToc, '工具与资料目录')}
       <section class="page-search" id="toolsSearchPanel" aria-label="全工具检索">
-        <div class="page-search-row">${icon('search', 19)}<input id="toolsQuickSearch" type="search" value="${esc(state.toolsSearch)}" placeholder="全工具搜索：入魔 / 飞扬 / 初始手牌 / 单骑 / 裴秀…" autocomplete="off" aria-label="检索机制、概念、数值、模式与工具"><button type="button" id="toolsQuickSearchClear" class="search-clear" data-action="clear-tools-search" aria-label="清空工具搜索" ${state.toolsSearch ? '' : 'hidden'}>${icon('close', 14)}</button></div>
-        <p class="page-search-hint">可检索全页的机制释义、概念词条、规则数值、游戏模式与工具栏目；结果会带你定位到对应卡片。</p>
+        <div class="page-search-row">${icon('search', 19)}<input id="toolsQuickSearch" type="search" value="${esc(state.toolsSearch)}" placeholder="全工具搜索：权御 / 入魔 / 飞扬 / 初始手牌 / 斗地主 / 裴秀…" autocomplete="off" aria-label="检索技能、机制、概念、数值、模式与工具"><button type="button" id="toolsQuickSearchClear" class="search-clear" data-action="clear-tools-search" aria-label="清空工具搜索" ${state.toolsSearch ? '' : 'hidden'}>${icon('close', 14)}</button></div>
+        <p class="page-search-hint">可检索全页的 ${skillFamilies.length} 个技能名、机制释义、概念词条、规则数值、游戏模式与工具栏目；结果会带你定位到对应卡片。</p>
         <div id="toolsSearchResults" class="page-search-results" role="region" aria-live="polite" hidden></div>
       </section>
+      ${renderSkillAtlasSection()}
       ${renderPeixiuTool()}
       <section class="tool-section glossary-section" id="glossary" aria-labelledby="glossaryTitle">
         <div class="section-head-row"><div class="section-head"><span class="kicker">MECHANICS GLOSSARY · OFFLINE</span><h2 id="glossaryTitle">官方机制词典 · 离线速查 <small>${mechanics.length} 条</small></h2><p>来自 OL 客户端 <code>cha_spell.sgs</code> 的 <code>spellnotes</code>，已清洗为纯文本。技能卡中出现的机制也会自动挂到对应释义。下面的“机制与定位概念”是补充的社区整理素材。</p></div><div class="search-box glossary-search-box">${icon('search', 17)}<input id="glossarySearch" type="search" value="${esc(state.glossarySearch)}" placeholder="搜机制，例如：入魔、拼点…" autocomplete="off" aria-label="搜索机制词典"></div></div>
@@ -3518,6 +3810,21 @@
       return;
     }
 
+    const skillQueryLink = target.closest('[data-skill-query]');
+    if (skillQueryLink) {
+      event.preventDefault();
+      state.skillSearch = skillQueryLink.dataset.skillQuery || '';
+      state.skillKind = 'all'; state.skillTag = 'all'; state.skillAtlasLimit = 12;
+      renderApp({ preserveScroll: true });
+      window.setTimeout(() => {
+        const el = document.getElementById('skillAtlas');
+        if (el) scrollToSection(el);
+        const input = document.getElementById('skillSearch');
+        if (input) input.focus({ preventScroll: true });
+      }, 50);
+      return;
+    }
+
     const toolJump = target.closest('[data-tools-jump]');
     if (toolJump) {
       event.preventDefault();
@@ -3527,6 +3834,7 @@
       if (kind === 'mechanic' && mechanics.some((m) => m.name === value)) { state.glossarySearch = value; rerender = true; }
       else if (kind === 'concept') { state.conceptSearch = value; state.conceptGroup = 'all'; rerender = true; }
       else if (kind === 'mode') { state.modeTab = value; rerender = true; }
+      else if (kind === 'skill') { state.skillSearch = value; state.skillKind = 'all'; state.skillTag = 'all'; state.skillAtlasLimit = 12; rerender = true; }
       if (rerender) {
         renderApp({ preserveScroll: true });
         window.setTimeout(() => { const el = document.getElementById(toolJump.dataset.toolTarget); if (el) scrollToSection(el); }, 60);
@@ -3580,6 +3888,19 @@
         if (box) box.hidden = true;
         break;
       }
+      case 'clear-skill-search': {
+        state.skillSearch = ''; state.skillAtlasLimit = 12;
+        const input = document.getElementById('skillSearch');
+        if (input) { input.value = ''; input.focus({ preventScroll: true }); }
+        updateSkillAtlasResultsDom();
+        break;
+      }
+      case 'reset-skill-filters': {
+        state.skillSearch = ''; state.skillKind = 'all'; state.skillTag = 'all'; state.skillAtlasLimit = 12;
+        rerenderPreserve();
+        break;
+      }
+      case 'load-more-skills': state.skillAtlasLimit += 12; updateSkillAtlasResultsDom(); break;
       case 'home-cta': doHomeAction(nextHomeAction().type); break;
       case 'home-quiz': startQuiz('mixed'); break;
       case 'anchor-prev': study.anchorIndex = (study.anchorIndex - 1 + ANCHORS.length) % ANCHORS.length; saveStudy(); rerenderPreserve(); break;
@@ -3708,6 +4029,10 @@
       const clear = document.getElementById('toolsQuickSearchClear');
       if (clear) clear.hidden = !target.value;
       renderToolsSearchResults(target.value);
+    } else if (target.id === 'skillSearch') {
+      state.skillSearch = target.value;
+      state.skillAtlasLimit = 12;
+      updateSkillAtlasResultsDom();
     } else if (target.id === 'cardSearch') {
       state.cardSearch = target.value;
       const clear = document.getElementById('cardSearchClear');
@@ -3746,6 +4071,10 @@
       state.generalFamily = target.value || 'all'; state.generalLimit = 24; rerenderPreserve();
     } else if (target instanceof HTMLSelectElement && target.id === 'generalRole') {
       state.generalRole = target.value || 'all'; state.generalLimit = 24; rerenderPreserve();
+    } else if (target instanceof HTMLSelectElement && target.id === 'skillKindFilter') {
+      state.skillKind = target.value || 'all'; state.skillAtlasLimit = 12; updateSkillAtlasResultsDom();
+    } else if (target instanceof HTMLSelectElement && target.id === 'skillTagFilter') {
+      state.skillTag = target.value || 'all'; state.skillAtlasLimit = 12; updateSkillAtlasResultsDom();
     }
   });
 
@@ -3761,6 +4090,8 @@
         state.cultureSearch = ''; input.value = ''; const clear = document.getElementById('cultureSearchClear'); if (clear) clear.hidden = true; renderCultureSearchResults('');
       } else if (input instanceof HTMLInputElement && input.id === 'toolsQuickSearch' && input.value) {
         state.toolsSearch = ''; input.value = ''; const clear = document.getElementById('toolsQuickSearchClear'); if (clear) clear.hidden = true; renderToolsSearchResults('');
+      } else if (input instanceof HTMLInputElement && input.id === 'skillSearch' && input.value) {
+        state.skillSearch = ''; state.skillAtlasLimit = 12; input.value = ''; updateSkillAtlasResultsDom();
       }
     } else if (event.key === 'Enter' && event.target instanceof HTMLInputElement && (event.target.id === 'cultureSearch' || event.target.id === 'toolsQuickSearch')) {
       const first = document.querySelector(event.target.id === 'cultureSearch' ? '#cultureSearchResults .search-result-item' : '#toolsSearchResults .search-result-item');

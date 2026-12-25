@@ -14,6 +14,9 @@
      下载缺失的经典原画并转 WebP；现有武将保留人工整理资料与皮肤，只刷新技能原文。
   3. 调用 enrich_skill_refs.build_references 重算技能引用、修改后描述、可获得技能，
      再调用 node tools/build-data.mjs 生成 js/data.js。
+  4. 工具页“技能图谱”不再需要另一个抓取源：它由 js/app.js 从更新后的
+     generals[].skills 实时派生（技能名分组、原文版本、标签推演、相似 / 互补）。
+     本脚本只统计这些输入并确认可被发现；更新技能后仍走 build-data 即可。
   
 常用：
   python tools/update_library.py --refresh        # 重新下载官方配置并更新
@@ -286,6 +289,29 @@ def fetch_art(gid: int, dest: pathlib.Path, force: bool = False) -> tuple[int, s
     raise RuntimeError(f"原画下载失败 {gid}: {last}")
 
 
+def skill_atlas_coverage(generals: list[dict]) -> dict:
+    """技能图谱所需的只读统计；图谱本身在浏览器运行时从 generals[].skills 派生。
+
+    - 技能名（families）是“技能第一视角”的主卡片单位。
+    - name + rule 的精确组合是不同原文版本数；同名不同文会分开展示。
+    不写回 generals.json，避免更新链引入第二份可能过期的技能数据。
+    """
+    by_name: dict[str, list[dict]] = defaultdict(list)
+    for g in generals:
+        for s in g.get("skills", []):
+            if not s.get("name") or not s.get("rule"):
+                raise ValueError(f"技能名或原文缺失：{g.get('name')} / {s.get('name', '?')}")
+            by_name[s["name"]].append(s)
+    entries = [s for group in by_name.values() for s in group]
+    return {
+        "families": len(by_name),
+        "entries": len(entries),
+        "nameRule": len({(s["name"], s["rule"]) for s in entries}),
+        "sharedNames": sum(1 for group in by_name.values() if len(group) > 1),
+        "multiRuleNames": sum(1 for group in by_name.values() if len({s["rule"] for s in group}) > 1),
+    }
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="从三国杀OL官方静态配置更新全量已上线武将库")
     ap.add_argument("--refresh", action="store_true", help="重新下载 character.sgs / cha_spell.sgs")
@@ -403,7 +429,7 @@ def main(argv=None) -> int:
         "skillGrantGroupCount": stats["grantGroups"],
         "skillGrantItemCount": stats["grantItems"],
         "withSkillGrantGroups": stats["withGrantGroups"],
-        "updateNote": "运行 python tools/update_library.py --refresh 可重新抓取官方配置；详细步骤见 docs/使用手册.html。",
+        "updateNote": "运行 python tools/update_library.py --refresh 可重新抓取官方配置；工具页“技能图谱”会随更新的 generals[].skills 自动重建；详细步骤见 docs/使用手册.html。",
     })
     # 旧 excluded 是 2017–2026 范围的候选说明，保留原记录但注明新口径。
     meta["excluded"] = old_data.get("meta", {}).get("excluded", [])
@@ -418,7 +444,9 @@ def main(argv=None) -> int:
     print(f"✓ 重算技能引用 {stats['refs']} / {stats['withRefs']}，修改后描述 {stats['variants']} / {stats['withVariants']}，未点名可获得技能 {stats['grantGroups']} 组 / {stats['grantItems']} 项")
     print(f"✓ 经典原画 {len(out)} 张；有额外皮肤 {meta['withSkins']} 位 / {meta['skinImageCount']} 张")
     print(f"✓ 日期范围 {meta['dateFrom']} ~ {meta['dateTo']}；未知上线年份（经典旧将）{sum(1 for g in out if g['year']==0)} 位")
-    print("下一步：node tools/build-data.mjs；如已安装 pypinyin，再运行 python tools/build_pinyin_map.py（建议在改词条/新增武将后运行）")
+    atlas = skill_atlas_coverage(out)
+    print(f"✓ 技能图谱输入：{atlas['families']} 个技能名 / {atlas['entries']} 条技能词条 / {atlas['nameRule']} 个名称+原文版本；同名共享 {atlas['sharedNames']} 组、同名不同文 {atlas['multiRuleNames']} 组")
+    print("下一步：node tools/build-data.mjs（技能图谱会由 js/app.js 从新的 generals[].skills 自动重建）；如已安装 pypinyin，再运行 python tools/build_pinyin_map.py（建议在改词条/新增武将后运行）")
     return 0
 
 
