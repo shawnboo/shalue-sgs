@@ -816,7 +816,7 @@
     return `<footer class="site-footer">
       <div class="footer-inner">
         <div class="footer-brand"><b>杀略</b><span>识牌 · 读将 · 练技</span></div>
-        <p class="footer-note">范围：经典军争八人牌堆 160 张（含 43 张主题绘卷牌面）· ${meta.generalCount} 位全量已上线武将（含经典旧将；${meta.skillCount} 个技能词条、${meta.skinImageCount} 张皮肤）· 裴秀十六州离线路线工具 · 文史百科 20 个历史节点 / 9 篇深度专题 / 15 个典故辨析。支持导入自建武将与个人心得。资料核对 ${esc(meta.updatedAt)}，游戏素材与设定版权归权利人所有，仅供个人学习交流。</p>
+        <p class="footer-note">范围：经典军争八人牌堆 160 张（含 43 张主题绘卷牌面）· ${meta.generalCount} 位全量已上线武将（含经典旧将；${meta.skillCount} 个技能词条、${meta.skinImageCount} 张皮肤）· 裴秀十六州离线路线工具 · 文史百科 20 个历史节点 / 9 篇深度专题 / 42 个典故辨析 / 全量人物志覆盖 613 位武将。支持导入自建武将与个人心得。资料核对 ${esc(meta.updatedAt)}，游戏素材与设定版权归权利人所有，仅供个人学习交流。</p>
         <button type="button" class="footer-btn" data-action="open-about">数据与范围说明 ${icon('arrowUpRight', 14)}</button>
         <a class="footer-btn" href="docs/使用手册.html" target="_blank" rel="noopener noreferrer">更新与使用手册 ${icon('arrowUpRight', 14)}</a>
       </div>
@@ -831,7 +831,7 @@
         <button type="button" class="modal-close" data-action="close-modal" aria-label="关闭数据说明">${icon('close', 20)}</button>
         <span class="kicker">ABOUT THIS EDITION</span>
         <h2 id="aboutTitle">数据与范围说明</h2>
-        <p class="modal-lead">把范围说清楚，比假装无所不包更有用。这一版收录全部 ${meta.generalCount} 位已上线主版本武将（含 2017 年前的经典旧将）：认清牌堆与主题绘卷牌面、读懂武将原文、收好皮肤与关键词；还能离线用裴秀十六州路线规划器，把自己的研究和心得写进武将库。另有独立成卷的文史百科：20 个历史节点、9 篇深度专题、15 个典故与史传 / 演义对读、8 条制度与称谓、25 张人物文史名片；史料出处可点开核对。</p>
+        <p class="modal-lead">把范围说清楚，比假装无所不包更有用。这一版收录全部 ${meta.generalCount} 位已上线主版本武将（含 2017 年前的经典旧将）：认清牌堆与主题绘卷牌面、读懂武将原文、收好皮肤与关键词；还能离线用裴秀十六州路线规划器，把自己的研究和心得写进武将库。另有独立成卷的文史百科：20 个历史节点、9 篇深度专题、42 个典故与史传 / 演义对读、8 条制度与称谓、25 张深度人物名片与覆盖 613 位武将的全量人物志、12 项当代三国重述书目；史料出处可点开核对。</p>
         <div class="about-grid">
           <section>
             <h3>${icon('cards', 18)} 牌堆范围</h3>
@@ -1231,6 +1231,47 @@
     </div>`;
   }
 
+  function renderCardsRhyme() {
+    const r = DATA.rhymes && DATA.rhymes.cards;
+    if (!r || !r.blocks.length) return '';
+    const blockHtml = r.blocks.map((b, i) => `<article class="rhyme-block">
+      <div class="rhyme-block-head"><span>${pad2(i + 1)}</span><h4>${esc(b.title)}</h4></div>
+      <div class="rhyme-lines">${b.lines.map((line) => `<p>${esc(line)}</p>`).join('')}</div>
+      ${(b.children || []).map((c) => `<div class="rhyme-child"><h5>${esc(c.title)}</h5>${c.lines.map((line) => `<p>${esc(line)}</p>`).join('')}</div>`).join('')}
+    </article>`).join('');
+    return `<details class="rhyme-panel card-rhyme-panel" id="cardRhymes">
+      <summary>
+        <span class="rhyme-seal" aria-hidden="true">诀</span>
+        <span class="rhyme-sum"><small>MEMORY RHYME · 牌堆口诀</small><b>${esc(r.title)}</b><em>${esc(r.blocks[0].lines.join(''))}</em></span>
+        <span class="rhyme-toggle"><span class="when-closed">展开 ${r.blocks.length} 组口诀</span><span class="when-open">收起口诀</span></span>
+      </summary>
+      <div class="rhyme-body">
+        <p class="rhyme-intro">把数字与花色压成押韵的短句。先读第一遍熟悉数量，再点开每个小标题对照牌阵；最后用顺口溜把整副牌“默背”一遍。</p>
+        <div class="rhyme-grid">${blockHtml}</div>
+        <p class="rhyme-foot">口诀来自随附的《${esc(r.source)}》，用谐音与数字压缩记忆；牌名、数量与花色仍应与牌阵 / 统计相互校验。</p>
+      </div>
+    </details>`;
+  }
+
+  function renderPeixiuRhyme() {
+    const r = DATA.rhymes && DATA.rhymes.peixiu;
+    if (!r) return '';
+    return `<section class="rhyme-panel px-rhyme-panel" id="peixiuMnemonic" aria-labelledby="pxRhymeTitle">
+      <div class="px-rhyme-copy">
+        <span class="kicker">MNEMONIC · 先记方位，再走最短路线</span>
+        <h3 id="pxRhymeTitle">${esc(r.title)}</h3>
+        <blockquote class="px-rhyme-lines">${r.rhymeLines.map((line) => `<span>${esc(line)}</span>`).join('')}</blockquote>
+        <div class="px-rhyme-mapping" aria-label="州名谐音对照">${r.mapping.map((m) => `<span title="${esc(m.word)} → ${esc(m.state)}"><b>${esc(m.word)}</b><i>${esc(m.state)}</i></span>`).join('')}</div>
+        <details class="px-rhyme-expand"><summary>看完整的州名谐音展开</summary><div>${r.mappingLines.map((line) => `<p>${esc(line)}</p>`).join('')}</div></details>
+        <p class="px-rhyme-source">口诀出处：随附《${esc(r.source)}》；助记图已在原图基础上用本应用的纸墨 / 朱砂 / 古金风格重制。</p>
+      </div>
+      <figure class="px-rhyme-figure">
+        <a href="${esc(r.image)}" target="_blank" rel="noopener noreferrer" aria-label="打开裴秀走地图助记图大图"><img src="${esc(r.image)}" alt="${esc(r.imageAlt)}" width="1480" height="1060" loading="lazy"></a>
+        <figcaption>${icon('book', 13)} 羊拉车载着徐娘向西，蚂蚁在下方，青眼拥着她向东看……看图记方位，点图可看大图。</figcaption>
+      </figure>
+    </section>`;
+  }
+
   function renderCardsPage() {
     const view = state.cardView;
     const tabs = [
@@ -1264,6 +1305,7 @@
         </div>
       </div>
       <p class="card-art-note">${icon('info', 14)}<span>牌面为「杀略 · 主题绘卷」重制设计：插画取自本应用已收录的官方武将 / 皮肤原画，<strong>并非游戏内原版牌面</strong>；牌名、张数、花色点数与规则仍按经典军争 160 张牌表。</span></p>
+      ${renderCardsRhyme()}
       <div id="cardResults">${renderCardResults()}</div>
     </div>`;
   }
@@ -1705,6 +1747,22 @@
     const best = p.modes.filter((m) => m.rating === '推荐').map((m) => m.label);
     const weak = p.modes.filter((m) => m.rating === '慎选').map((m) => m.label);
     const verdict = `以「${p.roles.join(' / ')}」的${p.rolesInferred ? '技能画像' : '经典定位'}看，${best.length ? `推荐场景是 ${best.join('、')}` : '没有特别突出的推荐场景，更适合按将池补位'}${weak.length ? `；${weak.join('、')}需谨慎，等队友或将池补足短板再选` : ''}。`;
+    const f = factions[g.faction];
+    const radarCx = 320, radarCy = 225, radarR = 128;
+    const radarPoint = (i, value) => {
+      const angle = -Math.PI / 2 + i * Math.PI / 4;
+      return [radarCx + Math.cos(angle) * radarR * value, radarCy + Math.sin(angle) * radarR * value];
+    };
+    const radarRings = [0.25, 0.5, 0.75, 1].map((value) => p.modes.map((_, i) => radarPoint(i, value).map((v) => v.toFixed(1)).join(',')).join(' '));
+    const radarShape = p.modes.map((m, i) => radarPoint(i, Math.max(0, Math.min(1, m.score))).map((v) => v.toFixed(1)).join(',')).join(' ');
+    const radarLabels = p.modes.map((m, i) => {
+      const angle = -Math.PI / 2 + i * Math.PI / 4;
+      const sin = Math.sin(angle), cos = Math.cos(angle);
+      const x = radarCx + cos * (radarR + 44), y = radarCy + sin * (radarR + 44) + (sin > .35 ? 11 : sin < -.35 ? 0 : 5);
+      const anchor = Math.abs(cos) < .2 ? 'middle' : cos > 0 ? 'start' : 'end';
+      return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}" class="radar-label"><tspan x="${x.toFixed(1)}">${esc(m.label)}</tspan><tspan x="${x.toFixed(1)}" dy="14" class="radar-rating-text is-${m.level}">${esc(m.rating)}</tspan></text>`;
+    }).join('');
+    const radarAria = p.modes.map((m) => `${m.label}：${m.rating}`).join('；');
     return `<section class="battle-eval" id="battleEval" aria-labelledby="battleEvalTitle">
       <div class="section-head battle-eval-head">
         <span class="kicker">BATTLE NOTES · TOOL-GENERATED</span>
@@ -1718,7 +1776,16 @@
       </div>
       <div class="battle-subsection">
         <h3>模式适配参考 <small>按定位与技能机制拟合 · 非胜率</small></h3>
-        <div class="battle-mode-grid">${p.modes.map((m) => `<div class="battle-mode" title="${esc(m.hint)}" aria-label="${esc(m.label)}：${esc(m.rating)}。${esc(m.hint)}"><span>${esc(m.label)}</span><b class="battle-rating is-${m.level}">${esc(m.rating)}</b></div>`).join('')}</div>
+        <div class="battle-radar-wrap">
+          <svg class="battle-radar" viewBox="0 0 640 445" role="img" aria-label="模式适配雷达图：${esc(radarAria)}">
+            <g class="radar-grid">${radarRings.map((pts, i) => `<polygon points="${pts}" class="${i === radarRings.length - 1 ? 'is-outer' : ''}" />`).join('')}</g>
+            <g class="radar-axes">${p.modes.map((_, i) => { const [x, y] = radarPoint(i, 1); return `<line x1="${radarCx}" y1="${radarCy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" />`; }).join('')}</g>
+            <polygon class="radar-shape" points="${radarShape}" fill="${esc(f.color)}" fill-opacity=".22" stroke="${esc(f.color)}" />
+            ${p.modes.map((m, i) => { const [x, y] = radarPoint(i, Math.max(0, Math.min(1, m.score))); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.4" fill="${esc(f.color)}" data-mode="${esc(m.label)}" data-key="${esc(m.key)}" data-rating="${esc(m.rating)}" data-score="${m.score}" />`; }).join('')}
+            <g class="radar-labels">${radarLabels}</g>
+          </svg>
+          <ul class="battle-radar-legend" aria-label="模式适配评级">${p.modes.map((m) => `<li><span>${esc(m.label)}</span><b class="battle-rating is-${m.level}">${esc(m.rating)}</b></li>`).join('')}</ul>
+        </div>
         <p class="battle-note">适配度是定位与技能机制的匹配程度，不等于模式胜率，也不包含具体版本环境、将池与对手水平。拿不准时，先看技能原文，再结合自己的笔记判断。</p>
       </div>
       <div class="battle-two-col">
@@ -1884,9 +1951,6 @@
             <p class="guide-disclaimer">${g.custom ? '这是按你提供的技能原文整理的自建武将。' : '速览由技能原文自动摘录，只帮你定位“何时、几次、哪些关键词”，不是高阶实战结论。真正的取舍与配合，请读原文后写在“我的理解”里。'}</p>
           </section>
 
-          ${renderBattleEvaluation(g)}
-          ${renderHeritageNotes(g)}
-
           <section class="skills-section" id="skillsSection" aria-labelledby="skillsTitle">
             <div class="section-head"><span class="kicker">SKILL TEXT & MY NOTES</span><h2 id="skillsTitle">技能原文与我的理解</h2><p>每个技能都保留官方原文；关键词可以点开查解释，原文里提到的其他技能会在下方附上对应原文（如“兴棹”提到的“恂恂”）。会被其他技能修改的技能，还列出修改后的描述与触发条件（如“震寰”修改后的“济宇”）；“获得对应技能”这类没点名的，也按官方对应表 / 技能池列出名单与原文（如“天启”的 5 种属性牌对应技能）。下方文本框是只属于你的笔记，自动保存在本机。</p></div>
             ${g.skills.map((s, i) => renderSkillCard(g, s, i)).join('')}
@@ -1897,6 +1961,9 @@
             <textarea id="generalNote" class="note-textarea general-note-input" data-note-general="${g.id}" rows="6" placeholder="例：\n• 什么时候选他 / 她最合适？\n• 我最常用的连招或开局思路是什么？\n• 被哪些牌 / 武将克制？我怕什么？\n• 有哪些容易犯的错？">${esc(generalNote(g.id))}</textarea>
             <div class="note-meta"><span id="noteSaveStatus" class="note-save-status">${icon('check', 13)} 自动保存到本机</span><span class="note-count"><b>${g.skills.length}</b> 段技能理解 · <span id="generalNoteCount">${generalNote(g.id).length}</span> 字总体心得</span></div>
           </section>
+
+          ${renderBattleEvaluation(g)}
+          ${renderHeritageNotes(g)}
         </div>
 
         <aside class="general-aside">
@@ -1915,8 +1982,8 @@
           </div>
           <div class="side-panel skill-index-panel">
             <span class="kicker">ON THIS PAGE</span><h3>技能速查</h3>
-            <a class="skill-index-row battle-index-row" href="#battleEval" data-scroll-target="battleEval"><span><b>评价与技巧</b><small>模式 · 配合 · 用牌</small></span><span class="skill-index-mark">${icon('arrowRight', 14)}</span></a>
             ${g.skills.map((s, i) => `<a class="skill-index-row" href="#skill-${i + 1}" data-scroll-target="skill-${i + 1}"><span><b>${esc(s.name)}</b><small>${esc(s.timing)}</small></span><span class="skill-index-mark" data-skill-mark="${i}">${skillNote(g.id, s.name).trim() ? `<em>${icon('note', 12)} 有笔记</em>` : icon('arrowRight', 14)}</span></a>`).join('')}
+            <a class="skill-index-row battle-index-row" href="#battleEval" data-scroll-target="battleEval"><span><b>评价与技巧</b><small>模式 · 配合 · 用牌</small></span><span class="skill-index-mark">${icon('arrowRight', 14)}</span></a>
             <div class="skill-index-foot">${icon('note', 14)} 已记录 <b data-note-count="${g.id}">${noteCount}</b> 条个人笔记</div>
           </div>
         </aside>
@@ -2716,6 +2783,7 @@
 
     return `<section class="tool-section px-tool" id="peixiuTool" aria-labelledby="pxTitle">
       <div class="section-head"><span class="kicker">PEIXIU MAP · OFFLINE SOLVER</span><h2 id="pxTitle">裴秀 · 十六州路线规划器</h2><p>选择一幅州图、调整起点或取走已收集的内容格，应用会在本机重算“遍历所有内容格”的最短出牌路线。规则来自官方地图配置；不需要连接任何网站。</p></div>
+      ${renderPeixiuRhyme()}
       <div class="px-state-picker" role="group" aria-label="选择州">${stateButtons}</div>
       <div class="px-layout">
         <div class="px-board-wrap">
@@ -2853,8 +2921,32 @@
     if (direct) return direct;
     return name === '司马懿' ? GENERALS.find((g) => g.name === '晋司马懿') : null;
   }
+  function cultureBaseName(name) {
+    return String(name || '').replace(/^(?:SP|界|谋|神|族|魔|闪|晋|将)/, '');
+  }
+  function cultureFigureGroups() {
+    const groups = new Map();
+    for (const g of generals) {
+      const base = cultureBaseName(g.name);
+      let group = groups.get(base);
+      if (!group) {
+        group = { name: base, members: [], bio: '', honor: '', search: '' };
+        groups.set(base, group);
+      }
+      group.members.push(g);
+      const bio = (g.bio || '').trim();
+      if (bio.length > group.bio.length) group.bio = bio;
+      if (!group.honor && g.honor) group.honor = g.honor;
+      if (g.name === base && g.honor) group.honor = g.honor;
+    }
+    for (const group of groups.values()) {
+      group.search = [group.name, group.honor, ...group.members.map((m) => m.name), ...group.members.map((m) => m.honor || ''), group.bio].join(' ').toLowerCase();
+    }
+    return [...groups.values()];
+  }
   function cultureLabelTone(label) {
-    if (/史传有据|史载其事|裴注/.test(label)) return 'is-historical';
+    if (/半实|半虚|有核|有影|俗语|文学加工|归因复杂|文学化/.test(label)) return 'is-mixed';
+    if (/史传有据|史传有载|史载有据|史载其事|裴注/.test(label)) return 'is-historical';
     if (/演义|虚构|传说|小说家言/.test(label)) return 'is-literary';
     return 'is-mixed';
   }
@@ -2886,7 +2978,7 @@
       <div class="hcp-copy">
         <span class="kicker">ENCYCLOPEDIA · 文史百科</span>
         <h2 id="homeCultureTitle">从牌桌，走进三国。</h2>
-        <p>除了怎么玩，也读一点“为什么”。${c.timeline.length} 个历史节点、${c.themes.length} 篇深度专题、${c.idioms.length} 个典故与演义辨析、${c.profiles.length} 张人物文史名片：分清陈寿的史笔与罗贯中的小说笔法。</p>
+        <p>除了怎么玩，也读一点“为什么”。${c.timeline.length} 个历史节点、${c.themes.length} 篇深度专题、${c.idioms.length} 个典故与演义辨析、覆盖 ${generals.length} 位武将的全量人物志与 ${c.modernWorks ? c.modernWorks.length : 0} 项当代三国重述：分清陈寿的史笔与罗贯中的小说笔法。</p>
       </div>
       <a class="hcp-today" href="#/encyclopedia">
         <small>今日文史卡 · ${esc(d.label)}</small>
@@ -2903,6 +2995,11 @@
     const c = DATA.culture;
     if (!c) return `<div class="page container"><p class="px-empty">文史百科数据未加载。</p></div>`;
     const daily = currentCultureIdiom();
+    const figureGroups = cultureFigureGroups();
+    const detailedBases = new Set(c.profiles.map((p) => p.historicalName || p.name));
+    const simpleGroups = figureGroups.filter((g) => !detailedBases.has(g.name));
+    const coveredCount = figureGroups.reduce((n, g) => n + g.members.length, 0);
+    const simpleCoveredCount = simpleGroups.reduce((n, g) => n + g.members.length, 0);
     const bySource = new Map(c.sources.map((s) => [s.id, s]));
     const shared = new Map();
     const mechCount = new Map();
@@ -2939,6 +3036,7 @@
         <a href="#encyclopediaAuthors" data-scroll-target="encyclopediaAuthors">史家与作者</a>
         <a href="#encyclopediaGame" data-scroll-target="encyclopediaGame">游戏百科</a>
         <a href="#encyclopediaSources" data-scroll-target="encyclopediaSources">史料书架</a>
+        <a href="#encyclopediaModern" data-scroll-target="encyclopediaModern">当代重述</a>
       </nav>
 
       ${daily ? `<section class="culture-daily" id="encyclopediaDaily" aria-labelledby="cultureDailyTitle">
@@ -2983,11 +3081,22 @@
       </section>
 
       <section class="encyclopedia-block" id="encyclopediaPeople" aria-labelledby="encPeopleTitle">
-        <div class="section-head"><span class="kicker">LIVES · 人物文史名片</span><h2 id="encPeopleTitle">游戏之外，他们是谁 <small>${c.profiles.length} 位</small></h2><p>“字、生卒、籍贯、身份、史传里的经历、演义里的改写”放在同一张卡片里。名片只是为了对读，不是把文学形象否定掉。</p></div>
+        <div class="section-head"><span class="kicker">LIVES · 人物文史名片</span><h2 id="encPeopleTitle">游戏之外，他们是谁 <small>${c.profiles.length} 张深度名片 · 覆盖 ${coveredCount} / ${generals.length} 位</small></h2><p>上方是 ${c.profiles.length} 张重点人物的深度文史名片；下方“全量人物志”把同一人物的不同游戏版本合并成组（如曹操、界曹操、神曹操、魔曹操），加上深度名片共覆盖全部 ${generals.length} 位已发布主版本武将。深度名片区分史传与演义；简明小传来自游戏人物设定素材，引用前仍应回原典核对。</p></div>
         <div class="culture-person-grid">${c.profiles.map((e) => `<details class="culture-person-card">
           <summary><span><b>${esc(e.historicalName || e.name)}</b>${e.courtesy ? `<small>字 ${esc(e.courtesy)}</small>` : ''}</span><em>${esc(e.life)}</em><span class="cp-identity">${esc(e.identity)}</span></summary>
           <div class="culture-person-body"><p class="cp-meta">${e.origin ? `籍贯 / 出处：${esc(e.origin)}` : ''}</p><p><b>史传里的 TA</b>${esc(e.history)}</p><p><b>演义 / 文学里的 TA</b>${esc(e.literature)}</p>${renderCultureMeta([], e.sources)}</div>
         </details>`).join('')}</div>
+        <details class="culture-all-people" id="encyclopediaAllPeople" data-covered="${coveredCount}" data-total="${generals.length}" data-groups="${figureGroups.length}">
+          <summary><span class="cap-kicker">FULL REGISTER · 全量人物志</span><b>展开其余 ${simpleGroups.length} 组人物小传</b><em>覆盖 ${simpleCoveredCount} 个游戏版本；与上方深度名片合计 ${coveredCount} / ${generals.length} 位已发布武将。</em></summary>
+          <div class="culture-all-people-body">
+            <p class="culture-all-note">这里只做“认识人物”的简明入门：同一人物的界、谋、SP、神、族、魔、闪、晋、将等版本合并成一组，小传取组内最完整的游戏人物设定文本。它可能混有史传、演义与游戏再创作，史料边界请以上方历史时间轴、典故辨析与出处书架为准。</p>
+            <div class="culture-person-filter"><label for="culturePersonFilter">${icon('search', 15)} 全量人物检索</label><input id="culturePersonFilter" type="search" placeholder="搜人物名 / 游戏版本 / 小传关键词，如：乐进、族王明山、五虎将" autocomplete="off"><span id="culturePersonCount">显示 ${simpleGroups.length} 组 / 共 ${simpleCoveredCount} 个版本</span></div>
+            <div class="culture-person-grid" id="cultureAllPeopleGrid">${simpleGroups.map((g) => `<details class="culture-person-card culture-person-mini" data-figure-card data-figure-search="${esc(g.search)}">
+              <summary><span><b>${esc(g.name)}</b>${g.honor ? `<small>${esc(g.honor)}</small>` : ''}</span><em>${g.members.length > 1 ? `${g.members.length} 个版本` : ''}</em><span class="cp-identity">${esc(g.members.map((m) => m.name).join(' / '))}</span></summary>
+              <div class="culture-person-body"><p class="cp-meta">游戏内版本：${esc(g.members.map((m) => m.name).join(' / '))}</p><p>${esc(g.bio || '暂未收录该人物的小传。')}</p><p class="cp-meta">人物小传取自游戏人物设定素材（可能合并史传、演义与游戏叙事）。</p></div>
+            </details>`).join('')}</div>
+          </div>
+        </details>
       </section>
 
       <section class="encyclopedia-block" id="encyclopediaAuthors" aria-labelledby="encAuthorsTitle">
@@ -3007,22 +3116,34 @@
       </section>
 
       <section class="encyclopedia-block" id="encyclopediaSources" aria-labelledby="encSourcesTitle">
-        <div class="section-head"><span class="kicker">SOURCES · 史料书架</span><h2 id="encSourcesTitle">把出处摊开：读史与读小说</h2><p>文史卷为人工整理的通识导读，不是学术论文。遇到争议年代、人物细节或史料异说时，回到原书和裴注核对；游戏内数据请以游戏当前版本为准。</p></div>
+        <div class="section-head"><span class="kicker">SOURCES · 史料书架</span><h2 id="encSourcesTitle">把出处摊开：读史与读小说</h2><p>前 7 种是《三国志》等原典与史料，下面另设“当代重述 / 跨媒介”书架：小说、影视、漫画、游戏和通俗历史都在不断重写三国，但它们是再创作，不是史实依据。遇到争议年代、人物细节或史料异说时，回到原书和裴注核对；游戏内数据请以游戏当前版本为准。</p></div>
         <div class="culture-source-grid">${c.sources.map((s) => `<article class="culture-book-card"><span class="cb-kind">${esc(s.kind)} · ${esc(s.era)}</span><h3>${esc(s.title)}</h3><p class="cb-author">${esc(s.author)}</p><p>${esc(s.note)}</p><a class="text-link" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">公开文本 / 参读 ${icon('arrowUpRight', 12)}</a></article>`).join('')}</div>
         <p class="culture-reader-note"><b>怎么读：</b>先读《三国志》本传与裴注，再读《资治通鉴》确定时间线，最后把《三国演义》当文学经典来欣赏其叙事与人物塑造。遇到“史书没写、演义有”的精彩桥段，先问：它是文学创作、后世传说，还是确有史料来源？</p>
+        <div class="culture-modern" id="encyclopediaModern" aria-labelledby="encModernTitle">
+          <div class="culture-modern-head"><span class="kicker">MODERN AFTERLIVES · 当代重述 / 跨媒介</span><h3 id="encModernTitle">除了原典与古典小说，三国还在被不断重写</h3><p>${esc(c.modernNote || '')}</p></div>
+          <div class="culture-modern-grid">${c.modernWorks.map((w) => `<article class="culture-modern-card">
+            <span class="cm-kind">${esc(w.kind)}</span>
+            <h4>${esc(w.title)}</h4>
+            <p class="cm-credit">${esc(w.creator)} <small>${esc(w.year)}</small></p>
+            <p class="cm-summary">${esc(w.summary)}</p>
+            <p class="cm-note">${icon('info', 13)} ${esc(w.note)}</p>
+          </article>`).join('')}</div>
+          <p class="culture-modern-foot">${icon('book', 14)} 这些书名只为打开“当代如何想象三国”的入口，不参与上方的史实论证。阅读时不妨继续追问：哪些来自《三国志》，哪些来自《演义》或民间，哪些是作者 / 游戏设计师的新发明？</p>
+        </div>
       </section>
     </div>`;
   }
   function renderHeritageNotes(g) {
     const c = DATA.culture;
     if (!c) return '';
-    const profile = (c.profiles || []).find((p) => p.name === g.name);
-    const aliases = [g.name, profile && profile.historicalName].filter(Boolean);
+    const baseName = cultureBaseName(g.name);
+    const profile = (c.profiles || []).find((p) => p.name === g.name || p.historicalName === g.name || p.name === baseName || p.historicalName === baseName);
+    const aliases = [...new Set([g.name, baseName, profile && profile.name, profile && profile.historicalName].filter(Boolean))];
     const idioms = (c.idioms || []).filter((i) => (i.people || []).some((n) => aliases.includes(n)));
     const timeline = (c.timeline || []).filter((e) => (e.figures || []).some((n) => aliases.includes(n)));
     const themes = (c.themes || []).filter((e) => (e.related || []).some((n) => aliases.includes(n)));
     if (!profile && !idioms.length && !timeline.length && !themes.length) return '';
-    const displayName = (profile && profile.historicalName) || g.name;
+    const displayName = (profile && (profile.historicalName || profile.name)) || g.name;
     return `<section class="heritage-notes" id="heritageNotes" aria-labelledby="heritageNotesTitle">
       <div class="section-head"><span class="kicker">HISTORY & LITERATURE · 文史坐标</span><h2 id="heritageNotesTitle">文史里的${esc(displayName)}</h2><p>游戏之外，再看一眼史传里的生平与《三国演义》的文学笔法。这里有明确出处，也可以顺着链接进入文史百科继续读。</p></div>
       ${profile ? `<div class="heritage-profile">
@@ -3314,6 +3435,17 @@
       const clear = document.getElementById('generalSearchClear');
       if (clear) clear.hidden = !target.value;
       updateGeneralResultsDom();
+    } else if (target.id === 'culturePersonFilter') {
+      const query = target.value.trim().toLowerCase();
+      const cards = [...document.querySelectorAll('#cultureAllPeopleGrid [data-figure-card]')];
+      let shown = 0;
+      for (const card of cards) {
+        const visible = !query || (card.dataset.figureSearch || '').includes(query);
+        card.hidden = !visible;
+        if (visible) shown += 1;
+      }
+      const count = document.getElementById('culturePersonCount');
+      if (count) count.textContent = query ? `显示 ${shown} / ${cards.length} 组` : `显示 ${cards.length} 组`;
     } else if (target.id === 'glossarySearch') {
       state.glossarySearch = target.value;
       const list = document.getElementById('glossaryList');

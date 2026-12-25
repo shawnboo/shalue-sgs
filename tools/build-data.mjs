@@ -15,6 +15,7 @@ const conceptsSrc = readJSON('concepts.json');
 const chinaMapSrc = readJSON('china-map.json');
 const pinyinMap = readJSON('pinyin-map.json');
 const cultureSrc = readJSON('culture.json');
+const rhymesSrc = readJSON('rhymes.json');
 
 const SUITS = ['heart', 'diamond', 'club', 'spade'];
 const RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
@@ -340,6 +341,28 @@ for (const e of cultureSrc.profiles) {
   cultureSeenIds.profiles.add(e.name);
   citeCulture(e.name, e.sources);
 }
+assert(Array.isArray(cultureSrc.modernWorks) && cultureSrc.modernWorks.length >= 10, '当代三国重述书目不足');
+for (const e of cultureSrc.modernWorks) {
+  assert(e.id && e.title && e.creator && e.year && e.kind && e.summary && e.note, `当代重述条目字段不全：${e.title || e.id}`);
+  assert(!cultureSeenIds.themes.has(`modern:${e.id}`), `当代重述 id 重复：${e.id}`);
+  cultureSeenIds.themes.add(`modern:${e.id}`);
+}
+const gameCultureBase = (name) => String(name).replace(/^(?:SP|界|谋|神|族|魔|闪|晋|将)/, '');
+const gameCultureBases = new Set(generals.map((g) => gameCultureBase(g.name)));
+const detailedCultureBases = new Set(cultureSrc.profiles.map((p) => p.historicalName || p.name));
+assert(gameCultureBases.size >= 400, `全量人物志分组异常：${gameCultureBases.size}`);
+const missingCultureBases = [...gameCultureBases].filter((base) => !detailedCultureBases.has(base));
+assert(missingCultureBases.length > 0, '全量人物志需要覆盖未进入深度名片的其余人物');
+
+// ---------- 记忆顺口溜（用户提供的 Markdown → tools/build_rhymes.py → rhymes.json） ----------
+assert(rhymesSrc.cards && rhymesSrc.cards.title && Array.isArray(rhymesSrc.cards.blocks) && rhymesSrc.cards.blocks.length >= 5, '牌堆顺口溜不足 5 组');
+for (const b of rhymesSrc.cards.blocks) {
+  assert(b.title && Array.isArray(b.lines) && b.lines.length >= 2, `牌堆顺口溜分组不完整：${b.title || '?'}`);
+  for (const child of b.children || []) assert(child.title && Array.isArray(child.lines) && child.lines.length >= 1, `牌堆顺口溜补充不完整：${child.title || '?'}`);
+}
+assert(rhymesSrc.peixiu && Array.isArray(rhymesSrc.peixiu.rhymeLines) && rhymesSrc.peixiu.rhymeLines.length === 3, '裴秀顺口溜应为 3 行');
+assert(rhymesSrc.peixiu.mapping.length >= 9 && rhymesSrc.peixiu.mapping.some((m) => m.state === '扬州') && rhymesSrc.peixiu.mapping.some((m) => m.state === '益州'), '裴秀顺口溜缺少州名对照');
+assert(assetExists(rhymesSrc.peixiu.image), `裴秀助记图缺失：${rhymesSrc.peixiu.image}`);
 
 // ---------- 固定题库（卡牌识记；技能题由运行时按当前武将库生成） ----------
 const questions = [];
@@ -412,7 +435,8 @@ const data = {
   concepts: conceptsSrc,
   chinaMap: chinaMapSrc,
   pinyinMap,
-  culture: cultureSrc
+  culture: cultureSrc,
+  rhymes: rhymesSrc
 };
 assert(data.meta.skillReferenceCount === skillRefCount && data.meta.withSkillReferences === skillsWithRefs && data.meta.skillVariantCount === skillVariantCount && data.meta.withSkillVariants === skillsWithVariants, '输出 data.js 的 skillReference / skillVariant meta 统计异常');
 assert(data.meta.skillGrantGroupCount === skillGrantGroupCount && data.meta.skillGrantItemCount === skillGrantItemCount && data.meta.withSkillGrantGroups === skillsWithGrantGroups, '输出 data.js 的未点名可获得技能 meta 统计异常');
@@ -431,4 +455,6 @@ console.log(`✓ 技能原文占位符修复 4 条（矜名 / 思泣 / 理贤 / 
 console.log(`✓ 裴秀十六州地图 ${peixiuSrc.cells.length} 州 / ${peixiuSrc.rewards.length} 条城市技能（官方 PXcell / PXreward）`);
 console.log(`✓ 规则数值百科 ${rulesSrc.values.reduce((n, g) => n + g.items.length, 0)} 条数值 / ${rulesSrc.modes.length} 个模式；社区概念 ${conceptsSrc.concepts.length} 条；方位图 ${chinaMapSrc.provinces.length} 个省级轮廓 + ${chinaMapSrc.inset.paths.length} 个插图要素 / ${chinaMapSrc.states.length} 个点位`);
 console.log(`✓ 文史百科 ${cultureSrc.timeline.length} 个时间节点 / ${cultureSrc.themes.length} 篇专题 / ${cultureSrc.idioms.length} 个典故辨析 / ${cultureSrc.institutions.length} 个制度词条 / ${cultureSrc.authors.length} 位史家作者 / ${cultureSrc.profiles.length} 张人物文史名片`);
+console.log(`✓ 文史扩展：${cultureSrc.modernWorks.length} 项当代重述 / 全量人物志 ${gameCultureBases.size} 组（深度名片 ${detailedCultureBases.size} 组，其余 ${missingCultureBases.length} 组由游戏人物小传补全）/ ${generals.length} 位已发布武将全覆盖`);
+console.log(`✓ 顺口溜 牌堆 ${rhymesSrc.cards.blocks.length} 组 / 裴秀 ${rhymesSrc.peixiu.rhymeLines.length} 行与 ${rhymesSrc.peixiu.mapping.length} 个州名对照；助记图 ${rhymesSrc.peixiu.image}`);
 console.log(`✓ 已写出 ${path.relative(root, path.join(root, 'js', 'data.js'))}（${(Buffer.byteLength(output) / 1024).toFixed(1)} KB）`);
