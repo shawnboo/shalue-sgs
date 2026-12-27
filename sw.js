@@ -1,7 +1,7 @@
 /* 杀略离线缓存。版本号随发布递增；index.html / JS / CSS 使用 ?v= 资源戳避免旧缓存。 */
-const CACHE = 'shalue-sgs-v6.9.0';
+const CACHE = 'shalue-sgs-v6.10.0';
 const CORE = [
-  './', './index.html', './css/styles.css?v=6.9.0', './js/data.js?v=6.9.0', './js/app.js?v=6.9.0',
+  './', './index.html', './css/styles.css?v=6.10.0', './js/data.js?v=6.10.0', './js/app.js?v=6.10.0',
   './favicon.svg', './manifest.webmanifest',
   './assets/pwa/icon-192.png', './assets/pwa/icon-512.png'
 ];

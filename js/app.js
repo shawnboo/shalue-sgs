@@ -407,7 +407,8 @@
     skillAtlasLimit: 12,
     skillAtlasView: 'cards',
     globalSearch: '',
-    globalType: 'all'
+    globalType: 'all',
+    visitorToken: '', visitorData: null, visitorError: '', visitorLoading: false
   };
   let encyclopediaSearchRecords = [];
   let toolsSearchRecords = [];
@@ -425,6 +426,7 @@
     if (first === 'encyclopedia') return { name: 'encyclopedia' };
     if (first === 'tools') return { name: 'tools' };
     if (first === 'quiz') return { name: 'quiz' };
+    if (first === 'visitors') return { name: 'visitors' };
     return { name: 'notfound' };
   }
   function navigate(hash) {
@@ -898,6 +900,7 @@
         <div class="footer-brand"><b>杀略</b><span>识牌 · 读将 · 练技</span></div>
         <p class="footer-note">范围：经典军争八人牌堆 160 张（含 43 张主题绘卷牌面）· ${meta.generalCount} 位全量已上线武将（含经典旧将；${meta.skillCount} 个技能词条、${meta.skinImageCount} 张皮肤）· 裴秀十六州离线路线工具 · 文史百科 20 个历史节点 / 9 篇深度专题 / 42 个典故辨析 / 全量人物志覆盖 613 位武将。支持导入自建武将与个人心得。资料核对 ${esc(meta.updatedAt)}，游戏素材与设定版权归权利人所有，仅供个人学习交流。</p>
         <button type="button" class="footer-btn" data-action="open-about">数据与范围说明 ${icon('arrowUpRight', 14)}</button>
+        <a class="footer-btn" href="#/visitors">访客记录 ${icon('arrowUpRight', 14)}</a>
         <a class="footer-btn" href="docs/使用手册.html" target="_blank" rel="noopener noreferrer">更新与使用手册 ${icon('arrowUpRight', 14)}</a>
       </div>
     </footer>`;
@@ -1021,6 +1024,83 @@
     }
   }
 
+  // ───────────────────────────── 访客记录（仅自托管 Docker 版） ─────────────────────────────
+  // GitHub Pages 是纯静态站，没有服务端可写日志。Nginx 只在 Docker 版向 index 注入
+  // <meta name="shalue-visitor-log" content="enabled">；没有该 meta 时前端不发任何访客请求。
+  function visitorLogEnabled() { return !!document.querySelector('meta[name="shalue-visitor-log"]'); }
+  function visitorApiUrl(leaf) {
+    return new URL(`api/visits/${leaf}`, location.href.split('#')[0]).toString();
+  }
+  function recordVisit() {
+    if (!visitorLogEnabled()) return;
+    try { if (sessionStorage.getItem('shalue.visit.recorded')) return; } catch (err) { /* 私密模式仍可记录一次 */ }
+    const page = (location.hash || '#/home').split('?')[0].slice(0, 200);
+    fetch(visitorApiUrl('record'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ path: page }), keepalive: true })
+      .then((res) => { if (res.ok) { try { sessionStorage.setItem('shalue.visit.recorded', '1'); } catch (err) { /* ignore */ } } })
+      .catch(() => { /* 自托管后端暂不可用或离线时静默跳过，不影响学习 */ });
+  }
+  function visitorLocalTime(iso) {
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return String(iso || '');
+    return d.toLocaleString('zh-CN', { hour12: false, timeZone: 'Asia/Shanghai' });
+  }
+  function visitorUaShort(ua) {
+    const text = String(ua || '');
+    const browser = /Edg\//.test(text) ? 'Edge' : /Chrome\//.test(text) ? 'Chrome' : /Firefox\//.test(text) ? 'Firefox' : /Safari\//.test(text) ? 'Safari' : /curl|bot|spider|crawler/i.test(text) ? 'Bot' : '浏览器';
+    const os = /Windows/.test(text) ? 'Windows' : /Android/.test(text) ? 'Android' : /iPhone|iPad/.test(text) ? 'iOS' : /Mac OS/.test(text) ? 'macOS' : /Linux/.test(text) ? 'Linux' : '';
+    return `${browser}${os ? ' · ' + os : ''}`;
+  }
+  function renderVisitorsPanel() {
+    const data = state.visitorData;
+    if (!visitorLogEnabled()) return '';
+    if (state.visitorLoading) return '<div class="visitors-loading" role="status">正在读取访客记录…</div>';
+    if (!data) return `<form class="visitor-login" id="visitorLoginForm"><label for="visitorToken">管理员口令</label><div><input id="visitorToken" type="password" value="${esc(state.visitorToken)}" autocomplete="off" placeholder="输入项目根目录 .env 里的 VISITOR_ADMIN_TOKEN"><button type="button" class="btn btn-primary" data-action="visitor-login">${icon('eye', 16)} 查看访客记录</button></div>${state.visitorError ? `<p class="visitor-error" role="alert">${esc(state.visitorError)}</p>` : '<p class="visitor-hint">口令只用于请求本机 /api/visits/list，保存在当前标签页的 sessionStorage；关闭标签页即清除。查看接口由后端校验，错误口令拿不到任何记录。</p>'}</form>`;
+    const records = data.records || [];
+    return `<div class="visitor-dashboard"><div class="visitor-stats"><div class="visitor-stat"><span>总访问</span><b>${data.total}</b><small>次页面加载</small></div><div class="visitor-stat"><span>独立 IP</span><b>${data.uniqueIps}</b><small>按服务端记录</small></div><div class="visitor-stat"><span>今日访问</span><b>${data.today}</b><small>${esc(todayKey())} · 北京时间</small></div><div class="visitor-stat"><span>最近访问</span><b class="is-small">${data.latest ? esc(visitorLocalTime(data.latest)) : '—'}</b></div></div>
+      <div class="visitor-actions"><button type="button" class="btn btn-outline btn-small" data-action="visitor-refresh">${icon('rotate', 15)} 刷新</button><button type="button" class="btn btn-outline btn-small" data-action="visitor-export-csv">${icon('download', 15)} 导出 CSV</button><button type="button" class="quiet-btn" data-action="visitor-logout">退出查看</button><span>显示最近 ${records.length} 条 · 记录时间 ${esc(visitorLocalTime(data.generatedAt))}</span></div>
+      <div class="visitor-table-wrap" tabindex="0" role="region" aria-label="访客记录表格"><table class="visitor-table"><thead><tr><th>#</th><th>时间（北京时间）</th><th>IP 地址</th><th>访问路径</th><th>浏览器 / 系统</th><th>来源</th></tr></thead><tbody>${records.length ? records.map((r) => `<tr><td>${r.id}</td><td><time datetime="${esc(r.visitedAt)}">${esc(visitorLocalTime(r.visitedAt))}</time></td><td><code>${esc(r.ip)}</code></td><td><code>${esc(r.path || '/')}</code></td><td title="${esc(r.userAgent || '')}">${esc(visitorUaShort(r.userAgent))}</td><td>${r.referrer ? `<a href="${esc(r.referrer)}" target="_blank" rel="noopener noreferrer">打开来源</a>` : '—'}</td></tr>`).join('') : '<tr><td colspan="6" class="visitors-none">还没有记录。用另一台设备或另一个浏览器打开本页试试。</td></tr>'}</tbody></table></div>
+      <p class="visitor-privacy">${icon('info', 14)} 仅记录服务端看到的 IP、访问时间、路径、浏览器 UA 与来源页；不使用 Cookie / 指纹。IP 属于个人信息，请勿公开分享此口令或导出表。数据保存在本机 Docker 命名卷 <code>visits_data</code>。</p></div>`;
+  }
+  function updateVisitorsDom() {
+    const panel = document.getElementById('visitorsPanel');
+    if (panel) panel.innerHTML = renderVisitorsPanel();
+  }
+  function loadVisitorLog(token) {
+    if (!visitorLogEnabled()) return;
+    state.visitorToken = String(token || '').trim();
+    state.visitorError = '';
+    if (!state.visitorToken) { state.visitorData = null; updateVisitorsDom(); return; }
+    state.visitorLoading = true; updateVisitorsDom();
+    fetch(visitorApiUrl('list?limit=300'), { headers: { 'X-Visitor-Token': state.visitorToken }, cache: 'no-store' })
+      .then(async (res) => {
+        let data = null; try { data = await res.json(); } catch (err) { /* ignore */ }
+        if (!res.ok || !data || !data.ok) throw new Error(res.status === 401 ? '口令不正确。请检查 .env 里的 VISITOR_ADMIN_TOKEN。' : (data && data.error) || `读取失败（HTTP ${res.status}）`);
+        state.visitorData = data; state.visitorLoading = false; state.visitorError = '';
+        try { sessionStorage.setItem('shalue.visitor.token', state.visitorToken); } catch (err) { /* ignore */ }
+        updateVisitorsDom();
+      })
+      .catch((err) => {
+        state.visitorLoading = false; state.visitorData = null; state.visitorError = err.message || '读取访客记录失败';
+        updateVisitorsDom();
+      });
+  }
+  function exportVisitorsCsv() {
+    const data = state.visitorData;
+    if (!data) { showToast('先输入管理员口令查看访客记录'); return; }
+    const cell = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const lines = [['序号', '访问时间(ISO,UTC)', 'IP', '访问路径', '浏览器UA', '来源页'].map(cell).join(','), ...(data.records || []).map((r) => [r.id, r.visitedAt, r.ip, r.path, r.userAgent, r.referrer].map(cell).join(','))];
+    downloadBlob(`杀略-访客记录-${todayKey()}.csv`, '\uFEFF' + lines.join('\n'), 'text/csv');
+    showToast(`已导出 ${data.records.length} 条访客记录 CSV`);
+  }
+  function renderVisitorsPage() {
+    const enabled = visitorLogEnabled();
+    return `<div class="page container visitors-page">
+      <section class="page-head"><div><span class="kicker">VISITORS · 自托管访客记录</span><h1>哪些访客来过这里？</h1><p>这是一个轻量、仅自托管 Docker 版可用的访客记录：页面加载时由服务端记下访问时间、<strong>IP 地址</strong>、路径和浏览器 UA。静态 GitHub Pages 版没有后端，不会记录、也不会把 IP 发去任何地方。记录只保存在本机 Docker 数据卷，只有管理员口令能查看。</p></div><div class="page-head-aside"><div class="page-stamp"><b>${enabled ? 'IP' : '—'}</b><span>${enabled ? '自托管记录' : '静态站不可用'}</span></div></div></section>
+      ${enabled ? `<section class="visitors-card" id="visitorsPanel">${renderVisitorsPanel()}</section>` : `<section class="visitors-unavailable" role="status"><h2>当前是纯静态站，无法记录访客</h2><p>你正在打开 GitHub Pages / file:// 版本的网页。这里没有可写入日志的服务端，因此不会采集任何访客 IP。要使用访客记录，请在本机运行项目的 Docker Compose：<code>docker compose up -d --build</code>，然后访问 <code>http://localhost:8520/#/visitors</code>（管理员口令在本地 <code>.env</code> 的 <code>VISITOR_ADMIN_TOKEN</code>）。</p><p class="visitors-unavailable-note">自托管版才通过 Nginx 注入的标记启用记录；GitHub Pages 页面没有该标记，前端连请求都不会发出。</p></section>`}
+      <section class="visitors-info"><h2>记录范围与边界</h2><ul><li>每一次完整页面加载记录一条：时间（UTC 存储，页面按北京时间显示）、服务端看到的 IP、当前 hash 路由、浏览器 UA、来源页（若有）。</li><li>同一标签页会话只记一次页面加载，不跟随 SPA 路由切换反复记；不使用 Cookie、不生成设备指纹、不跨站共享数据。</li><li>IP 地址属于个人信息：口令请自行保管；如需公网开放，请自行评估当地隐私告知 / 同意要求与访问控制。查看口令只保存在当前标签页 sessionStorage。</li><li>重建容器不会清掉命名卷；要清理历史可在 Docker Desktop / 命令行删除 <code>visits_data</code> 卷（会永久删除记录）。</li></ul></section>
+    </div>`;
+  }
+
   let lastModalTrigger = null;
   function openAbout() {
     lastModalTrigger = document.activeElement;
@@ -1049,6 +1129,7 @@
           <section>
             <h3>${icon('book', 18)} 进度、自建与笔记</h3>
             <p>学习进度、每日任务、笔记、自建武将、导入的皮肤和成绩都只写入<strong>当前浏览器的 localStorage</strong>，不会上传。清除站点数据、换设备或换浏览器后不会自动同步，记得在“导入 / 备份”里导出 JSON 备份。自建图片会占用本地空间；如果你的图片是网络链接，需要联网才能显示。</p>
+            <p><strong>访客记录：</strong>仅自托管 Docker 版启用。页面加载时服务端会记录 IP、访问时间、当前路径、浏览器 UA 与来源页（若有），保存于本机 Docker 命名卷 <code>visits_data</code>，只有输入管理员口令才能查看；不使用 Cookie / 指纹。GitHub Pages 纯静态版没有后端，<strong>不会记录访客</strong>。</p>
           </section>
         </div>
         <div class="modal-foot">
@@ -4096,6 +4177,7 @@
     </div>`;
   }
   const APP_RELEASE_LOG = [
+    { version: 'v6.10', date: '2026-12-27', title: '访客记录与数据刷新', items: ['自托管 Docker 访客记录：IP / 时间 / 路径 / UA，管理员口令查看与 CSV 导出', '数据快照刷新至 2026-12-27（内容无变化，差异报告 hasChanges=false）；静态 GitHub Pages 不记录访客'] },
     { version: 'v6.9', date: '2026-12-27', title: '配合校订与自动验证', items: ['6 条编辑校订搭配：前提、限制与反例（含“失去前置技能”提醒）', 'tools/verify.mjs 一键验证 + GitHub Actions；PWA / 可访问性 / 性能预算检查'] },
     { version: 'v6.8', date: '2026-12-27', title: '差异高亮、书签与 PWA', items: ['同名技能原文逐字差异（并排 del / ins）、模式适配提示', '技能 / 牌名 / 武将书签、首页学习清单、Markdown 与打印版复习单、PWA 离线壳'] },
     { version: 'v6.7', date: '2026-12-27', title: '数据体检与反向关联', items: ['五项数据完整度、快照日期、应用版本日志与更新差异报告机制', '技能分析标注“规则推演 · 未人工校订”及依据；卡牌详情反查提到它的技能'] },
@@ -4242,6 +4324,7 @@
       case 'encyclopedia': return renderEncyclopediaPage();
       case 'tools': return renderToolsPage();
       case 'quiz': return renderQuizPage();
+      case 'visitors': return renderVisitorsPage();
       default: return renderNotFound();
     }
   }
@@ -4277,12 +4360,18 @@
     else if (r.name === 'encyclopedia') document.title = '文史百科 · 杀略';
     else if (r.name === 'tools') document.title = '研习工具 · 杀略';
     else if (r.name === 'quiz') document.title = '自测演练 · 杀略';
+    else if (r.name === 'visitors') document.title = '访客记录 · 杀略';
     else document.title = '未找到页面 · 杀略';
     // 路由切换 / 保留滚动位置应是即时的；否则全站 `scroll-behavior: smooth`
     // 会在长页切换时留下“反向滚动”动画，甚至把新页面带离顶部。
     if (scrollTop) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     else if (preserveScroll) window.scrollTo({ top: previousScroll, left: 0, behavior: 'instant' });
     initPageFeatures();
+    if (r.name === 'visitors' && visitorLogEnabled() && !state.visitorData && !state.visitorLoading) {
+      let saved = '';
+      try { saved = sessionStorage.getItem('shalue.visitor.token') || ''; } catch (err) { /* ignore */ }
+      if (saved) { state.visitorToken = saved; loadVisitorLog(saved); }
+    }
   }
 
   function rerenderPreserve() { renderApp({ preserveScroll: true }); }
@@ -4441,6 +4530,16 @@
       }
       case 'export-study-markdown': exportStudyMarkdown(); break;
       case 'export-study-sheet': exportStudySheet(); break;
+      case 'visitor-login': { const input = document.getElementById('visitorToken'); loadVisitorLog(input ? input.value : ''); break; }
+      case 'visitor-refresh': loadVisitorLog(state.visitorToken); break;
+      case 'visitor-logout': {
+        state.visitorToken = ''; state.visitorData = null; state.visitorError = ''; state.visitorLoading = false;
+        try { sessionStorage.removeItem('shalue.visitor.token'); } catch (err) { /* ignore */ }
+        const input = document.getElementById('visitorToken'); if (input) input.value = '';
+        updateVisitorsDom();
+        break;
+      }
+      case 'visitor-export-csv': exportVisitorsCsv(); break;
       case 'close-modal': closeModal(); break;
       case 'scroll-top': window.scrollTo({ top: 0, behavior: 'smooth' }); break;
       case 'clear-culture-search': {
@@ -4690,6 +4789,8 @@
     } else if (event.key === 'Enter' && event.target instanceof HTMLInputElement && (event.target.id === 'cultureSearch' || event.target.id === 'toolsQuickSearch')) {
       const first = document.querySelector(event.target.id === 'cultureSearch' ? '#cultureSearchResults .search-result-item' : '#toolsSearchResults .search-result-item');
       if (first) { event.preventDefault(); first.click(); }
+    } else if (event.key === 'Enter' && event.target instanceof HTMLInputElement && event.target.id === 'visitorToken') {
+      event.preventDefault(); loadVisitorLog(event.target.value);
     }
   });
 
@@ -4812,5 +4913,6 @@
   // 初次进入：没有 hash 时落在首页
   rebuildLibrary();
   ensureDaily();
+  recordVisit();
   renderApp();
 })();

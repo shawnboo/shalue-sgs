@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>杀略 · 使用与更新手册（v6.9）</title>
+<title>杀略 · 使用与更新手册（v6.10）</title>
 <style>
 :root { --ink:#1f2d27; --muted:#647268; --paper:#f6f0e2; --card:#fffdf6; --line:rgba(55,73,59,.16); --red:#9b4032; --green:#26584a; --gold:#9c6e32; }
 * { box-sizing:border-box; }
@@ -47,7 +47,7 @@ footer { margin-top:25px; color:var(--muted); font-size:12px; text-align:center;
 <header class="hero">
   <span class="kicker">SHALUE · FIELD MANUAL</span>
   <h1>杀略 · 使用与更新手册</h1>
-  <p>面向三国杀OL研习台的本地使用、从官方静态配置更新、验证和 GitHub Pages 发布。v6.9 · 2026-12-27。</p>
+  <p>面向三国杀OL研习台的本地使用、从官方静态配置更新、验证和 GitHub Pages 发布。v6.10 · 2026-12-27。</p>
   <div class="badges"><span>613 位全量已上线武将</span><span>1246 个技能词条</span><span>含经典旧将</span><span>书签与导出</span><span>数据体检</span><span>全局搜索</span><span>间隔复习</span><span>技阵</span><span>牌阵双视角</span><span>技能图谱</span><span>吸顶浮动目录</span><span>全页检索</span><span>模式雷达图</span><span>42 典故 / 全量人物志</span><span>名称优先分层搜索</span><span>离线可用</span></div>
 </header>
 
@@ -82,7 +82,7 @@ footer { margin-top:25px; color:var(--muted); font-size:12px; text-align:center;
     <tr><td><code>我的连招</code>（在魔孙权笔记中）</td><td>魔孙权</td><td>全文 / 笔记回退</td></tr>
   </table>
   <p>结果计数旁会显示 <strong>名称匹配 / 称号匹配 / 技能名匹配 / 称号 / 技能名匹配 / 全文匹配</strong> 标签，便于确认是哪一层命中。牌堆图谱的牌名搜索仍支持中文与拼音（<code>tao</code> → 桃、桃园结义）；机制词典 / 概念百科的中文名称也支持拼音。</p>
-  <p><small class="muted">拼音采用离线字符表（3164 字）与逐音节组合匹配；多音字按内置默认读音，支持全拼、首字母、两者混输。当前 <code>index.html</code> 的 CSS / JS 地址已带 <code>?v=6.9.0</code>，避免浏览器继续命中旧版搜索脚本；如果仍看到旧行为，请 <code>Ctrl+F5</code> 强制刷新。</small></p>
+  <p><small class="muted">拼音采用离线字符表（3164 字）与逐音节组合匹配；多音字按内置默认读音，支持全拼、首字母、两者混输。当前 <code>index.html</code> 的 CSS / JS 地址已带 <code>?v=6.10.0</code>，避免浏览器继续命中旧版搜索脚本；如果仍看到旧行为，请 <code>Ctrl+F5</code> 强制刷新。</small></p>
   <h3>经典旧将年份</h3>
   <p>2017 年前上线的武将中，一部分在 BWIKI 有可用于核对的上线日期（2013–2016），会显示对应年份；资料中没有具体日期的武将归入<strong>“经典旧将”</strong>（年份筛选值为 0，卡片显示“经典”）。这些武将仍有完整的官方技能原文与原画。</p>
   <h3>人物小传</h3>
@@ -160,7 +160,7 @@ footer { margin-top:25px; color:var(--muted); font-size:12px; text-align:center;
   </ul>
   <h3>数据体检、可信度标识与反向关联（v6.7）</h3>
   <ul>
-    <li><strong>数据体检与更新日志</strong>：工具页目录第一项。显示 <code>2026-12-23</code> 快照、五项完整度：名册 / 势力 / 技能原文 613/613、经典定位 552/613、称号 588/613、阵亡台词 582/613、技能机制关键词 490/1246；并明确“留空 ≠ 错误”。下方列出 v6.7–v6.1 共 7 条应用版本日志与快速更新命令。</li>
+    <li><strong>数据体检与更新日志</strong>：工具页目录第一项。显示 <code>2026-12-27</code> 快照（本次刷新后无内容变化）、五项完整度：名册 / 势力 / 技能原文 613/613、经典定位 552/613、称号 588/613、阵亡台词 582/613、技能机制关键词 490/1246；并明确“留空 ≠ 错误”。下方列出最新 10 条应用版本日志与快速更新命令；最近一次更新差异报告为 hasChanges=false。</li>
     <li><strong>更新差异报告</strong>：<code>tools/update_library.py</code> 新增 <code>library_change_report()</code>；每次更新对比旧 <code>generals.json</code>，把新增 / 移除 / 改名武将、字段变化、技能新增 / 移除 / 原文修改等写入 <code>meta.lastUpdateReport</code>，经 build-data 带到页面。当前内置基线没有旧库可对比，面板会明确提示；运行一次真实更新后会自动显示“最近一次更新差异”。报告只记录差异，不评判强弱。</li>
     <li><strong>可信度标识</strong>：技能卡展开后显示“规则推演 · 未人工校订”徽标，并列出判断依据（类型 / 标签 / 机制 / 原文关键词）。自动分析仍不是官方强度榜或人工审阅结论。</li>
     <li><strong>牌 → 技能反向关联</strong>：卡牌详情底部的“技能里提到「杀」”列出技能数与前 12 个相关技能名（如龙胆、武圣…），每个技能旁武将均链接档案；点技能名/“搜索所有含杀的技能”会跨模块进入工具页技能图谱并自动带入搜索。当前【杀】找到 259 个技能名。</li>
@@ -171,15 +171,23 @@ footer { margin-top:25px; color:var(--muted); font-size:12px; text-align:center;
     <li><strong>模式适配提示</strong>：技能卡新增按类型 / 标签给出的思考角度，如主公技在身份场主公最自然、限定技在斗地主/单骑的窗口更短、翻面在长局与快节奏的代价不同。明确标注“自动思考角度 · 非强度评级”，不是模式胜率或梯队。</li>
     <li><strong>书签与学习清单</strong>：技能卡、牌名详情、武将档案均可点“收藏”。首页新增“我的书签与学习单”（目录第 6 项），列出收藏，技能可从首页直接跳到技能图谱；可逐个移除。书签随本地进度保存，也进入 v3 备份 / 恢复。</li>
     <li><strong>Markdown / 打印版导出</strong>：首页书签区提供“导出 Markdown”（含学习概览、书签、全部个人笔记，按武将 / 技能分组）与“导出打印版复习单”（生成 HTML，含书签、笔记、今日到期复习题快照与打印按钮，打开后点打印）。</li>
-    <li><strong>PWA 安装与离线</strong>：新增 <code>manifest.webmanifest</code>、<code>assets/pwa/icon-192.png</code> / <code>icon-512.png</code> 和 <code>sw.js</code>。GitHub Pages（HTTPS）或本地 HTTP 服务下浏览器可安装为独立应用；Service Worker 预缓存应用壳，页面导航网络优先、离线回退缓存首页；CSS/JS 使用 <code>?v=6.9.0</code> 戳。首次安装不提示，已安装后再发现新版本会在页脚提示“刷新即可更新”。直接双击 <code>file://</code> 打开时会跳过 manifest / Service Worker，避免 CORS 报错，其余功能不受影响。</li>
+    <li><strong>PWA 安装与离线</strong>：新增 <code>manifest.webmanifest</code>、<code>assets/pwa/icon-192.png</code> / <code>icon-512.png</code> 和 <code>sw.js</code>。GitHub Pages（HTTPS）或本地 HTTP 服务下浏览器可安装为独立应用；Service Worker 预缓存应用壳，页面导航网络优先、离线回退缓存首页；CSS/JS 使用 <code>?v=6.10.0</code> 戳。首次安装不提示，已安装后再发现新版本会在页脚提示“刷新即可更新”。直接双击 <code>file://</code> 打开时会跳过 manifest / Service Worker，避免 CORS 报错，其余功能不受影响。</li>
     <li><strong>可访问性 / 性能</strong>：新增 <code>prefers-reduced-motion</code>，系统减少动效时关闭平滑滚动与过渡动画；资源继续按需缓存，图片已有 lazy loading。</li>
   </ul>
   <h3>校订配合示例与自动验证（v6.9）</h3>
   <ul>
     <li><strong>校订搭配示例</strong>：技能卡新增“有原文依据与限制 · 非固定组合表”的校订块，只有涉及该技能的条目才出现，其他技能名可点击。共 6 条：<code>仁德→武圣</code>（红牌交给关羽转杀，含两版仁德限制提示）、<code>仁德→激将</code>（主公刘备给蜀将递牌，依赖身份 / 队友）、<code>权御→天恩</code>（按同轮所选权御效果相同 / 不同结算）、<code>乾纲会失去天恩</code>（冲突 / 升级：不能按三个技能同时在场估收益）、<code>天妒×遗计</code>（反例：同将不等于触发链）、<code>制衡×救援</code>（反例：找桃不等于触发救援）。每条都有“配合 / 冲突提醒 / 反例辨析”、前提、注意 / 反例、涉及技能链接；不是固定搭配表，也不能替代官方规则。</li>
-    <li><strong>一键验证</strong>：新增 <code>tools/verify.mjs</code>，在应用目录运行 <code>node tools/verify.mjs</code> 会依次：重建 data.js → 语法检查 → 全量 E2E 并回写 docs/e2e-full.log → 静态检查。当前 E2E <strong>307 条 / 63 张图</strong>；静态检查 13 项，含 lang、skip-link、manifest 图标真实 PNG 尺寸（192 / 512）、SW 版本与 index 资源戳一致、减少动效 / 焦点样式、app.js 370.1 KB ≤500、data.js 2281.1 KB ≤2600、styles.css 289.5 KB ≤400、首屏关键文件合计 2998.4 KB ≤3300。任一失败即非零退出。</li>
+    <li><strong>一键验证</strong>：新增 <code>tools/verify.mjs</code>，在应用目录运行 <code>node tools/verify.mjs</code> 会依次：重建 data.js → 语法检查 → 全量 E2E 并回写 docs/e2e-full.log → 静态检查。当前 E2E <strong>308 条 / 63 张图</strong>；静态检查 13 项，含 lang、skip-link、manifest 图标真实 PNG 尺寸（192 / 512）、SW 版本与 index 资源戳一致、减少动效 / 焦点样式、app.js 381.8 KB ≤500、data.js 2281.4 KB ≤2600、styles.css 294.1 KB ≤400、首屏关键文件合计 3015.2 KB ≤3300。任一失败即非零退出。</li>
     <li><strong>GitHub Actions</strong>：新增 <code>.github/workflows/verify.yml</code>，push main / pull_request / 手动触发时在 windows-latest + Node 24 运行同一脚本，并上传 E2E 日志与截图目录（失败也尝试上传日志）。仍需注意：游戏数据本身的抓取更新是单独的 <code>tools/update_library.py</code> 流程，CI 只做构建与回归，不联网改数据快照。</li>
     <li><strong>更新工具</strong>：v6.9 无数据 / 规则变更，无需改 update_library；v6.7 差异报告机制保留。</li>
+  </ul>
+  <h3>访客记录与数据刷新（v6.10）</h3>
+  <ul>
+    <li><strong>数据已刷新到 2026-12-27</strong>：本次实际联网运行 <code>python tools/update_library.py --refresh</code>，抓取官方 <code>character.sgs</code> / <code>cha_spell.sgs</code> 并重算。结果：全量武将仍 <strong>613</strong>、技能词条 <strong>1246</strong>、不重复技能名 <strong>1048</strong>；新增 0 / 移除 0 / 改名 0 / 字段变化 0 / 技能原文修改 0，<code>hasChanges=false</code>。数据体检“快照”与“最近一次更新差异 · 2026-12-27” 已显示真实报告。</li>
+    <li><strong>访客记录只在自托管 Docker 版可用</strong>：GitHub Pages 是纯静态站，没有写日志的服务端；页面检测不到 Nginx 注入的 <code>shalue-visitor-log</code> meta 时，不显示登录框、不发送访客请求、不采集 IP。自托管版在页面加载时向同源 <code>/api/visits/record</code> POST，由 Nginx 写入真实远端 <code>X-Real-IP</code>（不信任客户端自带 X-Forwarded-For），服务端记录 UTC 时间、IP、当前 hash 路径、UA、来源页。同一标签页会话只记一次，不跟随路由切换重复记；不用 Cookie / 指纹。</li>
+    <li><strong>管理员查看</strong>：启动 <code>docker compose up -d --build</code> 后会同时有 <code>shalue-sgs</code>（web）与 <code>shalue-visits</code>（API，内部 8630）。本地根目录 <code>.env</code> 的 <code>VISITOR_ADMIN_TOKEN</code> 是管理员口令（本地秘密，不提交 GitHub；模板见 <code>.env.example</code>）。打开 <code>http://localhost:8520/#/visitors</code>，输入口令即可看总访问 / 独立 IP / 今日访问 / 最近访问、最近 300 条表（时间按北京时间、IP、路径、UA、来源）、刷新、导出 CSV、退出查看；错误口令 API 返回 401。口令只放 sessionStorage。</li>
+    <li><strong>数据与隐私</strong>：记录保存在 Docker 命名卷 <code>visits_data</code> 的 <code>visits.sqlite3</code>，重建容器不丢；删除该卷会永久清空。IP 属于个人信息，公开分享前请自行做隐私告知 / 评估访问要求，不要公开管理员口令或 CSV。接口 <code>POST /api/visits/record</code> 无需口令（写一条记录，不接受读取），<code>GET /api/visits/list</code> 必须带 <code>X-Visitor-Token</code>。若用公网反向代理，请确认 Nginx 的 <code>$remote_addr</code> 为真实客户端地址并按需调整。</li>
+    <li><strong>验证</strong>：本地 Docker + 无头 Edge 实测——Nginx 注入 meta、页面加载新增一条记录（路径 #/visitors、UA Edge）、错误口令 401、正确口令显示总访问/独立 IP/今日/记录时间、Edge·Windows；记录 IP 为本地 Docker 网关 172.22.0.1（其他设备会显示其真实来源 IP，取决于网络拓扑）。E2E 加 1 条静态站降级断言 → <strong>308 条</strong>；更新工具未改，<code>verify.mjs</code> 通过。</li>
   </ul>
   <h3>数据更新提示</h3>
   <p>页脚与“数据与范围说明”均提供本手册入口；工具页“资料来源与在线参考”中新增了辉弥天野资源站与离线更新工具卡片。</p>
@@ -238,7 +246,7 @@ node tools\e2e.mjs</code></pre>
   <h3>3.1 校验与 E2E</h3>
   <pre><code>node tools\build-data.mjs
 node tools\e2e.mjs</code></pre>
-  <p>本版数据校验通过；E2E <strong>307 条断言全部通过</strong>、63 张运行截图。E2E 需要本机 Edge 与 Node（脚本会启动自己的无头 Edge，不影响正常浏览器）。详见 <a href="验证记录.md">验证记录.md</a> 与 <a href="e2e-full.log">e2e-full.log</a>。</p>
+  <p>本版数据校验通过；E2E <strong>308 条断言全部通过</strong>、63 张运行截图。E2E 需要本机 Edge 与 Node（脚本会启动自己的无头 Edge，不影响正常浏览器）。详见 <a href="验证记录.md">验证记录.md</a> 与 <a href="e2e-full.log">e2e-full.log</a>。</p>
   <h3>3.2 本地 Docker</h3>
   <pre><code>docker compose up -d --build
 docker compose ps
@@ -261,7 +269,7 @@ docker compose ps
   <h3>4.2 命令行 Git（适用于其他电脑）</h3>
   <pre><code>git status
 git add -A
-git commit -m "v6.9: 校订配合示例与自动验证"
+git commit -m "v6.10: 访客记录与数据刷新"
 git push origin main</code></pre>
   <p>首次使用 HTTPS 推送时，用 GitHub Desktop 登录、Git Credential Manager 或临时 PAT 认证；<strong>不要把 PAT 写进 README、脚本、环境变量文件或提交记录</strong>。用完可在 GitHub Tokens 设置里撤销。</p>
   <h3>4.3 如果仓库改名 / 搬家 / 变成自己的 fork</h3>
@@ -308,7 +316,7 @@ https://shawnboo.github.io/shalue-sgs/?v=20261223#/general/g742
     <tr><td><code>tools/update_library.py</code></td><td>全量更新工具（官方配置、筛选、原画下载、引用重算）</td></tr>
     <tr><td><code>tools/build_pinyin_map.py</code></td><td>重建拼音字符表（需要 pypinyin，仅构建时）</td></tr>
     <tr><td><code>tools/enrich_skill_refs.py</code></td><td>引用、技能修改后描述、未点名可获得技能的统一规则与校验辅助</td></tr>
-    <tr><td><code>tools/build-data.mjs</code>, <code>tools/e2e.mjs</code></td><td>数据校验与 307 条无头 Edge E2E</td></tr>
+    <tr><td><code>tools/build-data.mjs</code>, <code>tools/e2e.mjs</code></td><td>数据校验与 308 条无头 Edge E2E</td></tr>
     <tr><td><code>docs/数据来源.md</code>, <code>docs/验证记录.md</code></td><td>字段来源、修复记录、版本边界与测试结果</td></tr>
   </table>
   <ul>
@@ -320,7 +328,7 @@ https://shawnboo.github.io/shalue-sgs/?v=20261223#/general/g742
   <p class="note good">本手册与项目文档是离线 HTML/Markdown，可直接双击打开；链接需联网。最新版仓库与 Pages 链接见页首。</p>
 </section>
 
-<footer>杀略 · 三国杀OL研习台 · 使用与更新手册 v6.9 · 2026-12-27 · 仅供个人学习交流；游戏素材与设定版权归权利人所有。</footer>
+<footer>杀略 · 三国杀OL研习台 · 使用与更新手册 v6.10 · 2026-12-27 · 仅供个人学习交流；游戏素材与设定版权归权利人所有。</footer>
 </main>
 </body>
 </html>

@@ -5,7 +5,10 @@ docs/*
 !docs/使用手册.html
 !docs/验证记录.md
 !docs/数据来源.md
-tools
+tools/*
+!tools/visitor_server.py
+.env
+.env.*
 data-src
 *.zip
 *.log
