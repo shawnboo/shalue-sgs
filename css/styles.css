@@ -2985,3 +2985,52 @@ a.footer-btn { text-decoration: none; }
 .reverse-skill-item .skill-ref-owner { font-size: 9px; }
 .reverse-skill-more { display: inline-flex; align-items: center; gap: 4px; margin-top: 11px; }
 @media (max-width: 680px) { .reverse-skill-block { padding: 14px 13px 12px; } .reverse-skill-block h2 { font-size: 18px; } }
+
+/* ═══════════════════════════════════════════════════════════════
+   v6.8 同名技能差异、模式适配提示、书签与导出
+   ═══════════════════════════════════════════════════════════════ */
+.skill-variant-diff { margin-top: 6px; border: 1px solid var(--line); border-radius: 8px; background: rgba(255, 253, 247, .7); }
+.skill-variant-diff summary { padding: 4px 8px; color: var(--ink-soft); font-size: 9.5px; font-weight: 700; cursor: pointer; }
+.skill-variant-diff summary .skill-diff-add { margin-left: 4px; color: #286449; }
+.skill-variant-diff summary .skill-diff-del { margin-left: 5px; color: var(--cinnabar-deep); }
+.skill-diff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 8px 8px; }
+.skill-diff-grid > div { padding: 6px 7px; border: 1px solid var(--line); border-radius: 7px; background: rgba(255, 255, 255, .35); }
+.skill-diff-grid h5 { margin: 0 0 3px; color: var(--ink-mute); font: 700 9px/1.5 var(--font-body); }
+.skill-diff-grid p { margin: 0; color: var(--ink-soft); font-size: 10px; line-height: 1.85; }
+.skill-diff-grid del { padding: 0 1px; border-radius: 3px; background: rgba(178, 56, 40, .16); color: #8c2b20; text-decoration: line-through; text-decoration-thickness: 1px; }
+.skill-diff-grid ins { padding: 0 1px; border-radius: 3px; background: rgba(47, 125, 88, .17); color: #15553a; text-decoration: none; }
+.skill-mode-hints { margin-top: 8px; padding: 0 10px 6px; border: 1px dashed rgba(46, 100, 83, .25); border-radius: 10px; background: rgba(47, 115, 104, .045); }
+.skill-mode-hints h4 { margin: 8px 0 3px; color: #2d6657; font-family: var(--font-serif); font-size: 12px; }
+.skill-mode-hints h4 small { margin-left: 4px; color: var(--ink-mute); font-family: var(--font-body); font-size: 9px; font-weight: 400; }
+.skill-mode-hints ul { margin: 0; padding-left: 1.2em; color: var(--ink-soft); font-size: 10px; line-height: 1.8; }
+.skill-bookmark-btn { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; padding: 3px 8px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 252, 245, .68); color: var(--ink-soft); font: inherit; font-size: 10px; line-height: 1.6; cursor: pointer; }
+.skill-bookmark-btn:hover { color: var(--cinnabar-deep); border-color: rgba(168, 59, 46, .28); }
+.skill-bookmark-btn.is-bookmarked { border-color: rgba(154, 114, 47, .34); background: rgba(189, 146, 77, .14); color: #765723; }
+.btn.skill-bookmark-btn { margin-top: 0; justify-content: center; padding: 8px 12px; font-size: 10.5px; }
+
+.home-bookmarks { margin: 22px 0 0; padding: 23px 27px 20px; border: 1px solid var(--line); border-radius: 23px; background: radial-gradient(circle at 100% 0%, rgba(190, 153, 87, .12), transparent 36%), rgba(255, 252, 245, .65); box-shadow: var(--shadow-sm); }
+.home-bookmarks-head { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 10px 18px; }
+.home-bookmarks-head h2 { margin: 3px 0 4px; font-family: var(--font-serif); font-size: 25px; }
+.home-bookmarks-head h2 small { margin-left: 6px; color: var(--ink-mute); font-family: var(--font-body); font-size: 11px; font-weight: 400; }
+.home-bookmarks-head p { max-width: 760px; margin: 0; color: var(--ink-mute); font-size: 11px; line-height: 1.8; }
+.bookmark-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.bookmark-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 13px; }
+.bookmark-item { display: flex; align-items: center; gap: 6px; min-width: 0; padding: 6px 8px; border: 1px solid var(--line); border-radius: 9px; background: rgba(255, 253, 247, .7); }
+.bookmark-type { flex-shrink: 0; padding: 1px 5px; border-radius: 5px; background: rgba(47, 115, 104, .085); color: #2d6657; font-size: 9px; line-height: 1.65; }
+.bookmark-open { flex: 1; min-width: 0; overflow: hidden; padding: 0; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 11px; font-weight: 700; text-align: left; text-decoration: none; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+.bookmark-open:hover { color: var(--cinnabar-deep); }
+.bookmark-remove { display: inline-flex; flex-shrink: 0; padding: 2px; border: 0; border-radius: 50%; background: transparent; color: var(--ink-mute); cursor: pointer; }
+.bookmark-remove:hover { background: rgba(168, 59, 46, .08); color: var(--cinnabar-deep); }
+.bookmark-empty { margin: 13px 0 0; padding: 12px 14px; border: 1px dashed var(--line); border-radius: 11px; color: var(--ink-mute); font-size: 10.5px; line-height: 1.8; }
+@media (max-width: 900px) { .bookmark-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 680px) {
+  .skill-diff-grid { grid-template-columns: 1fr; }
+  .home-bookmarks { padding: 18px 15px 15px; }
+  .bookmark-grid { grid-template-columns: 1fr; }
+  .bookmark-actions { width: 100%; }
+  .bookmark-actions .btn { flex: 1 1 180px; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}

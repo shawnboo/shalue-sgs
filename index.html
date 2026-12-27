@@ -4,18 +4,43 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17231f">
-  <meta name="description" content="杀略：三国杀OL三国百科全书研习台。160张主题绘卷牌面军争牌堆、613位全量已上线武将、1246个技能词条；20个历史节点、9篇深度专题、42个典故与演义辨析、全量人物志覆盖613位武将、12项当代三国重述；牌阵新增“按牌名看花色点数”，逐牌列明花色、点数和重复张数；统计页修复点数柱状图与标题重叠。工具页技能图谱新增“技阵”：10 类型 × 13 标签共 130 格分布可点击筛选；技能卡摘要的武将名直接链接档案。v6.6 新增 Ctrl+K 全局搜索（牌名/武将/技能/机制/文史）与间隔复习（1→3→7→15→30→60天）。v6.7 新增数据体检（5 项完整度 / 快照 / 版本日志 / 更新差异报告）、技能分析可信度标识与卡牌→技能反向关联。每模块带吸顶浮动目录与全页检索，支持模式雷达图、错题本与进度备份。">
+  <meta name="description" content="杀略：三国杀OL三国百科全书研习台。160张主题绘卷牌面军争牌堆、613位全量已上线武将、1246个技能词条；20个历史节点、9篇深度专题、42个典故与演义辨析、全量人物志覆盖613位武将、12项当代三国重述；牌阵新增“按牌名看花色点数”，逐牌列明花色、点数和重复张数；统计页修复点数柱状图与标题重叠。工具页技能图谱新增“技阵”：10 类型 × 13 标签共 130 格分布可点击筛选；技能卡摘要的武将名直接链接档案。v6.6 新增 Ctrl+K 全局搜索（牌名/武将/技能/机制/文史）与间隔复习（1→3→7→15→30→60天）。v6.7 新增数据体检（5 项完整度 / 快照 / 版本日志 / 更新差异报告）、技能分析可信度标识与卡牌→技能反向关联。v6.8 新增同名技能逐字差异、模式提示、技能/牌名/武将书签与 Markdown/打印复习单，并支持 PWA 离线安装。每模块带吸顶浮动目录与全页检索，支持模式雷达图、错题本与进度备份。">
   <title>杀略 · 三国百科全书 · 三国杀OL研习台</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="css/styles.css?v=6.7.0">
-  <script defer src="js/data.js?v=6.7.0"></script>
-  <script defer src="js/app.js?v=6.7.0"></script>
+  <script>if (/^https?:$/.test(location.protocol)) { var manifestLink = document.createElement('link'); manifestLink.rel = 'manifest'; manifestLink.href = 'manifest.webmanifest'; document.head.appendChild(manifestLink); }</script>
+  <link rel="apple-touch-icon" href="assets/pwa/icon-192.png">
+  <link rel="stylesheet" href="css/styles.css?v=6.8.0">
+  <script defer src="js/data.js?v=6.8.0"></script>
+  <script defer src="js/app.js?v=6.8.0"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
   <div id="app"></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <div id="modal-root"></div>
+  <script>
+    if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+      window.addEventListener('load', function () {
+        var hadController = !!navigator.serviceWorker.controller;
+        navigator.serviceWorker.register('./sw.js').then(function (reg) {
+          reg.addEventListener('updatefound', function () {
+            var next = reg.installing;
+            if (!next) return;
+            next.addEventListener('statechange', function () {
+              if (next.state === 'installed' && hadController) {
+                var toast = document.getElementById('toast');
+                if (toast) {
+                  toast.textContent = '发现新版本，刷新页面即可更新。';
+                  toast.classList.add('is-show');
+                  setTimeout(function () { toast.classList.remove('is-show'); }, 5000);
+                }
+              }
+            });
+          });
+        }).catch(function () {});
+      });
+    }
+  </script>
   <noscript>
     <div style="padding:32px;text-align:center;font-family:Microsoft YaHei,sans-serif">
       杀略需要启用 JavaScript 才能运行。请在浏览器设置中允许本页面的脚本后重新打开。

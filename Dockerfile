@@ -12,7 +12,7 @@ LABEL org.opencontainers.image.title="Shalue - Sanguosha OL Study Desk" \
 COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
 
 # 仅复制静态站点必要的文件（.dockerignore 会排除文档截图、工具与源数据）
-COPY index.html favicon.svg /usr/share/nginx/html/
+COPY index.html favicon.svg manifest.webmanifest sw.js /usr/share/nginx/html/
 COPY css/ /usr/share/nginx/html/css/
 COPY js/ /usr/share/nginx/html/js/
 COPY assets/ /usr/share/nginx/html/assets/

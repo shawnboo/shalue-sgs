@@ -282,7 +282,7 @@
       inlineAnswers: {}, quizStats: { cards: freshStats(), skills: freshStats(), mixed: freshStats(), mistakes: freshStats(), review: freshStats() },
       lastVisited: null, daily: defaultDaily(), anchorIndex: 0,
       customGenerals: [], notes: {}, mistakeBook: {}, mistakeCleared: 0,
-      reviewBook: {}, recentOpens: []
+      reviewBook: {}, recentOpens: [], bookmarks: []
     };
   }
   function loadStudy() {
@@ -303,6 +303,7 @@
       s.mistakeCleared = Math.max(0, Math.floor(Number(parsed.mistakeCleared) || 0));
       s.reviewBook = parsed.reviewBook && typeof parsed.reviewBook === 'object' && !Array.isArray(parsed.reviewBook) ? parsed.reviewBook : {};
       s.recentOpens = Array.isArray(parsed.recentOpens) ? parsed.recentOpens.filter((k) => typeof k === 'string').slice(0, 12) : [];
+      s.bookmarks = Array.isArray(parsed.bookmarks) ? parsed.bookmarks.filter((b) => b && typeof b.key === 'string' && typeof b.title === 'string').slice(0, 200) : [];
       for (const mode of Object.keys(MODE_META)) s.quizStats[mode] = { ...freshStats(), ...(parsed.quizStats && parsed.quizStats[mode] ? parsed.quizStats[mode] : {}) };
       s.lastVisited = parsed.lastVisited && typeof parsed.lastVisited === 'object' ? parsed.lastVisited : null;
       s.anchorIndex = Number.isInteger(parsed.anchorIndex) ? parsed.anchorIndex : 0;
@@ -341,6 +342,22 @@
     const i = list.indexOf(id);
     if (i >= 0) { list.splice(i, 1); return false; }
     list.push(id); return true;
+  }
+  function isBookmarked(key) { return (study.bookmarks || []).some((b) => b.key === key); }
+  function toggleBookmark(entry) {
+    if (!Array.isArray(study.bookmarks)) study.bookmarks = [];
+    const at = study.bookmarks.findIndex((b) => b.key === entry.key);
+    if (at >= 0) { study.bookmarks.splice(at, 1); saveStudy(); return false; }
+    study.bookmarks.push({ ...entry, at: new Date().toISOString() });
+    saveStudy();
+    return true;
+  }
+  function updateBookmarkButton(el, added, onLabel, offLabel) {
+    if (!el) return;
+    el.classList.toggle('is-bookmarked', added);
+    el.setAttribute('aria-pressed', String(added));
+    const label = el.querySelector('.bookmark-label');
+    if (label) label.textContent = added ? onLabel : offLabel;
   }
   function dayNumber() {
     const now = new Date();
@@ -1211,7 +1228,8 @@
       { id: 'homeDesks', label: '三张桌案' },
       { id: 'homeCulture', label: '文史百科' },
       { id: 'homeTools', label: '离线工具' },
-      { id: 'homeStudy', label: '今日一诀 · 研习册' }
+      { id: 'homeStudy', label: '今日一诀 · 研习册' },
+      { id: 'homeBookmarks', label: '我的书签 · 导出' }
     ];
 
     return `<div class="home-page container">
@@ -1359,7 +1377,64 @@
           </div>
         </aside>
       </section>
+      ${renderHomeBookmarks()}
     </div>`;
+  }
+
+  function renderHomeBookmarks() {
+    const marks = Array.isArray(study.bookmarks) ? study.bookmarks : [];
+    const cardsMarkup = marks.map((b) => {
+      const open = b.kind === 'skill'
+        ? `<button type="button" class="bookmark-open" data-skill-query="${esc(b.value || b.title)}">${esc(b.title)} ${icon('arrowRight', 13)}</button>`
+        : `<a class="bookmark-open" href="${esc(b.route || '#/home')}">${esc(b.title)} ${icon('arrowRight', 13)}</a>`;
+      return `<article class="bookmark-item"><span class="bookmark-type">${esc(b.type || '条目')}</span>${open}<button type="button" class="bookmark-remove" data-action="remove-bookmark" data-key="${esc(b.key)}" aria-label="移除书签 ${esc(b.title)}">${icon('close', 13)}</button></article>`;
+    }).join('');
+    const notesCount = Object.values(study.notes || {}).filter((v) => String(v).trim()).length;
+    return `<section class="home-bookmarks" id="homeBookmarks" aria-labelledby="homeBookmarksTitle">
+      <div class="home-bookmarks-head"><div><span class="kicker">MY LIST · PERSONAL STUDY</span><h2 id="homeBookmarksTitle">我的书签与学习单 <small>${marks.length} 个收藏</small></h2><p>遇到想再看的技能、牌名或武将，点“收藏”收进这里。到期复习 <b>${reviewDueEntries().length}</b> 题 · 已写笔记 <b>${notesCount}</b> 条 · 可导出 Markdown 或打印版复习单。</p></div><div class="bookmark-actions"><button type="button" class="btn btn-outline btn-small" data-action="export-study-markdown">${icon('download', 15)} 导出 Markdown</button><button type="button" class="btn btn-outline btn-small" data-action="export-study-sheet">${icon('book', 15)} 导出打印版复习单</button></div></div>
+      ${marks.length ? `<div class="bookmark-grid">${cardsMarkup}</div>` : '<p class="bookmark-empty">还没有收藏。打开技能卡、牌名详情或武将档案，点“收藏”即可加入自己的学习清单；收藏会随学习进度一起备份。</p>'}
+    </section>`;
+  }
+  function studyNotesMarkdown() {
+    const lines = ['# 杀略 · 个人研习笔记', '', `导出日期：${todayKey()}`, '', '## 学习概览', ''];
+    lines.push(`- 已识牌名：${study.viewedCards.length} / ${cards.length}`);
+    lines.push(`- 已读武将：${study.viewedGenerals.length} / ${GENERALS.length}`);
+    lines.push(`- 已掌握武将：${study.masteredGenerals.length}；已熟记牌名：${study.masteredCards.length}`);
+    lines.push(`- 间隔复习：今日到期 ${reviewDueEntries().length}；已排期 ${reviewEntries().length}；错题本 ${mistakeCount()}`);
+    const marks = Array.isArray(study.bookmarks) ? study.bookmarks : [];
+    lines.push('', '## 我的书签', '');
+    if (marks.length) for (const b of marks) lines.push(`- 【${b.type}】${b.title}`);
+    else lines.push('- （暂无书签）');
+    lines.push('', '## 我的笔记', '');
+    const notes = Object.entries(study.notes || {}).filter(([, v]) => String(v).trim()).sort(([a], [b]) => a.localeCompare(b));
+    if (!notes.length) lines.push('- （暂无笔记）');
+    for (const [key, raw] of notes) {
+      let heading = key;
+      if (key.startsWith('g:')) heading = `武将 · ${(GENERAL_BY_ID.get(key.slice(2)) || {}).name || key.slice(2)}`;
+      else if (key.startsWith('s:')) { const parts = key.slice(2).split('::'); heading = `技能 · ${(GENERAL_BY_ID.get(parts[0]) || {}).name || parts[0]} · ${parts[1] || ''}`; }
+      lines.push('', `### ${heading}`, '', String(raw).trim());
+    }
+    lines.push('', '---', '', '由杀略 · 三国杀OL研习台导出；仅供个人学习。');
+    return lines.join('\n');
+  }
+  function printableStudySheetHtml() {
+    const notes = Object.entries(study.notes || {}).filter(([, v]) => String(v).trim());
+    const marks = Array.isArray(study.bookmarks) ? study.bookmarks : [];
+    const noteHtml = notes.map(([key, raw]) => {
+      let heading = key;
+      if (key.startsWith('g:')) heading = `武将 · ${(GENERAL_BY_ID.get(key.slice(2)) || {}).name || key.slice(2)}`;
+      else if (key.startsWith('s:')) { const parts = key.slice(2).split('::'); heading = `技能 · ${(GENERAL_BY_ID.get(parts[0]) || {}).name || parts[0]} · ${parts[1] || ''}`; }
+      return `<section><h3>${esc(heading)}</h3><p>${esc(String(raw).trim()).replace(/\n/g, '<br>')}</p></section>`;
+    }).join('');
+    return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>杀略 · 复习单 ${esc(todayKey())}</title><style>@page{size:A4;margin:16mm}body{margin:0;color:#2a302b;font:14px/1.8 "Microsoft YaHei",sans-serif;background:#fff}h1{font:800 26px/1.4 SimSun,serif;margin:0 0 4px}h2{font:800 18px/1.5 SimSun,serif;border-bottom:1px solid #c9b797;padding-bottom:4px;margin:22px 0 8px}.top{color:#776d5d;font-size:12px}.stats{display:flex;gap:18px;flex-wrap:wrap;margin:8px 0}.stats span{padding:2px 10px;border:1px solid #cfc1a8;border-radius:99px}ul{margin:4px 0;padding-left:1.3em}section{break-inside:avoid;margin-bottom:8px}h3{font:700 14px/1.6 SimSun,serif;margin:8px 0 2px}h3+p{margin:0 0 6px}@media print{.no-print{display:none}}button{position:fixed;right:18px;top:14px;padding:8px 14px;border:0;border-radius:999px;background:#244b3d;color:#fff;cursor:pointer}</style></head><body><button class="no-print" onclick="window.print()">打印复习单</button><h1>杀略 · 复习单</h1><div class="top">${esc(todayKey())} · 杀略 · 三国杀OL研习台 · 仅供个人学习</div><div class="stats"><span>已熟记牌名 ${study.masteredCards.length}</span><span>已掌握武将 ${study.masteredGenerals.length}</span><span>今日到期复习 ${reviewDueEntries().length}</span><span>错题 ${mistakeCount()}</span><span>书签 ${marks.length}</span></div><h2>我的书签</h2>${marks.length ? `<ul>${marks.map((b) => `<li>【${esc(b.type || '条目')}】${esc(b.title)}</li>`).join('')}</ul>` : '<p>暂无书签。</p>'}<h2>我的笔记</h2>${noteHtml || '<p>暂无笔记。</p>'}<h2>今日到期复习</h2>${reviewDueEntries().length ? `<ul>${reviewDueEntries().slice(0, 20).map((r) => `<li>${esc(r.prompt).replace(/\n/g, ' ')}</li>`).join('')}</ul>` : '<p>今天没有到期复习题。</p>'}</body></html>`;
+  }
+  function exportStudyMarkdown() {
+    downloadBlob(`杀略-学习笔记-${todayKey()}.md`, studyNotesMarkdown(), 'text/markdown');
+    showToast('已生成 Markdown 学习笔记（含书签与个人笔记）');
+  }
+  function exportStudySheet() {
+    downloadBlob(`杀略-复习单-${todayKey()}.html`, printableStudySheetHtml(), 'text/html');
+    showToast('已生成打印版复习单：打开 HTML 后点“打印复习单”');
   }
 
   // ───────────────────────────── 牌堆图谱：筛选、图鉴、牌阵、统计 ─────────────────────────────
@@ -1725,7 +1800,7 @@
       <div class="card-detail-layout">
         <aside class="card-detail-aside">
           <div class="card-tile card-tile-large tone-${toneOf(card)}" aria-label="${esc(card.name)}的牌名卡片">${cardTileInner(card, true)}</div>
-          <div class="detail-actions"><button type="button" class="btn ${mastered ? 'btn-gold is-mastered' : 'btn-primary'}" data-action="toggle-mastered-card" data-id="${card.id}">${icon(mastered ? 'check' : 'book', 17)} ${mastered ? '已熟记 · 点击取消' : '标记为已熟记'}</button></div>
+          <div class="detail-actions"><button type="button" class="btn ${mastered ? 'btn-gold is-mastered' : 'btn-primary'}" data-action="toggle-mastered-card" data-id="${card.id}">${icon(mastered ? 'check' : 'book', 17)} ${mastered ? '已熟记 · 点击取消' : '标记为已熟记'}</button><button type="button" class="btn btn-outline skill-bookmark-btn ${isBookmarked(`card:${card.id}`) ? 'is-bookmarked' : ''}" data-action="toggle-card-bookmark" data-id="${card.id}" aria-pressed="${isBookmarked(`card:${card.id}`)}">${icon('book', 15)}<span class="bookmark-label">${isBookmarked(`card:${card.id}`) ? '已收藏牌名' : '收藏牌名'}</span></button></div>
           <p class="aside-note">${mastered ? '这张牌已收入你的熟记清单，首页的已掌握统计会同步更新。' : '看完规则与位置后，点一下标记，帮助自己追踪进度。'}</p>
           <p class="aside-art-note">${icon('spark', 13)} 主题绘卷牌面：插画取自本应用收录的官方武将 / 皮肤原画，并非游戏内原版牌面。</p>
         </aside>
@@ -2329,6 +2404,7 @@
           <div class="gh-keywords"><span class="gh-keyword-main">${g.skills.map((s) => esc(s.name)).join(' · ')}</span>${mechNames.map((m) => `<span># ${esc(m)}</span>`).join('')}</div>
           <div class="gh-actions">
             <button type="button" class="btn ${mastered ? 'btn-gold is-mastered' : 'btn-gold'}" data-action="toggle-mastered-general" data-id="${g.id}">${icon(mastered ? 'check' : 'book', 17)} ${mastered ? `已掌握 ${esc(g.name)}` : '标记为已掌握'}</button>
+            <button type="button" class="btn btn-ghost-light skill-bookmark-btn ${isBookmarked(`general:${g.id}`) ? 'is-bookmarked' : ''}" data-action="toggle-general-bookmark" data-id="${g.id}" aria-pressed="${isBookmarked(`general:${g.id}`)}">${icon('book', 16)}<span class="bookmark-label">${isBookmarked(`general:${g.id}`) ? '已收藏武将' : '收藏武将'}</span></button>
             <a class="btn btn-ghost-light" href="#notesSection" data-scroll-target="notesSection">写我的心得 ${icon('arrowRight', 16)}</a>
             ${g.sourceId === 606 ? `<a class="btn btn-ghost-light" href="#/tools">${icon('map', 16)} 十六州路线工具</a>` : ''}
             ${g.custom ? `<button type="button" class="btn btn-ghost-light" data-action="open-workshop" data-mode="edit" data-id="${g.id}">${icon('edit', 15)} 编辑</button><button type="button" class="btn btn-ghost-light btn-danger-ghost" data-action="delete-custom-general" data-id="${g.id}">${icon('trash', 15)} 删除</button>` : ''}
@@ -2639,7 +2715,7 @@
       viewedGenerals: study.viewedGenerals, masteredGenerals: study.masteredGenerals,
       inlineAnswers: study.inlineAnswers, quizStats: study.quizStats,
       mistakeBook: study.mistakeBook, mistakeCleared: study.mistakeCleared || 0,
-      reviewBook: study.reviewBook, recentOpens: study.recentOpens
+      reviewBook: study.reviewBook, recentOpens: study.recentOpens, bookmarks: study.bookmarks
     };
   }
   function restoreProgress(progress) {
@@ -2687,6 +2763,10 @@
     }
     if (Array.isArray(progress.recentOpens)) {
       study.recentOpens = progress.recentOpens.filter((k) => typeof k === 'string').slice(0, 10);
+      changed = true;
+    }
+    if (Array.isArray(progress.bookmarks)) {
+      study.bookmarks = progress.bookmarks.filter((b) => b && typeof b.key === 'string' && typeof b.title === 'string').slice(0, 200);
       changed = true;
     }
     if (Number.isFinite(Number(progress.mistakeCleared))) {
@@ -3763,6 +3843,7 @@
       family.cons = skillFamilyCons(family);
       family.tips = battleSkillTips({ rule: family.ruleText, kind: family.kindTokens.join(' · '), timing: [...new Set(family.variants.flatMap((v) => v.timings))].join(' / ') })
         .filter((tip) => !/^(锁定技|限定技|觉醒技|主公技|转换技)/.test(tip)).slice(0, 2);
+      family.modeHints = skillModeHints(family);
     }
     families.sort((a, b) => a.name.localeCompare(b.name, 'zh-Hans-CN'));
     families.forEach((f, i) => { f.index = i; });
@@ -3818,6 +3899,41 @@
     family._same = rows.slice(0, 4);
     return family._same;
   }
+  function diffSkillRules(base, next) {
+    const n = base.length, m = next.length;
+    const dp = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+    for (let i = n - 1; i >= 0; i -= 1) for (let j = m - 1; j >= 0; j -= 1) {
+      dp[i][j] = base[i] === next[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+    }
+    const ops = [];
+    const push = (type, ch) => { const last = ops[ops.length - 1]; if (last && last.type === type) last.text += ch; else ops.push({ type, text: ch }); };
+    let i = 0, j = 0;
+    while (i < n || j < m) {
+      if (i < n && j < m && base[i] === next[j]) { push('same', base[i]); i += 1; j += 1; }
+      else if (j < m && (i === n || dp[i][j + 1] >= dp[i + 1][j])) { push('add', next[j]); j += 1; }
+      else { push('del', base[i]); i += 1; }
+    }
+    let baseHtml = '', nextHtml = '', added = 0, removed = 0;
+    for (const op of ops) {
+      if (op.type === 'same') { const text = esc(op.text); baseHtml += text; nextHtml += text; }
+      else if (op.type === 'del') { baseHtml += `<del>${esc(op.text)}</del>`; removed += op.text.length; }
+      else { nextHtml += `<ins>${esc(op.text)}</ins>`; added += op.text.length; }
+    }
+    return { baseHtml, nextHtml, added, removed };
+  }
+  function skillModeHints(family) {
+    const kinds = family.kindTokens, tags = family.tags;
+    const hints = [];
+    if (kinds.includes('主公技')) hints.push('身份场主公：这是最自然的舞台；其他身份 / 斗地主等模式通常不能按“主公技满收益”估计，需看具体模式规则与座次。');
+    if (kinds.includes('限定技') || tags.includes('限定')) hints.push('斗地主 / 单骑等节奏快的模式：限定窗口更短、留给关键回合；身份场 / 国战等拉锯局可多等更稳的时机。');
+    if (tags.includes('翻面')) hints.push('身份场 / 国战等长局：翻面可用来组织轮次；斗地主等快节奏里少一回合行动的代价通常更重。');
+    if (tags.includes('判定')) hints.push('各模式牌堆、改判手段不同：不要把判定收益写成确定值；关键前先留后手。');
+    if (tags.includes('过牌') || tags.includes('转化')) hints.push('斗地主 / 单骑更看单回合节奏：过牌与转化更容易立刻变成可用牌；身份场还要把身份、队友与团队收益一起算。');
+    if (tags.includes('回复')) hints.push('身份 / 国战拉锯：回复能换回血线与后续行动；快节奏模式中少一次行动回血，未必换得回节奏。');
+    if (tags.includes('伤害') || tags.includes('次数/距离')) hints.push('集火、爆发位或残局更看重伤害与攻击范围；但实际强度仍取决于座次、距离、牌序与将池。');
+    if (!hints.length) hints.push('模式适配取决于身份、座次、将池与牌序；本工具只给思考角度，不提供模式胜率或梯队。');
+    return [...new Set(hints)].slice(0, 3);
+  }
   function scoreSkillFamilySearch(family, query) {
     const q = query.toLowerCase();
     const name = family.name.toLowerCase();
@@ -3844,7 +3960,11 @@
     const similar = getSimilarSkillFamilies(family);
     const synergy = getSynergySkillFamilies(family);
     const same = getSameGeneralSkills(family);
-    const variants = family.variants.map((v) => `<div class="skill-variant-block"><div class="skill-variant-owners">${v.owners.map((g) => `<a href="#/general/${g.id}">${esc(g.name)}</a>`).join('')}<span>${esc([...new Set(v.kinds.filter(Boolean))].join(' · '))} · ${esc([...new Set(v.timings)].join(' / '))}</span></div><p>${esc(v.rule)}</p></div>`).join('');
+    const variants = family.variants.map((v, vi) => {
+      const delta = vi > 0 ? diffSkillRules(family.variants[0].rule, v.rule) : null;
+      const diffHtml = delta ? `<details class="skill-variant-diff"><summary>对比第 1 版原文 <span class="skill-diff-add">+${delta.added} 字</span><span class="skill-diff-del">−${delta.removed} 字</span></summary><div class="skill-diff-grid"><div><h5>第 1 版 · ${esc(family.variants[0].owners.map((g) => g.name).join(' / '))}</h5><p>${delta.baseHtml}</p></div><div><h5>本版 · ${esc(v.owners.map((g) => g.name).join(' / '))}</h5><p>${delta.nextHtml}</p></div></div></details>` : '';
+      return `<div class="skill-variant-block"><div class="skill-variant-owners">${v.owners.map((g) => `<a href="#/general/${g.id}">${esc(g.name)}</a>`).join('')}<span>${esc([...new Set(v.kinds.filter(Boolean))].join(' · '))} · ${esc([...new Set(v.timings)].join(' / '))}</span></div><p>${esc(v.rule)}</p>${diffHtml}</div>`;
+    }).join('');
     const similarHtml = similar.length ? `<ul class="skill-ref-list">${similar.map((x) => `<li><button type="button" class="skill-ref-name" data-skill-query="${esc(x.family.name)}">${esc(x.family.name)}</button><span class="skill-ref-owner">${skillOwnerLinks(x.family.owners.slice(0, 3))}${x.family.owners.length > 3 ? ' …' : ''}</span><small>${esc(x.sharedTags.length ? `同带：${x.sharedTags.join(' / ')}` : x.sharedMechanics.length ? `同机制：${x.sharedMechanics.join(' / ')}` : `同关键词：${x.sharedKeywords.join(' / ')}`)}</small></li>`).join('')}</ul>` : '<p class="skill-ref-empty">暂未找到足够相似的技能，可点开原文与其他技能名对照。</p>';
     const synergyHtml = synergy.length ? `<ul class="skill-ref-list">${synergy.map((x) => `<li><button type="button" class="skill-ref-name" data-skill-query="${esc(x.family.name)}">${esc(x.family.name)}</button><span class="skill-ref-owner">${skillOwnerLinks(x.family.owners.slice(0, 2))}${x.family.owners.length > 2 ? ' …' : ''}</span><small>互补标签：${esc(x.hits.join(' / '))}</small></li>`).join('')}</ul>` : '<p class="skill-ref-empty">标签较少，暂无可靠的标签互补候选。</p>';
     const sameHtml = same.length ? `<ul class="skill-ref-list same-kit">${same.map((x) => `<li><span class="skill-ref-owner"><a href="#/general/${x.general.id}">${esc(x.general.name)}</a></span><button type="button" class="skill-ref-name" data-skill-query="${esc(x.skill.name)}">${esc(x.skill.name)}</button><small>${esc(x.skill.timing || '同将技能')}</small></li>`).join('')}</ul>` : '<p class="skill-ref-empty">这是该武将唯一的技能，或没有可列出的同将技能。</p>';
@@ -3853,11 +3973,13 @@
       <div class="skill-atlas-body">
         <div class="skill-atlas-section"><h4>技能原文 · ${family.variants.length} 个版本</h4>${variants}${family.mechanics.length ? `<p class="skill-atlas-mechanics">机制关键词：${family.mechanics.map((m) => `<span>${esc(m)}</span>`).join(' ')}</p>` : ''}</div>
         <div class="skill-trust-row" data-trust="auto"><span class="skill-trust-badge">规则推演 · 未人工校订</span><span class="skill-trust-evidence">判断依据：类型「${esc(family.kindTokens.join(' / '))}」${family.tags.length ? ` · 标签「${esc(family.tags.join(' / '))}」` : ''}${family.mechanics.length ? ` · 机制「${esc(family.mechanics.slice(0, 6).join(' / '))}」` : ''} · 原文关键词</span></div>
+        <button type="button" class="skill-bookmark-btn ${isBookmarked(`skill:${family.name}`) ? 'is-bookmarked' : ''}" data-action="toggle-skill-bookmark" data-skill="${esc(family.name)}" aria-pressed="${isBookmarked(`skill:${family.name}`)}">${icon('book', 14)}<span class="bookmark-label">${isBookmarked(`skill:${family.name}`) ? '已收藏技能' : '收藏技能'}</span></button>
         <div class="skill-atlas-two-col">
           <section class="skill-atlas-analysis"><h4>可取之处</h4><ul>${family.pros.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></section>
           <section class="skill-atlas-analysis is-caution"><h4>注意与代价</h4><ul>${family.cons.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></section>
         </div>
         ${family.tips.length ? `<div class="skill-atlas-tips"><h4>使用提示</h4><ul>${family.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>` : ''}
+        <div class="skill-mode-hints"><h4>模式适配提示 <small>自动思考角度 · 非强度评级</small></h4><ul>${family.modeHints.map((h) => `<li>${esc(h)}</li>`).join('')}</ul></div>
         <div class="skill-atlas-related">
           <section><h4>同将技能</h4>${sameHtml}</section>
           <section><h4>类似技能</h4>${similarHtml}</section>
@@ -3922,6 +4044,7 @@
     </div>`;
   }
   const APP_RELEASE_LOG = [
+    { version: 'v6.8', date: '2026-12-27', title: '差异高亮、书签与 PWA', items: ['同名技能原文逐字差异（并排 del / ins）、模式适配提示', '技能 / 牌名 / 武将书签、首页学习清单、Markdown 与打印版复习单、PWA 离线壳'] },
     { version: 'v6.7', date: '2026-12-27', title: '数据体检与反向关联', items: ['五项数据完整度、快照日期、应用版本日志与更新差异报告机制', '技能分析标注“规则推演 · 未人工校订”及依据；卡牌详情反查提到它的技能'] },
     { version: 'v6.6', date: '2026-12-27', title: '全局搜索与间隔复习', items: ['Ctrl+K 统一检索 8 类索引、类型筛选与最近访问', '间隔复习 1→3→7→15→30→60 天排期，今日到期队列'] },
     { version: 'v6.5', date: '2026-12-25', title: '技阵与武将直达', items: ['技能图谱新增类型×标签技阵（10×13 热力矩阵）', '技能卡摘要相关武将全部链接到档案'] },
@@ -4231,6 +4354,40 @@
     switch (action) {
       case 'open-about': openAbout(); break;
       case 'open-global-search': openGlobalSearch(); break;
+      case 'toggle-skill-bookmark': {
+        const name = actionEl.dataset.skill || '';
+        const added = toggleBookmark({ key: `skill:${name}`, type: '技能', title: name, route: '#/tools', kind: 'skill', value: name });
+        updateBookmarkButton(actionEl, added, '已收藏技能', '收藏技能');
+        showToast(added ? `已收藏技能「${name}」` : `已移除技能「${name}」`);
+        break;
+      }
+      case 'toggle-card-bookmark': {
+        const id = actionEl.dataset.id || '';
+        const card = CARD_BY_ID.get(id);
+        if (card) {
+          const added = toggleBookmark({ key: `card:${id}`, type: '牌名', title: card.name, route: `#/card/${id}`, kind: 'card', value: id });
+          updateBookmarkButton(actionEl, added, '已收藏牌名', '收藏牌名');
+          showToast(added ? `已收藏牌名「${card.name}」` : `已移除牌名「${card.name}」`);
+        }
+        break;
+      }
+      case 'toggle-general-bookmark': {
+        const id = actionEl.dataset.id || '';
+        const g = GENERAL_BY_ID.get(id);
+        if (g) {
+          const added = toggleBookmark({ key: `general:${id}`, type: '武将', title: g.name, route: `#/general/${id}`, kind: 'general', value: id });
+          updateBookmarkButton(actionEl, added, '已收藏武将', '收藏武将');
+          showToast(added ? `已收藏武将「${g.name}」` : `已移除武将「${g.name}」`);
+        }
+        break;
+      }
+      case 'remove-bookmark': {
+        const key = actionEl.dataset.key || '';
+        if (Array.isArray(study.bookmarks)) { study.bookmarks = study.bookmarks.filter((b) => b.key !== key); saveStudy(); rerenderPreserve(); showToast('已移除书签'); }
+        break;
+      }
+      case 'export-study-markdown': exportStudyMarkdown(); break;
+      case 'export-study-sheet': exportStudySheet(); break;
       case 'close-modal': closeModal(); break;
       case 'scroll-top': window.scrollTo({ top: 0, behavior: 'smooth' }); break;
       case 'clear-culture-search': {

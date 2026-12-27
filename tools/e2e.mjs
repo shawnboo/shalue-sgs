@@ -197,6 +197,9 @@ async function main() {
   await click('[data-action="toggle-mastered-card"]');
   check((await readStudy()).masteredCards.includes('sha'), '已熟记写入 localStorage');
   await click('[data-action="toggle-mastered-card"]');
+  await click('[data-action="toggle-card-bookmark"]');
+  const cardBookmarked = await evaluate(`(() => { const btn=document.querySelector('[data-action="toggle-card-bookmark"]'); const st=JSON.parse(localStorage.getItem('shalue.sgs.study.v1')); return {active:btn.classList.contains('is-bookmarked'), label:btn.querySelector('.bookmark-label')?.textContent||'', saved:(st.bookmarks||[]).some((b)=>b.key==='card:sha'&&b.type==='牌名'&&b.title==='杀')}; })()`);
+  check(cardBookmarked.active && cardBookmarked.label.includes('已收藏') && cardBookmarked.saved, '牌名详情可收藏：【杀】进入书签并保存牌名类型与详情路由', JSON.stringify(cardBookmarked));
   const reverseCards = await evaluate(`(() => { const box=document.querySelector('.reverse-skill-block'); if(!box) return {ok:false}; const items=[...box.querySelectorAll('.reverse-skill-item')]; const total=Number((box.querySelector('h2 small')?.textContent||'').match(/\\d+/)?.[0]||0); return {ok: box.textContent.includes('技能里提到「杀」') && total > 0 && items.length === 12 && box.querySelectorAll('.reverse-skill-item a[href^="#/general/"]').length >= 1, total, shown:items.length, first:items[0]?.querySelector('.skill-ref-name')?.textContent||''}; })()`);
   check(reverseCards.ok, '卡牌详情新增反向关联“技能里提到『杀』”：共 N 个技能名、展示前 12 个技能及已链接的武将', JSON.stringify(reverseCards));
   await click('.reverse-skill-block .reverse-skill-more');
@@ -820,7 +823,7 @@ async function main() {
 
   // v6.2：每个大模块的吸顶浮动目录与页面内检索。
   const tocRoutes = [
-    ['#/home', '.page-toc', 5, '首页'],
+    ['#/home', '.page-toc', 6, '首页'],
     ['#/cards', '.page-toc', 4, '牌堆图谱'],
     ['#/generals', '.page-toc', 4, '武将档案'],
     ['#/tools', '.page-toc', 9, '工具页'],
@@ -882,7 +885,7 @@ async function main() {
   await click('#toolsQuickSearchClear'); await sleep(120);
   await go('#/tools', '#skillAtlas');
   const healthAudit = await evaluate(`(() => { const sec=document.getElementById('dataHealth'); const meters=[...sec.querySelectorAll('.health-meter')]; return {meters:meters.length, values:meters.map((m)=>m.querySelector('.health-meter-head b')?.textContent||''), releases:sec.querySelectorAll('.release-log-list li').length, firstVer:sec.querySelector('.release-log-list .release-ver')?.textContent||'', snapshot:sec.querySelector('.health-snapshot')?.textContent||'', fallback:!!sec.querySelector('.health-report-empty'), toc:document.querySelectorAll('.page-toc [data-toc-target]').length}; })()`);
-  check(healthAudit.meters === 5 && healthAudit.values[0] === '613 / 613' && healthAudit.values[1] === '552 / 613' && healthAudit.values[2] === '588 / 613' && healthAudit.values[3] === '582 / 613' && healthAudit.values[4] === '490 / 1246' && healthAudit.releases === 7 && healthAudit.firstVer === 'v6.7' && healthAudit.snapshot.includes('2026-12-23') && healthAudit.snapshot.includes('1246') && healthAudit.fallback && healthAudit.toc === 9, '工具页新增“数据体检与更新日志”：5 项完整度（名册 613/613、经典定位 552、称号 588、台词 582、机制关键词 490/1246）、快照日期、7 条版本日志与更新差异说明；目录 9 项', JSON.stringify(healthAudit));
+  check(healthAudit.meters === 5 && healthAudit.values[0] === '613 / 613' && healthAudit.values[1] === '552 / 613' && healthAudit.values[2] === '588 / 613' && healthAudit.values[3] === '582 / 613' && healthAudit.values[4] === '490 / 1246' && healthAudit.releases === 8 && healthAudit.firstVer === 'v6.8' && healthAudit.snapshot.includes('2026-12-23') && healthAudit.snapshot.includes('1246') && healthAudit.fallback && healthAudit.toc === 9, '工具页新增“数据体检与更新日志”：5 项完整度（名册 613/613、经典定位 552、称号 588、台词 582、机制关键词 490/1246）、快照日期、8 条版本日志与更新差异说明；目录 9 项', JSON.stringify(healthAudit));
   await jumpTo('#dataHealth', 102); await sleep(200); await shot('desktop-data-health.png');
   await jumpTo('#skillAtlas', 82);
   const skillBaseAudit = await evaluate(`(() => { const cards=document.querySelectorAll('#skillAtlasResults .skill-atlas-card'); const status=document.querySelector('.skill-atlas-status')?.textContent||''; return {cards:cards.length, statusHasNames:status.includes('1048'), statusHasEntries:status.includes('1246'), kindOpts:document.querySelectorAll('#skillKindFilter option').length, tagOpts:document.querySelectorAll('#skillTagFilter option').length}; })()`);
@@ -895,6 +898,11 @@ async function main() {
   check(skillOpen.open && skillOpen.pros && skillOpen.cons && skillOpen.same.includes('天恩') && skillOpen.same.includes('乾纲') && skillOpen.similar.length >= 1 && skillOpen.synergy.length >= 1 && skillOpen.ownerHref === '#/general/g711' && skillOpen.relatedOwnerLinks >= 2, '展开技能“权御”：原文、可取之处、注意代价、同将技能 / 类似技能 / 标签互补技能齐全，并都链接到武将', JSON.stringify(skillOpen));
   const skillTrust = await evaluate(`(() => { const row=document.querySelector('#skillAtlasResults .skill-atlas-card[data-skill-card="权御"] .skill-trust-row'); return {trust:row?.dataset.trust||'', badge:row?.querySelector('.skill-trust-badge')?.textContent||'', evidence:row?.querySelector('.skill-trust-evidence')?.textContent||''}; })()`);
   check(skillTrust.trust === 'auto' && skillTrust.badge.includes('规则推演') && skillTrust.badge.includes('未人工校订') && skillTrust.evidence.includes('类型') && skillTrust.evidence.includes('标签') && skillTrust.evidence.includes('原文关键词'), '技能分析标注可信度：“规则推演 · 未人工校订”，并显示判断依据字段（类型 / 标签 / 机制 / 原文关键词）', JSON.stringify(skillTrust));
+  const skillModeAudit = await evaluate(`(() => { const box=document.querySelector('#skillAtlasResults .skill-atlas-card[data-skill-card="权御"] .skill-mode-hints'); return {exists:!!box, title:box?.querySelector('h4')?.textContent||'', count:box?.querySelectorAll('li').length||0}; })()`);
+  check(skillModeAudit.exists && skillModeAudit.title.includes('模式适配提示') && skillModeAudit.title.includes('非强度评级') && skillModeAudit.count >= 1, '技能卡新增“模式适配提示”：按类型 / 标签给出斗地主、身份、国战等思考角度，并标注非强度评级', JSON.stringify(skillModeAudit));
+  await click('#skillAtlasResults .skill-atlas-card[data-skill-card="权御"] .skill-bookmark-btn');
+  const skillBookmarked = await evaluate(`(() => { const btn=document.querySelector('#skillAtlasResults .skill-atlas-card[data-skill-card="权御"] .skill-bookmark-btn'); const st=JSON.parse(localStorage.getItem('shalue.sgs.study.v1')); return {active:btn.classList.contains('is-bookmarked'), pressed:btn.getAttribute('aria-pressed'), label:btn.querySelector('.bookmark-label')?.textContent||'', saved:(st.bookmarks||[]).some((b)=>b.key==='skill:权御'&&b.type==='技能')}; })()`);
+  check(skillBookmarked.active && skillBookmarked.pressed === 'true' && skillBookmarked.label.includes('已收藏') && skillBookmarked.saved, '技能卡可收藏：权御进入本地书签，按钮状态即时变为“已收藏技能”并写入备份进度', JSON.stringify(skillBookmarked));
   await jumpTo('#skillAtlasResults .skill-atlas-card[data-skill-card="权御"]', 168); await sleep(200);
   await shot('desktop-skill-atlas.png');
   const similarName = skillOpen.similar[0];
@@ -923,7 +931,13 @@ async function main() {
   await click('#skillAtlasResults .skill-atlas-card[data-skill-card="权御"] .skill-atlas-owners a');
   await waitFor('location.hash === "#/general/g711" && document.querySelector(".general-hero h1")?.textContent === "魔孙权"', 5000, '技能卡摘要武将名进入武将档案');
   check(await evaluate('location.hash === "#/general/g711" && document.querySelector(".general-hero h1")?.textContent === "魔孙权" && !!document.querySelector(".skill-card")'), '点击技能卡摘要里的“魔孙权”直接进入对应武将档案，不用先展开技能卡');
+  await click('.general-hero [data-action="toggle-general-bookmark"]');
+  const generalBookmarked = await evaluate(`(() => { const btn=document.querySelector('.general-hero [data-action="toggle-general-bookmark"]'); const st=JSON.parse(localStorage.getItem('shalue.sgs.study.v1')); return {active:btn.classList.contains('is-bookmarked'), label:btn.querySelector('.bookmark-label')?.textContent||'', saved:(st.bookmarks||[]).some((b)=>b.key==='general:g711'&&b.type==='武将'&&b.title==='魔孙权')}; })()`);
+  check(generalBookmarked.active && generalBookmarked.label.includes('已收藏') && generalBookmarked.saved, '武将档案可收藏：魔孙权进入书签并保存“武将”类型与档案路由', JSON.stringify(generalBookmarked));
   await go('#/tools', '#skillAtlas');
+  await setInput('#skillSearch', '武圣'); await sleep(180);
+  const wushengDiff = await evaluate(`(() => { const c=document.querySelector('#skillAtlasResults .skill-atlas-card[data-skill-card="武圣"]'); if(!c) return {ok:false, why:'no card'}; const sum=c.querySelector('summary'); if(!c.open) sum.click(); const d=c.querySelector('.skill-variant-diff'); const ds=d?.querySelector('summary'); if(d&&!d.open&&ds) ds.click(); return {ok:!!d&&c.querySelectorAll('.skill-variant-block').length===2, versions:c.querySelectorAll('.skill-variant-block').length, summary:ds?.textContent||'', ins:[...c.querySelectorAll('.skill-variant-diff ins')].map((x)=>x.textContent).join(''), panels:c.querySelectorAll('.skill-diff-grid > div').length, dels:c.querySelectorAll('.skill-variant-diff del').length}; })()`);
+  check(wushengDiff.ok && wushengDiff.summary.includes('对比第 1 版原文') && wushengDiff.summary.includes('+') && wushengDiff.ins.includes('你使用的方片【杀】无距离限制') && wushengDiff.panels === 2, '同名不同文技能（武圣：关羽 / 界关羽）可展开逐字差异：并排第 1 版与本版，新增句高亮 <ins>，并显示 +/− 字数', JSON.stringify(wushengDiff));
   await click('[data-action="set-skill-atlas-view"][data-view="matrix"]');
   await waitFor('document.querySelectorAll(".skill-matrix-cell").length === 130 && !!document.querySelector(".skill-matrix-table")', 5000, '技阵渲染');
   const matrixAudit = await evaluate(`(() => { const cells=[...document.querySelectorAll('.skill-matrix-cell')]; const cell=(k,t)=>document.querySelector('.skill-matrix-cell[data-kind="'+k+'"][data-tag="'+t+'"]'); const txt=(sel)=>document.querySelector(sel)?.textContent.trim()||''; return {rows:document.querySelectorAll('.skill-matrix-table tbody tr').length, cols:document.querySelectorAll('.skill-matrix-table thead .matrix-tag-head').length, cells:cells.length, zero:cells.filter((x)=>x.disabled).length, nonzero:cells.filter((x)=>!x.disabled).length, triggerWine:cell('触发技','过牌')?.textContent.trim()||'', activeWine:cell('主动技','拆牌')?.textContent.trim()||'', triggerTotal:txt('[data-matrix-row-total="触发技"]'), wineTotal:txt('[data-matrix-col-total="过牌"]'), top:document.querySelector('.skill-matrix-summary')?.textContent||'', hasSearch:!!document.querySelector('#skillSearch'), viewActive:document.querySelector('.skill-view-btn.is-active')?.dataset.view||''}; })()`);
@@ -973,6 +987,28 @@ async function main() {
   check(globalRecent.hasTitle && globalRecent.text.includes('权御') && globalRecent.text.includes('草船借箭'), '全局搜索清空关键词后显示最近访问，保存最近点开的技能与文史条目', JSON.stringify({ hasTitle: globalRecent.hasTitle, hasSkill: globalRecent.text.includes('权御'), hasCulture: globalRecent.text.includes('草船借箭') }));
   await click('.global-search-dialog .modal-close'); await sleep(150);
   check(await evaluate('!document.querySelector(".global-search-dialog") && !document.body.classList.contains("modal-open")'), '全局搜索可通过关闭按钮退出并解除弹层焦点锁');
+
+  // v6.8：技能 / 武将 / 牌名书签、首页学习清单、Markdown / 打印版导出与 PWA 元数据。
+  await go('#/home', '#homeBookmarks');
+  await sleep(200);
+  const bookmarkHome = await evaluate(`(() => { const sec=document.getElementById('homeBookmarks'); const items=[...sec.querySelectorAll('.bookmark-item')]; const text=sec.textContent; return {items:items.length, hasSkill:text.includes('权御'), hasGeneral:text.includes('魔孙权'), hasCard:text.includes('杀'), buttons:sec.querySelectorAll('[data-action^="export-study-"]').length, toc:document.querySelectorAll('.page-toc [data-toc-target]').length}; })()`);
+  check(bookmarkHome.items >= 3 && bookmarkHome.hasSkill && bookmarkHome.hasGeneral && bookmarkHome.hasCard && bookmarkHome.buttons === 2 && bookmarkHome.toc === 6, '首页“我的书签与学习单”：权御（技能）、魔孙权（武将）、杀（牌名）三个收藏与两个导出按钮；首页目录 6 项', JSON.stringify(bookmarkHome));
+  await jumpTo('#homeBookmarks', 98); await sleep(200); await shot('desktop-home-bookmarks.png');
+  await click('[data-action="export-study-markdown"]'); await sleep(140);
+  check((await evaluate('document.getElementById("toast").textContent')).includes('Markdown 学习笔记'), '首页导出 Markdown：生成包含书签与个人笔记的学习文件并提示成功');
+  await click('[data-action="export-study-sheet"]'); await sleep(140);
+  check((await evaluate('document.getElementById("toast").textContent')).includes('打印版复习单'), '首页导出打印版复习单：生成可打印 HTML 并提示打开后打印');
+  const beforeRemove = await evaluate('document.querySelectorAll("#homeBookmarks .bookmark-item").length');
+  await click('#homeBookmarks [data-action="remove-bookmark"][data-key="card:sha"]'); await sleep(180);
+  const afterRemove = await evaluate('document.querySelectorAll("#homeBookmarks .bookmark-item").length');
+  const removedFromStorage = await evaluate(`!JSON.parse(localStorage.getItem("shalue.sgs.study.v1")).bookmarks.some((b)=>b.key==='card:sha')`);
+  check(afterRemove === beforeRemove - 1 && removedFromStorage, '书签可移除：首页删除“杀”后列表即时减少且 localStorage 同步', JSON.stringify({ beforeRemove, afterRemove, removedFromStorage }));
+  const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.webmanifest'), 'utf8'));
+  const swSource = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
+  const indexSource = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const icon192 = fs.existsSync(path.join(root, 'assets', 'pwa', 'icon-192.png'));
+  const icon512 = fs.existsSync(path.join(root, 'assets', 'pwa', 'icon-512.png'));
+  check(manifest.name.includes('杀略') && manifest.display === 'standalone' && manifest.icons.length === 2 && icon192 && icon512 && indexSource.includes('manifest.webmanifest') && indexSource.includes("register('./sw.js')") && swSource.includes("shalue-sgs-v6.8.0") && swSource.includes('caches.match(request)'), 'PWA：manifest 含 192/512 图标、standalone，index 注册 sw.js；Service Worker 缓存壳并支持离线回退 / 资源缓存');
 
   const relevantConsoleErrors = consoleErrors.filter((t) => !/favicon|ERR_ABORTED|Failed to load resource.*ERR_FILE_NOT_FOUND/i.test(t));
   check(pageErrors.length === 0, '页面无未捕获异常', pageErrors.join(' | '));
