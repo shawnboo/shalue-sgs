@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>杀略 · 使用与更新手册（v6.6）</title>
+<title>杀略 · 使用与更新手册（v6.7）</title>
 <style>
 :root { --ink:#1f2d27; --muted:#647268; --paper:#f6f0e2; --card:#fffdf6; --line:rgba(55,73,59,.16); --red:#9b4032; --green:#26584a; --gold:#9c6e32; }
 * { box-sizing:border-box; }
@@ -47,8 +47,8 @@ footer { margin-top:25px; color:var(--muted); font-size:12px; text-align:center;
 <header class="hero">
   <span class="kicker">SHALUE · FIELD MANUAL</span>
   <h1>杀略 · 使用与更新手册</h1>
-  <p>面向三国杀OL研习台的本地使用、从官方静态配置更新、验证和 GitHub Pages 发布。v6.6 · 2026-12-27。</p>
-  <div class="badges"><span>613 位全量已上线武将</span><span>1246 个技能词条</span><span>含经典旧将</span><span>全局搜索</span><span>间隔复习</span><span>技阵</span><span>牌阵双视角</span><span>技能图谱</span><span>吸顶浮动目录</span><span>全页检索</span><span>模式雷达图</span><span>42 典故 / 全量人物志</span><span>名称优先分层搜索</span><span>离线可用</span></div>
+  <p>面向三国杀OL研习台的本地使用、从官方静态配置更新、验证和 GitHub Pages 发布。v6.7 · 2026-12-27。</p>
+  <div class="badges"><span>613 位全量已上线武将</span><span>1246 个技能词条</span><span>含经典旧将</span><span>数据体检</span><span>全局搜索</span><span>间隔复习</span><span>技阵</span><span>牌阵双视角</span><span>技能图谱</span><span>吸顶浮动目录</span><span>全页检索</span><span>模式雷达图</span><span>42 典故 / 全量人物志</span><span>名称优先分层搜索</span><span>离线可用</span></div>
 </header>
 
 <nav class="toc" aria-label="目录">
@@ -82,7 +82,7 @@ footer { margin-top:25px; color:var(--muted); font-size:12px; text-align:center;
     <tr><td><code>我的连招</code>（在魔孙权笔记中）</td><td>魔孙权</td><td>全文 / 笔记回退</td></tr>
   </table>
   <p>结果计数旁会显示 <strong>名称匹配 / 称号匹配 / 技能名匹配 / 称号 / 技能名匹配 / 全文匹配</strong> 标签，便于确认是哪一层命中。牌堆图谱的牌名搜索仍支持中文与拼音（<code>tao</code> → 桃、桃园结义）；机制词典 / 概念百科的中文名称也支持拼音。</p>
-  <p><small class="muted">拼音采用离线字符表（3164 字）与逐音节组合匹配；多音字按内置默认读音，支持全拼、首字母、两者混输。当前 <code>index.html</code> 的 CSS / JS 地址已带 <code>?v=6.6.0</code>，避免浏览器继续命中旧版搜索脚本；如果仍看到旧行为，请 <code>Ctrl+F5</code> 强制刷新。</small></p>
+  <p><small class="muted">拼音采用离线字符表（3164 字）与逐音节组合匹配；多音字按内置默认读音，支持全拼、首字母、两者混输。当前 <code>index.html</code> 的 CSS / JS 地址已带 <code>?v=6.7.0</code>，避免浏览器继续命中旧版搜索脚本；如果仍看到旧行为，请 <code>Ctrl+F5</code> 强制刷新。</small></p>
   <h3>经典旧将年份</h3>
   <p>2017 年前上线的武将中，一部分在 BWIKI 有可用于核对的上线日期（2013–2016），会显示对应年份；资料中没有具体日期的武将归入<strong>“经典旧将”</strong>（年份筛选值为 0，卡片显示“经典”）。这些武将仍有完整的官方技能原文与原画。</p>
   <h3>人物小传</h3>
@@ -134,7 +134,7 @@ footer { margin-top:25px; color:var(--muted); font-size:12px; text-align:center;
     <li><strong>展开一张技能卡</strong>：看技能原文（多版本各自标出所属武将、类型、时机）、可取之处、注意与代价、使用提示；以及三类关联：<strong>同将技能</strong>（同一武将的其它技能）、<strong>类似技能</strong>（共享标签 / 机制 / 原文关键词）、<strong>可配合的技能</strong>（按标签互补筛选，标注“示例”）。</li>
     <li><strong>互查与跳转</strong>：点击“类似 / 可配合”里的技能名会把技能搜索切到该技能并回到技能图谱顶部；点击技能卡内的武将名进入武将档案。工具页的全页搜索搜“权御”也会把技能结果带进技能图谱。</li>
     <li><strong>分析口径</strong>：优劣 / 类似 / 配合全部由技能类型、标签、时机与原文关键词在本机自动归纳，是规则推演，不是官方强度榜、胜率或固定组合表；配合还受座次、牌序、将池影响。页面每张卡底部都有这条提醒。</li>
-    <li><strong>更新工具</strong>：技能图谱的唯一数据源仍是 <code>data-src/generals.json</code> 的 <code>generals[].skills</code>，技能更新后运行 <code>node tools/build-data.mjs</code> 自动反映；<code>tools/update_library.py</code> 现在也会输出技能图谱输入摘要（技能名 / 词条 / 同名不同文组数）并校验技能名与原文不缺，<code>updateNote</code> 说明自动重建口径。v6.5 起，更新脚本还会输出“技阵输入：10 类型 × 13 标签”（kind 按“·”拆分），与技能卡共用技能名集合。</li>
+    <li><strong>更新工具</strong>：技能图谱的唯一数据源仍是 <code>data-src/generals.json</code> 的 <code>generals[].skills</code>，技能更新后运行 <code>node tools/build-data.mjs</code> 自动反映；<code>tools/update_library.py</code> 现在也会输出技能图谱输入摘要（技能名 / 词条 / 同名不同文组数）并校验技能名与原文不缺，<code>updateNote</code> 说明自动重建口径。v6.5 起，更新脚本还会输出“技阵输入：10 类型 × 13 标签”（kind 按“·”拆分），与技能卡共用技能名集合。v6.7 起，脚本对比旧库并写出 <code>meta.lastUpdateReport</code>（新增/移除/改名武将、字段变化、技能原文新增/移除/修改）；页面“数据体检与更新日志”会显示这份差异，输出还会打印“更新体检”一行。</li>
   </ul>
   <h3>牌阵双视角与统计图修复（v6.4）</h3>
   <ul>
@@ -157,6 +157,13 @@ footer { margin-top:25px; color:var(--muted); font-size:12px; text-align:center;
     <li><strong>结果直达</strong>：点牌名 → 牌名详情；武将 → 武将档案；技能 → 工具页并带入技能图谱搜索“权御”；机制 / 概念 / 模式 → 切换对应工具筛选并定位；文史 → 进入文史百科对应卡片并自动展开 / 定位。搜索词可跨模块，不用先猜在哪个栏目。</li>
     <li><strong>间隔复习</strong>：自测每答一题自动入队并保存题目快照；答对按 <code>1→3→7→15→30→60 天</code>逐步拉长，答错回到今天（同时仍进错题本）。自测首页新增“今日复习”卡：显示今日到期 / 已排期 / 下一批到期日；每次最多 8 题，答对推进阶段，答错重新从今天开始。</li>
     <li><strong>与错题本分工</strong>：错题本负责“做错了马上订正”，间隔复习负责“做对了以后在遗忘前再遇见”。自测页目录更新为 4 项（选择模式 / 今日复习 / 错题本 / 自测记录与说明）。全部复习进度随 v3 备份导出 / 恢复，并兼容不含新字段的旧备份。</li>
+  </ul>
+  <h3>数据体检、可信度标识与反向关联（v6.7）</h3>
+  <ul>
+    <li><strong>数据体检与更新日志</strong>：工具页目录第一项。显示 <code>2026-12-23</code> 快照、五项完整度：名册 / 势力 / 技能原文 613/613、经典定位 552/613、称号 588/613、阵亡台词 582/613、技能机制关键词 490/1246；并明确“留空 ≠ 错误”。下方列出 v6.7–v6.1 共 7 条应用版本日志与快速更新命令。</li>
+    <li><strong>更新差异报告</strong>：<code>tools/update_library.py</code> 新增 <code>library_change_report()</code>；每次更新对比旧 <code>generals.json</code>，把新增 / 移除 / 改名武将、字段变化、技能新增 / 移除 / 原文修改等写入 <code>meta.lastUpdateReport</code>，经 build-data 带到页面。当前内置基线没有旧库可对比，面板会明确提示；运行一次真实更新后会自动显示“最近一次更新差异”。报告只记录差异，不评判强弱。</li>
+    <li><strong>可信度标识</strong>：技能卡展开后显示“规则推演 · 未人工校订”徽标，并列出判断依据（类型 / 标签 / 机制 / 原文关键词）。自动分析仍不是官方强度榜或人工审阅结论。</li>
+    <li><strong>牌 → 技能反向关联</strong>：卡牌详情底部的“技能里提到「杀」”列出技能数与前 12 个相关技能名（如龙胆、武圣…），每个技能旁武将均链接档案；点技能名/“搜索所有含杀的技能”会跨模块进入工具页技能图谱并自动带入搜索。当前【杀】找到 259 个技能名。</li>
   </ul>
   <h3>数据更新提示</h3>
   <p>页脚与“数据与范围说明”均提供本手册入口；工具页“资料来源与在线参考”中新增了辉弥天野资源站与离线更新工具卡片。</p>
@@ -215,7 +222,7 @@ node tools\e2e.mjs</code></pre>
   <h3>3.1 校验与 E2E</h3>
   <pre><code>node tools\build-data.mjs
 node tools\e2e.mjs</code></pre>
-  <p>本版数据校验通过；E2E <strong>291 条断言全部通过</strong>、61 张运行截图。E2E 需要本机 Edge 与 Node（脚本会启动自己的无头 Edge，不影响正常浏览器）。详见 <a href="验证记录.md">验证记录.md</a> 与 <a href="e2e-full.log">e2e-full.log</a>。</p>
+  <p>本版数据校验通过；E2E <strong>295 条断言全部通过</strong>、62 张运行截图。E2E 需要本机 Edge 与 Node（脚本会启动自己的无头 Edge，不影响正常浏览器）。详见 <a href="验证记录.md">验证记录.md</a> 与 <a href="e2e-full.log">e2e-full.log</a>。</p>
   <h3>3.2 本地 Docker</h3>
   <pre><code>docker compose up -d --build
 docker compose ps
@@ -238,7 +245,7 @@ docker compose ps
   <h3>4.2 命令行 Git（适用于其他电脑）</h3>
   <pre><code>git status
 git add -A
-git commit -m "v6.6: 全局搜索与间隔复习"
+git commit -m "v6.7: 数据体检与反向关联"
 git push origin main</code></pre>
   <p>首次使用 HTTPS 推送时，用 GitHub Desktop 登录、Git Credential Manager 或临时 PAT 认证；<strong>不要把 PAT 写进 README、脚本、环境变量文件或提交记录</strong>。用完可在 GitHub Tokens 设置里撤销。</p>
   <h3>4.3 如果仓库改名 / 搬家 / 变成自己的 fork</h3>
@@ -285,7 +292,7 @@ https://shawnboo.github.io/shalue-sgs/?v=20261223#/general/g742
     <tr><td><code>tools/update_library.py</code></td><td>全量更新工具（官方配置、筛选、原画下载、引用重算）</td></tr>
     <tr><td><code>tools/build_pinyin_map.py</code></td><td>重建拼音字符表（需要 pypinyin，仅构建时）</td></tr>
     <tr><td><code>tools/enrich_skill_refs.py</code></td><td>引用、技能修改后描述、未点名可获得技能的统一规则与校验辅助</td></tr>
-    <tr><td><code>tools/build-data.mjs</code>, <code>tools/e2e.mjs</code></td><td>数据校验与 291 条无头 Edge E2E</td></tr>
+    <tr><td><code>tools/build-data.mjs</code>, <code>tools/e2e.mjs</code></td><td>数据校验与 295 条无头 Edge E2E</td></tr>
     <tr><td><code>docs/数据来源.md</code>, <code>docs/验证记录.md</code></td><td>字段来源、修复记录、版本边界与测试结果</td></tr>
   </table>
   <ul>
@@ -297,7 +304,7 @@ https://shawnboo.github.io/shalue-sgs/?v=20261223#/general/g742
   <p class="note good">本手册与项目文档是离线 HTML/Markdown，可直接双击打开；链接需联网。最新版仓库与 Pages 链接见页首。</p>
 </section>
 
-<footer>杀略 · 三国杀OL研习台 · 使用与更新手册 v6.6 · 2026-12-27 · 仅供个人学习交流；游戏素材与设定版权归权利人所有。</footer>
+<footer>杀略 · 三国杀OL研习台 · 使用与更新手册 v6.7 · 2026-12-27 · 仅供个人学习交流；游戏素材与设定版权归权利人所有。</footer>
 </main>
 </body>
 </html>

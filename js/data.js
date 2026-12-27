@@ -18,6 +18,7 @@ window.SGS_DATA = {
     "libraryTitle": "全量已上线武将",
     "dateFrom": "2013-05-31",
     "dateTo": "2026-12-19",
+    "lastUpdateReport": null,
     "sourceNote": "名册与技能原文取自三国杀OL公开静态配置 character.sgs / cha_spell.sgs（更新当天核对，入口与 olziyuan.hmty.top 资源站所用官方地址一致）；经典原画来自同站官方静态资源；称号 / 经典定位 / 画师 / 小传 / 台词优先沿用既有 BWIKI 缓存，新增旧将缓存有则补、无则留空。",
     "scopeNote": "范围：三国杀OL已启用（GeneralEnable=1 或上线日期）且有品质的全部主版本武将，共 613 位；同一显示名的国战 / 1v1 / 3v3 等模式版本只保留一个主版本（已有 396 位保持原版本，避免重复）；含 2017 年以前的经典旧将。上线日期未知的经典旧将 year=0，在“经典旧将”分组显示。",
     "skillReferenceUpdatedAt": "2026-12-23",

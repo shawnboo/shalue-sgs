@@ -405,6 +405,7 @@ const data = {
     libraryTitle: generalsSrc.meta.libraryTitle,
     dateFrom: generalsSrc.meta.dateFrom,
     dateTo: generalsSrc.meta.dateTo,
+    lastUpdateReport: generalsSrc.meta.lastUpdateReport || null,
     sourceNote: generalsSrc.meta.sourceNote,
     scopeNote: generalsSrc.meta.scopeNote,
     skillReferenceUpdatedAt: generalsSrc.meta.skillReferenceUpdatedAt,

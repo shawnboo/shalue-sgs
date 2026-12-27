@@ -1714,6 +1714,8 @@
       const sm = SUIT_META[s];
       return `<div class="dist-row"><div class="dist-suit ${sm.color}"><span class="suit-glyph">${sm.glyph}</span><b>${sm.label}</b><small>${st.suits[s]} 张</small></div><div class="dist-ranks">${groupedRankChips(st.bySuit[s])}</div></div>`;
     }).join('');
+    const mentionSkills = getSkillFamilies().filter((f) => f.name === card.name || f.ruleText.includes(card.name)).sort((a, b) => Number(b.name.includes(card.name)) - Number(a.name.includes(card.name)) || b.owners.length - a.owners.length || a.name.localeCompare(b.name, 'zh-Hans-CN'));
+    const mentionShown = mentionSkills.slice(0, 12);
     const extraFact = typeof card.range === 'number' ? `<div class="equip-fact">${icon('target', 16)} 武器攻击范围 <b>${card.range}</b></div>` : card.distance ? `<div class="equip-fact">${icon('rotate', 16)} 距离效果 <b>${card.distance > 0 ? '其他角色计算与你的距离 +1' : '你计算与其他角色的距离 -1'}</b></div>` : '';
     return `<div class="page container detail-page card-detail-page">
       <div class="detail-topline">
@@ -1742,6 +1744,12 @@
             <ol class="keypoint-list">${card.keyPoints.map((p) => `<li>${esc(p)}</li>`).join('')}</ol>
           </section>
           <div class="memory-banner"><span class="memory-label">一句记住</span><p>${esc(card.memory)}</p></div>
+          <section class="reverse-skill-block" aria-labelledby="reverseSkillTitle">
+            <h2 id="reverseSkillTitle">${icon('spark', 22)} 技能里提到「${esc(card.name)}」 <small>${mentionSkills.length} 个技能名</small></h2>
+            <p>从牌反查：下列技能的原文或技能名直接提到这张牌。点技能名过去看技能图谱（含原文、优劣、类似与配合）；点武将名进入档案。</p>
+            ${mentionShown.length ? `<div class="reverse-skill-list">${mentionShown.map((f) => `<span class="reverse-skill-item"><button type="button" class="skill-ref-name" data-skill-query="${esc(f.name)}">${esc(f.name)}</button><small>${skillOwnerLinks(f.owners.slice(0, 3))}${f.owners.length > 3 ? ' …' : ''}</small></span>`).join('')}</div>` : '<p class="skill-ref-empty">没有技能原文直接提到这张牌。</p>'}
+            <button type="button" class="quiet-btn reverse-skill-more" data-skill-query="${esc(card.name)}">在技能图谱中搜索所有含「${esc(card.name)}」的技能 ${icon('arrowRight', 14)}</button>
+          </section>
         </section>
       </div>
       <nav class="detail-pager" aria-label="相邻卡牌">
@@ -3844,6 +3852,7 @@
       <summary><span class="skill-atlas-name">${esc(family.name)}</span><span class="skill-atlas-kinds">${family.kindTokens.map((k) => `<i>${esc(k)}</i>`).join('')}</span><span class="skill-atlas-owners">${family.owners.map((g) => `<a href="#/general/${g.id}">${esc(g.name)}</a>`).join(' / ')}</span><span class="skill-atlas-tags">${family.tags.map((t) => `<em>${esc(t)}</em>`).join('')}</span></summary>
       <div class="skill-atlas-body">
         <div class="skill-atlas-section"><h4>技能原文 · ${family.variants.length} 个版本</h4>${variants}${family.mechanics.length ? `<p class="skill-atlas-mechanics">机制关键词：${family.mechanics.map((m) => `<span>${esc(m)}</span>`).join(' ')}</p>` : ''}</div>
+        <div class="skill-trust-row" data-trust="auto"><span class="skill-trust-badge">规则推演 · 未人工校订</span><span class="skill-trust-evidence">判断依据：类型「${esc(family.kindTokens.join(' / '))}」${family.tags.length ? ` · 标签「${esc(family.tags.join(' / '))}」` : ''}${family.mechanics.length ? ` · 机制「${esc(family.mechanics.slice(0, 6).join(' / '))}」` : ''} · 原文关键词</span></div>
         <div class="skill-atlas-two-col">
           <section class="skill-atlas-analysis"><h4>可取之处</h4><ul>${family.pros.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></section>
           <section class="skill-atlas-analysis is-caution"><h4>注意与代价</h4><ul>${family.cons.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></section>
@@ -3912,6 +3921,48 @@
       <p class="skill-matrix-tip">${icon('info', 13)} 点击任意非空数字 → 带着“类型 + 标签”筛选回到技能卡；点击行标题 / 列标题 → 只看该类型 / 该标签。技阵统计全部 1048 个技能名，不受技能卡搜索词影响。</p>
     </div>`;
   }
+  const APP_RELEASE_LOG = [
+    { version: 'v6.7', date: '2026-12-27', title: '数据体检与反向关联', items: ['五项数据完整度、快照日期、应用版本日志与更新差异报告机制', '技能分析标注“规则推演 · 未人工校订”及依据；卡牌详情反查提到它的技能'] },
+    { version: 'v6.6', date: '2026-12-27', title: '全局搜索与间隔复习', items: ['Ctrl+K 统一检索 8 类索引、类型筛选与最近访问', '间隔复习 1→3→7→15→30→60 天排期，今日到期队列'] },
+    { version: 'v6.5', date: '2026-12-25', title: '技阵与武将直达', items: ['技能图谱新增类型×标签技阵（10×13 热力矩阵）', '技能卡摘要相关武将全部链接到档案'] },
+    { version: 'v6.4', date: '2026-12-25', title: '牌阵双视角与统计修复', items: ['按牌名看花色点数，重复点数标 ×2/×3', '统计页点数柱像素化，修复标题与数字重叠'] },
+    { version: 'v6.3', date: '2026-12-25', title: '工具页技能图谱', items: ['1048 个技能名第一视角：原文、优劣、类似、配合', '工具全页搜索纳入技能，共 1160 条'] },
+    { version: 'v6.2', date: '2026-12-25', title: '浮动目录与全页检索', items: ['六个一级模块新增吸顶目录与滚动高亮', '文史 544 条、工具 111 条全文索引'] },
+    { version: 'v6.1', date: '2026-12-25', title: '文史与深入学习层', items: ['典故扩至 42、深度人物 25 位、全量人物志 435 组', '8 轴雷达模式适配、牌堆 / 裴秀顺口溜与助记图'] }
+  ];
+  function renderDataHealthSection() {
+    const totalG = generals.length;
+    const entries = generals.flatMap((g) => g.skills);
+    const totalS = entries.length;
+    const missingRoles = generals.filter((g) => !(g.roles || []).length).length;
+    const missingHonor = generals.filter((g) => !g.honor).length;
+    const missingQuote = generals.filter((g) => !String(g.quote || '').trim()).length;
+    const missingMech = entries.filter((s) => !(s.mechanics || []).length).length;
+    const pct = (n, d) => d ? Math.round((n / d) * 100) : 0;
+    const gauges = [
+      { label: '名册 · 势力 · 技能原文', good: totalG, total: totalG, note: '613 位名册与 1246 条技能原文均有值' },
+      { label: '经典定位', good: totalG - missingRoles, total: totalG, note: `仍有 ${missingRoles} 位未填` },
+      { label: '称号', good: totalG - missingHonor, total: totalG, note: `仍有 ${missingHonor} 位未填` },
+      { label: '阵亡台词', good: totalG - missingQuote, total: totalG, note: `仍有 ${missingQuote} 位未填` },
+      { label: '技能机制关键词', good: totalS - missingMech, total: totalS, note: `${missingMech} 条技能无机制关键词（不少是普通技能，不代表错误）` }
+    ];
+    const report = meta.lastUpdateReport;
+    const reportHtml = report
+      ? `<div class="health-report ${report.hasChanges ? 'has-changes' : ''}"><h3>最近一次更新差异 · ${esc(report.generatedAt || '')}</h3><p>${report.hasChanges ? '有变化' : '没有新增、移除或原文变化'} · 武将 ${report.oldGeneralCount ?? '—'} → ${report.newGeneralCount ?? '—'} ${report.addedGenerals && report.addedGenerals.length ? `· 新增 ${report.addedGenerals.map(esc).join('、')}` : ''}${report.removedGenerals && report.removedGenerals.length ? ` · 移除 ${report.removedGenerals.map(esc).join('、')}` : ''}</p>${report.hasChanges ? `<ul><li>技能新增 ${report.skillsAdded.length} / 移除 ${report.skillsRemoved.length} / 修改 ${report.skillsChanged.length}</li><li>字段变化：${Object.entries(report.changedFields || {}).map(([k, n]) => `${esc(k)}×${n}`).join('、') || '无'}</li></ul>` : ''}</div>`
+      : '<p class="health-report-empty">当前是内置基线快照，尚未附带上一次更新差异。运行 <code>python tools/update_library.py --refresh</code> 后会对比旧库并写入这里：新增 / 移除 / 改名武将、技能原文修改与字段变化。</p>';
+    return `<section class="tool-section data-health-section" id="dataHealth" aria-labelledby="dataHealthTitle">
+      <div class="section-head"><span class="kicker">DATA HEALTH &amp; RELEASE LOG · 更新体检</span><h2 id="dataHealthTitle">数据体检与更新日志 <small>快照 ${esc(meta.updatedAt)}</small></h2><p>把“内容来自哪里、缺了什么、最近改了什么”说清楚。这里只读当前 <code>data-src</code> / <code>js/data.js</code> 快照；不访问网络。<strong>缺失 ≠ 错误</strong>：经典定位、称号、台词等是补充字段，留空表示官方 / BWIKI 未填。</p></div>
+      <div class="health-grid">
+        <div class="health-metrics">${gauges.map((g) => `<div class="health-meter"><div class="health-meter-head"><span>${esc(g.label)}</span><b>${g.good} / ${g.total}</b></div><div class="health-bar" role="img" aria-label="${esc(g.label)}完整度 ${pct(g.good, g.total)}%"><i style="width:${pct(g.good, g.total)}%"></i></div><small>${esc(g.note)}</small></div>`).join('')}</div>
+        <div class="health-side">
+          <div class="health-snapshot"><span class="health-kicker">SNAPSHOT</span><b>${esc(meta.updatedAt)}</b><p>${totalG} 位已上线武将 · ${totalS} 条技能词条 / ${meta.uniqueSkillCount || 1048} 个技能名 · ${cards.length} 种牌名 / ${deck.length} 张 · 文史 544 条</p><p>名册 ${esc(meta.dateFrom)} 至 ${esc(meta.dateTo)}；数据快照来自官方静态配置与 BWIKI 缓存。</p><a class="text-link" href="docs/使用手册.html" target="_blank" rel="noopener noreferrer">查看更新步骤 ${icon('arrowUpRight', 14)}</a></div>
+          ${reportHtml}
+        </div>
+      </div>
+      <div class="release-log"><h3>应用版本日志 <small>最近 ${APP_RELEASE_LOG.length} 版，按时间倒序</small></h3><ol class="release-log-list">${APP_RELEASE_LOG.map((r) => `<li><span class="release-ver">${esc(r.version)}</span><span class="release-date">${esc(r.date)}</span><div><b>${esc(r.title)}</b><small>${r.items.map(esc).join(' · ')}</small></div></li>`).join('')}</ol></div>
+      <div class="health-next"><p><b>下一次更新会生成差异报告：</b> <code>python tools/update_library.py --refresh</code> → <code>node tools/build-data.mjs</code> → <code>node tools/e2e.mjs</code>。更新工具会把新增 / 移除 / 改名武将、技能原文修改与字段变化写入 <code>meta.lastUpdateReport</code>，本面板随即显示。</p></div>
+    </section>`;
+  }
   function renderSkillAtlasSection() {
     const families = getSkillFamilies();
     const kindCounts = new Map();
@@ -3959,6 +4010,7 @@
     const valueCount = DATA.rules ? DATA.rules.values.reduce((n, g) => n + g.items.length, 0) : 0;
     const skillFamilies = getSkillFamilies();
     const toolsToc = [
+      { id: 'dataHealth', label: '数据体检与日志', keywords: '数据 完整度 体检 更新 差异 日志 缺失 快照' },
       { id: 'skillAtlas', label: '技能图谱', keywords: '技能 词条 原文 优劣 类似 配合 武将 同将' },
       { id: 'peixiuTool', label: '裴秀十六州', keywords: '路线规划 十六州 棋盘 最优路线 司州 并州' },
       { id: 'peixiuMnemonic', label: '口诀与助记图', keywords: '裴秀走地图顺口溜 羊上蚁下 徐娘 青眼 私域流量 州名 谐音 助记图' },
@@ -3980,6 +4032,7 @@
         <p class="page-search-hint">可检索全页的 ${skillFamilies.length} 个技能名、机制释义、概念词条、规则数值、游戏模式与工具栏目；结果会带你定位到对应卡片。</p>
         <div id="toolsSearchResults" class="page-search-results" role="region" aria-live="polite" hidden></div>
       </section>
+      ${renderDataHealthSection()}
       ${renderSkillAtlasSection()}
       ${renderPeixiuTool()}
       <section class="tool-section glossary-section" id="glossary" aria-labelledby="glossaryTitle">
@@ -4128,13 +4181,19 @@
       event.preventDefault();
       state.skillSearch = skillQueryLink.dataset.skillQuery || '';
       state.skillKind = 'all'; state.skillTag = 'all'; state.skillAtlasLimit = 12; state.skillAtlasView = 'cards';
-      renderApp({ preserveScroll: true });
-      window.setTimeout(() => {
+      const onTools = currentRoute().name === 'tools';
+      if (onTools) renderApp({ preserveScroll: true });
+      else location.hash = '#/tools';
+      let tries = 0;
+      const focusAtlas = () => {
         const el = document.getElementById('skillAtlas');
-        if (el) scrollToSection(el);
-        const input = document.getElementById('skillSearch');
-        if (input) input.focus({ preventScroll: true });
-      }, 50);
+        if (el) {
+          scrollToSection(el);
+          const input = document.getElementById('skillSearch');
+          if (input) input.focus({ preventScroll: true });
+        } else if (tries++ < 24) window.setTimeout(focusAtlas, 80);
+      };
+      window.setTimeout(focusAtlas, onTools ? 50 : 110);
       return;
     }
 

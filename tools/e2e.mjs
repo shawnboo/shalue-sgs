@@ -197,6 +197,12 @@ async function main() {
   await click('[data-action="toggle-mastered-card"]');
   check((await readStudy()).masteredCards.includes('sha'), '已熟记写入 localStorage');
   await click('[data-action="toggle-mastered-card"]');
+  const reverseCards = await evaluate(`(() => { const box=document.querySelector('.reverse-skill-block'); if(!box) return {ok:false}; const items=[...box.querySelectorAll('.reverse-skill-item')]; const total=Number((box.querySelector('h2 small')?.textContent||'').match(/\\d+/)?.[0]||0); return {ok: box.textContent.includes('技能里提到「杀」') && total > 0 && items.length === 12 && box.querySelectorAll('.reverse-skill-item a[href^="#/general/"]').length >= 1, total, shown:items.length, first:items[0]?.querySelector('.skill-ref-name')?.textContent||''}; })()`);
+  check(reverseCards.ok, '卡牌详情新增反向关联“技能里提到『杀』”：共 N 个技能名、展示前 12 个技能及已链接的武将', JSON.stringify(reverseCards));
+  await click('.reverse-skill-block .reverse-skill-more');
+  await waitFor(`location.hash === '#/tools' && document.querySelector('#skillSearch')?.value === '杀' && document.querySelectorAll('#skillAtlasResults .skill-atlas-card').length >= 1`, 6000, '从卡牌反向关联打开技能图谱搜索');
+  check(await evaluate(`location.hash === '#/tools' && document.querySelector('#skillSearch')?.value === '杀' && document.querySelector('#skillAtlasResults .skill-atlas-card')`), '点击“在技能图谱中搜索所有含杀的技能”：从卡牌详情跨模块跳到工具页，带入技能搜索“杀”');
+  await click('#skillSearchClear'); await sleep(120);
 
   await go('#/generals', '.general-grid');
   await waitFor('document.querySelectorAll(".general-tile").length === 24', 5000, '武将列表初始加载 24 位');
@@ -817,7 +823,7 @@ async function main() {
     ['#/home', '.page-toc', 5, '首页'],
     ['#/cards', '.page-toc', 4, '牌堆图谱'],
     ['#/generals', '.page-toc', 4, '武将档案'],
-    ['#/tools', '.page-toc', 8, '工具页'],
+    ['#/tools', '.page-toc', 9, '工具页'],
     ['#/quiz', '.page-toc', 4, '自测演练'],
     ['#/encyclopedia', '.page-toc', 10, '文史百科']
   ];
@@ -875,6 +881,9 @@ async function main() {
   // v6.3：工具页新增“技能图谱”，以技能名为主角；优劣 / 类似 / 配合 / 链接武将。
   await click('#toolsQuickSearchClear'); await sleep(120);
   await go('#/tools', '#skillAtlas');
+  const healthAudit = await evaluate(`(() => { const sec=document.getElementById('dataHealth'); const meters=[...sec.querySelectorAll('.health-meter')]; return {meters:meters.length, values:meters.map((m)=>m.querySelector('.health-meter-head b')?.textContent||''), releases:sec.querySelectorAll('.release-log-list li').length, firstVer:sec.querySelector('.release-log-list .release-ver')?.textContent||'', snapshot:sec.querySelector('.health-snapshot')?.textContent||'', fallback:!!sec.querySelector('.health-report-empty'), toc:document.querySelectorAll('.page-toc [data-toc-target]').length}; })()`);
+  check(healthAudit.meters === 5 && healthAudit.values[0] === '613 / 613' && healthAudit.values[1] === '552 / 613' && healthAudit.values[2] === '588 / 613' && healthAudit.values[3] === '582 / 613' && healthAudit.values[4] === '490 / 1246' && healthAudit.releases === 7 && healthAudit.firstVer === 'v6.7' && healthAudit.snapshot.includes('2026-12-23') && healthAudit.snapshot.includes('1246') && healthAudit.fallback && healthAudit.toc === 9, '工具页新增“数据体检与更新日志”：5 项完整度（名册 613/613、经典定位 552、称号 588、台词 582、机制关键词 490/1246）、快照日期、7 条版本日志与更新差异说明；目录 9 项', JSON.stringify(healthAudit));
+  await jumpTo('#dataHealth', 102); await sleep(200); await shot('desktop-data-health.png');
   await jumpTo('#skillAtlas', 82);
   const skillBaseAudit = await evaluate(`(() => { const cards=document.querySelectorAll('#skillAtlasResults .skill-atlas-card'); const status=document.querySelector('.skill-atlas-status')?.textContent||''; return {cards:cards.length, statusHasNames:status.includes('1048'), statusHasEntries:status.includes('1246'), kindOpts:document.querySelectorAll('#skillKindFilter option').length, tagOpts:document.querySelectorAll('#skillTagFilter option').length}; })()`);
   check(skillBaseAudit.cards === 12 && skillBaseAudit.statusHasNames && skillBaseAudit.statusHasEntries && skillBaseAudit.kindOpts >= 11 && skillBaseAudit.tagOpts >= 14, '工具页新增“技能图谱”：1048 个技能名 / 1246 条词条，默认 12 张技能卡，带类型与标签筛选', JSON.stringify(skillBaseAudit));
@@ -884,6 +893,8 @@ async function main() {
   await evaluate('document.querySelector(`#skillAtlasResults .skill-atlas-card[data-skill-card="权御"] summary`).click()'); await sleep(220);
   const skillOpen = await evaluate(`(() => { const c=document.querySelector('#skillAtlasResults .skill-atlas-card[data-skill-card="权御"]'); const rel=[...c.querySelectorAll('.skill-atlas-related > section')]; const names=(s)=>[...s.querySelectorAll('.skill-ref-name')].map((x)=>x.textContent); return {open:c.open, pros:c.querySelector('.skill-atlas-analysis:not(.is-caution)')?.textContent.includes('过牌 / 补牌')||false, cons:c.textContent.includes('锁定效果不能关闭'), same:names(rel[0]), similar:names(rel[1]), synergy:names(rel[2]), ownerHref:c.querySelector('.skill-variant-owners a')?.getAttribute('href')||'', relatedOwnerLinks:c.querySelectorAll('.skill-atlas-related .skill-ref-owner a[href^="#/general/"]').length}; })()`);
   check(skillOpen.open && skillOpen.pros && skillOpen.cons && skillOpen.same.includes('天恩') && skillOpen.same.includes('乾纲') && skillOpen.similar.length >= 1 && skillOpen.synergy.length >= 1 && skillOpen.ownerHref === '#/general/g711' && skillOpen.relatedOwnerLinks >= 2, '展开技能“权御”：原文、可取之处、注意代价、同将技能 / 类似技能 / 标签互补技能齐全，并都链接到武将', JSON.stringify(skillOpen));
+  const skillTrust = await evaluate(`(() => { const row=document.querySelector('#skillAtlasResults .skill-atlas-card[data-skill-card="权御"] .skill-trust-row'); return {trust:row?.dataset.trust||'', badge:row?.querySelector('.skill-trust-badge')?.textContent||'', evidence:row?.querySelector('.skill-trust-evidence')?.textContent||''}; })()`);
+  check(skillTrust.trust === 'auto' && skillTrust.badge.includes('规则推演') && skillTrust.badge.includes('未人工校订') && skillTrust.evidence.includes('类型') && skillTrust.evidence.includes('标签') && skillTrust.evidence.includes('原文关键词'), '技能分析标注可信度：“规则推演 · 未人工校订”，并显示判断依据字段（类型 / 标签 / 机制 / 原文关键词）', JSON.stringify(skillTrust));
   await jumpTo('#skillAtlasResults .skill-atlas-card[data-skill-card="权御"]', 168); await sleep(200);
   await shot('desktop-skill-atlas.png');
   const similarName = skillOpen.similar[0];

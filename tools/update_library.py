@@ -321,6 +321,64 @@ def skill_atlas_coverage(generals: list[dict]) -> dict:
     }
 
 
+def library_change_report(old_data: dict, new_data: dict) -> dict:
+    """更新体检：对比上一次落盘的 generals.json 与本次抓取结果。
+
+    只描述数据差异，不评价哪条改动强弱；摘要写入 meta.lastUpdateReport，
+    build-data 会带入 DATA.meta，网页“数据体检与更新日志”可显示。
+    """
+    old_generals = {g.get("id"): g for g in old_data.get("generals", [])}
+    new_generals = {g.get("id"): g for g in new_data.get("generals", [])}
+    added = [new_generals[i].get("name", i) for i in new_generals.keys() - old_generals.keys()]
+    removed = [old_generals[i].get("name", i) for i in old_generals.keys() - new_generals.keys()]
+    renamed, changed_fields = [], {}
+    skills_added, skills_removed, skills_changed = [], [], []
+    for gid in sorted(old_generals.keys() & new_generals.keys()):
+        old_g, new_g = old_generals[gid], new_generals[gid]
+        gname = new_g.get("name", gid)
+        if old_g.get("name") != new_g.get("name"):
+            renamed.append(f"{old_g.get('name')} → {new_g.get('name')}")
+        for field in ("faction", "hp", "quality", "pack", "tagline", "summary", "bio", "artist",
+                      "roles", "honor", "quote", "art", "skins", "guide"):
+            if old_g.get(field) != new_g.get(field):
+                changed_fields[field] = changed_fields.get(field, 0) + 1
+        old_skills = {(s.get("name"), s.get("rule")): s for s in old_g.get("skills", [])}
+        new_skills = {(s.get("name"), s.get("rule")): s for s in new_g.get("skills", [])}
+        for name, rule in new_skills.keys() - old_skills.keys():
+            # 同名同将已有技能但原文改了 → 标成“修改”；全新技能才叫“新增”。
+            if any(n == name for n, _ in old_skills):
+                skills_changed.append(f"{gname} · {name}")
+            else:
+                skills_added.append(f"{gname} · {name}")
+        for name, rule in old_skills.keys() - new_skills.keys():
+            if any(n == name for n, _ in new_skills):
+                if f"{gname} · {name}" not in skills_changed:
+                    skills_changed.append(f"{gname} · {name}")
+            else:
+                skills_removed.append(f"{gname} · {name}")
+        for key in old_skills.keys() & new_skills.keys():
+            if old_skills[key] != new_skills[key]:
+                label = f"{gname} · {key[0]}"
+                if label not in skills_changed:
+                    skills_changed.append(label)
+
+    report = {
+        "generatedAt": date.today().isoformat(),
+        "oldGeneralCount": len(old_generals),
+        "newGeneralCount": len(new_generals),
+        "addedGenerals": sorted(added),
+        "removedGenerals": sorted(removed),
+        "renamedGenerals": sorted(renamed),
+        "changedFields": changed_fields,
+        "skillsAdded": sorted(skills_added),
+        "skillsRemoved": sorted(skills_removed),
+        "skillsChanged": sorted(skills_changed),
+    }
+    report["hasChanges"] = any(report[k] for k in ("addedGenerals", "removedGenerals", "renamedGenerals",
+                                                    "changedFields", "skillsAdded", "skillsRemoved", "skillsChanged"))
+    return report
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="从三国杀OL官方静态配置更新全量已上线武将库")
     ap.add_argument("--refresh", action="store_true", help="重新下载 character.sgs / cha_spell.sgs")
@@ -442,6 +500,8 @@ def main(argv=None) -> int:
     })
     # 旧 excluded 是 2017–2026 范围的候选说明，保留原记录但注明新口径。
     meta["excluded"] = old_data.get("meta", {}).get("excluded", [])
+    change_report = library_change_report(old_data, tmp_data)
+    meta["lastUpdateReport"] = change_report
     tmp_data["meta"] = meta
 
     # 先落盘，再让 build-data 做完整断言。
@@ -456,6 +516,7 @@ def main(argv=None) -> int:
     atlas = skill_atlas_coverage(out)
     print(f"✓ 技能图谱输入：{atlas['families']} 个技能名 / {atlas['entries']} 条技能词条 / {atlas['nameRule']} 个名称+原文版本；同名共享 {atlas['sharedNames']} 组、同名不同文 {atlas['multiRuleNames']} 组")
     print(f"✓ 技阵输入：{atlas['kindCount']} 类型 × {atlas['tagCount']} 标签；与技能卡共用同一批技能名，类型 / 标签可重叠计数，无需额外导出")
+    print(f"✓ 更新体检：新增武将 {len(change_report['addedGenerals'])}、移除 {len(change_report['removedGenerals'])}、改名 {len(change_report['renamedGenerals'])}、字段改动 {sum(change_report['changedFields'].values())} 项；技能新增 {len(change_report['skillsAdded'])} / 移除 {len(change_report['skillsRemoved'])} / 修改 {len(change_report['skillsChanged'])}；hasChanges={change_report['hasChanges']}")
     print("下一步：node tools/build-data.mjs（技能卡与技阵会由 js/app.js 从新的 generals[].skills 自动重建）；如已安装 pypinyin，再运行 python tools/build_pinyin_map.py（建议在改词条/新增武将后运行）")
     return 0
 
