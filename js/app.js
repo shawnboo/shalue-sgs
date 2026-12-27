@@ -18,7 +18,8 @@
     cards: { label: '卡牌识记', short: '只练牌堆', icon: 'cards', desc: '牌堆结构、花色点数与卡牌规则，8 题一轮。' },
     skills: { label: '技能理解', short: '只练技能', icon: 'generals', desc: '从界限突破到魔系列，技能归属、原文识别与关键词，8 题一轮。' },
     mixed: { label: '综合演练', short: '卡牌 + 技能', icon: 'target', desc: '卡牌 4 题 + 技能 4 题，检验综合记忆。' },
-    mistakes: { label: '错题重练', short: '只练错题', icon: 'book', desc: '从错题本中按错次与时间抽题，答对即移出，最多 8 题。' }
+    mistakes: { label: '错题重练', short: '只练错题', icon: 'book', desc: '从错题本中按错次与时间抽题，答对即移出，最多 8 题。' },
+    review: { label: '间隔复习', short: '到期复习', icon: 'rotate', desc: '到期复习：答对后按 1→3→7→15→30→60 天逐步拉开，答错回到今天。' }
   };
 
   // ───────────────────────────── 基础常量、图标 ─────────────────────────────
@@ -268,14 +269,20 @@
     const d = new Date();
     return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
   }
+  function dateKeyAfter(days) {
+    const d = new Date();
+    d.setDate(d.getDate() + Math.max(0, Math.floor(Number(days) || 0)));
+    return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+  }
   function freshStats() { return { answered: 0, correct: 0, sessions: 0, best: 0 }; }
   function defaultDaily() { return { date: todayKey(), matrix: false, general: false, quiz: false }; }
   function defaultStudy() {
     return {
       viewedCards: [], masteredCards: [], viewedGenerals: [], masteredGenerals: [],
-      inlineAnswers: {}, quizStats: { cards: freshStats(), skills: freshStats(), mixed: freshStats(), mistakes: freshStats() },
+      inlineAnswers: {}, quizStats: { cards: freshStats(), skills: freshStats(), mixed: freshStats(), mistakes: freshStats(), review: freshStats() },
       lastVisited: null, daily: defaultDaily(), anchorIndex: 0,
-      customGenerals: [], notes: {}, mistakeBook: {}, mistakeCleared: 0
+      customGenerals: [], notes: {}, mistakeBook: {}, mistakeCleared: 0,
+      reviewBook: {}, recentOpens: []
     };
   }
   function loadStudy() {
@@ -294,6 +301,8 @@
       s.notes = parsed.notes && typeof parsed.notes === 'object' && !Array.isArray(parsed.notes) ? parsed.notes : {};
       s.mistakeBook = parsed.mistakeBook && typeof parsed.mistakeBook === 'object' && !Array.isArray(parsed.mistakeBook) ? parsed.mistakeBook : {};
       s.mistakeCleared = Math.max(0, Math.floor(Number(parsed.mistakeCleared) || 0));
+      s.reviewBook = parsed.reviewBook && typeof parsed.reviewBook === 'object' && !Array.isArray(parsed.reviewBook) ? parsed.reviewBook : {};
+      s.recentOpens = Array.isArray(parsed.recentOpens) ? parsed.recentOpens.filter((k) => typeof k === 'string').slice(0, 12) : [];
       for (const mode of Object.keys(MODE_META)) s.quizStats[mode] = { ...freshStats(), ...(parsed.quizStats && parsed.quizStats[mode] ? parsed.quizStats[mode] : {}) };
       s.lastVisited = parsed.lastVisited && typeof parsed.lastVisited === 'object' ? parsed.lastVisited : null;
       s.anchorIndex = Number.isInteger(parsed.anchorIndex) ? parsed.anchorIndex : 0;
@@ -379,7 +388,9 @@
     skillKind: 'all',
     skillTag: 'all',
     skillAtlasLimit: 12,
-    skillAtlasView: 'cards'
+    skillAtlasView: 'cards',
+    globalSearch: '',
+    globalType: 'all'
   };
   let encyclopediaSearchRecords = [];
   let toolsSearchRecords = [];
@@ -621,6 +632,45 @@
   }
   function mistakeEntries() { return Object.values(study.mistakeBook || {}).filter(validStoredQuestion); }
   function mistakeCount() { return mistakeEntries().length; }
+  const REVIEW_STEPS = [1, 3, 7, 15, 30, 60];
+  function reviewEntries() { return Object.values(study.reviewBook || {}).filter(validStoredQuestion); }
+  function reviewDueEntries() { return reviewEntries().filter((r) => !r.due || r.due <= todayKey()); }
+  function reviewNextDue() {
+    const dates = reviewEntries().map((r) => r.due).filter((d) => d && d > todayKey()).sort();
+    return dates[0] || '';
+  }
+  function scheduleReview(q, correct) {
+    if (!study.reviewBook) study.reviewBook = {};
+    const old = study.reviewBook[q.id] || {};
+    const oldStage = Number.isInteger(old.stage) ? old.stage : 0;
+    const stage = correct ? Math.min(REVIEW_STEPS.length, oldStage + 1) : 0;
+    const interval = correct ? REVIEW_STEPS[Math.max(0, stage - 1)] : 0;
+    study.reviewBook[q.id] = {
+      id: q.id, domain: q.domain, topic: q.topic, prompt: q.prompt,
+      options: q.options.slice(), answer: q.answer, explain: q.explain,
+      stage, interval, due: correct ? dateKeyAfter(interval) : todayKey(),
+      reps: (old.reps || 0) + (correct ? 1 : 0), lapses: (old.lapses || 0) + (correct ? 0 : 1),
+      lastReviewedAt: new Date().toISOString(), lastResult: correct ? 'correct' : 'wrong'
+    };
+  }
+  function startReviewQuiz() {
+    const bank = new Map([...QUESTION_BANK.cards, ...QUESTION_BANK.skills].map((q) => [q.id, q]));
+    const entries = reviewDueEntries().sort((a, b) => String(a.due || '').localeCompare(String(b.due || '')) || (b.lapses || 0) - (a.lapses || 0) || String(a.lastReviewedAt || '').localeCompare(String(b.lastReviewedAt || '')));
+    if (!entries.length) {
+      state.quizSession = null;
+      if (currentRoute().name === 'quiz') renderApp({ scrollTop: true });
+      const next = reviewNextDue();
+      showToast(next ? `今日到期已清空，下一批 ${next} 到期。` : '还没有排期题目；先做一轮自测，答题记录会自动进入间隔复习。');
+      return;
+    }
+    const picked = entries.slice(0, 8).map((rec) => bank.get(rec.id) || rec);
+    state.quizSession = {
+      mode: 'review', questions: picked.map(prepareQuizQuestion), index: 0,
+      answers: Array.from({ length: picked.length }, () => null), completed: false, score: 0
+    };
+    if (currentRoute().name === 'quiz') renderApp({ scrollTop: true });
+    else location.hash = '#/quiz';
+  }
   function recordMistake(q, choice, mode) {
     if (!study.mistakeBook) study.mistakeBook = {};
     const old = study.mistakeBook[q.id] || {};
@@ -652,6 +702,7 @@
   }
   function startQuiz(mode) {
     if (mode === 'mistakes') { startMistakeQuiz(); return; }
+    if (mode === 'review') { startReviewQuiz(); return; }
     if (!MODES.includes(mode)) mode = 'mixed';
     let picked;
     if (mode === 'mixed') picked = shuffle([...sample(QUESTION_BANK.cards, 4), ...sample(QUESTION_BANK.skills, 4)]);
@@ -678,6 +729,7 @@
     } else {
       recordMistake(q, choice, s.mode);
     }
+    scheduleReview(q, correct);
     s.answers[s.index] = { choice, correct, clearedMistake: correct && wasMistake, recordedMistake: !correct };
     const st = study.quizStats[s.mode];
     st.answered += 1;
@@ -812,6 +864,7 @@
           ${nav.map((n) => `<a class="nav-link ${n.active ? 'is-active' : ''}" href="${n.href}" ${n.active ? 'aria-current="page"' : ''}>${icon(n.icon, 17)}<span>${n.label}</span></a>`).join('')}
         </nav>
         <div class="topbar-actions">
+          <button type="button" class="topbar-search" data-action="open-global-search" aria-label="打开全局搜索（Ctrl+K）">${icon('search', 17)}<span>全局搜索</span><kbd>Ctrl K</kbd></button>
           <button type="button" class="topbar-about" data-action="open-about" aria-label="打开数据与范围说明">${icon('info', 18)}<span>数据说明</span></button>
           <a class="progress-pill" href="#/home" aria-label="研习进度：已读 ${pct}%">
             <span class="progress-ring" style="--p:${pct * 3.6}deg" aria-hidden="true"></span>
@@ -831,6 +884,124 @@
         <a class="footer-btn" href="docs/使用手册.html" target="_blank" rel="noopener noreferrer">更新与使用手册 ${icon('arrowUpRight', 14)}</a>
       </div>
     </footer>`;
+  }
+
+  // ───────────────────────────── 全局搜索（Ctrl+K） ─────────────────────────────
+
+  let globalSearchRecords = [];
+  const GLOBAL_TYPE_ORDER = ['技能', '武将', '牌名', '机制', '概念', '模式', '数值', '文史'];
+  function buildGlobalSearchRecords() {
+    const records = [];
+    const add = (type, title, detail, route, opts = {}) => {
+      const value = opts.value || '';
+      const target = opts.target || '';
+      const subtype = opts.subtype || '';
+      const record = {
+        type, subtype, title, detail, route, value, target,
+        kind: opts.kind || '', key: opts.key || `${type}|${route}|${value || target || title}`,
+        hay: [type, subtype, title, detail, opts.extra || ''].join(' ').toLowerCase()
+      };
+      record.index = records.length;
+      records.push(record);
+    };
+    for (const c of cards) add('牌名', c.name, `${groupLabelOf(c)} · ${c.count} 张 · ${c.tags.join(' / ')} · ${c.desc}`, `#/card/${c.id}`, { extra: `${c.memory} ${c.keyPoints.join(' ')}` });
+    for (const g of GENERALS) add('武将', g.name, `${factions[g.faction]?.label || g.faction} · ${g.pack || ''} · ${g.skills.map((s) => s.name).join(' / ')} · ${g.tagline || ''}`, `#/general/${g.id}`, { extra: `${g.honor || ''} ${g.roles ? '' : ''} ${g.bio || ''}` });
+    for (const f of getSkillFamilies()) add('技能', f.name, `${f.ownerNames.join(' / ')} · ${f.kindTokens.join(' / ')} · ${f.tags.join(' / ') || '技能'} · ${f.variants[0] ? f.variants[0].rule : ''}`, '#/tools', { kind: 'skill', value: f.name, target: 'skillAtlas', extra: `${f.mechanics.join(' ')} ${f.ruleText}` });
+    for (const m of mechanics) add('机制', m.name, m.explain, '#/tools', { kind: 'mechanic', value: m.name, target: 'glossary' });
+    for (const c of (DATA.concepts && DATA.concepts.concepts) || []) add('概念', c.name, c.explain, '#/tools', { kind: 'concept', value: c.name, target: 'concepts', extra: c.group });
+    for (const m of (DATA.rules && DATA.rules.modes) || []) add('模式', m.name, `${m.subtitle || ''} · ${m.intro || ''}`, '#/tools', { kind: 'mode', value: m.id, target: 'modes', extra: `${m.badge || ''} ${Array.isArray(m.rules) ? m.rules.join(' ') : ''}` });
+    for (const group of (DATA.rules && DATA.rules.values) || []) for (const item of group.items || []) add('数值', item.label, `${item.value} · ${item.note}`, '#/tools', { kind: 'section', target: 'knowledge', extra: group.group });
+    if (!encyclopediaSearchRecords.length && DATA.culture) {
+      try { renderEncyclopediaPage(); } catch (err) { /* 文史索引构建失败不影响其他类型检索。 */ }
+    }
+    for (const r of encyclopediaSearchRecords) add('文史', r.title, r.detail, '#/encyclopedia', { kind: 'culture', value: r.title, target: r.target, subtype: r.type, key: `文史|${r.target}|${r.title}` });
+    return records;
+  }
+  function scoreGlobalRecord(record, query) {
+    const tokens = query.split(/\s+/).filter(Boolean);
+    if (!tokens.length || !tokens.every((t) => record.hay.includes(t))) return 0;
+    const title = record.title.toLowerCase();
+    let score = 24;
+    if (title === query) score += 120;
+    else if (title.startsWith(query)) score += 72;
+    else if (title.includes(query)) score += 46;
+    if (`${record.type} ${record.subtype}`.toLowerCase().includes(query)) score += 15;
+    const at = record.hay.indexOf(query);
+    if (at >= 0) score += Math.max(0, 12 - at / 30);
+    return score;
+  }
+  function globalTypeOptions() {
+    const present = [...new Set(globalSearchRecords.map((r) => r.type))];
+    return [...GLOBAL_TYPE_ORDER.filter((t) => present.includes(t)), ...present.filter((t) => !GLOBAL_TYPE_ORDER.includes(t)).sort((a, b) => a.localeCompare(b, 'zh-Hans-CN'))];
+  }
+  function globalResultHtml(record, score) {
+    const label = record.type === '文史' && record.subtype ? record.subtype : record.type;
+    return `<button type="button" class="global-result" data-action="global-pick" data-index="${record.index}"><span class="global-result-type">${esc(label)}</span><span class="global-result-copy"><b>${esc(record.title)}</b><small>${esc(record.detail)}</small></span><span class="global-result-go">${icon('arrowRight', 15)}</span></button>`;
+  }
+  function renderGlobalSearchResults() {
+    const query = state.globalSearch.trim().toLowerCase();
+    const type = state.globalType;
+    const scoped = globalSearchRecords.filter((r) => type === 'all' || r.type === type);
+    if (!query) {
+      const recent = (study.recentOpens || []).map((key) => globalSearchRecords.find((r) => r.key === key)).filter(Boolean).slice(0, 8);
+      const typeCounts = globalTypeOptions().map((t) => `${esc(t)} ${globalSearchRecords.filter((r) => r.type === t).length}`).join(' · ');
+      return `<div class="global-search-empty"><p class="global-search-lead">在牌名、武将、技能、机制、模式与文史条目之间一起找。输入关键词，或试试：</p><div class="global-suggestions">${['权御', '过牌', '入魔', '草船借箭', '马伯庸', '杀'].map((q) => `<button type="button" data-action="global-suggest" data-query="${esc(q)}">${esc(q)}</button>`).join('')}</div>${recent.length ? `<h3 class="global-recent-title">最近访问</h3><div class="global-result-list">${recent.map((r) => globalResultHtml(r, 0)).join('')}</div>` : ''}<p class="global-scope">当前索引 ${globalSearchRecords.length} 条：${typeCounts}</p></div>`;
+    }
+    const hits = scoped.map((r) => ({ record: r, score: scoreGlobalRecord(r, query) })).filter((x) => x.score > 0).sort((a, b) => b.score - a.score || a.record.title.length - b.record.title.length || a.record.title.localeCompare(b.record.title, 'zh-Hans-CN'));
+    const shown = hits.slice(0, 36);
+    return `<div class="global-search-meta"><span>找到 <b>${hits.length}</b> 条${type === 'all' ? '' : `「${esc(type)}」`}结果</span><span>${query ? `关键词“${esc(state.globalSearch.trim())}”` : ''}</span></div>${shown.length ? `<div class="global-result-list">${shown.map((x) => globalResultHtml(x.record, x.score)).join('')}</div>${hits.length > shown.length ? `<p class="global-more">仅显示相关性最高的 ${shown.length} 条；再输入几个字可缩小范围。</p>` : ''}` : `<div class="global-no-result"><b>没有找到“${esc(state.globalSearch.trim())}”</b><p>少输几个字、清空“范围”限制，或换一个同义词试试。</p></div>`}`;
+  }
+  function updateGlobalSearchResultsDom() {
+    const box = document.getElementById('globalSearchResults');
+    if (box) box.innerHTML = renderGlobalSearchResults();
+  }
+  function openGlobalSearch() {
+    if (!modalRoot.innerHTML) lastModalTrigger = document.activeElement;
+    globalSearchRecords = buildGlobalSearchRecords();
+    const types = globalTypeOptions();
+    if (state.globalType !== 'all' && !types.includes(state.globalType)) state.globalType = 'all';
+    modalRoot.innerHTML = `<div class="modal-backdrop"><div class="global-search-dialog" role="dialog" aria-modal="true" aria-labelledby="globalSearchTitle" tabindex="-1">
+      <div class="global-search-head"><div><span class="kicker">GLOBAL SEARCH · 全书检索</span><h2 id="globalSearchTitle">全局搜索</h2></div><button type="button" class="modal-close" data-action="close-modal" aria-label="关闭全局搜索">${icon('close', 20)}</button></div>
+      <div class="global-search-row">${icon('search', 19)}<input id="globalSearch" type="search" value="${esc(state.globalSearch)}" placeholder="搜牌名 / 武将 / 技能 / 机制 / 模式 / 文史… 如：权御、入魔、草船借箭" autocomplete="off" aria-label="全局搜索牌名、武将、技能、机制、模式与文史条目"><kbd>Esc</kbd></div>
+      <div class="global-search-tools"><label><span>范围</span><select id="globalSearchType"><option value="all">全部类型</option>${types.map((t) => `<option value="${esc(t)}" ${state.globalType === t ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label><span>快捷键 <kbd>Ctrl</kbd> + <kbd>K</kbd> · Enter 打开第一条 · Esc 关闭</span></div>
+      <div id="globalSearchResults" class="global-search-results" aria-live="polite">${renderGlobalSearchResults()}</div>
+    </div></div>`;
+    document.body.classList.add('modal-open');
+    const input = document.getElementById('globalSearch');
+    if (input) { input.focus(); if (input.value) input.select(); }
+  }
+  function scheduleGlobalScroll(target) {
+    if (!target) return;
+    let tries = 0;
+    const attempt = () => {
+      const el = document.getElementById(target);
+      if (el) { scrollToSection(el); return; }
+      if (tries++ < 24) window.setTimeout(attempt, 80);
+    };
+    window.setTimeout(attempt, 80);
+  }
+  function openGlobalRecord(record) {
+    if (!record) return;
+    const recents = Array.isArray(study.recentOpens) ? study.recentOpens : [];
+    study.recentOpens = [record.key, ...recents.filter((k) => k !== record.key)].slice(0, 10);
+    saveStudy();
+    closeModal();
+    if (record.route === '#/tools') {
+      if (record.kind === 'skill') { state.skillSearch = record.value; state.skillKind = 'all'; state.skillTag = 'all'; state.skillAtlasLimit = 12; state.skillAtlasView = 'cards'; }
+      else if (record.kind === 'mechanic') state.glossarySearch = record.value;
+      else if (record.kind === 'concept') { state.conceptSearch = record.value; state.conceptGroup = 'all'; }
+      else if (record.kind === 'mode') state.modeTab = record.value;
+      if (location.hash === '#/tools') renderApp({ preserveScroll: true });
+      else location.hash = '#/tools';
+      scheduleGlobalScroll(record.target);
+    } else if (record.route === '#/encyclopedia') {
+      if (location.hash === '#/encyclopedia') renderApp({ scrollTop: true });
+      else location.hash = '#/encyclopedia';
+      scheduleGlobalScroll(record.target);
+    } else if (record.route) {
+      if (location.hash === record.route) renderApp({ scrollTop: true });
+      else location.hash = record.route;
+    }
   }
 
   let lastModalTrigger = null;
@@ -2223,8 +2394,12 @@
     const mistakeCards = mistakes.filter((m) => m.domain === 'cards').length;
     const mistakeSkills = mistakes.length - mistakeCards;
     const repeatedMistakes = mistakes.filter((m) => (m.wrongCount || 0) >= 2).length;
+    const dueReviews = reviewDueEntries();
+    const totalReviews = reviewEntries().length;
+    const nextReviewDue = reviewNextDue();
     const quizToc = [
       { id: 'quizModes', label: '选择模式' },
+      { id: 'quizReview', label: '今日复习' },
       { id: 'quizMistakes', label: '错题本' },
       { id: 'quizGuide', label: '自测记录与说明' }
     ];
@@ -2247,6 +2422,19 @@
       </section>
       ${renderFloatingToc(quizToc, '自测演练目录')}
       <div class="quiz-modes" id="quizModes">${modeCards}</div>
+      <section class="spaced-review-card" id="quizReview" aria-labelledby="spacedReviewTitle">
+        <div class="spaced-review-main">
+          <span class="kicker">SPACED REVIEW · 间隔复习</span>
+          <h2 id="spacedReviewTitle">${dueReviews.length ? `今天到期 ${dueReviews.length} 题` : totalReviews ? '今天的复习已经清空' : '还没有排期题目'}</h2>
+          <p>每答一题都会进入间隔复习：答对后按 <b>1 → 3 → 7 → 15 → 30 → 60 天</b>逐步拉开，答错回到今天（题也继续留在错题本）。今日复习每次最多 8 题，先清到期题，再去错题本逐题订正。</p>
+          <div class="review-steps"><span>1 天</span><span>3 天</span><span>7 天</span><span>15 天</span><span>30 天</span><span>60 天</span></div>
+          <p class="spaced-review-meta">已排期 <b>${totalReviews}</b> 题${nextReviewDue ? ` · 下一批到期 <b>${esc(nextReviewDue)}</b>` : ''} · 今日到期 <b>${dueReviews.length}</b> 题</p>
+        </div>
+        <div class="spaced-review-actions">
+          <button type="button" class="btn btn-primary" data-action="start-quiz" data-mode="review" ${dueReviews.length ? '' : 'disabled'}>开始今日复习 ${dueReviews.length ? `（${Math.min(8, dueReviews.length)} 题）` : ''} ${icon('rotate', 16)}</button>
+          <a class="quiet-btn" href="#/quiz" data-scroll-target="quizGuide">了解怎么练 ${icon('arrowRight', 14)}</a>
+        </div>
+      </section>
       <section class="mistake-book-card" id="quizMistakes" aria-labelledby="mistakeBookTitle">
         <div class="mistake-book-main">
           <span class="kicker">REVIEW QUEUE · 错题本</span>
@@ -2442,7 +2630,8 @@
       viewedCards: study.viewedCards, masteredCards: study.masteredCards,
       viewedGenerals: study.viewedGenerals, masteredGenerals: study.masteredGenerals,
       inlineAnswers: study.inlineAnswers, quizStats: study.quizStats,
-      mistakeBook: study.mistakeBook, mistakeCleared: study.mistakeCleared || 0
+      mistakeBook: study.mistakeBook, mistakeCleared: study.mistakeCleared || 0,
+      reviewBook: study.reviewBook, recentOpens: study.recentOpens
     };
   }
   function restoreProgress(progress) {
@@ -2478,6 +2667,18 @@
         if (validStoredQuestion(rec)) book[rec.id] = rec;
       }
       study.mistakeBook = book;
+      changed = true;
+    }
+    if (progress.reviewBook && typeof progress.reviewBook === 'object' && !Array.isArray(progress.reviewBook)) {
+      const book = {};
+      for (const rec of Object.values(progress.reviewBook)) {
+        if (validStoredQuestion(rec) && typeof rec.due === 'string') book[rec.id] = rec;
+      }
+      study.reviewBook = book;
+      changed = true;
+    }
+    if (Array.isArray(progress.recentOpens)) {
+      study.recentOpens = progress.recentOpens.filter((k) => typeof k === 'string').slice(0, 10);
       changed = true;
     }
     if (Number.isFinite(Number(progress.mistakeCleared))) {
@@ -3970,6 +4171,7 @@
     const action = actionEl.dataset.action;
     switch (action) {
       case 'open-about': openAbout(); break;
+      case 'open-global-search': openGlobalSearch(); break;
       case 'close-modal': closeModal(); break;
       case 'scroll-top': window.scrollTo({ top: 0, behavior: 'smooth' }); break;
       case 'clear-culture-search': {
@@ -4230,7 +4432,14 @@
     const actionEl = target.closest('[data-action]');
     if (!actionEl) return;
     const action = actionEl.dataset.action;
-    if (action === 'workshop-tab') {
+    if (action === 'global-pick') {
+      openGlobalRecord(globalSearchRecords[Number(actionEl.dataset.index)]);
+    } else if (action === 'global-suggest') {
+      state.globalSearch = actionEl.dataset.query || '';
+      const input = document.getElementById('globalSearch');
+      if (input) { input.value = state.globalSearch; input.focus(); }
+      updateGlobalSearchResultsDom();
+    } else if (action === 'workshop-tab') {
       const editId = actionEl.dataset.editId || document.getElementById('manualEditId')?.value || null;
       const mode = actionEl.dataset.mode === 'manual' ? 'manual' : 'import';
       renderWorkshopModal(mode, mode === 'manual' ? editId : null);
@@ -4255,6 +4464,20 @@
     }
   });
   modalRoot.addEventListener('submit', updateManualSubmit);
+  modalRoot.addEventListener('input', (event) => {
+    const t = event.target;
+    if (t instanceof HTMLInputElement && t.id === 'globalSearch') {
+      state.globalSearch = t.value;
+      updateGlobalSearchResultsDom();
+    }
+  });
+  modalRoot.addEventListener('change', (event) => {
+    const t = event.target;
+    if (t instanceof HTMLSelectElement && t.id === 'globalSearchType') {
+      state.globalType = t.value || 'all';
+      updateGlobalSearchResultsDom();
+    }
+  });
   modalRoot.addEventListener('change', async (event) => {
     const t = event.target;
     if (!(t instanceof HTMLInputElement)) return;
@@ -4290,6 +4513,15 @@
     }
   });
   document.addEventListener('keydown', (event) => {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault(); openGlobalSearch(); return;
+    }
+    if (event.key === 'Enter' && event.target instanceof HTMLInputElement && event.target.id === 'globalSearch') {
+      event.preventDefault();
+      const first = document.querySelector('#globalSearchResults [data-action="global-pick"]');
+      if (first) first.click();
+      return;
+    }
     if (!modalRoot.innerHTML) return;
     if (lightboxState && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) { event.preventDefault(); stepLightbox(event.key === 'ArrowLeft' ? -1 : 1); return; }
     if (event.key === 'Escape') { event.preventDefault(); closeModal(); return; }

@@ -513,6 +513,30 @@ async function main() {
     await waitFor('!!document.querySelector(".quiz-modes")', 4000, '退出错题重练返回自测入口');
     check(Object.keys((await readStudy()).mistakeBook || {}).length === wrongCards - 1 && (await evaluate('document.querySelector(".mistake-book-main h2").textContent')).includes('待巩固'), '错题本剩余数量即时减少');
   }
+  // v6.6：间隔复习调度——每答一题入队，答错今天到期，答对按 1/3/7/15/30/60 天进阶。
+  const reviewAfterMixed = await readStudy();
+  check(Object.keys(reviewAfterMixed.reviewBook || {}).length === 8 && Object.values(reviewAfterMixed.reviewBook || {}).every((r) => r.prompt && Array.isArray(r.options) && typeof r.due === 'string'), '一轮 8 题全部排入间隔复习，保存题目快照、当前阶段与到期日');
+  const reviewDueBefore = Number(await evaluate(`(() => { const st=JSON.parse(localStorage.getItem("shalue.sgs.study.v1")); const d=new Date(); const today=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); return Object.values(st.reviewBook||{}).filter((r)=>!r.due||r.due<=today).length; })()`));
+  check(reviewDueBefore === Math.max(0, wrongCards - 1), '间隔复习到期数 = 原错题数减去刚订正的一题（错题今日到期，答对题次日到期）', JSON.stringify({ reviewDueBefore, wrongCards }));
+  if (reviewDueBefore === 0) {
+    await evaluate(`(() => { const k="shalue.sgs.study.v1"; const st=JSON.parse(localStorage.getItem(k)); const first=Object.values(st.reviewBook||{})[0]; if(first){ first.due="2000-01-01"; localStorage.setItem(k,JSON.stringify(st)); } return !!first; })()`);
+    await cdp.send('Page.reload', { ignoreCache: true }); await sleep(350);
+    await waitFor('document.readyState === "complete" && !!document.querySelector(".quiz-modes")', 9000, '强制到期后重载自测页');
+  }
+  check(await evaluate('!!document.querySelector(".spaced-review-card") && document.querySelector("#quizReview .spaced-review-meta").textContent.includes("已排期")'), '自测起始页展示间隔复习卡：到期数、已排期数、下一批日期与 1→60 天阶梯');
+  await click('[data-action="start-quiz"][data-mode="review"]');
+  await waitFor('!!document.querySelector(".quiz-card") && document.querySelector(".quiz-progress-label").textContent.includes("间隔复习")', 4000, '开始今日间隔复习');
+  const reviewQuestion = await evaluate(`(() => { const st=JSON.parse(localStorage.getItem("shalue.sgs.study.v1")); const domText=document.querySelector(".quiz-prompt").textContent.replace(/\\s+/g,""); const rec=Object.values(st.reviewBook||{}).find((r)=>(r.prompt||"").replace(/\\s+/g,"")===domText); return rec ? {id:rec.id, correct:rec.options[rec.answer]} : null; })()`);
+  check(!!reviewQuestion, '间隔复习展示的是到期题目，且能对 localStorage 中的题目快照还原当前题');
+  if (reviewQuestion) {
+    const reviewChoice = await evaluate(`(() => { const target=${JSON.stringify(reviewQuestion.correct)}.replace(/\\s+/g,""); const el=[...document.querySelectorAll(".quiz-option")].find((o)=>o.querySelector(".quiz-option-text").textContent.replace(/\\s+/g,"")===target); if(!el)return false; el.click(); return true; })()`);
+    await waitFor('!!document.querySelector(".quiz-feedback.is-correct")', 4000, '间隔复习答对后反馈');
+    study = await readStudy();
+    const afterReview = study.reviewBook[reviewQuestion.id] || {};
+    check(reviewChoice && afterReview.lastResult === 'correct' && afterReview.stage >= 1 && afterReview.interval >= 1 && afterReview.due > new Date().toLocaleDateString('sv-SE'), '间隔复习答对后阶段推进、间隔 ≥1 天，下次到期日推后', JSON.stringify(afterReview));
+    await click('[data-action="leave-quiz"]');
+    await waitFor('!!document.querySelector(".quiz-modes")', 4000, '退出间隔复习返回自测入口');
+  }
   await click('[data-action="start-quiz"][data-mode="cards"]');
   await waitFor('!!document.querySelector(".quiz-card") && document.querySelector(".quiz-progress-label").textContent.includes("卡牌识记")', 4000, '卡牌识记模式');
   await click('.quiz-option[data-choice="0"]');
@@ -794,7 +818,7 @@ async function main() {
     ['#/cards', '.page-toc', 4, '牌堆图谱'],
     ['#/generals', '.page-toc', 4, '武将档案'],
     ['#/tools', '.page-toc', 8, '工具页'],
-    ['#/quiz', '.page-toc', 3, '自测演练'],
+    ['#/quiz', '.page-toc', 4, '自测演练'],
     ['#/encyclopedia', '.page-toc', 10, '文史百科']
   ];
   for (const [hash, waitSel, count, label] of tocRoutes) {
@@ -906,6 +930,38 @@ async function main() {
   await assertNoOverflow('技阵 @390');
   check(await evaluate('document.querySelector(".skill-matrix-scroll").scrollWidth > document.querySelector(".skill-matrix-scroll").clientWidth'), '技阵窄屏只在自身表格容器内横向滚动，不把页面撑宽');
   await setViewport(1440, 900, false); await sleep(150);
+
+  // v6.6：全局搜索（Ctrl+K）与间隔复习之外，检查统一索引、筛选和跨模块跳转。
+  check(await evaluate('!!document.querySelector(".topbar-search") && document.querySelector(".topbar-search").getAttribute("aria-label").includes("Ctrl+K")'), '顶栏提供全局搜索入口并标注 Ctrl+K 快捷键');
+  await evaluate('document.dispatchEvent(new KeyboardEvent("keydown",{key:"k",ctrlKey:true,bubbles:true}))');
+  await waitFor('!!document.querySelector("#globalSearch") && !!document.querySelector(".global-search-dialog")', 3000, 'Ctrl+K 打开全局搜索');
+  const globalBase = await evaluate(`(() => { const scope=document.querySelector(".global-scope")?.textContent||""; return {types:document.querySelectorAll("#globalSearchType option").length, scope, suggest:document.querySelectorAll("[data-action=global-suggest]").length, bodyLocked:document.body.classList.contains("modal-open")}; })()`);
+  check(globalBase.scope.includes('牌名 43') && globalBase.scope.includes('武将 613') && globalBase.scope.includes('技能 1048') && globalBase.scope.includes('文史 544') && globalBase.types === 9 && globalBase.suggest >= 5 && globalBase.bodyLocked, '全局搜索索引覆盖牌名43 / 武将613 / 技能1048 / 文史544与机制、概念、模式、数值，共8类范围', JSON.stringify(globalBase));
+  await setInput('#globalSearch', '权御'); await sleep(200);
+  const globalSkill = await evaluate(`(() => { const first=document.querySelector("#globalSearchResults .global-result"); return {type:first?.querySelector(".global-result-type")?.textContent||"", title:first?.querySelector("b")?.textContent||"", count:document.querySelectorAll(".global-result").length}; })()`);
+  check(globalSkill.type === '技能' && globalSkill.title === '权御' && globalSkill.count >= 1, '全局搜索“权御”：技能结果置顶，显示类型与摘要', JSON.stringify(globalSkill));
+  await shot('desktop-global-search.png');
+  await click('#globalSearchResults .global-result');
+  await waitFor(`location.hash==='#/tools' && document.querySelector('#skillSearch')?.value==='权御' && document.querySelector('#skillAtlasResults .skill-atlas-card')?.dataset.skillCard==='权御' && !document.querySelector('#globalSearch')`, 5000, '全局搜索打开技能卡');
+  check(await evaluate(`location.hash==='#/tools' && document.querySelector('#skillSearch')?.value==='权御' && document.querySelector('#skillAtlasResults .skill-atlas-card')?.dataset.skillCard==='权御' && !document.querySelector('.global-search-dialog')`), '全局搜索点技能结果：关闭弹层、回到工具并自动带入技能搜索，首卡为权御');
+  await click('.topbar-search'); await waitFor('!!document.querySelector("#globalSearch")', 3000, '再次打开全局搜索');
+  await evaluate('(() => { const s=document.querySelector("#globalSearchType"); s.value="牌名"; s.dispatchEvent(new Event("change",{bubbles:true})); return true; })()');
+  await setInput('#globalSearch', '杀'); await sleep(200);
+  const globalFilter = await evaluate(`(() => { const rows=[...document.querySelectorAll(".global-result")]; return {count:rows.length, allCards:rows.every((r)=>r.querySelector(".global-result-type")?.textContent==='牌名'), hasKill:rows.some((r)=>r.querySelector("b")?.textContent==='杀')}; })()`);
+  check(globalFilter.count >= 1 && globalFilter.allCards && globalFilter.hasKill, '全局搜索可按类型筛选：选“牌名”搜“杀”只留下牌名结果，并包含杀', JSON.stringify(globalFilter));
+  await evaluate('(() => { const s=document.querySelector("#globalSearchType"); s.value="all"; s.dispatchEvent(new Event("change",{bubbles:true})); return true; })()');
+  await setInput('#globalSearch', '草船借箭'); await sleep(200);
+  const globalCulture = await evaluate(`(() => { const first=document.querySelector("#globalSearchResults .global-result"); return {type:first?.querySelector(".global-result-type")?.textContent||"", title:first?.querySelector("b")?.textContent||""}; })()`);
+  check(globalCulture.type === '典故辨析' && globalCulture.title.includes('草船借箭'), '全局搜索跨到文史：搜“草船借箭”命中典故辨析', JSON.stringify(globalCulture));
+  await click('#globalSearchResults .global-result');
+  await waitFor('location.hash === "#/encyclopedia" && !!document.querySelector(".encyclopedia-page") && !document.querySelector(".global-search-dialog")', 5000, '全局搜索跳到文史百科');
+  check(await evaluate('location.hash === "#/encyclopedia" && !!document.querySelector(".encyclopedia-page") && !document.querySelector(".global-search-dialog") && !document.body.classList.contains("modal-open")'), '全局搜索点文史结果：关闭弹层并进入文史百科对应条目定位流程');
+  await click('.topbar-search'); await waitFor('!!document.querySelector("#globalSearch")', 3000, '最近访问：打开全局搜索');
+  await setInput('#globalSearch', ''); await sleep(150);
+  const globalRecent = await evaluate(`({ hasTitle:!!document.querySelector(".global-recent-title"), text:document.querySelector(".global-search-results")?.textContent||"" })`);
+  check(globalRecent.hasTitle && globalRecent.text.includes('权御') && globalRecent.text.includes('草船借箭'), '全局搜索清空关键词后显示最近访问，保存最近点开的技能与文史条目', JSON.stringify({ hasTitle: globalRecent.hasTitle, hasSkill: globalRecent.text.includes('权御'), hasCulture: globalRecent.text.includes('草船借箭') }));
+  await click('.global-search-dialog .modal-close'); await sleep(150);
+  check(await evaluate('!document.querySelector(".global-search-dialog") && !document.body.classList.contains("modal-open")'), '全局搜索可通过关闭按钮退出并解除弹层焦点锁');
 
   const relevantConsoleErrors = consoleErrors.filter((t) => !/favicon|ERR_ABORTED|Failed to load resource.*ERR_FILE_NOT_FOUND/i.test(t));
   check(pageErrors.length === 0, '页面无未捕获异常', pageErrors.join(' | '));
