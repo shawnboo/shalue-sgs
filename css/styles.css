@@ -3034,3 +3034,24 @@ a.footer-btn { text-decoration: none; }
   html { scroll-behavior: auto !important; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   v6.9 校订配合示例（含条件、反例与失去前置技能提醒）
+   ═══════════════════════════════════════════════════════════════ */
+.skill-curated-combos { margin-top: 8px; padding: 0 10px 8px; border: 1px solid rgba(154, 114, 47, .22); border-radius: 11px; background: rgba(189, 146, 77, .06); }
+.skill-curated-combos > h4 { margin: 8px 0 5px; color: #765723; font-family: var(--font-serif); font-size: 12px; }
+.skill-curated-combos > h4 small { margin-left: 4px; color: var(--ink-mute); font-family: var(--font-body); font-size: 9px; font-weight: 400; }
+.curated-combo { margin: 6px 0; padding: 8px 9px 6px; border: 1px solid rgba(46, 100, 83, .16); border-radius: 9px; background: rgba(246, 251, 243, .64); }
+.curated-combo.is-caution { border-color: rgba(168, 59, 46, .17); background: rgba(255, 248, 238, .64); }
+.curated-combo-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 8px; }
+.curated-combo-head b { color: var(--ink); font-family: var(--font-serif); font-size: 12px; line-height: 1.6; }
+.curated-combo-head span { flex-shrink: 0; padding: 1px 6px; border-radius: 999px; background: rgba(47, 115, 104, .1); color: #2d6657; font-size: 9px; font-weight: 700; }
+.curated-combo.is-caution .curated-combo-head span { background: rgba(168, 59, 46, .09); color: var(--cinnabar-deep); }
+.curated-combo p { margin: 3px 0; color: var(--ink-soft); font-size: 10.5px; line-height: 1.8; }
+.curated-combo dl { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 2px 5px; margin: 3px 0 0; }
+.curated-combo dt { color: var(--ink-mute); font-size: 9.5px; font-weight: 700; line-height: 1.75; }
+.curated-combo dd { margin: 0; color: var(--ink-soft); font-size: 9.5px; line-height: 1.75; }
+.curated-combo-skills { margin-top: 4px; color: var(--ink-mute); font-size: 9.5px; line-height: 1.8; }
+.curated-combo-skills button { appearance: none; padding: 0 3px; border: 0; border-bottom: 1px dotted rgba(168, 59, 46, .4); background: transparent; color: var(--cinnabar-deep); font: inherit; font-size: 9.5px; font-weight: 700; cursor: pointer; }
+.curated-combo-skills button:hover { border-bottom-style: solid; }
+@media (max-width: 680px) { .skill-curated-combos { padding-left: 8px; padding-right: 8px; } .curated-combo dl { grid-template-columns: 1fr; } }

@@ -3934,6 +3934,55 @@
     if (!hints.length) hints.push('模式适配取决于身份、座次、将池与牌序；本工具只给思考角度，不提供模式胜率或梯队。');
     return [...new Set(hints)].slice(0, 3);
   }
+  // 编辑校订的少量配合示例：只收录能从已录原文直接验证关系的组合；
+  // 同时保留“同将≠连锁”“会失去前置技能”的反例，避免标签互补被误读成固定组合表。
+  const CURATED_SKILL_COMBOS = [
+    {
+      id: 'rende-wusheng', skills: ['仁德', '武圣'], verdict: '配合',
+      title: '仁德 → 武圣：把红色手牌交给关羽',
+      summary: '刘备通过仁德把红色手牌交给关羽；关羽用武圣把红色牌当【杀】使用或打出。',
+      conditions: '需要仁德仍能交牌、手中有红色牌、关羽在出杀时满足目标与距离条件。界关羽的方片【杀】无距离限制，但仍受出【杀】次数限制。',
+      caution: '刘备 / 界刘备的仁德限制不同（旧版“任意张给他人、第二张起回复”；界版“每名角色限一次、第二张给牌时可视为使用基本牌”）。给牌后还得能出手，不是无损闭环。'
+    },
+    {
+      id: 'rende-jijiang', skills: ['仁德', '激将'], verdict: '配合',
+      title: '仁德 → 激将：主公刘备给蜀将递牌',
+      summary: '刘备的仁德可为其他蜀势力角色补手牌；其主公技激将允许其他蜀势力角色在需要时代为使用或打出【杀】。',
+      conditions: '需为身份场主公，场上有其他蜀势力角色；对手牌、响应时机与【杀】的使用次数仍按原文结算。',
+      caution: '依赖身份、队友与场上位置；不是每个模式都能用主公技。界刘备的激将还追加“回合外蜀将代出杀令主公摸牌”，与旧版不同。'
+    },
+    {
+      id: 'quanyu-tianen', skills: ['权御', '天恩'], verdict: '配合',
+      title: '权御 → 天恩：按本轮选择的权御效果结算',
+      summary: '权御在每轮开始时让所有角色选择效果；天恩在你使用牌指定唯一目标后，比较本轮你与其选的权御效果：不同则弃其一张并对其发动一次权御，相同则获得一张不计手牌上限的【杀】。',
+      conditions: '每回合每项各限一次；要使用牌且指定唯一目标；同一轮内已选择的权御效果是判断依据。',
+      caution: '效果相同 / 不同走向不同，不要只按“摸杀”记收益；具体选择与结算仍以游戏内当前规则为准。'
+    },
+    {
+      id: 'quanyu-qiangang', skills: ['权御', '乾纲'], verdict: '冲突提醒',
+      title: '乾纲会失去天恩：不能按三个技能同时在场的收益估计',
+      summary: '乾纲的发动代价是失去天恩并入魔；之后你的【杀】指定唯一目标时可执行目标选择过的所有权御效果。',
+      conditions: '只有主动选择发动乾纲后才进入此形态；发动后原天恩不再生效，权御仍是你判断效果名称的基础。',
+      caution: '这是升级 / 替换，不是“天恩 + 乾纲”叠加。把天恩的摸杀、弃牌和乾纲的全效果同时算进一套收益会高估强度。'
+    },
+    {
+      id: 'tianDu-yiji', skills: ['天妒', '遗计'], verdict: '反例辨析',
+      title: '天妒 × 遗计：同将不等于触发链',
+      summary: '天妒在判定牌生效后获得该牌；遗计在受到伤害后看牌并分牌。两者都产生牌资源，但原文没有让其中一个触发另一个的链条。',
+      conditions: '天妒要有已生效的判定牌；遗计要实际受到伤害。',
+      caution: '可同属郭嘉 / 界郭嘉并各自提供资源，但不能写成“无伤循环”或“稳定永动”；不要把同将共存当作强配合。'
+    },
+    {
+      id: 'zhiheng-jiuyuan', skills: ['制衡', '救援'], verdict: '反例辨析',
+      title: '制衡 × 救援：找桃不等于触发救援',
+      summary: '孙权可以制衡换牌找【桃】或防御牌；救援是主公技，效果是其他吴势力角色对孙权使用【桃】时回复值 +1。',
+      conditions: '救援需要孙权是主公、由其他吴势力角色对孙权使用【桃】；制衡本身不产生桃，也不改变别人回血。',
+      caution: '“制衡能找桃”只是提高容错，不等于直接触发救援；把两者当作必有联动会夸大收益。'
+    }
+  ];
+  function curatedCombosForSkill(name) {
+    return CURATED_SKILL_COMBOS.filter((combo) => combo.skills.includes(name));
+  }
   function scoreSkillFamilySearch(family, query) {
     const q = query.toLowerCase();
     const name = family.name.toLowerCase();
@@ -3968,6 +4017,8 @@
     const similarHtml = similar.length ? `<ul class="skill-ref-list">${similar.map((x) => `<li><button type="button" class="skill-ref-name" data-skill-query="${esc(x.family.name)}">${esc(x.family.name)}</button><span class="skill-ref-owner">${skillOwnerLinks(x.family.owners.slice(0, 3))}${x.family.owners.length > 3 ? ' …' : ''}</span><small>${esc(x.sharedTags.length ? `同带：${x.sharedTags.join(' / ')}` : x.sharedMechanics.length ? `同机制：${x.sharedMechanics.join(' / ')}` : `同关键词：${x.sharedKeywords.join(' / ')}`)}</small></li>`).join('')}</ul>` : '<p class="skill-ref-empty">暂未找到足够相似的技能，可点开原文与其他技能名对照。</p>';
     const synergyHtml = synergy.length ? `<ul class="skill-ref-list">${synergy.map((x) => `<li><button type="button" class="skill-ref-name" data-skill-query="${esc(x.family.name)}">${esc(x.family.name)}</button><span class="skill-ref-owner">${skillOwnerLinks(x.family.owners.slice(0, 2))}${x.family.owners.length > 2 ? ' …' : ''}</span><small>互补标签：${esc(x.hits.join(' / '))}</small></li>`).join('')}</ul>` : '<p class="skill-ref-empty">标签较少，暂无可靠的标签互补候选。</p>';
     const sameHtml = same.length ? `<ul class="skill-ref-list same-kit">${same.map((x) => `<li><span class="skill-ref-owner"><a href="#/general/${x.general.id}">${esc(x.general.name)}</a></span><button type="button" class="skill-ref-name" data-skill-query="${esc(x.skill.name)}">${esc(x.skill.name)}</button><small>${esc(x.skill.timing || '同将技能')}</small></li>`).join('')}</ul>` : '<p class="skill-ref-empty">这是该武将唯一的技能，或没有可列出的同将技能。</p>';
+    const curated = curatedCombosForSkill(family.name);
+    const curatedHtml = curated.length ? `<div class="skill-curated-combos"><h4>校订搭配示例 <small>${curated.length} 条 · 有原文依据与限制 · 非固定组合表</small></h4>${curated.map((combo) => `<article class="curated-combo ${/反例|冲突/.test(combo.verdict) ? 'is-caution' : 'is-combo'}" data-combo="${esc(combo.id)}"><div class="curated-combo-head"><b>${esc(combo.title)}</b><span>${esc(combo.verdict)}</span></div><p>${esc(combo.summary)}</p><dl><dt>前提</dt><dd>${esc(combo.conditions)}</dd><dt>注意 / 反例</dt><dd>${esc(combo.caution)}</dd></dl><div class="curated-combo-skills">涉及技能：${combo.skills.map((s) => s === family.name ? `<span>${esc(s)}（当前）</span>` : `<button type="button" data-skill-query="${esc(s)}">${esc(s)}</button>`).join(' / ')}</div></article>`).join('')}</div>` : '';
     return `<details class="skill-atlas-card" id="skill-atlas-${family.index}" data-skill-card="${esc(family.name)}">
       <summary><span class="skill-atlas-name">${esc(family.name)}</span><span class="skill-atlas-kinds">${family.kindTokens.map((k) => `<i>${esc(k)}</i>`).join('')}</span><span class="skill-atlas-owners">${family.owners.map((g) => `<a href="#/general/${g.id}">${esc(g.name)}</a>`).join(' / ')}</span><span class="skill-atlas-tags">${family.tags.map((t) => `<em>${esc(t)}</em>`).join('')}</span></summary>
       <div class="skill-atlas-body">
@@ -3980,6 +4031,7 @@
         </div>
         ${family.tips.length ? `<div class="skill-atlas-tips"><h4>使用提示</h4><ul>${family.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>` : ''}
         <div class="skill-mode-hints"><h4>模式适配提示 <small>自动思考角度 · 非强度评级</small></h4><ul>${family.modeHints.map((h) => `<li>${esc(h)}</li>`).join('')}</ul></div>
+        ${curatedHtml}
         <div class="skill-atlas-related">
           <section><h4>同将技能</h4>${sameHtml}</section>
           <section><h4>类似技能</h4>${similarHtml}</section>
@@ -4044,6 +4096,7 @@
     </div>`;
   }
   const APP_RELEASE_LOG = [
+    { version: 'v6.9', date: '2026-12-27', title: '配合校订与自动验证', items: ['6 条编辑校订搭配：前提、限制与反例（含“失去前置技能”提醒）', 'tools/verify.mjs 一键验证 + GitHub Actions；PWA / 可访问性 / 性能预算检查'] },
     { version: 'v6.8', date: '2026-12-27', title: '差异高亮、书签与 PWA', items: ['同名技能原文逐字差异（并排 del / ins）、模式适配提示', '技能 / 牌名 / 武将书签、首页学习清单、Markdown 与打印版复习单、PWA 离线壳'] },
     { version: 'v6.7', date: '2026-12-27', title: '数据体检与反向关联', items: ['五项数据完整度、快照日期、应用版本日志与更新差异报告机制', '技能分析标注“规则推演 · 未人工校订”及依据；卡牌详情反查提到它的技能'] },
     { version: 'v6.6', date: '2026-12-27', title: '全局搜索与间隔复习', items: ['Ctrl+K 统一检索 8 类索引、类型筛选与最近访问', '间隔复习 1→3→7→15→30→60 天排期，今日到期队列'] },
