@@ -341,6 +341,17 @@ async function main() {
   await shot('desktop-general-detail.png', { full: true });
   await click('[data-action="toggle-mastered-general"]');
   check((await readStudy()).masteredGenerals.includes('g711'), '已掌握写入 localStorage');
+  await go('#/general/g587', '.general-hero');
+  await waitFor('document.querySelector(".general-hero h1").textContent === "界徐盛"', 4000, '进入界徐盛详情检查突破对照');
+  const btInline = await evaluate(`(() => { const sec=document.querySelector('.bt-inline'); const det=sec?.querySelector('.bt-inline-details'); if(det && !det.open) det.querySelector('summary').click(); const mod=sec?.querySelector('.bt-skill.is-modified[data-bt-skill="破军"]'); return {exists:!!sec, heading:sec?.querySelector('h2')?.textContent||'', other:sec?.querySelector('a[href="#/general/g158"]')?.textContent||'', names:[...(sec?.querySelectorAll('.bt-summary .bt-name')||[])].map((x)=>x.textContent), category:sec?.querySelector('.bt-category')?.textContent||'', open:!!det?.open, modified:!!mod, ins:[...(mod?.querySelectorAll('ins')||[])].map((x)=>x.textContent).join(''), attr:mod?.querySelector('.bt-attr-change')?.textContent||'', openTool:sec?.querySelector('[data-action="open-breakthrough-tool"]')?.dataset.pair||''}; })()`);
+  check(btInline.exists && btInline.heading.includes('标准版：徐盛') && btInline.other.includes('徐盛') && btInline.names.join('|') === '徐盛|界徐盛' && btInline.category === '原技能突破' && btInline.open && btInline.modified && btInline.ins.includes('你使用的【杀】对手牌区与装备区内牌数皆小于等于你的角色造成的伤害+1') && btInline.attr.includes('主动技 → 触发技') && btInline.openTool === 'g158|g587', '武将档案内嵌界限突破对照：界徐盛详情链接标准版徐盛，可展开破军逐字差异、类型变化，并有“工具中打开完整对照”按钮', JSON.stringify(btInline));
+  await go('#/general/g158', '.general-hero');
+  await waitFor('document.querySelector(".general-hero h1").textContent === "徐盛"', 4000, '进入标准版徐盛详情检查反向对照');
+  const btInlineBase = await evaluate(`(() => { const sec=document.querySelector('.bt-inline'); return {heading:sec?.querySelector('h2')?.textContent||'', other:sec?.querySelector('a[href="#/general/g587"]')?.textContent||'', names:[...(sec?.querySelectorAll('.bt-summary .bt-name')||[])].map((x)=>x.textContent), hasOther:document.querySelectorAll('.bt-inline').length===1}; })()`);
+  check(btInlineBase.heading.includes('界限突破：界徐盛') && btInlineBase.other.includes('界徐盛') && btInlineBase.names.join('|') === '徐盛|界徐盛' && btInlineBase.hasOther, '标准版徐盛详情反向链接界限突破界徐盛，并展示同一组突破要点', JSON.stringify(btInlineBase));
+  await click('.bt-inline [data-action="open-breakthrough-tool"]');
+  await waitFor(`location.hash==='#/tools' && !!document.querySelector('#breakthroughTool') && document.querySelector('#breakthroughCompare')?.dataset.pair==='g158|g587'`, 6000, '武将档案打开完整突破对照工具');
+  check(await evaluate(`location.hash==='#/tools' && !!document.querySelector('#breakthroughTool') && document.querySelector('#breakthroughCompare')?.dataset.pair==='g158|g587'`), '点武将档案的“在工具中打开完整对照”：跨模块进入工具页界限突破对比并选中徐盛↔界徐盛');
   // 社区元数据与外部直达：族荀彧的称号 / 经典定位 / 阵亡台词；晋司马懿的晋势力映射。
   await go('#/general/g712', '.general-hero');
   await waitFor('document.querySelector(".general-hero h1").textContent === "族荀彧"', 4000, '进入族荀彧详情');
@@ -826,7 +837,7 @@ async function main() {
     ['#/home', '.page-toc', 6, '首页'],
     ['#/cards', '.page-toc', 4, '牌堆图谱'],
     ['#/generals', '.page-toc', 4, '武将档案'],
-    ['#/tools', '.page-toc', 9, '工具页'],
+    ['#/tools', '.page-toc', 10, '工具页'],
     ['#/quiz', '.page-toc', 4, '自测演练'],
     ['#/encyclopedia', '.page-toc', 10, '文史百科']
   ];
@@ -885,8 +896,18 @@ async function main() {
   await click('#toolsQuickSearchClear'); await sleep(120);
   await go('#/tools', '#skillAtlas');
   const healthAudit = await evaluate(`(() => { const sec=document.getElementById('dataHealth'); const meters=[...sec.querySelectorAll('.health-meter')]; return {meters:meters.length, values:meters.map((m)=>m.querySelector('.health-meter-head b')?.textContent||''), releases:sec.querySelectorAll('.release-log-list li').length, firstVer:sec.querySelector('.release-log-list .release-ver')?.textContent||'', snapshot:sec.querySelector('.health-snapshot')?.textContent||'', report:sec.querySelector('.health-report')?.textContent||'', fallback:!!sec.querySelector('.health-report-empty'), toc:document.querySelectorAll('.page-toc [data-toc-target]').length}; })()`);
-  check(healthAudit.meters === 5 && healthAudit.values[0] === '613 / 613' && healthAudit.values[1] === '552 / 613' && healthAudit.values[2] === '588 / 613' && healthAudit.values[3] === '582 / 613' && healthAudit.values[4] === '490 / 1246' && healthAudit.releases === 10 && healthAudit.firstVer === 'v6.10' && healthAudit.snapshot.includes('2026-12-27') && healthAudit.snapshot.includes('1246') && healthAudit.report.includes('最近一次更新差异') && healthAudit.report.includes('2026-12-27') && healthAudit.report.includes('没有新增、移除或原文变化') && !healthAudit.fallback && healthAudit.toc === 9, '工具页数据体检：5 项完整度、10 条版本日志首条 v6.10；快照刷新至 2026-12-27，真实更新差异报告显示“无新增/移除/原文变化”', JSON.stringify(healthAudit));
+  check(healthAudit.meters === 5 && healthAudit.values[0] === '613 / 613' && healthAudit.values[1] === '552 / 613' && healthAudit.values[2] === '588 / 613' && healthAudit.values[3] === '582 / 613' && healthAudit.values[4] === '490 / 1246' && healthAudit.releases === 11 && healthAudit.firstVer === 'v6.11' && healthAudit.snapshot.includes('2026-12-27') && healthAudit.snapshot.includes('1246') && healthAudit.report.includes('最近一次更新差异') && healthAudit.report.includes('2026-12-27') && healthAudit.report.includes('没有新增、移除或原文变化') && !healthAudit.fallback && healthAudit.toc === 10, '工具页数据体检：5 项完整度、11 条版本日志首条 v6.11；快照刷新至 2026-12-27，真实更新差异报告显示“无新增/移除/原文变化”', JSON.stringify(healthAudit));
   await jumpTo('#dataHealth', 102); await sleep(200); await shot('desktop-data-health.png');
+  const btDefault = await evaluate(`(() => { const sec=document.getElementById('breakthroughTool'); const sel=document.querySelector('#breakthroughPairSelect'); const box=document.querySelector('#breakthroughCompare'); const mod=box?.querySelector('.bt-skill.is-modified[data-bt-skill="破军"]'); return {exists:!!sec, options:sel?.options.length||0, value:sel?.value||'', title:sec?.querySelector('h2')?.textContent||'', names:[...sec.querySelectorAll('.bt-summary .bt-name')].map((x)=>x.textContent), category:box?.querySelector('.bt-category')?.textContent||'', attr:mod?.querySelector('.bt-attr-change')?.textContent||'', ins:[...(mod?.querySelectorAll('ins')||[])].map((x)=>x.textContent).join(''), hasRemark:mod?.textContent.includes('+')||false, toc:document.querySelectorAll('.page-toc [data-toc-target]').length}; })()`);
+  check(btDefault.exists && btDefault.options === 90 && btDefault.value === 'g158|g587' && btDefault.title.includes('90 组') && btDefault.names.join('|') === '徐盛|界徐盛' && btDefault.category === '原技能突破' && btDefault.attr.includes('主动技 → 触发技') && btDefault.ins.includes('你使用的【杀】对手牌区与装备区内牌数皆小于等于你的角色造成的伤害+1') && btDefault.toc === 10, '工具页新增“界限突破对照”：90 组下拉，默认 徐盛↔界徐盛；识别破军类型 主动技→触发技 与新增增伤句（<ins>）', JSON.stringify(btDefault));
+  await jumpTo('#breakthroughTool', 150); await sleep(200); await shot('desktop-breakthrough.png');
+  await click('[data-action="set-breakthrough-pair"][data-pair="g22|g318"]'); await sleep(150);
+  const btHuatuo = await evaluate(`(() => { const box=document.querySelector('#breakthroughCompare'); return {names:[...box.querySelectorAll('.bt-summary .bt-name')].map((x)=>x.textContent), category:box.querySelector('.bt-category')?.textContent||'', added:[...box.querySelectorAll('.bt-skill.is-added')].map((x)=>x.dataset.btSkill), removed:[...box.querySelectorAll('.bt-skill.is-removed')].map((x)=>x.dataset.btSkill), modified:box.querySelectorAll('.bt-skill.is-modified').length, value:document.querySelector('#breakthroughPairSelect').value}; })()`);
+  check(btHuatuo.names.join('|') === '华佗|界华佗' && btHuatuo.category === '删旧增新' && btHuatuo.added.join('|') === '除疠' && btHuatuo.removed.join('|') === '青囊' && btHuatuo.modified === 0 && btHuatuo.value === 'g22|g318', '突破对照能识别“删旧增新”：华佗青囊被移除、新增除疠，归类“删旧增新”，下拉值同步', JSON.stringify(btHuatuo));
+  await click('[data-action="set-breakthrough-pair"][data-pair="g3|g301"]'); await sleep(150);
+  const btZhangfei = await evaluate(`(() => { const box=document.querySelector('#breakthroughCompare'); return {category:box.querySelector('.bt-category')?.textContent||'', modified:[...box.querySelectorAll('.bt-skill.is-modified')].map((x)=>x.dataset.btSkill), added:[...box.querySelectorAll('.bt-skill.is-added')].map((x)=>x.dataset.btSkill)}; })()`);
+  check(btZhangfei.category === '新增 + 修改' && btZhangfei.modified.join('|') === '咆哮' && btZhangfei.added.join('|') === '替身', '突破对照能识别“修改 + 新增”：界张飞咆哮被修改并新增替身', JSON.stringify(btZhangfei));
+  await click('[data-action="set-breakthrough-pair"][data-pair="g158|g587"]'); await sleep(120);
   await jumpTo('#skillAtlas', 82);
   const skillBaseAudit = await evaluate(`(() => { const cards=document.querySelectorAll('#skillAtlasResults .skill-atlas-card'); const status=document.querySelector('.skill-atlas-status')?.textContent||''; return {cards:cards.length, statusHasNames:status.includes('1048'), statusHasEntries:status.includes('1246'), kindOpts:document.querySelectorAll('#skillKindFilter option').length, tagOpts:document.querySelectorAll('#skillTagFilter option').length}; })()`);
   check(skillBaseAudit.cards === 12 && skillBaseAudit.statusHasNames && skillBaseAudit.statusHasEntries && skillBaseAudit.kindOpts >= 11 && skillBaseAudit.tagOpts >= 14, '工具页新增“技能图谱”：1048 个技能名 / 1246 条词条，默认 12 张技能卡，带类型与标签筛选', JSON.stringify(skillBaseAudit));
@@ -1013,7 +1034,7 @@ async function main() {
   const indexSource = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const icon192 = fs.existsSync(path.join(root, 'assets', 'pwa', 'icon-192.png'));
   const icon512 = fs.existsSync(path.join(root, 'assets', 'pwa', 'icon-512.png'));
-  check(manifest.name.includes('杀略') && manifest.display === 'standalone' && manifest.icons.length === 2 && icon192 && icon512 && indexSource.includes('manifest.webmanifest') && indexSource.includes("register('./sw.js')") && swSource.includes("shalue-sgs-v6.10.0") && swSource.includes('caches.match(request)'), 'PWA：manifest 含 192/512 图标、standalone，index 注册 sw.js；Service Worker 缓存壳并支持离线回退 / 资源缓存');
+  check(manifest.name.includes('杀略') && manifest.display === 'standalone' && manifest.icons.length === 2 && icon192 && icon512 && indexSource.includes('manifest.webmanifest') && indexSource.includes("register('./sw.js')") && swSource.includes("shalue-sgs-v6.11.0") && swSource.includes('caches.match(request)'), 'PWA：manifest 含 192/512 图标、standalone，index 注册 sw.js；Service Worker 缓存壳并支持离线回退 / 资源缓存');
 
   await go('#/visitors', '.visitors-page');
   const visitorStatic = await evaluate(`(() => { const page=document.querySelector('.visitors-page'); const unavailable=page?.querySelector('.visitors-unavailable'); return {route:location.hash, title:document.title, meta:!!document.querySelector('meta[name="shalue-visitor-log"]'), unavailable:!!unavailable, text:unavailable?.textContent||'', login:!!document.querySelector('#visitorToken'), footer:!!document.querySelector('.site-footer a[href="#/visitors"]')}; })()`);

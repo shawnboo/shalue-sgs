@@ -3104,3 +3104,63 @@ a.footer-btn { text-decoration: none; }
   .visitor-stats { grid-template-columns: 1fr 1fr; }
   .visitor-actions > span { flex-basis: 100%; margin-left: 0; }
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   v6.11 界限突破对照（工具 + 武将档案内嵌）
+   ═══════════════════════════════════════════════════════════════ */
+.bt-picker { display: flex; align-items: center; flex-wrap: wrap; gap: 7px 9px; margin: 11px 0 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 13px; background: rgba(255, 252, 245, .65); }
+.bt-picker > label { color: #2d6657; font-size: 10px; font-weight: 800; white-space: nowrap; }
+.bt-picker select { flex: 1 1 300px; min-width: 220px; height: 35px; padding: 0 8px; border: 1px solid var(--line); border-radius: 9px; background: #fffdf7; color: var(--ink); font: inherit; font-size: 11px; }
+.bt-picker > span { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; color: var(--ink-mute); font-size: 9.5px; }
+.bt-example { appearance: none; padding: 2px 7px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 253, 247, .72); color: var(--ink-soft); font: inherit; font-size: 9.5px; cursor: pointer; }
+.bt-example:hover { color: var(--cinnabar-deep); border-color: rgba(168, 59, 46, .28); }
+.bt-compare { padding: 15px 17px 13px; border: 1px solid var(--line); border-radius: 16px; background: rgba(255, 253, 247, .68); }
+.bt-summary { display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px 8px; }
+.bt-name { font-family: var(--font-serif); font-size: 22px; font-weight: 800; line-height: 1.35; }
+.bt-base { color: #59645a; }
+.bt-upgraded { color: var(--cinnabar-deep); }
+.bt-arrow { color: var(--ink-mute); font-family: Georgia, serif; font-size: 18px; }
+.bt-category { padding: 2px 8px; border-radius: 999px; background: rgba(168, 59, 46, .09); color: var(--cinnabar-deep); font-size: 10px; font-weight: 700; }
+.bt-counts { color: var(--ink-mute); font-size: 10px; }
+.bt-counts b { color: var(--ink-soft); }
+.bt-owners { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 8px 0 10px; color: var(--ink-mute); font-size: 10px; }
+.bt-owner-link { display: inline-flex; align-items: center; gap: 3px; padding: 3px 8px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-soft); text-decoration: none; }
+.bt-owner-link:hover { color: var(--cinnabar-deep); border-color: rgba(168, 59, 46, .28); }
+.bt-owner-link .icon { width: 12px; height: 12px; }
+.bt-detail-body { min-width: 0; }
+.bt-skill-list { display: flex; flex-direction: column; gap: 8px; }
+.bt-skill { padding: 10px 11px 9px; border: 1px solid rgba(46, 100, 83, .17); border-radius: 11px; background: rgba(255, 255, 255, .38); }
+.bt-skill.is-added { border-color: rgba(47, 125, 88, .28); background: rgba(237, 248, 238, .64); }
+.bt-skill.is-removed { border-color: rgba(168, 59, 46, .24); background: rgba(255, 243, 235, .66); }
+.bt-skill-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 7px; }
+.bt-skill-head h4 { margin: 0; color: var(--ink); font-family: var(--font-serif); font-size: 16px; line-height: 1.5; }
+.bt-change-tag { flex-shrink: 0; padding: 1px 7px; border-radius: 999px; background: rgba(168, 59, 46, .09); color: var(--cinnabar-deep); font-size: 9px; font-weight: 700; }
+.bt-skill.is-added .bt-change-tag { background: rgba(47, 125, 88, .12); color: #25674b; }
+.bt-delta { margin-left: auto; color: var(--ink-mute); font: 9.5px/1.5 Georgia, var(--font-serif); white-space: nowrap; }
+.bt-attr-change { margin: 3px 0 0; color: #755a22; font-size: 10px; line-height: 1.7; }
+.bt-diff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+.bt-diff-grid > div { padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: rgba(255, 253, 247, .62); }
+.bt-diff-grid h5 { margin: 0 0 3px; color: var(--ink-mute); font: 700 9.5px/1.5 var(--font-body); }
+.bt-diff-grid p { margin: 0; color: var(--ink-soft); font-size: 10.5px; line-height: 1.85; }
+.bt-diff-grid del { padding: 0 1px; border-radius: 3px; background: rgba(178, 56, 40, .16); color: #8c2b20; text-decoration: line-through; text-decoration-thickness: 1px; }
+.bt-diff-grid ins { padding: 0 1px; border-radius: 3px; background: rgba(47, 125, 88, .17); color: #15553a; text-decoration: none; }
+.bt-skill.is-added p, .bt-skill.is-removed p { margin: 5px 0 2px; color: var(--ink-soft); font-size: 10.5px; line-height: 1.85; }
+.bt-skill.is-added small, .bt-skill.is-removed small { display: block; color: var(--ink-mute); font-size: 9.5px; line-height: 1.65; }
+.bt-kept { margin: 8px 0 0; color: var(--ink-mute); font-size: 10px; line-height: 1.8; }
+.bt-kept span { display: inline-block; margin: 1px 3px; padding: 0 6px; border-radius: 5px; background: rgba(65, 79, 64, .06); }
+.bt-empty { margin: 5px 0 0; color: var(--ink-mute); font-size: 11px; }
+.bt-inline { margin: 16px 0 18px; padding: 18px 21px 15px; border: 1px solid rgba(154, 114, 47, .24); border-radius: 21px; background: radial-gradient(circle at 100% 0%, rgba(212, 186, 129, .16), transparent 38%), linear-gradient(125deg, rgba(255, 251, 240, .95), rgba(244, 235, 217, .72)); box-shadow: var(--shadow-sm); }
+.bt-inline-head { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 8px 14px; margin-bottom: 8px; }
+.bt-inline-head h2 { margin: 2px 0 3px; font-family: var(--font-serif); font-size: 23px; line-height: 1.35; }
+.bt-inline-head p { margin: 0; color: var(--ink-mute); font-size: 10.5px; line-height: 1.8; }
+.bt-inline-details { margin-top: 9px; border-top: 1px dashed var(--line); padding-top: 8px; }
+.bt-inline-details > summary { color: var(--ink-soft); font-size: 10.5px; font-weight: 700; cursor: pointer; }
+.bt-inline-details > summary small { margin-left: 4px; color: var(--ink-mute); font-size: 9.5px; font-weight: 400; }
+.bt-inline-details > .bt-skill-list { margin-top: 8px; }
+.bt-inline .bt-summary { padding-bottom: 3px; }
+@media (max-width: 700px) {
+  .bt-inline { padding: 15px 13px 13px; }
+  .bt-diff-grid { grid-template-columns: 1fr; }
+  .bt-picker select { flex-basis: 100%; }
+  .bt-delta { margin-left: 0; }
+}

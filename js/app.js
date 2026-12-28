@@ -408,7 +408,8 @@
     skillAtlasView: 'cards',
     globalSearch: '',
     globalType: 'all',
-    visitorToken: '', visitorData: null, visitorError: '', visitorLoading: false
+    visitorToken: '', visitorData: null, visitorError: '', visitorLoading: false,
+    breakthroughPair: 'g158|g587'
   };
   let encyclopediaSearchRecords = [];
   let toolsSearchRecords = [];
@@ -2494,6 +2495,7 @@
         <span class="gh-watermark" aria-hidden="true">${f.label}</span>
       </section>
 
+      ${renderBreakthroughInline(g)}
       <div class="general-detail-grid">
         <div class="general-main">
           <section class="guide-panel" aria-labelledby="guideTitle">
@@ -4177,6 +4179,7 @@
     </div>`;
   }
   const APP_RELEASE_LOG = [
+    { version: 'v6.11', date: '2026-12-28', title: '界限突破对照', items: ['工具页新增 90 组标准版 ↔ 界武将技能对照：修改 / 新增 / 移除', '技能改动逐字高亮；武将档案内嵌对应版本突破详情与工具入口'] },
     { version: 'v6.10', date: '2026-12-27', title: '访客记录与数据刷新', items: ['自托管 Docker 访客记录：IP / 时间 / 路径 / UA，管理员口令查看与 CSV 导出', '数据快照刷新至 2026-12-27（内容无变化，差异报告 hasChanges=false）；静态 GitHub Pages 不记录访客'] },
     { version: 'v6.9', date: '2026-12-27', title: '配合校订与自动验证', items: ['6 条编辑校订搭配：前提、限制与反例（含“失去前置技能”提醒）', 'tools/verify.mjs 一键验证 + GitHub Actions；PWA / 可访问性 / 性能预算检查'] },
     { version: 'v6.8', date: '2026-12-27', title: '差异高亮、书签与 PWA', items: ['同名技能原文逐字差异（并排 del / ins）、模式适配提示', '技能 / 牌名 / 武将书签、首页学习清单、Markdown 与打印版复习单、PWA 离线壳'] },
@@ -4220,6 +4223,100 @@
       <div class="release-log"><h3>应用版本日志 <small>最近 ${APP_RELEASE_LOG.length} 版，按时间倒序</small></h3><ol class="release-log-list">${APP_RELEASE_LOG.map((r) => `<li><span class="release-ver">${esc(r.version)}</span><span class="release-date">${esc(r.date)}</span><div><b>${esc(r.title)}</b><small>${r.items.map(esc).join(' · ')}</small></div></li>`).join('')}</ol></div>
       <div class="health-next"><p><b>下一次更新会生成差异报告：</b> <code>python tools/update_library.py --refresh</code> → <code>node tools/build-data.mjs</code> → <code>node tools/e2e.mjs</code>。更新工具会把新增 / 移除 / 改名武将、技能原文修改与字段变化写入 <code>meta.lastUpdateReport</code>，本面板随即显示。</p></div>
     </section>`;
+  }
+  // ───────────────────────────── 界限突破对照（标准版 ↔ 界X） ─────────────────────────────
+  function getBreakthroughPairs() {
+    const byName = new Map(GENERALS.map((g) => [g.name, g]));
+    const pairs = [];
+    for (const boundary of GENERALS) {
+      if (!boundary.name.startsWith('界') || boundary.name.length < 2) continue;
+      const base = byName.get(boundary.name.slice(1));
+      if (!base || base === boundary) continue;
+      const oldSkills = new Map(base.skills.map((s) => [s.name, s]));
+      const newSkills = new Map(boundary.skills.map((s) => [s.name, s]));
+      const added = boundary.skills.filter((s) => !oldSkills.has(s.name));
+      const removed = base.skills.filter((s) => !newSkills.has(s.name));
+      const modified = boundary.skills.filter((s) => {
+        const old = oldSkills.get(s.name);
+        return old && (old.rule !== s.rule || old.kind !== s.kind || old.timing !== s.timing);
+      });
+      const kept = boundary.skills.filter((s) => {
+        const old = oldSkills.get(s.name);
+        return old && old.rule === s.rule && old.kind === s.kind && old.timing === s.timing;
+      });
+      let category = '原文相同';
+      if (added.length && removed.length && !modified.length) category = '删旧增新';
+      else if (added.length && modified.length) category = '新增 + 修改';
+      else if (added.length) category = '新增技能';
+      else if (removed.length) category = '技能删减';
+      else if (modified.length) category = '原技能突破';
+      pairs.push({ key: `${base.id}|${boundary.id}`, base, boundary, added, removed, modified, kept, category });
+    }
+    pairs.sort((a, b) => a.base.name.localeCompare(b.base.name, 'zh-Hans-CN'));
+    return pairs;
+  }
+  function breakthroughPairFor(g) {
+    return getBreakthroughPairs().find((p) => p.base.id === g.id || p.boundary.id === g.id) || null;
+  }
+  function breakthroughPairByKey(key) {
+    const pairs = getBreakthroughPairs();
+    return pairs.find((p) => p.key === key) || pairs.find((p) => p.key === 'g158|g587') || pairs[0] || null;
+  }
+  function breakthroughSummaryHtml(pair) {
+    if (!pair) return '';
+    return `<div class="bt-summary"><span class="bt-name bt-base" title="标准版">${esc(pair.base.name)}</span><span class="bt-arrow" aria-hidden="true">→</span><span class="bt-name bt-upgraded" title="界限突破">${esc(pair.boundary.name)}</span><span class="bt-category">${esc(pair.category)}</span><span class="bt-counts">修改 <b>${pair.modified.length}</b> · 新增 <b>${pair.added.length}</b> · 移除 <b>${pair.removed.length}</b>${pair.kept.length ? ` · 保留未改 <b>${pair.kept.length}</b>` : ''}</span></div>`;
+  }
+  function breakthroughDetailsHtml(pair) {
+    if (!pair) return '';
+    const oldSkills = new Map(pair.base.skills.map((s) => [s.name, s]));
+    const newSkills = new Map(pair.boundary.skills.map((s) => [s.name, s]));
+    const modifiedHtml = pair.modified.map((s) => {
+      const old = oldSkills.get(s.name);
+      const delta = diffSkillRules(old.rule, s.rule);
+      const attr = [];
+      if (old.kind !== s.kind) attr.push(`类型：${old.kind} → ${s.kind}`);
+      if (old.timing !== s.timing) attr.push(`时机：${old.timing} → ${s.timing}`);
+      return `<article class="bt-skill is-modified" data-bt-skill="${esc(s.name)}" data-bt-type="modified"><div class="bt-skill-head"><span class="bt-change-tag">修改</span><h4>${esc(s.name)}</h4><span class="bt-delta">+${delta.added} / −${delta.removed} 字</span></div>${attr.length ? `<p class="bt-attr-change">${attr.map(esc).join('；')}</p>` : ''}<div class="bt-diff-grid"><div><h5>标准版 · ${esc(pair.base.name)}</h5><p>${delta.baseHtml}</p></div><div><h5>界限突破 · ${esc(pair.boundary.name)}</h5><p>${delta.nextHtml}</p></div></div></article>`;
+    }).join('');
+    const addedHtml = pair.added.map((s) => `<article class="bt-skill is-added" data-bt-skill="${esc(s.name)}" data-bt-type="added"><div class="bt-skill-head"><span class="bt-change-tag">新增技能</span><h4>${esc(s.name)}</h4><span class="bt-delta">${esc(s.kind)}</span></div><p>${esc(s.rule)}</p><small>标准版没有同名技能；这是界限突破新增的招式。</small></article>`).join('');
+    const removedHtml = pair.removed.map((s) => `<article class="bt-skill is-removed" data-bt-skill="${esc(s.name)}" data-bt-type="removed"><div class="bt-skill-head"><span class="bt-change-tag">移除技能</span><h4>${esc(s.name)}</h4><span class="bt-delta">${esc(s.kind)}</span></div><p>${esc(s.rule)}</p><small>标准版原有，界限突破已没有这个同名技能。</small></article>`).join('');
+    const unchanged = pair.kept.length ? `<p class="bt-kept">保留未改：${pair.kept.map((s) => `<span>${esc(s.name)}</span>`).join(' ')}</p>` : '';
+    const empty = !pair.modified.length && !pair.added.length && !pair.removed.length ? '<p class="bt-empty">两个版本的技能名与原文一致，没有可标注的突破点。</p>' : '';
+    return `<div class="bt-skill-list">${modifiedHtml}${addedHtml}${removedHtml}</div>${unchanged}${empty}`;
+  }
+  function renderBreakthroughCompare(pair) {
+    if (!pair) return '<p>暂无数据。</p>';
+    return `${breakthroughSummaryHtml(pair)}<div class="bt-owners"><a class="bt-owner-link bt-standard" href="#/general/${pair.base.id}">标准版 · ${esc(pair.base.name)} ${icon('arrowUpRight', 13)}</a><span aria-hidden="true">↔</span><a class="bt-owner-link bt-limit" href="#/general/${pair.boundary.id}">界限突破 · ${esc(pair.boundary.name)} ${icon('arrowUpRight', 13)}</a></div><div class="bt-detail-body">${breakthroughDetailsHtml(pair)}</div>`;
+  }
+  function updateBreakthroughCompareDom() {
+    const pair = breakthroughPairByKey(state.breakthroughPair);
+    if (!pair) return;
+    state.breakthroughPair = pair.key;
+    const box = document.getElementById('breakthroughCompare');
+    if (box) { box.dataset.pair = pair.key; box.innerHTML = renderBreakthroughCompare(pair); }
+    const select = document.getElementById('breakthroughPairSelect');
+    if (select) select.value = pair.key;
+  }
+  function renderBreakthroughTool() {
+    const pairs = getBreakthroughPairs();
+    const pair = breakthroughPairByKey(state.breakthroughPair);
+    if (pair) state.breakthroughPair = pair.key;
+    const counts = new Map();
+    for (const p of pairs) counts.set(p.category, (counts.get(p.category) || 0) + 1);
+    const examples = [['g158|g587', '界徐盛 ↔ 徐盛'], ['g333|g767', '界曹休 ↔ 曹休'], ['g3|g301', '界张飞 ↔ 张飞'], ['g22|g318', '界华佗 ↔ 华佗'], ['g9|g305', '界甘宁 ↔ 甘宁']].filter(([key]) => pairs.some((p) => p.key === key));
+    const options = pairs.map((p) => `<option value="${esc(p.key)}" ${pair && p.key === pair.key ? 'selected' : ''}>${esc(p.boundary.name)} ↔ ${esc(p.base.name)} · ${esc(p.category)}</option>`).join('');
+    return `<section class="tool-section breakthrough-tool" id="breakthroughTool" aria-labelledby="breakthroughTitle">
+      <div class="section-head"><span class="kicker">BREAKTHROUGH LAB · 界限突破对照</span><h2 id="breakthroughTitle">界限突破，到底突了什么？ <small>${pairs.length} 组标准版 ↔ 界武将</small></h2><p>把标准版武将和同名界限突破逐技能并排：<strong>原技能改了哪些字、加了什么新技能、删了什么旧技能</strong>，全部从当前已录原文直接对照。突破分组：${[...counts.entries()].sort((a, b) => b[1] - a[1]).map(([k, n]) => `${esc(k)} ${n} 组`).join(' · ')}。只匹配库中有同名标准版的界武将；如界司马懿 / 界张春华没有同名标准版，不强行配。</p></div>
+      <div class="bt-picker"><label for="breakthroughPairSelect">选择一组对比</label><select id="breakthroughPairSelect">${options}</select><button type="button" class="btn btn-outline btn-small" data-action="random-breakthrough">${icon('rotate', 14)} 随机一组</button><span>示例：${examples.map(([key, label]) => `<button type="button" class="bt-example" data-action="set-breakthrough-pair" data-pair="${esc(key)}">${esc(label)}</button>`).join('')}</span></div>
+      <div id="breakthroughCompare" class="bt-compare" data-pair="${pair ? esc(pair.key) : ''}">${renderBreakthroughCompare(pair)}</div>
+    </section>`;
+  }
+  function renderBreakthroughInline(g) {
+    const pair = breakthroughPairFor(g);
+    if (!pair) return '';
+    const isBase = pair.base.id === g.id;
+    const other = isBase ? pair.boundary : pair.base;
+    return `<section class="bt-inline" id="breakthroughCompare" aria-labelledby="btInlineTitle"><div class="bt-inline-head"><div><span class="kicker">BREAKTHROUGH FILE · 突破对照</span><h2 id="btInlineTitle">${isBase ? `界限突破：${esc(pair.boundary.name)}` : `标准版：${esc(pair.base.name)}`}</h2><p>${isBase ? '看看这位武将在界限突破里改了哪些技能、加了或删了什么。' : '这是界限突破武将；和它的标准版并排看，更容易看出突破点。'} 另一个版本：<a class="text-link" href="#/general/${other.id}">${esc(other.name)} ${icon('arrowRight', 14)}</a></p></div><button type="button" class="btn btn-outline btn-small" data-action="open-breakthrough-tool" data-pair="${esc(pair.key)}">在工具中打开完整对照 ${icon('arrowUpRight', 14)}</button></div>${breakthroughSummaryHtml(pair)}<details class="bt-inline-details"><summary>展开技能突破详情 <small>${pair.modified.length} 修改 / ${pair.added.length} 新增 / ${pair.removed.length} 移除</small></summary>${breakthroughDetailsHtml(pair)}</details></section>`;
   }
   function renderSkillAtlasSection() {
     const families = getSkillFamilies();
@@ -4269,6 +4366,7 @@
     const skillFamilies = getSkillFamilies();
     const toolsToc = [
       { id: 'dataHealth', label: '数据体检与日志', keywords: '数据 完整度 体检 更新 差异 日志 缺失 快照' },
+      { id: 'breakthroughTool', label: '界限突破对比', keywords: '界限突破 标准版 对比 界徐盛 界曹休 技能差异 突破点' },
       { id: 'skillAtlas', label: '技能图谱', keywords: '技能 词条 原文 优劣 类似 配合 武将 同将' },
       { id: 'peixiuTool', label: '裴秀十六州', keywords: '路线规划 十六州 棋盘 最优路线 司州 并州' },
       { id: 'peixiuMnemonic', label: '口诀与助记图', keywords: '裴秀走地图顺口溜 羊上蚁下 徐娘 青眼 私域流量 州名 谐音 助记图' },
@@ -4291,6 +4389,7 @@
         <div id="toolsSearchResults" class="page-search-results" role="region" aria-live="polite" hidden></div>
       </section>
       ${renderDataHealthSection()}
+      ${renderBreakthroughTool()}
       ${renderSkillAtlasSection()}
       ${renderPeixiuTool()}
       <section class="tool-section glossary-section" id="glossary" aria-labelledby="glossaryTitle">
@@ -4540,6 +4639,20 @@
         break;
       }
       case 'visitor-export-csv': exportVisitorsCsv(); break;
+      case 'random-breakthrough': {
+        const pairs = getBreakthroughPairs();
+        const other = pairs.filter((p) => p.key !== state.breakthroughPair);
+        if (other.length) { state.breakthroughPair = other[Math.floor(Math.random() * other.length)].key; updateBreakthroughCompareDom(); }
+        break;
+      }
+      case 'set-breakthrough-pair': state.breakthroughPair = actionEl.dataset.pair || state.breakthroughPair; updateBreakthroughCompareDom(); break;
+      case 'open-breakthrough-tool': {
+        state.breakthroughPair = actionEl.dataset.pair || state.breakthroughPair;
+        if (currentRoute().name === 'tools') renderApp({ preserveScroll: true });
+        else location.hash = '#/tools';
+        scheduleGlobalScroll('breakthroughTool');
+        break;
+      }
       case 'close-modal': closeModal(); break;
       case 'scroll-top': window.scrollTo({ top: 0, behavior: 'smooth' }); break;
       case 'clear-culture-search': {
@@ -4768,6 +4881,8 @@
       state.skillKind = target.value || 'all'; state.skillAtlasLimit = 12; updateSkillAtlasResultsDom();
     } else if (target instanceof HTMLSelectElement && target.id === 'skillTagFilter') {
       state.skillTag = target.value || 'all'; state.skillAtlasLimit = 12; updateSkillAtlasResultsDom();
+    } else if (target instanceof HTMLSelectElement && target.id === 'breakthroughPairSelect') {
+      state.breakthroughPair = target.value; updateBreakthroughCompareDom();
     }
   });
 
