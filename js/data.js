@@ -2,7 +2,7 @@
 window.SGS_DATA = {
   "meta": {
     "title": "杀略 · 三国百科全书 · 三国杀OL研习台",
-    "updatedAt": "2026-12-27",
+    "updatedAt": "2026-12-29",
     "deckName": "经典军争八人牌堆",
     "deckShortName": "军争160",
     "deckTotal": 160,
@@ -19,7 +19,7 @@ window.SGS_DATA = {
     "dateFrom": "2013-05-31",
     "dateTo": "2026-12-19",
     "lastUpdateReport": {
-      "generatedAt": "2026-12-27",
+      "generatedAt": "2026-12-29",
       "oldGeneralCount": 613,
       "newGeneralCount": 613,
       "addedGenerals": [],
@@ -33,20 +33,23 @@ window.SGS_DATA = {
     },
     "sourceNote": "名册与技能原文取自三国杀OL公开静态配置 character.sgs / cha_spell.sgs（更新当天核对，入口与 olziyuan.hmty.top 资源站所用官方地址一致）；经典原画来自同站官方静态资源；称号 / 经典定位 / 画师 / 小传 / 台词优先沿用既有 BWIKI 缓存，新增旧将缓存有则补、无则留空。",
     "scopeNote": "范围：三国杀OL已启用（GeneralEnable=1 或上线日期）且有品质的全部主版本武将，共 613 位；同一显示名的国战 / 1v1 / 3v3 等模式版本只保留一个主版本（已有 396 位保持原版本，避免重复）；含 2017 年以前的经典旧将。上线日期未知的经典旧将 year=0，在“经典旧将”分组显示。",
-    "skillReferenceUpdatedAt": "2026-12-27",
+    "skillReferenceUpdatedAt": "2026-12-29",
     "skillReferenceNote": "技能原文中的 {0} 等运行时占位符已按官方公告 / BWIKI 当前正式描述修复为可读文本；富文本标签剥离后留下的引号 / 括号内空格、标点前空格、中英文混用引号与三条混合括号已统一为中文排版，缺失的技能名引号已补回（语义不变）；技能对象新增 references：来自官方 cha_spell 配置的 font href / m 字段与引号技能名，引用解释采用同一份官方原文（经典技能也保留），仅作离线速查，不代表官方裁定。",
     "skillReferenceCount": 198,
     "withSkillReferences": 136,
-    "skillVariantUpdatedAt": "2026-12-27",
+    "skillVariantUpdatedAt": "2026-12-29",
     "skillVariantNote": "v5.3：每个技能新增 variants[]，记录被其他技能修改后的描述。ap/aq/ar 取官方 cha_spell 的修改后备选文本，按修改阶段标注 label / condition / sourceId / sourceName；诗怨（余威）与才望（纳降）没有官方备选字段，按修改技能原文做等价文字替换。引用对象新增 modifies，供界面把“修改某技能”的说明直接链接到目标技能的修改后描述。",
     "skillVariantCount": 20,
     "withSkillVariants": 15,
-    "skillGrantUpdatedAt": "2026-12-27",
+    "skillGrantUpdatedAt": "2026-12-29",
     "skillGrantNote": "v5.4：技能新增 grantGroups[]，补全未点名但可确定的“可获得技能”：天启的 5 种属性伤害牌对应技能，以及许劭世论 / 濯名共享的 62 个“评鉴”技能池（社区整理，版本可能变化）。每项含触发（牌或时机）、技能 id / 名称 / 官方原文 / 归属；天启按 2026-12-07 首发公告的对应表。",
     "skillGrantGroupCount": 3,
     "skillGrantItemCount": 129,
     "withSkillGrantGroups": 3,
     "excludedCount": 21,
+    "acquisitionUpdatedAt": "2026-12-29",
+    "acquisitionCount": 612,
+    "acquisitionMissingCount": 1,
     "yearCounts": {
       "0": 134,
       "2013": 1,
@@ -61031,6 +61034,3701 @@ window.SGS_DATA = {
       ],
       "image": "assets/peixiu/peixiu-map-mnemonic.webp",
       "imageAlt": "裴秀走地图助记图：羊拉车载着徐娘向西，蚂蚁在下方，青眼拥着她向东看，手机屏幕上私域流量走低；用谐音记十六州方向。"
+    }
+  },
+  "acquisitions": {
+    "meta": {
+      "source": "三国杀OL BWIKI 武将页（MediaWiki API）",
+      "api": "https://wiki.biligame.com/sgsol/api.php",
+      "sourcePage": "https://wiki.biligame.com/sgsol/",
+      "fetchedAt": "2026-12-29",
+      "totalGenerals": 613,
+      "withAcquisition": 612,
+      "missingCount": 1,
+      "fallbackGuozhanCount": 15,
+      "note": "获取方式取 BWIKI wikitext 的“经典获取方式”；纯国战 / 无经典字段时退回“国战获取方式”。这些是公开整理的参考，可能滞后或随活动变化，最终以游戏内 / 官方当期公告为准。带“祈愿台概率获得”的条目没有统一固定保底数，请查看当期祈愿台公示；带“开启N个礼盒 / N积分兑换”的是原文写明的数量。",
+      "missing": [
+        {
+          "id": "g2062",
+          "name": "李典",
+          "title": "界李典",
+          "reason": "重定向到 界李典，不是同名版本"
+        }
+      ]
+    },
+    "generals": {
+      "g103": {
+        "raw": "800元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "SP孙尚香",
+        "pageUpdatedAt": "2025-06-01T06:12:42Z"
+      },
+      "g105": {
+        "raw": "1600元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "SP庞德",
+        "pageUpdatedAt": "2025-06-01T06:13:19Z"
+      },
+      "g111": {
+        "raw": "2488元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "SP曹仁",
+        "pageUpdatedAt": "2025-09-13T05:25:24Z"
+      },
+      "g109": {
+        "raw": "2598元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "SP貂蝉",
+        "pageUpdatedAt": "2025-08-23T06:16:43Z"
+      },
+      "g110": {
+        "raw": "2500元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "SP贾诩",
+        "pageUpdatedAt": "2025-06-01T06:13:39Z"
+      },
+      "g108": {
+        "raw": "2498元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "SP赵云",
+        "pageUpdatedAt": "2025-06-01T06:14:50Z"
+      },
+      "g107": {
+        "raw": "1600元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "SP马超",
+        "pageUpdatedAt": "2025-05-31T15:44:09Z"
+      },
+      "g211": {
+        "raw": "3498元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "于吉",
+        "pageUpdatedAt": "2025-06-05T07:07:38Z"
+      },
+      "g160": {
+        "raw": "600元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "于禁",
+        "pageUpdatedAt": "2025-06-01T04:32:55Z"
+      },
+      "g72": {
+        "raw": "武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "伏完",
+        "pageUpdatedAt": "2025-06-01T06:40:35Z"
+      },
+      "g183": {
+        "raw": "3398元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "伏皇后",
+        "pageUpdatedAt": "2025-06-01T04:54:25Z"
+      },
+      "g101": {
+        "raw": "600元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "公孙瓒",
+        "pageUpdatedAt": "2026-12-03T13:27:25Z"
+      },
+      "g188": {
+        "raw": "2898元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "关兴张苞",
+        "pageUpdatedAt": "2025-06-01T04:43:40Z"
+      },
+      "g177": {
+        "raw": "3298元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "关平",
+        "pageUpdatedAt": "2025-06-01T04:52:47Z"
+      },
+      "g2": {
+        "raw": "通关新手教程获得/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "关羽",
+        "pageUpdatedAt": "2026-11-30T13:41:43Z"
+      },
+      "g115": {
+        "raw": "2000元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "关银屏",
+        "pageUpdatedAt": "2025-06-01T06:52:46Z"
+      },
+      "g34": {
+        "raw": "600元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "典韦",
+        "pageUpdatedAt": "2025-06-01T04:02:43Z"
+      },
+      "g155": {
+        "raw": "2598元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "凌统",
+        "pageUpdatedAt": "2025-06-01T04:33:47Z"
+      },
+      "g73": {
+        "raw": "3098元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "刘协",
+        "pageUpdatedAt": "2025-06-01T06:19:43Z"
+      },
+      "g1": {
+        "raw": "新建账号升级获得/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "刘备",
+        "pageUpdatedAt": "2025-08-18T12:54:21Z"
+      },
+      "g179": {
+        "raw": "3398元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "刘封",
+        "pageUpdatedAt": "2025-06-01T04:55:04Z"
+      },
+      "g53": {
+        "raw": "2598元宝开通/新建账号升级获得/开启武将包获得",
+        "field": "经典获取方式",
+        "wikiTitle": "刘禅",
+        "pageUpdatedAt": "2025-06-01T04:16:57Z"
+      },
+      "g172": {
+        "raw": "2298元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "刘表",
+        "pageUpdatedAt": "2025-06-01T04:50:57Z"
+      },
+      "g22": {
+        "raw": "600银两开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "华佗",
+        "pageUpdatedAt": "2025-06-05T06:54:09Z"
+      },
+      "g214": {
+        "raw": "1800公会贡献兑换/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "华雄",
+        "pageUpdatedAt": "2025-06-01T06:17:37Z"
+      },
+      "g37": {
+        "raw": "1600元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "卧龙诸葛",
+        "pageUpdatedAt": "2025-06-01T04:01:46Z"
+      },
+      "g23": {
+        "raw": "300银两开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "吕布",
+        "pageUpdatedAt": "2025-06-03T10:02:54Z"
+      },
+      "g2079": {
+        "raw": "4999元宝开通/武将招募获得",
+        "field": "国战获取方式",
+        "wikiTitle": "吕范",
+        "pageUpdatedAt": "2025-06-03T11:11:15Z"
+      },
+      "g10": {
+        "raw": "300银两开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "吕蒙",
+        "pageUpdatedAt": "2025-06-03T10:01:16Z"
+      },
+      "g157": {
+        "raw": "2288元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "吴国太",
+        "pageUpdatedAt": "2025-06-01T04:33:12Z"
+      },
+      "g210": {
+        "raw": "1000银两开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "周泰",
+        "pageUpdatedAt": "2025-06-05T07:19:20Z"
+      },
+      "g12": {
+        "raw": "450银两开通/新建账号升级获得/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "周瑜",
+        "pageUpdatedAt": "2026-12-03T12:52:52Z"
+      },
+      "g345": {
+        "raw": "1W灵宝兑换/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "士燮",
+        "pageUpdatedAt": "2025-06-01T06:38:08Z"
+      },
+      "g17": {
+        "raw": "450银两开通/新建账号升级获得/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "夏侯惇",
+        "pageUpdatedAt": "2025-08-20T12:07:50Z"
+      },
+      "g28": {
+        "raw": "750银两开通/500元宝开通/新建账号升级获得/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "夏侯渊",
+        "pageUpdatedAt": "2025-05-31T16:04:09Z"
+      },
+      "g116": {
+        "raw": "2998元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "夏侯霸",
+        "pageUpdatedAt": "2025-06-01T07:04:37Z"
+      },
+      "g13": {
+        "raw": "400元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "大乔",
+        "pageUpdatedAt": "2025-06-03T10:01:35Z"
+      },
+      "g117": {
+        "raw": "6898元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "大乔小乔",
+        "pageUpdatedAt": "2025-06-01T06:52:28Z"
+      },
+      "g38": {
+        "raw": "1200元宝开通/新建账号升级获得/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "太史慈",
+        "pageUpdatedAt": "2025-06-01T04:04:29Z"
+      },
+      "g52": {
+        "raw": "2798元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "姜维",
+        "pageUpdatedAt": "2026-11-30T14:04:31Z"
+      },
+      "g2055": {
+        "raw": "2598元宝开通/武将招募获得",
+        "field": "国战获取方式",
+        "wikiTitle": "孔融",
+        "pageUpdatedAt": "2025-06-03T11:01:50Z"
+      },
+      "g44": {
+        "raw": "1600元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "孙坚",
+        "pageUpdatedAt": "2025-06-01T04:11:16Z"
+      },
+      "g25": {
+        "raw": "600银两开通/新建账号升级获得/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "孙尚香",
+        "pageUpdatedAt": "2025-06-03T10:03:11Z"
+      },
+      "g8": {
+        "raw": "300银两开通/新建账号升级获得/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "孙权",
+        "pageUpdatedAt": "2025-08-20T12:04:02Z"
+      },
+      "g137": {
+        "raw": "开启孙皓礼包概率获得/1400灵宝兑换/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "孙皓",
+        "pageUpdatedAt": "2025-06-01T06:22:14Z"
+      },
+      "g54": {
+        "raw": "2898元宝开通/新建账号升级获得/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "孙策",
+        "pageUpdatedAt": "2026-12-05T13:48:09Z"
+      },
+      "g47": {
+        "raw": "1200元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "孟获",
+        "pageUpdatedAt": "2025-06-01T04:09:35Z"
+      },
+      "g171": {
+        "raw": "拥有其他11个一将成名-2012扩展包武将后领取",
+        "field": "经典获取方式",
+        "wikiTitle": "将华雄",
+        "pageUpdatedAt": "2025-06-01T04:49:48Z"
+      },
+      "g30": {
+        "raw": "750银两开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "小乔",
+        "pageUpdatedAt": "2025-05-31T16:04:26Z"
+      },
+      "g2101": {
+        "raw": "2022年8-9月普通军典任务获得",
+        "field": "国战获取方式",
+        "wikiTitle": "崔琰毛玠",
+        "pageUpdatedAt": "2025-06-03T11:11:22Z"
+      },
+      "g56": {
+        "raw": "19800元宝开通/开通80个其他武将后开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "左慈",
+        "pageUpdatedAt": "2025-06-01T04:16:29Z"
+      },
+      "g39": {
+        "raw": "800元宝开通/新建账号升级获得/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "庞德",
+        "pageUpdatedAt": "2025-06-01T04:05:02Z"
+      },
+      "g36": {
+        "raw": "1200元宝开通/新建账号升级获得/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "庞统",
+        "pageUpdatedAt": "2025-06-01T04:03:33Z"
+      },
+      "g166": {
+        "raw": "2698元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "廖化",
+        "pageUpdatedAt": "2026-12-03T13:33:18Z"
+      },
+      "g2072": {
+        "raw": "3500元宝开通/武将招募获得",
+        "field": "国战获取方式",
+        "wikiTitle": "张任",
+        "pageUpdatedAt": "2025-06-03T11:10:53Z"
+      },
+      "g119": {
+        "raw": "开启张宝礼包概率获得/600灵宝兑换/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "张宝",
+        "pageUpdatedAt": "2025-06-01T06:57:15Z"
+      },
+      "g55": {
+        "raw": "2998元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "张昭张纮",
+        "pageUpdatedAt": "2025-06-01T04:15:12Z"
+      },
+      "g212": {
+        "raw": "1500银两开通/1000元宝开通/新建账号升级获得/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "张角",
+        "pageUpdatedAt": "2025-06-01T03:38:32Z"
+      },
+      "g18": {
+        "raw": "300银两开通/新建账号升级获得/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "张辽",
+        "pageUpdatedAt": "2025-08-20T12:11:57Z"
+      },
+      "g50": {
+        "raw": "2698元宝开通/3000公会贡献兑换/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "张郃",
+        "pageUpdatedAt": "2025-06-01T04:14:15Z"
+      },
+      "g3": {
+        "raw": "通关新手教程获得/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "张飞",
+        "pageUpdatedAt": "2025-08-18T12:55:42Z"
+      },
+      "g186": {
+        "raw": "2498元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "徐庶",
+        "pageUpdatedAt": "2025-06-01T04:31:06Z"
+      },
+      "g42": {
+        "raw": "1600元宝开通/新建账号升级获得/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "徐晃",
+        "pageUpdatedAt": "2025-06-01T04:10:04Z"
+      },
+      "g158": {
+        "raw": "1600元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "徐盛",
+        "pageUpdatedAt": "2025-06-05T06:58:13Z"
+      },
+      "g43": {
+        "raw": "1600元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "曹丕",
+        "pageUpdatedAt": "2026-11-30T14:26:41Z"
+      },
+      "g29": {
+        "raw": "750银两开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "曹仁",
+        "pageUpdatedAt": "2025-05-31T16:01:42Z"
+      },
+      "g174": {
+        "raw": "3598元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "曹冲",
+        "pageUpdatedAt": "2025-06-01T04:53:06Z"
+      },
+      "g162": {
+        "raw": "2598元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "曹彰",
+        "pageUpdatedAt": "2025-01-11T12:14:14Z"
+      },
+      "g15": {
+        "raw": "300银两开通/新建账号升级获得/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "曹操",
+        "pageUpdatedAt": "2025-08-20T12:03:33Z"
+      },
+      "g151": {
+        "raw": "2998元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "曹植",
+        "pageUpdatedAt": "2026-11-30T14:57:06Z"
+      },
+      "g114": {
+        "raw": "2698元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "曹洪",
+        "pageUpdatedAt": "2025-06-01T07:07:31Z"
+      },
+      "g2076": {
+        "raw": "7898元宝开通/武将招募获得",
+        "field": "国战获取方式",
+        "wikiTitle": "李傕郭汜",
+        "pageUpdatedAt": "2025-06-03T11:11:08Z"
+      },
+      "g104": {
+        "raw": "开启杨修礼包概率获得/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "杨修",
+        "pageUpdatedAt": "2025-06-01T06:35:57Z"
+      },
+      "g168": {
+        "raw": "2998元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "步练师",
+        "pageUpdatedAt": "2025-06-01T04:48:14Z"
+      },
+      "g185": {
+        "raw": "1000元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "法正",
+        "pageUpdatedAt": "2025-06-01T04:31:28Z"
+      },
+      "g176": {
+        "raw": "3698元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "满宠",
+        "pageUpdatedAt": "2025-06-01T04:54:42Z"
+      },
+      "g180": {
+        "raw": "3498元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "潘璋马忠",
+        "pageUpdatedAt": "2025-06-01T04:53:59Z"
+      },
+      "g74": {
+        "raw": "开启灵雎礼包概率获得/1500灵宝兑换/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "灵雎",
+        "pageUpdatedAt": "2025-06-01T06:52:17Z"
+      },
+      "g187": {
+        "raw": "2898元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "王异",
+        "pageUpdatedAt": "2025-06-01T04:45:35Z"
+      },
+      "g21": {
+        "raw": "600银两开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "甄姬",
+        "pageUpdatedAt": "2025-06-03T10:02:36Z"
+      },
+      "g2029": {
+        "raw": "2098元宝开通/武将招募获得",
+        "field": "国战获取方式",
+        "wikiTitle": "甘夫人",
+        "pageUpdatedAt": "2025-06-03T11:00:02Z"
+      },
+      "g9": {
+        "raw": "450银两开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "甘宁",
+        "pageUpdatedAt": "2025-06-03T10:01:10Z"
+      },
+      "g2057": {
+        "raw": "1698元宝开通/武将招募获得",
+        "field": "国战获取方式",
+        "wikiTitle": "田丰",
+        "pageUpdatedAt": "2025-06-03T11:06:36Z"
+      },
+      "g314": {
+        "raw": "2398元宝开通/3000公会贡献兑换/新建账号升级获得/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "界张辽",
+        "pageUpdatedAt": "2025-06-01T05:35:14Z"
+      },
+      "g46": {
+        "raw": "1600元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "祝融",
+        "pageUpdatedAt": "2025-06-01T04:09:11Z"
+      },
+      "g201": {
+        "raw": "5W公会贡献兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "神关羽",
+        "pageUpdatedAt": "2025-02-15T03:38:37Z"
+      },
+      "g206": {
+        "raw": "完成主线任务第5章后领取",
+        "field": "经典获取方式",
+        "wikiTitle": "神吕布",
+        "pageUpdatedAt": "2025-06-01T04:28:36Z"
+      },
+      "g202": {
+        "raw": "完成主线任务第1章后领取",
+        "field": "经典获取方式",
+        "wikiTitle": "神吕蒙",
+        "pageUpdatedAt": "2025-10-01T07:30:55Z"
+      },
+      "g203": {
+        "raw": "完成主线任务第2章后领取",
+        "field": "经典获取方式",
+        "wikiTitle": "神周瑜",
+        "pageUpdatedAt": "2025-06-01T14:08:04Z"
+      },
+      "g205": {
+        "raw": "完成主线任务第4章后领取",
+        "field": "经典获取方式",
+        "wikiTitle": "神曹操",
+        "pageUpdatedAt": "2025-06-01T04:25:54Z"
+      },
+      "g204": {
+        "raw": "完成主线任务第3章后领取",
+        "field": "经典获取方式",
+        "wikiTitle": "神诸葛亮",
+        "pageUpdatedAt": "2025-06-01T04:26:39Z"
+      },
+      "g130": {
+        "raw": "开启程昱礼包概率获得/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "程昱",
+        "pageUpdatedAt": "2025-06-01T06:33:30Z"
+      },
+      "g169": {
+        "raw": "2598元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "程普",
+        "pageUpdatedAt": "2026-11-30T13:51:19Z"
+      },
+      "g178": {
+        "raw": "3798元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "简雍",
+        "pageUpdatedAt": "2025-01-11T12:46:00Z"
+      },
+      "g2070": {
+        "raw": "3000元宝开通/武将招募获得",
+        "field": "国战获取方式",
+        "wikiTitle": "糜夫人",
+        "pageUpdatedAt": "2025-06-03T11:10:09Z"
+      },
+      "g2056": {
+        "raw": "1798元宝开通/武将招募获得",
+        "field": "国战获取方式",
+        "wikiTitle": "纪灵",
+        "pageUpdatedAt": "2025-06-03T11:04:30Z"
+      },
+      "g2069": {
+        "raw": "3000元宝开通/武将招募获得",
+        "field": "国战获取方式",
+        "wikiTitle": "臧霸",
+        "pageUpdatedAt": "2025-06-03T11:09:57Z"
+      },
+      "g35": {
+        "raw": "1600元宝开通/新建账号升级获得/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "荀彧",
+        "pageUpdatedAt": "2025-06-01T04:04:02Z"
+      },
+      "g164": {
+        "raw": "3098元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "荀攸",
+        "pageUpdatedAt": "2025-06-01T04:46:05Z"
+      },
+      "g45": {
+        "raw": "2200元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "董卓",
+        "pageUpdatedAt": "2025-06-01T04:11:32Z"
+      },
+      "g366": {
+        "raw": "4500元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "董白",
+        "pageUpdatedAt": "2025-06-01T06:52:10Z"
+      },
+      "g2061": {
+        "raw": "2098元宝开通/武将招募获得",
+        "field": "国战获取方式",
+        "wikiTitle": "蒋琬费祎",
+        "pageUpdatedAt": "2025-06-03T11:09:44Z"
+      },
+      "g2074": {
+        "raw": "3000元宝开通/武将招募获得",
+        "field": "国战获取方式",
+        "wikiTitle": "蒋钦",
+        "pageUpdatedAt": "2025-06-03T11:11:01Z"
+      },
+      "g57": {
+        "raw": "2898元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "蔡文姬",
+        "pageUpdatedAt": "2025-06-01T04:15:31Z"
+      },
+      "g41": {
+        "raw": "1200元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "袁绍",
+        "pageUpdatedAt": "2025-06-01T04:05:22Z"
+      },
+      "g19": {
+        "raw": "300银两开通/新建账号升级获得/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "许褚",
+        "pageUpdatedAt": "2025-08-20T12:13:56Z"
+      },
+      "g4": {
+        "raw": "600银两开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "诸葛亮",
+        "pageUpdatedAt": "2025-08-18T12:56:23Z"
+      },
+      "g373": {
+        "raw": "拥有25个五阶武将后领取",
+        "field": "经典获取方式",
+        "wikiTitle": "诸葛果",
+        "pageUpdatedAt": "2025-06-01T06:58:15Z"
+      },
+      "g24": {
+        "raw": "第二天登录领取/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "貂蝉",
+        "pageUpdatedAt": "2025-06-03T10:03:00Z"
+      },
+      "g48": {
+        "raw": "2200元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "贾诩",
+        "pageUpdatedAt": "2025-06-01T04:12:48Z"
+      },
+      "g5": {
+        "raw": "通关新手教程获得/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "赵云",
+        "pageUpdatedAt": "2025-08-20T12:02:20Z"
+      },
+      "g347": {
+        "raw": "400灵宝兑换/4W公会贡献兑换/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "蹋顿",
+        "pageUpdatedAt": "2025-06-01T06:49:29Z"
+      },
+      "g51": {
+        "raw": "2298元宝开通/新建账号升级获得/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "邓艾",
+        "pageUpdatedAt": "2025-06-05T07:02:04Z"
+      },
+      "g2059": {
+        "raw": "3398元宝开通/武将招募获得",
+        "field": "国战获取方式",
+        "wikiTitle": "邹氏",
+        "pageUpdatedAt": "2025-06-03T11:08:34Z"
+      },
+      "g20": {
+        "raw": "600银两开通/新建账号升级获得/开启武将包获得",
+        "field": "经典获取方式",
+        "wikiTitle": "郭嘉",
+        "pageUpdatedAt": "2025-06-03T10:02:30Z"
+      },
+      "g175": {
+        "raw": "2998元宝开通/开启武将包获得",
+        "field": "经典获取方式",
+        "wikiTitle": "郭淮",
+        "pageUpdatedAt": "2025-06-01T04:53:20Z"
+      },
+      "g173": {
+        "raw": "2998元宝开通/开启武将包获得",
+        "field": "经典获取方式",
+        "wikiTitle": "钟会",
+        "pageUpdatedAt": "2026-02-28T15:25:48Z"
+      },
+      "g14": {
+        "raw": "300银两开通/开启武将包获得",
+        "field": "经典获取方式",
+        "wikiTitle": "陆逊",
+        "pageUpdatedAt": "2025-06-05T06:53:05Z"
+      },
+      "g153": {
+        "raw": "2698元宝开通/开启武将包获得",
+        "field": "经典获取方式",
+        "wikiTitle": "陈宫",
+        "pageUpdatedAt": "2025-06-01T04:34:16Z"
+      },
+      "g2071": {
+        "raw": "3000元宝开通/开启武将包获得",
+        "field": "国战获取方式",
+        "wikiTitle": "陈武董袭",
+        "pageUpdatedAt": "2025-06-03T11:10:45Z"
+      },
+      "g113": {
+        "raw": "开启陈琳礼包概率获得/1400灵宝兑换/开启武将包获得",
+        "field": "经典获取方式",
+        "wikiTitle": "陈琳",
+        "pageUpdatedAt": "2025-06-01T06:36:31Z"
+      },
+      "g170": {
+        "raw": "2698元宝开通/开启武将包获得",
+        "field": "经典获取方式",
+        "wikiTitle": "韩当",
+        "pageUpdatedAt": "2025-06-01T04:48:31Z"
+      },
+      "g40": {
+        "raw": "800元宝开通/新建账号升级获得/开启武将包获得",
+        "field": "经典获取方式",
+        "wikiTitle": "颜良文丑",
+        "pageUpdatedAt": "2025-06-01T04:05:37Z"
+      },
+      "g167": {
+        "raw": "3498元宝开通/开启武将包获得",
+        "field": "经典获取方式",
+        "wikiTitle": "马岱",
+        "pageUpdatedAt": "2025-06-01T04:45:15Z"
+      },
+      "g2054": {
+        "raw": "1798元宝开通/开启武将包获得",
+        "field": "国战获取方式",
+        "wikiTitle": "马腾",
+        "pageUpdatedAt": "2025-06-03T11:00:24Z"
+      },
+      "g156": {
+        "raw": "800元宝开通/开启武将包获得",
+        "field": "经典获取方式",
+        "wikiTitle": "马谡",
+        "pageUpdatedAt": "2025-06-01T04:30:27Z"
+      },
+      "g6": {
+        "raw": "通关新手教程获得/开启武将包获得",
+        "field": "经典获取方式",
+        "wikiTitle": "马超",
+        "pageUpdatedAt": "2025-06-03T09:59:31Z"
+      },
+      "g152": {
+        "raw": "1800元宝开通/开启武将包获得",
+        "field": "经典获取方式",
+        "wikiTitle": "高顺",
+        "pageUpdatedAt": "2025-06-01T04:34:44Z"
+      },
+      "g27": {
+        "raw": "750银两开通/500元宝开通/开启武将包获得",
+        "field": "经典获取方式",
+        "wikiTitle": "魏延",
+        "pageUpdatedAt": "2026-12-03T12:40:58Z"
+      },
+      "g49": {
+        "raw": "2200元宝开通/开启武将包获得",
+        "field": "经典获取方式",
+        "wikiTitle": "鲁肃",
+        "pageUpdatedAt": "2025-06-01T04:10:41Z"
+      },
+      "g61": {
+        "raw": "通关新手教程三天后获得",
+        "field": "经典获取方式",
+        "wikiTitle": "黄忠",
+        "pageUpdatedAt": "2025-09-16T03:07:05Z"
+      },
+      "g7": {
+        "raw": "600银两开通/开启武将包获得",
+        "field": "经典获取方式",
+        "wikiTitle": "黄月英",
+        "pageUpdatedAt": "2025-06-03T09:59:43Z"
+      },
+      "g11": {
+        "raw": "450银两开通/开启武将包获得",
+        "field": "经典获取方式",
+        "wikiTitle": "黄盖",
+        "pageUpdatedAt": "2025-06-03T10:01:22Z"
+      },
+      "g118": {
+        "raw": "开启诸葛恪礼包概率获得/600灵宝兑换/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "诸葛恪",
+        "pageUpdatedAt": "2025-05-31T15:44:56Z"
+      },
+      "g121": {
+        "raw": "3798元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "乐进",
+        "pageUpdatedAt": "2025-07-04T14:36:44Z"
+      },
+      "g181": {
+        "raw": "3498元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "虞翻",
+        "pageUpdatedAt": "2025-05-31T15:49:57Z"
+      },
+      "g184": {
+        "raw": "3698元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "李儒",
+        "pageUpdatedAt": "2025-05-31T15:50:32Z"
+      },
+      "g112": {
+        "raw": "3000元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "SP蔡文姬",
+        "pageUpdatedAt": "2025-05-31T15:50:59Z"
+      },
+      "g122": {
+        "raw": "3198元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "曹昂",
+        "pageUpdatedAt": "2025-05-31T15:52:25Z"
+      },
+      "g123": {
+        "raw": "3098元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "诸葛瑾",
+        "pageUpdatedAt": "2025-05-31T15:52:57Z"
+      },
+      "g315": {
+        "raw": "3098元宝开通/3000公会贡献兑换/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "界许褚",
+        "pageUpdatedAt": "2025-05-31T15:53:29Z"
+      },
+      "g301": {
+        "raw": "2598元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "界张飞",
+        "pageUpdatedAt": "2025-05-31T15:53:59Z"
+      },
+      "g318": {
+        "raw": "2998元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "界华佗",
+        "pageUpdatedAt": "2025-06-01T05:38:14Z"
+      },
+      "g302": {
+        "raw": "2898元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "界赵云",
+        "pageUpdatedAt": "2025-05-31T15:54:19Z"
+      },
+      "g308": {
+        "raw": "3298元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "界周瑜",
+        "pageUpdatedAt": "2025-05-31T15:54:38Z"
+      },
+      "g312": {
+        "raw": "2898元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "界司马懿",
+        "pageUpdatedAt": "2025-05-31T15:54:53Z"
+      },
+      "g304": {
+        "raw": "3098元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "界徐庶",
+        "pageUpdatedAt": "2025-05-31T15:55:32Z"
+      },
+      "g316": {
+        "raw": "2498元宝开通/3000公会贡献兑换/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "界郭嘉",
+        "pageUpdatedAt": "2025-05-31T15:55:58Z"
+      },
+      "g307": {
+        "raw": "2898元宝开通/3500公会贡献兑换/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "界黄盖",
+        "pageUpdatedAt": "2025-05-31T15:56:24Z"
+      },
+      "g303": {
+        "raw": "3098元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "界马超",
+        "pageUpdatedAt": "2025-05-31T15:56:37Z"
+      },
+      "g126": {
+        "raw": "2398元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "丁奉",
+        "pageUpdatedAt": "2026-12-03T13:07:59Z"
+      },
+      "g127": {
+        "raw": "2298元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "潘凤",
+        "pageUpdatedAt": "2025-06-03T10:43:57Z"
+      },
+      "g317": {
+        "raw": "2898元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "界李典",
+        "pageUpdatedAt": "2025-05-31T15:57:11Z"
+      },
+      "g128": {
+        "raw": "2898元宝开通/开启武将包获得",
+        "field": "经典获取方式",
+        "wikiTitle": "马良",
+        "pageUpdatedAt": "2025-05-31T15:57:39Z"
+      },
+      "g305": {
+        "raw": "2598元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "界甘宁",
+        "pageUpdatedAt": "2025-05-31T15:58:05Z"
+      },
+      "g306": {
+        "raw": "2898元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "界吕蒙",
+        "pageUpdatedAt": "2025-06-01T05:35:46Z"
+      },
+      "g319": {
+        "raw": "超值返利开通/3500公会贡献兑换/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "界吕布",
+        "pageUpdatedAt": "2026-12-03T13:19:17Z"
+      },
+      "g310": {
+        "raw": "3298元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "界陆逊",
+        "pageUpdatedAt": "2025-06-01T05:38:09Z"
+      },
+      "g124": {
+        "raw": "4398元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "张星彩",
+        "pageUpdatedAt": "2025-06-01T06:53:10Z"
+      },
+      "g309": {
+        "raw": "2998元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "界大乔",
+        "pageUpdatedAt": "2025-06-01T05:39:59Z"
+      },
+      "g320": {
+        "raw": "2498元宝开通/3000公会贡献兑换/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "界公孙瓒",
+        "pageUpdatedAt": "2025-06-01T05:36:31Z"
+      },
+      "g321": {
+        "raw": "3000元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "曹真",
+        "pageUpdatedAt": "2025-06-01T04:57:04Z"
+      },
+      "g182": {
+        "raw": "2598元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "朱然",
+        "pageUpdatedAt": "2025-06-01T04:53:35Z"
+      },
+      "g311": {
+        "raw": "2598元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "界曹操",
+        "pageUpdatedAt": "2025-06-01T05:11:56Z"
+      },
+      "g125": {
+        "raw": "3000元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "祖茂",
+        "pageUpdatedAt": "2025-06-01T07:09:16Z"
+      },
+      "g330": {
+        "raw": "2998元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "沮授",
+        "pageUpdatedAt": "2026-03-03T19:08:15Z"
+      },
+      "g100": {
+        "raw": "1800公会贡献兑换/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "袁术",
+        "pageUpdatedAt": "2025-08-20T12:06:29Z"
+      },
+      "g327": {
+        "raw": "3398元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "孙鲁班",
+        "pageUpdatedAt": "2026-12-03T13:29:53Z"
+      },
+      "g323": {
+        "raw": "3098元宝开通/开启武将包获得",
+        "field": "经典获取方式",
+        "wikiTitle": "陈群",
+        "pageUpdatedAt": "2025-06-01T04:57:23Z"
+      },
+      "g325": {
+        "raw": "3000元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "周仓",
+        "pageUpdatedAt": "2025-06-01T04:56:25Z"
+      },
+      "g129": {
+        "raw": "3298元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "诸葛诞",
+        "pageUpdatedAt": "2025-06-01T06:47:24Z"
+      },
+      "g328": {
+        "raw": "2898元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "朱桓",
+        "pageUpdatedAt": "2025-06-01T04:58:30Z"
+      },
+      "g300": {
+        "raw": "2998元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "界关羽",
+        "pageUpdatedAt": "2025-06-01T05:10:06Z"
+      },
+      "g313": {
+        "raw": "2998元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "界夏侯惇",
+        "pageUpdatedAt": "2025-10-28T10:09:45Z"
+      },
+      "g106": {
+        "raw": "2600元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "SP关羽",
+        "pageUpdatedAt": "2025-06-01T06:13:07Z"
+      },
+      "g329": {
+        "raw": "2598元宝开通/开启武将包获得",
+        "field": "经典获取方式",
+        "wikiTitle": "顾雍",
+        "pageUpdatedAt": "2025-06-01T04:58:56Z"
+      },
+      "g331": {
+        "raw": "2998元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "蔡夫人",
+        "pageUpdatedAt": "2025-06-01T04:59:13Z"
+      },
+      "g139": {
+        "raw": "3298元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "SP姜维",
+        "pageUpdatedAt": "2025-01-11T11:22:12Z"
+      },
+      "g322": {
+        "raw": "2698元宝开通/开启武将包获得",
+        "field": "经典获取方式",
+        "wikiTitle": "韩浩史涣",
+        "pageUpdatedAt": "2025-06-01T04:57:54Z"
+      },
+      "g324": {
+        "raw": "2498元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "吴懿",
+        "pageUpdatedAt": "2025-10-24T09:41:09Z"
+      },
+      "g326": {
+        "raw": "4500元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "张松",
+        "pageUpdatedAt": "2025-06-01T04:56:46Z"
+      },
+      "g131": {
+        "raw": "4500元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "何太后",
+        "pageUpdatedAt": "2025-06-01T06:21:44Z"
+      },
+      "g338": {
+        "raw": "4500元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "孙休",
+        "pageUpdatedAt": "2025-06-01T05:05:06Z"
+      },
+      "g336": {
+        "raw": "4500元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "夏侯氏",
+        "pageUpdatedAt": "2025-06-01T05:04:57Z"
+      },
+      "g341": {
+        "raw": "2500元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "公孙渊",
+        "pageUpdatedAt": "2025-06-01T05:03:30Z"
+      },
+      "g299": {
+        "raw": "2500元宝开通/3000公会贡献兑换/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "界刘备",
+        "pageUpdatedAt": "2025-06-01T05:11:42Z"
+      },
+      "g136": {
+        "raw": "2500元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "文聘",
+        "pageUpdatedAt": "2025-06-01T07:07:23Z"
+      },
+      "g334": {
+        "raw": "3500元宝开通",
+        "field": "经典获取方式",
+        "wikiTitle": "钟繇",
+        "pageUpdatedAt": "2025-06-01T05:01:31Z"
+      },
+      "g339": {
+        "raw": "1600元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "朱治",
+        "pageUpdatedAt": "2025-06-01T05:02:39Z"
+      },
+      "g140": {
+        "raw": "400灵宝兑换/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "兀突骨",
+        "pageUpdatedAt": "2026-04-06T11:53:57Z"
+      },
+      "g346": {
+        "raw": "12800元宝开通/开启武将包获得",
+        "field": "经典获取方式",
+        "wikiTitle": "马云騄",
+        "pageUpdatedAt": "2026-12-04T13:44:58Z"
+      },
+      "g337": {
+        "raw": "2500元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "张嶷",
+        "pageUpdatedAt": "2025-06-01T05:01:02Z"
+      },
+      "g340": {
+        "raw": "3000元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "全琮",
+        "pageUpdatedAt": "2025-06-01T05:01:44Z"
+      },
+      "g342": {
+        "raw": "3500元宝开通/开启武将包获得",
+        "field": "经典获取方式",
+        "wikiTitle": "郭图逢纪",
+        "pageUpdatedAt": "2025-06-01T05:03:16Z"
+      },
+      "g335": {
+        "raw": "3500元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "刘谌",
+        "pageUpdatedAt": "2025-06-01T05:00:50Z"
+      },
+      "g333": {
+        "raw": "3500元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "曹休",
+        "pageUpdatedAt": "2025-06-01T05:03:43Z"
+      },
+      "g360": {
+        "raw": "4500元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "司马朗",
+        "pageUpdatedAt": "2025-06-01T06:36:39Z"
+      },
+      "g332": {
+        "raw": "4500元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "曹叡",
+        "pageUpdatedAt": "2025-06-01T05:01:15Z"
+      },
+      "g135": {
+        "raw": "6300元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "孙鲁育",
+        "pageUpdatedAt": "2025-06-01T06:22:00Z"
+      },
+      "g361": {
+        "raw": "2500元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "SP黄月英",
+        "pageUpdatedAt": "2025-06-01T06:15:13Z"
+      },
+      "g362": {
+        "raw": "4500元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "王基",
+        "pageUpdatedAt": "2025-06-01T04:18:52Z"
+      },
+      "g343": {
+        "raw": "4500元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "张鲁",
+        "pageUpdatedAt": "2025-06-01T06:56:56Z"
+      },
+      "g349": {
+        "raw": "400同心结兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "关索",
+        "pageUpdatedAt": "2026-03-03T18:34:03Z"
+      },
+      "g348": {
+        "raw": "武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "严白虎",
+        "pageUpdatedAt": "2025-06-01T06:50:21Z"
+      },
+      "g382": {
+        "raw": "4500元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "孙登",
+        "pageUpdatedAt": "2025-01-11T12:03:50Z"
+      },
+      "g383": {
+        "raw": "3000元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "刘虞",
+        "pageUpdatedAt": "2025-01-11T11:40:20Z"
+      },
+      "g380": {
+        "raw": "4500元宝开通/开启武将包获得",
+        "field": "经典获取方式",
+        "wikiTitle": "郭皇后",
+        "pageUpdatedAt": "2023-11-25T03:42:31Z"
+      },
+      "g381": {
+        "raw": "3500元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "李严",
+        "pageUpdatedAt": "2025-01-11T12:20:08Z"
+      },
+      "g385": {
+        "raw": "3500元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "孙资刘放",
+        "pageUpdatedAt": "2025-01-11T12:03:51Z"
+      },
+      "g386": {
+        "raw": "3000元宝开通/开启武将包获得",
+        "field": "经典获取方式",
+        "wikiTitle": "黄皓",
+        "pageUpdatedAt": "2023-11-25T03:40:00Z"
+      },
+      "g350": {
+        "raw": "拥有8W庆典积分获得",
+        "field": "经典获取方式",
+        "wikiTitle": "王朗",
+        "pageUpdatedAt": "2026-03-07T09:52:27Z"
+      },
+      "g384": {
+        "raw": "4500元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "岑昏",
+        "pageUpdatedAt": "2025-01-11T12:03:59Z"
+      },
+      "g387": {
+        "raw": "4500元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "张让",
+        "pageUpdatedAt": "2025-05-22T01:28:13Z"
+      },
+      "g365": {
+        "raw": "3000元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "糜竺",
+        "pageUpdatedAt": "2025-06-01T06:27:00Z"
+      },
+      "g208": {
+        "raw": "完成主线任务第7章后领取",
+        "field": "经典获取方式",
+        "wikiTitle": "神司马懿",
+        "pageUpdatedAt": "2025-06-01T04:24:49Z"
+      },
+      "g207": {
+        "raw": "完成主线任务第6章后领取",
+        "field": "经典获取方式",
+        "wikiTitle": "神赵云",
+        "pageUpdatedAt": "2025-08-27T11:01:10Z"
+      },
+      "g363": {
+        "raw": "2500元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "步骘",
+        "pageUpdatedAt": "2025-06-01T06:38:16Z"
+      },
+      "g364": {
+        "raw": "1600元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "李通",
+        "pageUpdatedAt": "2025-06-01T07:07:39Z"
+      },
+      "g367": {
+        "raw": "550夺宝碎片兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "赵襄",
+        "pageUpdatedAt": "2025-06-01T06:53:18Z"
+      },
+      "g371": {
+        "raw": "4500元宝开通/开启武将包获得",
+        "field": "经典获取方式",
+        "wikiTitle": "阚泽",
+        "pageUpdatedAt": "2025-06-01T06:38:30Z"
+      },
+      "g370": {
+        "raw": "1600元宝开通/开启武将包获得",
+        "field": "经典获取方式",
+        "wikiTitle": "马忠",
+        "pageUpdatedAt": "2025-06-01T07:04:58Z"
+      },
+      "g372": {
+        "raw": "VIP等级达到10级获取",
+        "field": "经典获取方式",
+        "wikiTitle": "王允",
+        "pageUpdatedAt": "2024-11-22T10:13:26Z"
+      },
+      "g369": {
+        "raw": "3500元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "董允",
+        "pageUpdatedAt": "2025-01-11T12:50:11Z"
+      },
+      "g368": {
+        "raw": "3500元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "贺齐",
+        "pageUpdatedAt": "2025-06-01T07:09:26Z"
+      },
+      "g375": {
+        "raw": "4500元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "戏志才",
+        "pageUpdatedAt": "2025-06-01T06:34:06Z"
+      },
+      "g376": {
+        "raw": "3500元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "孙乾",
+        "pageUpdatedAt": "2025-06-01T06:29:30Z"
+      },
+      "g374": {
+        "raw": "3000元宝开通/开启武将包获得",
+        "field": "经典获取方式",
+        "wikiTitle": "麹义",
+        "pageUpdatedAt": "2025-06-01T07:10:02Z"
+      },
+      "g388": {
+        "raw": "3500元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "辛宪英",
+        "pageUpdatedAt": "2025-06-01T05:07:09Z"
+      },
+      "g390": {
+        "raw": "4500元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "徐氏",
+        "pageUpdatedAt": "2025-06-01T05:07:41Z"
+      },
+      "g391": {
+        "raw": "4500元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "曹节",
+        "pageUpdatedAt": "2025-06-01T05:08:20Z"
+      },
+      "g389": {
+        "raw": "4500元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "吴苋",
+        "pageUpdatedAt": "2025-06-01T05:06:54Z"
+      },
+      "g393": {
+        "raw": "4000元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "秦宓",
+        "pageUpdatedAt": "2025-06-01T05:06:36Z"
+      },
+      "g392": {
+        "raw": "4500元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "嵇康",
+        "pageUpdatedAt": "2025-06-01T05:07:26Z"
+      },
+      "g395": {
+        "raw": "3500元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "蔡邕",
+        "pageUpdatedAt": "2025-06-01T05:08:39Z"
+      },
+      "g379": {
+        "raw": "3500元宝开通/开启武将包获得",
+        "field": "经典获取方式",
+        "wikiTitle": "鲁芝",
+        "pageUpdatedAt": "2026-12-03T13:23:02Z"
+      },
+      "g378": {
+        "raw": "4000元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "刘琦",
+        "pageUpdatedAt": "2025-01-11T11:39:31Z"
+      },
+      "g400": {
+        "raw": "3399元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "严颜",
+        "pageUpdatedAt": "2025-06-01T04:17:21Z"
+      },
+      "g401": {
+        "raw": "3500元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "王平",
+        "pageUpdatedAt": "2025-06-01T04:18:40Z"
+      },
+      "g403": {
+        "raw": "4500元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "孙亮",
+        "pageUpdatedAt": "2025-06-01T04:19:10Z"
+      },
+      "g407": {
+        "raw": "500灵宝兑换/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "卢植",
+        "pageUpdatedAt": "2026-01-04T11:01:12Z"
+      },
+      "g377": {
+        "raw": "4500元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "卑弥呼",
+        "pageUpdatedAt": "2025-06-01T06:57:42Z"
+      },
+      "g220": {
+        "raw": "完成主线任务第8章后领取",
+        "field": "经典获取方式",
+        "wikiTitle": "神刘备",
+        "pageUpdatedAt": "2025-06-01T14:12:40Z"
+      },
+      "g221": {
+        "raw": "完成主线任务第9章后领取",
+        "field": "经典获取方式",
+        "wikiTitle": "神陆逊",
+        "pageUpdatedAt": "2025-06-01T14:12:53Z"
+      },
+      "g394": {
+        "raw": "3500元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "薛综",
+        "pageUpdatedAt": "2025-06-01T05:07:57Z"
+      },
+      "g351": {
+        "raw": "400同心结兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "鲍三娘",
+        "pageUpdatedAt": "2026-03-03T18:34:32Z"
+      },
+      "g402": {
+        "raw": "800灵宝兑换/开启武将包获得",
+        "field": "经典获取方式",
+        "wikiTitle": "陆绩",
+        "pageUpdatedAt": "2025-06-01T04:19:00Z"
+      },
+      "g406": {
+        "raw": "900灵宝兑换/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "许攸",
+        "pageUpdatedAt": "2026-12-03T12:55:29Z"
+      },
+      "g411": {
+        "raw": "800灵宝兑换/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "周妃",
+        "pageUpdatedAt": "2025-06-01T04:21:49Z"
+      },
+      "g353": {
+        "raw": "500同心结兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "曹婴",
+        "pageUpdatedAt": "2025-06-01T06:11:38Z"
+      },
+      "g408": {
+        "raw": "800灵宝兑换/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "郝昭",
+        "pageUpdatedAt": "2025-06-01T04:23:47Z"
+      },
+      "g409": {
+        "raw": "8900元宝开通/开启武将包获得",
+        "field": "经典获取方式",
+        "wikiTitle": "陈到",
+        "pageUpdatedAt": "2025-06-01T04:20:58Z"
+      },
+      "g404": {
+        "raw": "武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "蒯良蒯越",
+        "pageUpdatedAt": "2025-06-01T04:19:57Z"
+      },
+      "g416": {
+        "raw": "8000灵宝兑换/100传世玉玺兑换/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "司马徽",
+        "pageUpdatedAt": "2025-01-11T11:45:37Z"
+      },
+      "g410": {
+        "raw": "600灵宝兑换/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "诸葛瞻",
+        "pageUpdatedAt": "2025-06-01T04:20:30Z"
+      },
+      "g417": {
+        "raw": "400同心结兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "徐荣",
+        "pageUpdatedAt": "2026-03-03T18:32:13Z"
+      },
+      "g415": {
+        "raw": "1000灵宝兑换/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "张绣",
+        "pageUpdatedAt": "2025-06-01T04:22:29Z"
+      },
+      "g414": {
+        "raw": "800灵宝开通/开启武将包获得",
+        "field": "经典获取方式",
+        "wikiTitle": "陆抗",
+        "pageUpdatedAt": "2025-06-01T04:21:34Z"
+      },
+      "g422": {
+        "raw": "600灵宝兑换/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "唐咨",
+        "pageUpdatedAt": "2025-06-01T07:06:21Z"
+      },
+      "g420": {
+        "raw": "800灵宝兑换/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "苏飞",
+        "pageUpdatedAt": "2025-06-01T07:08:56Z"
+      },
+      "g421": {
+        "raw": "600灵宝兑换/开启武将包获得",
+        "field": "经典获取方式",
+        "wikiTitle": "黄权",
+        "pageUpdatedAt": "2025-06-01T07:04:33Z"
+      },
+      "g423": {
+        "raw": "拥有70个五阶武将后领取",
+        "field": "经典获取方式",
+        "wikiTitle": "樊稠",
+        "pageUpdatedAt": "2024-09-26T09:20:47Z"
+      },
+      "g419": {
+        "raw": "6999元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "张济",
+        "pageUpdatedAt": "2025-01-11T12:04:21Z"
+      },
+      "g418": {
+        "raw": "开启120个池阳侯宝箱获得/800灵宝兑换/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "李傕",
+        "pageUpdatedAt": "2025-06-01T06:48:53Z"
+      },
+      "g425": {
+        "raw": "400同心结兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "张琪瑛",
+        "pageUpdatedAt": "2026-03-03T18:32:58Z"
+      },
+      "g424": {
+        "raw": "开启120个美阳侯宝箱获得/800灵宝兑换/开启武将包获得",
+        "field": "经典获取方式",
+        "wikiTitle": "郭汜",
+        "pageUpdatedAt": "2025-06-01T06:49:40Z"
+      },
+      "g446": {
+        "raw": "2598元宝开通/20灵宝兑换/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "界华雄",
+        "pageUpdatedAt": "2025-06-01T05:36:02Z"
+      },
+      "g442": {
+        "raw": "1000灵宝兑换/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "界孙权",
+        "pageUpdatedAt": "2025-06-01T05:12:12Z"
+      },
+      "g444": {
+        "raw": "3598元宝开通/30灵宝兑换/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "界甄姬",
+        "pageUpdatedAt": "2025-06-01T05:39:11Z"
+      },
+      "g445": {
+        "raw": "3798元宝开通/30灵宝兑换/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "界貂蝉",
+        "pageUpdatedAt": "2025-06-01T05:40:19Z"
+      },
+      "g426": {
+        "raw": "400同心结兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "曹纯",
+        "pageUpdatedAt": "2026-03-03T18:31:15Z"
+      },
+      "g441": {
+        "raw": "4398元宝开通/35灵宝兑换/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "界黄月英",
+        "pageUpdatedAt": "2025-06-01T05:38:58Z"
+      },
+      "g443": {
+        "raw": "300夺宝碎片兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "界孙尚香",
+        "pageUpdatedAt": "2025-06-01T05:39:44Z"
+      },
+      "g447": {
+        "raw": "开通左慈后通过完成『羽化飞升』任务开通",
+        "field": "经典获取方式",
+        "wikiTitle": "界左慈",
+        "pageUpdatedAt": "2025-06-01T05:52:12Z"
+      },
+      "g448": {
+        "raw": "9500元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "界张角",
+        "pageUpdatedAt": "2025-09-15T01:01:48Z"
+      },
+      "g449": {
+        "raw": "35灵宝兑换/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "界于吉",
+        "pageUpdatedAt": "2025-06-01T05:41:55Z"
+      },
+      "g440": {
+        "raw": "4598元宝开通/35灵宝兑换/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "界诸葛亮",
+        "pageUpdatedAt": "2025-06-01T05:37:26Z"
+      },
+      "g427": {
+        "raw": "开启40个誉虚无实宝箱获得/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "许靖",
+        "pageUpdatedAt": "2025-06-01T06:57:59Z"
+      },
+      "g451": {
+        "raw": "200灵宝兑换/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "界刘禅",
+        "pageUpdatedAt": "2025-06-01T05:49:54Z"
+      },
+      "g450": {
+        "raw": "220灵宝兑换/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "界袁绍",
+        "pageUpdatedAt": "2025-06-01T05:45:05Z"
+      },
+      "g430": {
+        "raw": "300同心结兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "袁谭袁尚",
+        "pageUpdatedAt": "2023-12-05T08:04:55Z"
+      },
+      "g413": {
+        "raw": "800灵宝兑换/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "毌丘俭",
+        "pageUpdatedAt": "2025-06-01T04:21:03Z"
+      },
+      "g428": {
+        "raw": "4399元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "王粲",
+        "pageUpdatedAt": "2025-06-01T06:40:42Z"
+      },
+      "g452": {
+        "raw": "240灵宝兑换/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "界孙策",
+        "pageUpdatedAt": "2025-06-01T05:50:37Z"
+      },
+      "g429": {
+        "raw": "开启100个雨生百谷宝箱获得/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "SP庞统",
+        "pageUpdatedAt": "2025-06-01T06:14:41Z"
+      },
+      "g431": {
+        "raw": "300夺宝碎片兑换/开启800个蛮王奋击礼盒获得",
+        "field": "经典获取方式",
+        "wikiTitle": "沙摩柯",
+        "pageUpdatedAt": "2025-06-01T06:46:37Z"
+      },
+      "g453": {
+        "raw": "200灵宝兑换/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "界夏侯渊",
+        "pageUpdatedAt": "2025-06-01T05:40:51Z"
+      },
+      "g225": {
+        "raw": "完成主线任务第11章后领取",
+        "field": "经典获取方式",
+        "wikiTitle": "神张辽",
+        "pageUpdatedAt": "2025-06-01T04:28:04Z"
+      },
+      "g224": {
+        "raw": "完成主线任务第10章后领取",
+        "field": "经典获取方式",
+        "wikiTitle": "神甘宁",
+        "pageUpdatedAt": "2025-06-01T14:13:03Z"
+      },
+      "g455": {
+        "raw": "120灵宝兑换/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "界庞统",
+        "pageUpdatedAt": "2025-06-01T05:43:29Z"
+      },
+      "g432": {
+        "raw": "4500元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "吕虔",
+        "pageUpdatedAt": "2025-06-01T06:39:42Z"
+      },
+      "g454": {
+        "raw": "115灵宝兑换/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "界卧龙诸葛",
+        "pageUpdatedAt": "2025-01-11T12:31:41Z"
+      },
+      "g459": {
+        "raw": "4999元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "审配",
+        "pageUpdatedAt": "2025-06-01T06:37:57Z"
+      },
+      "g461": {
+        "raw": "4999元宝开通/开启武将包获得",
+        "field": "经典获取方式",
+        "wikiTitle": "高览",
+        "pageUpdatedAt": "2025-06-01T07:10:22Z"
+      },
+      "g456": {
+        "raw": "4950元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "界魏延",
+        "pageUpdatedAt": "2025-09-15T01:02:21Z"
+      },
+      "g460": {
+        "raw": "4500元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "荀谌",
+        "pageUpdatedAt": "2025-06-01T06:40:50Z"
+      },
+      "g466": {
+        "raw": "12500元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "张昌蒲",
+        "pageUpdatedAt": "2025-04-24T12:09:13Z"
+      },
+      "g462": {
+        "raw": "225灵宝兑换/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "界庞德",
+        "pageUpdatedAt": "2025-01-11T12:38:39Z"
+      },
+      "g469": {
+        "raw": "400同心结兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "曹爽",
+        "pageUpdatedAt": "2026-12-20T07:55:47Z"
+      },
+      "g457": {
+        "raw": "120灵宝兑换/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "界小乔",
+        "pageUpdatedAt": "2025-06-01T05:41:05Z"
+      },
+      "g470": {
+        "raw": "200灵宝兑换/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "界董卓",
+        "pageUpdatedAt": "2025-06-01T05:47:19Z"
+      },
+      "g468": {
+        "raw": "开启160个周鲂武将宝箱获得/12000元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "周鲂",
+        "pageUpdatedAt": "2025-06-01T07:09:06Z"
+      },
+      "g467": {
+        "raw": "开启160个蒋干武将宝箱获得/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "蒋干",
+        "pageUpdatedAt": "2026-12-03T13:16:58Z"
+      },
+      "g463": {
+        "raw": "120灵宝兑换/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "界太史慈",
+        "pageUpdatedAt": "2026-12-03T13:20:52Z"
+      },
+      "g458": {
+        "raw": "120灵宝兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "界孙坚",
+        "pageUpdatedAt": "2025-06-01T05:47:06Z"
+      },
+      "g474": {
+        "raw": "开启100个威震江东礼盒获得/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "SP张辽",
+        "pageUpdatedAt": "2025-06-01T06:15:50Z"
+      },
+      "g433": {
+        "raw": "4500元宝开通",
+        "field": "经典获取方式",
+        "wikiTitle": "孙邵",
+        "pageUpdatedAt": "2025-06-01T06:38:23Z"
+      },
+      "g464": {
+        "raw": "开启160个辅汉天师宝箱获得",
+        "field": "经典获取方式",
+        "wikiTitle": "张陵",
+        "pageUpdatedAt": "2025-06-01T06:56:50Z"
+      },
+      "g7002": {
+        "raw": "4500元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "司马师",
+        "pageUpdatedAt": "2025-01-11T11:43:37Z"
+      },
+      "g7004": {
+        "raw": "4500元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "司马昭",
+        "pageUpdatedAt": "2025-01-11T11:47:17Z"
+      },
+      "g7001": {
+        "raw": "4000元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "夏侯徽",
+        "pageUpdatedAt": "2025-01-11T11:52:41Z"
+      },
+      "g7000": {
+        "raw": "4000元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "张虎乐綝",
+        "pageUpdatedAt": "2025-01-11T12:05:08Z"
+      },
+      "g7003": {
+        "raw": "4500元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "晋司马懿",
+        "pageUpdatedAt": "2025-04-23T11:14:27Z"
+      },
+      "g7007": {
+        "raw": "4000元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "晋张春华",
+        "pageUpdatedAt": "2025-01-11T12:12:28Z"
+      },
+      "g7006": {
+        "raw": "4500元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "杜预",
+        "pageUpdatedAt": "2025-04-23T11:13:47Z"
+      },
+      "g7005": {
+        "raw": "4000元宝开通/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "王元姬",
+        "pageUpdatedAt": "2025-01-11T12:27:29Z"
+      },
+      "g465": {
+        "raw": "开启200个吕凯武将宝箱获得",
+        "field": "经典获取方式",
+        "wikiTitle": "吕凯",
+        "pageUpdatedAt": "2025-06-01T06:29:01Z"
+      },
+      "g475": {
+        "raw": "400同心结兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "卧龙凤雏",
+        "pageUpdatedAt": "2026-03-03T18:36:37Z"
+      },
+      "g473": {
+        "raw": "开启120个严畯武将宝箱获得",
+        "field": "经典获取方式",
+        "wikiTitle": "严畯",
+        "pageUpdatedAt": "2025-06-01T06:39:25Z"
+      },
+      "g471": {
+        "raw": "200灵宝兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "界邓艾",
+        "pageUpdatedAt": "2025-06-01T05:50:10Z"
+      },
+      "g472": {
+        "raw": "开启120个潘濬武将宝箱获得",
+        "field": "经典获取方式",
+        "wikiTitle": "潘濬",
+        "pageUpdatedAt": "2025-06-01T06:39:08Z"
+      },
+      "g476": {
+        "raw": "购买曹性新品礼包获得",
+        "field": "经典获取方式",
+        "wikiTitle": "曹性",
+        "pageUpdatedAt": "2025-06-01T07:10:11Z"
+      },
+      "g7010": {
+        "raw": "5800元宝开通",
+        "field": "经典获取方式",
+        "wikiTitle": "李肃",
+        "pageUpdatedAt": "2024-08-23T09:33:51Z"
+      },
+      "g7011": {
+        "raw": "5200元宝开通",
+        "field": "经典获取方式",
+        "wikiTitle": "司马伷",
+        "pageUpdatedAt": "2024-08-03T04:56:24Z"
+      },
+      "g7009": {
+        "raw": "5200元宝开通",
+        "field": "经典获取方式",
+        "wikiTitle": "石苞",
+        "pageUpdatedAt": "2024-05-19T02:46:50Z"
+      },
+      "g7008": {
+        "raw": "5200元宝开通",
+        "field": "经典获取方式",
+        "wikiTitle": "羊徽瑜",
+        "pageUpdatedAt": "2023-11-23T12:01:03Z"
+      },
+      "g477": {
+        "raw": "开启100个黄祖武将宝箱获得",
+        "field": "经典获取方式",
+        "wikiTitle": "黄祖",
+        "pageUpdatedAt": "2025-06-01T06:50:13Z"
+      },
+      "g7012": {
+        "raw": "5500元宝开通",
+        "field": "经典获取方式",
+        "wikiTitle": "彻里吉",
+        "pageUpdatedAt": "2023-11-23T11:50:02Z"
+      },
+      "g478": {
+        "raw": "400同心结兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "潘淑",
+        "pageUpdatedAt": "2026-03-03T18:36:19Z"
+      },
+      "g481": {
+        "raw": "1000星石币兑换/2000翻翻乐积分兑换/1000箭羽兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "黄承彦",
+        "pageUpdatedAt": "2025-06-01T06:57:23Z"
+      },
+      "g479": {
+        "raw": "350灵宝兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "界祝融",
+        "pageUpdatedAt": "2025-06-01T05:46:02Z"
+      },
+      "g7014": {
+        "raw": "开启40个钟琰武将宝箱获得/5200元宝开通/开启武将包获得",
+        "field": "经典获取方式",
+        "wikiTitle": "钟琰",
+        "pageUpdatedAt": "2023-11-25T03:28:47Z"
+      },
+      "g7013": {
+        "raw": "5200元宝开通",
+        "field": "经典获取方式",
+        "wikiTitle": "卫瓘",
+        "pageUpdatedAt": "2023-11-25T03:21:53Z"
+      },
+      "g482": {
+        "raw": "750星石币兑换/1300翻翻乐积分兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "高干",
+        "pageUpdatedAt": "2025-06-01T06:50:03Z"
+      },
+      "g480": {
+        "raw": "500灵宝兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "界姜维",
+        "pageUpdatedAt": "2025-01-09T11:49:03Z"
+      },
+      "g436": {
+        "raw": "240同心结兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "花鬘",
+        "pageUpdatedAt": "2025-06-01T06:53:27Z"
+      },
+      "g7015": {
+        "raw": "5200元宝开通",
+        "field": "经典获取方式",
+        "wikiTitle": "华歆",
+        "pageUpdatedAt": "2024-11-18T14:22:09Z"
+      },
+      "g437": {
+        "raw": "1000星石币兑换/2000翻翻乐积分兑换/开启720个传说武将礼盒获得",
+        "field": "经典获取方式",
+        "wikiTitle": "丁原",
+        "pageUpdatedAt": "2025-06-01T06:48:37Z"
+      },
+      "g483": {
+        "raw": "开启100个杜袭武将宝箱获得",
+        "field": "经典获取方式",
+        "wikiTitle": "杜袭",
+        "pageUpdatedAt": "2025-06-01T06:34:17Z"
+      },
+      "g438": {
+        "raw": "500箭羽兑换/1000翻翻乐积分兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "曹嵩",
+        "pageUpdatedAt": "2025-06-01T06:24:51Z"
+      },
+      "g484": {
+        "raw": "400灵宝兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "界贾诩",
+        "pageUpdatedAt": "2025-06-01T05:48:45Z"
+      },
+      "g344": {
+        "raw": "200同心结兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "王荣",
+        "pageUpdatedAt": "2026-12-03T13:15:10Z"
+      },
+      "g485": {
+        "raw": "400灵宝兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "界鲁肃",
+        "pageUpdatedAt": "2025-06-01T05:46:49Z"
+      },
+      "g434": {
+        "raw": "2021年12月5日-2021年12月18日内累计登录7天领取/2022年11-12月普通军典任务获得/3传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "吕旷吕翔",
+        "pageUpdatedAt": "2025-06-01T07:09:42Z"
+      },
+      "g352": {
+        "raw": "600星石币兑换/600箭羽兑换/开启130个洞若观龙礼盒获得",
+        "field": "经典获取方式",
+        "wikiTitle": "邓芝",
+        "pageUpdatedAt": "2025-06-01T06:28:48Z"
+      },
+      "g354": {
+        "raw": "200同心结兑换/40传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "左棻",
+        "pageUpdatedAt": "2025-06-01T06:22:49Z"
+      },
+      "g439": {
+        "raw": "400箭羽兑换/400星石币兑换/900翻翻乐积分兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "卞夫人",
+        "pageUpdatedAt": "2025-06-01T06:24:58Z"
+      },
+      "g7016": {
+        "raw": "5200元宝开通",
+        "field": "经典获取方式",
+        "wikiTitle": "杨艳",
+        "pageUpdatedAt": "2023-11-25T03:26:24Z"
+      },
+      "g488": {
+        "raw": "1000星石币兑换/2000翻翻乐积分兑换/开启720个传说武将礼盒获得",
+        "field": "经典获取方式",
+        "wikiTitle": "杨仪",
+        "pageUpdatedAt": "2025-06-01T06:27:55Z"
+      },
+      "g435": {
+        "raw": "2022年1月24日-2022年2月11日内累计登录9天领取/2传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "辛毗",
+        "pageUpdatedAt": "2025-06-01T06:39:33Z"
+      },
+      "g487": {
+        "raw": "240同心结兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "刘辩",
+        "pageUpdatedAt": "2025-06-01T06:25:07Z"
+      },
+      "g492": {
+        "raw": "400灵宝兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "界孟获",
+        "pageUpdatedAt": "2025-06-01T05:46:18Z"
+      },
+      "g490": {
+        "raw": "1200星石币兑换/18传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "王双",
+        "pageUpdatedAt": "2025-06-01T06:47:16Z"
+      },
+      "g358": {
+        "raw": "5500元宝开通/1传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "宣公主",
+        "pageUpdatedAt": "2023-11-25T03:19:44Z"
+      },
+      "g357": {
+        "raw": "600星石币兑换/20传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "SP张郃",
+        "pageUpdatedAt": "2025-06-01T06:15:25Z"
+      },
+      "g7017": {
+        "raw": "5800元宝开通/2022年7月普通军典任务获得",
+        "field": "经典获取方式",
+        "wikiTitle": "杨芷",
+        "pageUpdatedAt": "2025-04-03T06:51:28Z"
+      },
+      "g356": {
+        "raw": "750星石币兑换/750箭羽兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "吾彦",
+        "pageUpdatedAt": "2025-06-01T07:08:49Z"
+      },
+      "g7018": {
+        "raw": "5800元宝开通",
+        "field": "经典获取方式",
+        "wikiTitle": "辛敞",
+        "pageUpdatedAt": "2023-11-25T03:29:56Z"
+      },
+      "g489": {
+        "raw": "500箭羽兑换/500星石币兑换/1000翻翻乐积分兑换/8传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "朱灵",
+        "pageUpdatedAt": "2025-06-01T07:06:13Z"
+      },
+      "g491": {
+        "raw": "400同心结兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "冯方女",
+        "pageUpdatedAt": "2026-12-01T18:32:59Z"
+      },
+      "g493": {
+        "raw": "800星石币兑换/1600翻翻乐积分兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "田豫",
+        "pageUpdatedAt": "2025-06-01T07:06:32Z"
+      },
+      "g496": {
+        "raw": "400灵宝兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "界徐晃",
+        "pageUpdatedAt": "2025-06-01T05:46:32Z"
+      },
+      "g494": {
+        "raw": "500箭羽兑换/500星石币兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "范疆张达",
+        "pageUpdatedAt": "2025-06-01T06:47:37Z"
+      },
+      "g498": {
+        "raw": "800星石币兑换/8传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "清河公主",
+        "pageUpdatedAt": "2025-06-01T06:25:21Z"
+      },
+      "g486": {
+        "raw": "400灵宝兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "界张郃",
+        "pageUpdatedAt": "2025-06-01T05:49:10Z"
+      },
+      "g495": {
+        "raw": "200同心结兑换/开启1300个陈登武将宝箱获得",
+        "field": "经典获取方式",
+        "wikiTitle": "陈登",
+        "pageUpdatedAt": "2024-07-23T12:34:16Z"
+      },
+      "g497": {
+        "raw": "1600星石币兑换/240同心结兑换/4500翻翻乐积分兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "羊祜",
+        "pageUpdatedAt": "2025-06-01T06:41:12Z"
+      },
+      "g506": {
+        "raw": "后将军官阶奖励",
+        "field": "经典获取方式",
+        "wikiTitle": "SP孟获",
+        "pageUpdatedAt": "2025-06-01T06:15:36Z"
+      },
+      "g505": {
+        "raw": "国护军官阶奖励",
+        "field": "经典获取方式",
+        "wikiTitle": "界蔡文姬",
+        "pageUpdatedAt": "2025-06-01T05:52:07Z"
+      },
+      "g7019": {
+        "raw": "监军将军官阶奖励",
+        "field": "经典获取方式",
+        "wikiTitle": "贾充",
+        "pageUpdatedAt": "2023-12-23T10:51:52Z"
+      },
+      "g355": {
+        "raw": "800箭羽兑换/1600翻翻乐积分兑换/800星石币兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "董昭",
+        "pageUpdatedAt": "2025-06-01T06:33:58Z"
+      },
+      "g504": {
+        "raw": "充值12800元宝获得/开启80个唐姬武将宝箱获得",
+        "field": "经典获取方式",
+        "wikiTitle": "唐姬",
+        "pageUpdatedAt": "2025-06-01T06:25:36Z"
+      },
+      "g499": {
+        "raw": "240同心结兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "杨婉",
+        "pageUpdatedAt": "2025-06-01T06:53:37Z"
+      },
+      "g508": {
+        "raw": "400星石币兑换/1200翻翻乐积分兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "郭槐",
+        "pageUpdatedAt": "2025-06-01T06:52:07Z"
+      },
+      "g510": {
+        "raw": "1W翻翻乐积分兑换/180传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "蒲元",
+        "pageUpdatedAt": "2025-07-12T02:49:06Z"
+      },
+      "g503": {
+        "raw": "充值32800元宝获得/2传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "伊籍",
+        "pageUpdatedAt": "2025-06-01T06:28:06Z"
+      },
+      "g501": {
+        "raw": "1200星石币兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "卫兹",
+        "pageUpdatedAt": "2025-06-01T06:26:53Z"
+      },
+      "g507": {
+        "raw": "开启100个刘宏武将宝箱获得",
+        "field": "经典获取方式",
+        "wikiTitle": "刘宏",
+        "pageUpdatedAt": "2025-06-01T06:25:45Z"
+      },
+      "g511": {
+        "raw": "1000箭羽兑换/2000翻翻乐积分兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "赵俨",
+        "pageUpdatedAt": "2025-06-01T07:06:43Z"
+      },
+      "g500": {
+        "raw": "300同心结兑换/祈愿台概率获取/50玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "滕芳兰",
+        "pageUpdatedAt": "2025-06-01T06:25:28Z"
+      },
+      "g514": {
+        "raw": "500箭雨兑换/1000翻翻乐积分兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "梁兴",
+        "pageUpdatedAt": "2025-06-01T06:49:16Z"
+      },
+      "g515": {
+        "raw": "1000星石币兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "界荀彧",
+        "pageUpdatedAt": "2025-06-01T05:43:47Z"
+      },
+      "g518": {
+        "raw": "400同心结兑换/85传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "周处",
+        "pageUpdatedAt": "2026-03-03T18:35:39Z"
+      },
+      "g7020": {
+        "raw": "2022年10月普通军典任务获得",
+        "field": "经典获取方式",
+        "wikiTitle": "王祥",
+        "pageUpdatedAt": "2025-04-03T06:55:14Z"
+      },
+      "g512": {
+        "raw": "1000箭羽兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "邓忠",
+        "pageUpdatedAt": "2025-06-01T07:06:52Z"
+      },
+      "g513": {
+        "raw": "800星石币兑换/800箭羽兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "霍峻",
+        "pageUpdatedAt": "2025-06-01T07:04:10Z"
+      },
+      "g520": {
+        "raw": "福卡活动兑换/2022年S11-2023年S1排位赛奖励",
+        "field": "经典获取方式",
+        "wikiTitle": "马日磾",
+        "pageUpdatedAt": "2026-07-23T07:10:07Z"
+      },
+      "g519": {
+        "raw": "6000翻翻乐积分兑换（折扣3600分）/240如意结兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "夏侯玄",
+        "pageUpdatedAt": "2026-02-15T08:25:14Z"
+      },
+      "g521": {
+        "raw": "开启130个阎柔武将宝箱获得/1600翻翻乐积分兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "阎柔",
+        "pageUpdatedAt": "2025-06-01T07:07:01Z"
+      },
+      "g528": {
+        "raw": "9000翻翻乐积分兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "族吴苋",
+        "pageUpdatedAt": "2025-06-01T06:03:12Z"
+      },
+      "g526": {
+        "raw": "80福卡兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "界典韦",
+        "pageUpdatedAt": "2025-06-01T05:44:03Z"
+      },
+      "g502": {
+        "raw": "300同心结兑换/4000翻翻乐积分兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "芮姬",
+        "pageUpdatedAt": "2025-12-10T14:02:56Z"
+      },
+      "g517": {
+        "raw": "6000翻翻乐积分兑换/开启3000个传说武将礼盒获得",
+        "field": "经典获取方式",
+        "wikiTitle": "文鸯",
+        "pageUpdatedAt": "2025-06-01T07:06:06Z"
+      },
+      "g529": {
+        "raw": "2023年1-2月普通军典任务获得",
+        "field": "经典获取方式",
+        "wikiTitle": "族吴班",
+        "pageUpdatedAt": "2025-06-01T06:03:36Z"
+      },
+      "g522": {
+        "raw": "1600翻翻乐积分兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "族荀淑",
+        "pageUpdatedAt": "2025-06-01T06:02:41Z"
+      },
+      "g516": {
+        "raw": "300同心结兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "张芝",
+        "pageUpdatedAt": "2025-06-01T06:57:31Z"
+      },
+      "g226": {
+        "raw": "都护官阶奖励",
+        "field": "经典获取方式",
+        "wikiTitle": "神孙权",
+        "pageUpdatedAt": "2025-06-01T04:25:04Z"
+      },
+      "g531": {
+        "raw": "福卡活动兑换/2023年S2-S4排位赛奖励",
+        "field": "经典获取方式",
+        "wikiTitle": "阿会喃",
+        "pageUpdatedAt": "2026-07-23T07:09:38Z"
+      },
+      "g533": {
+        "raw": "800星石币兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "傅肜",
+        "pageUpdatedAt": "2025-06-01T07:03:54Z"
+      },
+      "g536": {
+        "raw": "2000翻翻乐积分兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "刘巴",
+        "pageUpdatedAt": "2025-06-01T06:26:44Z"
+      },
+      "g525": {
+        "raw": "2023年3-4月普通军典任务获得",
+        "field": "经典获取方式",
+        "wikiTitle": "族荀粲",
+        "pageUpdatedAt": "2026-01-16T07:47:02Z"
+      },
+      "g509": {
+        "raw": "400同心结兑换/85传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "曹宪曹华",
+        "pageUpdatedAt": "2026-03-03T18:36:13Z"
+      },
+      "g227": {
+        "raw": "6666翻翻乐积分兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "神张角",
+        "pageUpdatedAt": "2025-06-01T04:25:44Z"
+      },
+      "g540": {
+        "raw": "开启350个谯周武将宝箱获得",
+        "field": "经典获取方式",
+        "wikiTitle": "谯周",
+        "pageUpdatedAt": "2025-06-01T06:28:34Z"
+      },
+      "g26": {
+        "raw": "完成界限突破武将对局获得/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "界黄忠",
+        "pageUpdatedAt": "2025-09-16T03:07:22Z"
+      },
+      "g524": {
+        "raw": "300同心结兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "族荀采",
+        "pageUpdatedAt": "2025-11-30T07:20:08Z"
+      },
+      "g546": {
+        "raw": "1000翻翻乐积分兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "族韩韶",
+        "pageUpdatedAt": "2025-06-01T06:05:20Z"
+      },
+      "g547": {
+        "raw": "1400翻翻乐积分兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "族韩融",
+        "pageUpdatedAt": "2025-06-01T06:05:19Z"
+      },
+      "g544": {
+        "raw": "4800翻翻乐积分/300如意结",
+        "field": "经典获取方式",
+        "wikiTitle": "张华",
+        "pageUpdatedAt": "2026-12-13T15:27:52Z"
+      },
+      "g554": {
+        "raw": "300同心结兑换/50传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "杜夫人",
+        "pageUpdatedAt": "2025-06-01T06:25:53Z"
+      },
+      "g541": {
+        "raw": "2023年5-6月普通军典任务获得",
+        "field": "经典获取方式",
+        "wikiTitle": "张翼",
+        "pageUpdatedAt": "2025-06-01T07:04:40Z"
+      },
+      "g532": {
+        "raw": "2023年S5-S7排位赛主帅段位赛季奖励",
+        "field": "经典获取方式",
+        "wikiTitle": "马承",
+        "pageUpdatedAt": "2025-06-01T07:04:51Z"
+      },
+      "g535": {
+        "raw": "开启150个屈晃武将宝箱获得",
+        "field": "经典获取方式",
+        "wikiTitle": "屈晃",
+        "pageUpdatedAt": "2025-06-01T06:39:15Z"
+      },
+      "g550": {
+        "raw": "45同心结兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "界颜良文丑",
+        "pageUpdatedAt": "2025-09-16T06:39:05Z"
+      },
+      "g542": {
+        "raw": "开启240个阎圃武将礼盒获得/30同心结兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "阎圃",
+        "pageUpdatedAt": "2025-06-01T06:40:26Z"
+      },
+      "g523": {
+        "raw": "6000翻翻乐积分兑换/50传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "族荀谌",
+        "pageUpdatedAt": "2025-06-01T06:02:43Z"
+      },
+      "g559": {
+        "raw": "300同心结兑换/50传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "张世平",
+        "pageUpdatedAt": "2025-06-01T06:27:07Z"
+      },
+      "g545": {
+        "raw": "300同心结兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "罗宪",
+        "pageUpdatedAt": "2025-06-01T07:03:46Z"
+      },
+      "g553": {
+        "raw": "1000星石币兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "王瓘",
+        "pageUpdatedAt": "2025-06-01T06:36:09Z"
+      },
+      "g537": {
+        "raw": "2023年7-8月普通军典任务获得",
+        "field": "经典获取方式",
+        "wikiTitle": "孙弘",
+        "pageUpdatedAt": "2025-04-03T06:49:05Z"
+      },
+      "g527": {
+        "raw": "充值800元获得",
+        "field": "经典获取方式",
+        "wikiTitle": "朱儁",
+        "pageUpdatedAt": "2026-02-15T07:25:44Z"
+      },
+      "g539": {
+        "raw": "300同心结兑换/50传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "卢氏",
+        "pageUpdatedAt": "2025-08-16T08:58:37Z"
+      },
+      "g543": {
+        "raw": "1W翻翻乐积分兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "周群",
+        "pageUpdatedAt": "2026-07-02T09:32:48Z"
+      },
+      "g556": {
+        "raw": "85同心结兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "族王凌",
+        "pageUpdatedAt": "2026-03-03T18:40:19Z"
+      },
+      "g549": {
+        "raw": "30同心结兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "族吴匡",
+        "pageUpdatedAt": "2025-06-01T06:03:20Z"
+      },
+      "g563": {
+        "raw": "45同心结兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "界张昭张纮",
+        "pageUpdatedAt": "2025-06-01T05:50:25Z"
+      },
+      "g534": {
+        "raw": "2023年S8-S10排位赛主帅段位赛季奖励",
+        "field": "经典获取方式",
+        "wikiTitle": "胡班",
+        "pageUpdatedAt": "2024-02-21T04:37:01Z"
+      },
+      "g570": {
+        "raw": "参与线下“千人面杀”活动获得/15传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "文钦",
+        "pageUpdatedAt": "2024-11-07T14:50:33Z"
+      },
+      "g574": {
+        "raw": "45同心结兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "族王浑",
+        "pageUpdatedAt": "2024-11-23T02:54:50Z"
+      },
+      "g548": {
+        "raw": "400如意结兑换/85传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "族钟琰",
+        "pageUpdatedAt": "2026-07-23T08:31:10Z"
+      },
+      "g558": {
+        "raw": "16800元宝开通",
+        "field": "经典获取方式",
+        "wikiTitle": "孟达",
+        "pageUpdatedAt": "2025-06-01T07:04:03Z"
+      },
+      "g560": {
+        "raw": "充值38800元宝获得/750星石币兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "段颎",
+        "pageUpdatedAt": "2025-06-01T07:09:51Z"
+      },
+      "g557": {
+        "raw": "2023年9-10月普通军典任务获得",
+        "field": "经典获取方式",
+        "wikiTitle": "郝普",
+        "pageUpdatedAt": "2025-06-01T07:04:44Z"
+      },
+      "g555": {
+        "raw": "300同心结兑换/50传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "族王允",
+        "pageUpdatedAt": "2024-11-23T02:53:22Z"
+      },
+      "g583": {
+        "raw": "2W公会贡献兑换/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "何进",
+        "pageUpdatedAt": "2025-06-01T06:46:21Z"
+      },
+      "g584": {
+        "raw": "2W公会贡献兑换/武将招募获得",
+        "field": "经典获取方式",
+        "wikiTitle": "牛金",
+        "pageUpdatedAt": "2025-06-01T06:47:08Z"
+      },
+      "g585": {
+        "raw": "2W公会贡献兑换/开启武将包获得",
+        "field": "经典获取方式",
+        "wikiTitle": "韩遂",
+        "pageUpdatedAt": "2025-06-01T06:49:51Z"
+      },
+      "g566": {
+        "raw": "85同心结兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "族钟毓",
+        "pageUpdatedAt": "2025-06-01T06:05:34Z"
+      },
+      "g552": {
+        "raw": "200同心结兑换/35传世玉玺兑换/祈愿台概率获得",
+        "field": "经典获取方式",
+        "wikiTitle": "曹羲",
+        "pageUpdatedAt": "2025-06-01T06:29:38Z"
+      },
+      "g581": {
+        "raw": "（6折后）500星石币兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "张燕",
+        "pageUpdatedAt": "2023-11-20T14:39:04Z"
+      },
+      "g575": {
+        "raw": "45同心结兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "族王沦",
+        "pageUpdatedAt": "2024-11-23T02:54:35Z"
+      },
+      "g538": {
+        "raw": "2023年9-12月普通军典任务获得",
+        "field": "经典获取方式",
+        "wikiTitle": "马休马铁",
+        "pageUpdatedAt": "2025-04-03T06:52:44Z"
+      },
+      "g573": {
+        "raw": "300同心结兑换/50传世玉玺兑换/祈愿台概率获得",
+        "field": "经典获取方式",
+        "wikiTitle": "族荀攸",
+        "pageUpdatedAt": "2024-11-23T02:50:11Z"
+      },
+      "g580": {
+        "raw": "45同心结兑换/10传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "牵招",
+        "pageUpdatedAt": "2023-11-20T15:06:39Z"
+      },
+      "g578": {
+        "raw": "开启1000个吕伯奢武将礼盒获得/40传世玉玺兑换/200同心结兑换/祈愿台概率获得",
+        "field": "经典获取方式",
+        "wikiTitle": "吕伯奢",
+        "pageUpdatedAt": "2024-10-09T18:11:06Z"
+      },
+      "g588": {
+        "raw": "600星石币兑换/8传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "界凌统",
+        "pageUpdatedAt": "2023-11-20T15:09:10Z"
+      },
+      "g551": {
+        "raw": "开启500个成济成倅武将礼盒获得",
+        "field": "经典获取方式",
+        "wikiTitle": "成济成倅",
+        "pageUpdatedAt": "2023-12-01T13:57:36Z"
+      },
+      "g600": {
+        "raw": "10界简雍特惠资格卡兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "界简雍",
+        "pageUpdatedAt": "2025-03-26T09:44:36Z"
+      },
+      "g586": {
+        "raw": "50传世玉玺兑换/祈愿台概率获得/240如意结兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "谋姜维",
+        "pageUpdatedAt": "2026-02-15T08:26:22Z"
+      },
+      "g568": {
+        "raw": "500同心结兑换/85传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "费祎",
+        "pageUpdatedAt": "2024-03-28T12:11:15Z"
+      },
+      "g598": {
+        "raw": "2000翻翻乐积分兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "凌操",
+        "pageUpdatedAt": "2023-12-29T13:33:34Z"
+      },
+      "g587": {
+        "raw": "开启1000个元旦武将礼盒获得/20传世玉玺兑换/祈愿台概率获得",
+        "field": "经典获取方式",
+        "wikiTitle": "界徐盛",
+        "pageUpdatedAt": "2026-12-03T13:11:14Z"
+      },
+      "g599": {
+        "raw": "2024年1-2月普通军典任务获得",
+        "field": "经典获取方式",
+        "wikiTitle": "界曹彰",
+        "pageUpdatedAt": "2025-04-03T06:49:19Z"
+      },
+      "g597": {
+        "raw": "45同心结兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "界陈宫",
+        "pageUpdatedAt": "2024-01-11T10:39:30Z"
+      },
+      "g569": {
+        "raw": "50传世玉玺兑换/祈愿台概率获得",
+        "field": "经典获取方式",
+        "wikiTitle": "丁尚涴",
+        "pageUpdatedAt": "2024-01-19T11:38:15Z"
+      },
+      "g607": {
+        "raw": "消费18800元宝获得",
+        "field": "经典获取方式",
+        "wikiTitle": "李异",
+        "pageUpdatedAt": "2025-01-23T12:19:29Z"
+      },
+      "g582": {
+        "raw": "10族吴乔特惠资格卡兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "族吴乔",
+        "pageUpdatedAt": "2024-11-23T02:51:11Z"
+      },
+      "g593": {
+        "raw": "50传世玉玺兑换/祈愿台概率获得/300如意结兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "谋关羽",
+        "pageUpdatedAt": "2026-02-15T08:27:06Z"
+      },
+      "g602": {
+        "raw": "60同心结兑换/15传世玉玺兑换/祈愿台概率获得",
+        "field": "经典获取方式",
+        "wikiTitle": "谋太史慈",
+        "pageUpdatedAt": "2025-12-17T05:17:16Z"
+      },
+      "g592": {
+        "raw": "800星石币兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "田畴",
+        "pageUpdatedAt": "2026-04-05T08:41:25Z"
+      },
+      "g594": {
+        "raw": "50传世玉玺兑换/祈愿台概率获得",
+        "field": "经典获取方式",
+        "wikiTitle": "胡金定",
+        "pageUpdatedAt": "2026-04-05T08:47:47Z"
+      },
+      "g604": {
+        "raw": "2024年3-4月普通军典任务获得",
+        "field": "经典获取方式",
+        "wikiTitle": "界高顺",
+        "pageUpdatedAt": "2025-04-03T06:50:17Z"
+      },
+      "g623": {
+        "raw": "50传世玉玺兑换/祈愿台概率获得",
+        "field": "经典获取方式",
+        "wikiTitle": "谋袁绍",
+        "pageUpdatedAt": "2025-08-11T14:55:10Z"
+      },
+      "g624": {
+        "raw": "45同心结兑换/8传世玉玺兑换/祈愿台概率获得",
+        "field": "经典获取方式",
+        "wikiTitle": "郭图",
+        "pageUpdatedAt": "2024-04-15T09:23:31Z"
+      },
+      "g590": {
+        "raw": "50传世玉玺兑换/祈愿台概率获得",
+        "field": "经典获取方式",
+        "wikiTitle": "陆凯",
+        "pageUpdatedAt": "2024-04-04T06:16:15Z"
+      },
+      "g596": {
+        "raw": "8传世玉玺兑换/祈愿台概率获得",
+        "field": "经典获取方式",
+        "wikiTitle": "曹宇",
+        "pageUpdatedAt": "2025-12-17T05:29:22Z"
+      },
+      "g567": {
+        "raw": "50传世玉玺兑换/祈愿台概率获得/240如意结兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "族钟会",
+        "pageUpdatedAt": "2026-02-15T08:27:46Z"
+      },
+      "g630": {
+        "raw": "45同心结兑换/8传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "族钟繇",
+        "pageUpdatedAt": "2024-11-23T02:56:29Z"
+      },
+      "g611": {
+        "raw": "2024年5-6月普通军典任务获得",
+        "field": "经典获取方式",
+        "wikiTitle": "刘磐",
+        "pageUpdatedAt": "2026-04-05T08:38:52Z"
+      },
+      "g612": {
+        "raw": "8传世玉玺兑换/祈愿台概率获得",
+        "field": "经典获取方式",
+        "wikiTitle": "刘辟",
+        "pageUpdatedAt": "2025-05-09T09:49:38Z"
+      },
+      "g572": {
+        "raw": "8传世玉玺兑换/祈愿台概率获得",
+        "field": "经典获取方式",
+        "wikiTitle": "彭羕",
+        "pageUpdatedAt": "2026-07-24T07:13:15Z"
+      },
+      "g579": {
+        "raw": "2024年S6-S8排位赛主帅段位奖励",
+        "field": "经典获取方式",
+        "wikiTitle": "雅丹",
+        "pageUpdatedAt": "2026-04-05T08:42:39Z"
+      },
+      "g631": {
+        "raw": "45同心结兑换/8传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "蔡瑁",
+        "pageUpdatedAt": "2026-03-28T01:32:21Z"
+      },
+      "g562": {
+        "raw": "50传世玉玺兑换/祈愿台概率获得",
+        "field": "经典获取方式",
+        "wikiTitle": "陆郁生",
+        "pageUpdatedAt": "2024-07-04T17:11:11Z"
+      },
+      "g577": {
+        "raw": "50传世玉玺兑换/祈愿台概率获得",
+        "field": "经典获取方式",
+        "wikiTitle": "李婉",
+        "pageUpdatedAt": "2024-06-17T05:05:28Z"
+      },
+      "g657": {
+        "raw": "2024年7-8月普通军典任务获得",
+        "field": "经典获取方式",
+        "wikiTitle": "阮慧",
+        "pageUpdatedAt": "2025-04-03T06:51:46Z"
+      },
+      "g610": {
+        "raw": "2500亲密度获得（酒馆招募）",
+        "field": "经典获取方式",
+        "wikiTitle": "界法正",
+        "pageUpdatedAt": "2026-02-15T08:09:02Z"
+      },
+      "g627": {
+        "raw": "2000亲密度获得（酒馆招募）",
+        "field": "经典获取方式",
+        "wikiTitle": "界蔡夫人",
+        "pageUpdatedAt": "2026-02-15T08:11:50Z"
+      },
+      "g229": {
+        "raw": "6000亲密度获得（酒馆招募）",
+        "field": "经典获取方式",
+        "wikiTitle": "神典韦",
+        "pageUpdatedAt": "2026-02-15T08:08:03Z"
+      },
+      "g634": {
+        "raw": "10061元宝开通",
+        "field": "经典获取方式",
+        "wikiTitle": "刘焉",
+        "pageUpdatedAt": "2025-12-14T01:57:15Z"
+      },
+      "g576": {
+        "raw": "500同心结兑换/85传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "蒋琬",
+        "pageUpdatedAt": "2025-05-12T08:31:45Z"
+      },
+      "g635": {
+        "raw": "50传世玉玺兑换/祈愿台概率获得",
+        "field": "经典获取方式",
+        "wikiTitle": "谋庞统",
+        "pageUpdatedAt": "2026-03-15T08:10:00Z"
+      },
+      "g619": {
+        "raw": "8传世玉玺兑换/祈愿台概率获得",
+        "field": "经典获取方式",
+        "wikiTitle": "曹腾",
+        "pageUpdatedAt": "2025-09-16T07:06:14Z"
+      },
+      "g633": {
+        "raw": "188竞猜币兑换/18传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "SP孙策",
+        "pageUpdatedAt": "2025-08-29T03:03:08Z"
+      },
+      "g632": {
+        "raw": "50传世玉玺兑换/祈愿台概率获得/祈福240黄结兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "孙茹",
+        "pageUpdatedAt": "2026-09-05T01:56:31Z"
+      },
+      "g628": {
+        "raw": "15传世玉玺兑换/祈愿台概率获得",
+        "field": "经典获取方式",
+        "wikiTitle": "界曹冲",
+        "pageUpdatedAt": "2025-12-17T05:27:25Z"
+      },
+      "g638": {
+        "raw": "1600翻翻乐积分兑换/8传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "轲比能",
+        "pageUpdatedAt": "2026-04-05T08:43:03Z"
+      },
+      "g625": {
+        "raw": "50传世玉玺兑换/祈愿台概率获得",
+        "field": "经典获取方式",
+        "wikiTitle": "界张春华",
+        "pageUpdatedAt": "2025-12-17T05:23:08Z"
+      },
+      "g640": {
+        "raw": "45同心结兑换/8传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "界吴国太",
+        "pageUpdatedAt": "2025-12-17T05:24:40Z"
+      },
+      "g620": {
+        "raw": "2500亲密度获得（酒馆招募）",
+        "field": "经典获取方式",
+        "wikiTitle": "界程普",
+        "pageUpdatedAt": "2026-02-15T08:14:37Z"
+      },
+      "g609": {
+        "raw": "50传世玉玺兑换/祈愿台概率获得",
+        "field": "经典获取方式",
+        "wikiTitle": "谋孙坚",
+        "pageUpdatedAt": "2024-11-06T07:53:08Z"
+      },
+      "g636": {
+        "raw": "1600翻翻乐积分兑换/8传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "王匡",
+        "pageUpdatedAt": "2024-10-16T13:39:09Z"
+      },
+      "g603": {
+        "raw": "8传世玉玺兑换/祈愿台概率获得",
+        "field": "经典获取方式",
+        "wikiTitle": "界虞翻",
+        "pageUpdatedAt": "2024-10-25T11:14:14Z"
+      },
+      "g643": {
+        "raw": "50传世玉玺兑换/祈愿台概率获得",
+        "field": "经典获取方式",
+        "wikiTitle": "谋孔融",
+        "pageUpdatedAt": "2024-10-25T11:08:49Z"
+      },
+      "g644": {
+        "raw": "50传世玉玺兑换/祈愿台概率获得",
+        "field": "经典获取方式",
+        "wikiTitle": "谋华雄",
+        "pageUpdatedAt": "2025-12-17T05:15:44Z"
+      },
+      "g561": {
+        "raw": "60同心结兑换/15传世玉玺兑换/祈愿台概率获得",
+        "field": "经典获取方式",
+        "wikiTitle": "马玩",
+        "pageUpdatedAt": "2026-03-28T01:29:45Z"
+      },
+      "g564": {
+        "raw": "8传世玉玺兑换/祈愿台概率获得",
+        "field": "经典获取方式",
+        "wikiTitle": "族王昶",
+        "pageUpdatedAt": "2025-12-17T05:11:16Z"
+      },
+      "g651": {
+        "raw": "40传世玉玺兑换/祈愿台概率获得",
+        "field": "经典获取方式",
+        "wikiTitle": "韩馥",
+        "pageUpdatedAt": "2025-05-09T06:56:50Z"
+      },
+      "g689": {
+        "raw": "13000翻翻乐积分兑换/240传世玉玺兑换/祈愿台概率获得",
+        "field": "经典获取方式",
+        "wikiTitle": "南华老仙",
+        "pageUpdatedAt": "2026-05-15T13:17:09Z"
+      },
+      "g642": {
+        "raw": "2024年12月7日登录领取",
+        "field": "经典获取方式",
+        "wikiTitle": "界李儒",
+        "pageUpdatedAt": "2024-12-08T06:07:50Z"
+      },
+      "g656": {
+        "raw": "300同心结兑换/50传世玉玺兑换/祈愿台概率获得",
+        "field": "经典获取方式",
+        "wikiTitle": "董翓",
+        "pageUpdatedAt": "2026-04-05T08:44:53Z"
+      },
+      "g605": {
+        "raw": "50传世玉玺兑换/祈愿台概率获得",
+        "field": "经典获取方式",
+        "wikiTitle": "谋董卓",
+        "pageUpdatedAt": "2025-12-17T05:19:41Z"
+      },
+      "g639": {
+        "raw": "15传世玉玺兑换/祈愿台概率获得/60同心结兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "秦朗",
+        "pageUpdatedAt": "2025-12-17T05:31:42Z"
+      },
+      "g661": {
+        "raw": "50传世玉玺兑换/祈愿台概率获得",
+        "field": "经典获取方式",
+        "wikiTitle": "SP曹操",
+        "pageUpdatedAt": "2025-12-17T05:22:14Z"
+      },
+      "g637": {
+        "raw": "30同心结兑换/8传世玉玺兑换/祈愿台概率获得",
+        "field": "经典获取方式",
+        "wikiTitle": "成公英",
+        "pageUpdatedAt": "2024-12-27T12:24:12Z"
+      },
+      "g669": {
+        "raw": "2000亲密度获得（酒馆招募）",
+        "field": "经典获取方式",
+        "wikiTitle": "马元义",
+        "pageUpdatedAt": "2026-02-15T08:13:02Z"
+      },
+      "g646": {
+        "raw": "50传世玉玺兑换/祈愿台概率获得",
+        "field": "经典获取方式",
+        "wikiTitle": "谋袁术",
+        "pageUpdatedAt": "2025-12-17T05:14:31Z"
+      },
+      "g647": {
+        "raw": "85同心结兑换/18传世玉玺兑换/祈愿台概率获得",
+        "field": "经典获取方式",
+        "wikiTitle": "族王沈",
+        "pageUpdatedAt": "2025-12-17T05:08:05Z"
+      },
+      "g652": {
+        "raw": "200同心结兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "袁姬",
+        "pageUpdatedAt": "2026-04-05T08:40:22Z"
+      },
+      "g687": {
+        "raw": "50传世玉玺兑换/祈愿台概率获得",
+        "field": "经典获取方式",
+        "wikiTitle": "谋张绣",
+        "pageUpdatedAt": "2025-12-17T05:16:01Z"
+      },
+      "g664": {
+        "raw": "300同心结兑换/50传世玉玺兑换/祈愿台概率获得",
+        "field": "经典获取方式",
+        "wikiTitle": "SP刘备",
+        "pageUpdatedAt": "2025-12-17T05:21:54Z"
+      },
+      "g668": {
+        "raw": "45同心结兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "吴景",
+        "pageUpdatedAt": "2025-02-13T14:25:32Z"
+      },
+      "g653": {
+        "raw": "500同心结兑换/85传世玉玺兑换/祈愿台概率获得",
+        "field": "经典获取方式",
+        "wikiTitle": "薛灵芸",
+        "pageUpdatedAt": "2025-12-17T05:06:34Z"
+      },
+      "g688": {
+        "raw": "50传世玉玺兑换/祈愿台概率获得",
+        "field": "经典获取方式",
+        "wikiTitle": "闪赵云",
+        "pageUpdatedAt": "2025-08-18T12:57:29Z"
+      },
+      "g649": {
+        "raw": "60同心结兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "陶谦",
+        "pageUpdatedAt": "2025-12-17T05:33:15Z"
+      },
+      "g650": {
+        "raw": "200同心结兑换/40传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "武安国",
+        "pageUpdatedAt": "2025-03-14T11:59:21Z"
+      },
+      "g676": {
+        "raw": "45同心结兑换/8传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "界韩当",
+        "pageUpdatedAt": "2025-07-11T12:37:47Z"
+      },
+      "g591": {
+        "raw": "2000亲密度获得（酒馆招募）",
+        "field": "经典获取方式",
+        "wikiTitle": "向宠",
+        "pageUpdatedAt": "2026-02-15T08:11:17Z"
+      },
+      "g665": {
+        "raw": "85同心结兑换/18传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "袁涣",
+        "pageUpdatedAt": "2025-12-17T05:32:42Z"
+      },
+      "g681": {
+        "raw": "300同心结兑换/50传世玉玺兑换/祈愿台概率获得",
+        "field": "经典获取方式",
+        "wikiTitle": "谋文丑",
+        "pageUpdatedAt": "2025-12-17T05:16:51Z"
+      },
+      "g662": {
+        "raw": "500同心结兑换/85传世玉玺兑换/祈愿台概率获得",
+        "field": "经典获取方式",
+        "wikiTitle": "郭照",
+        "pageUpdatedAt": "2025-12-17T05:07:09Z"
+      },
+      "g671": {
+        "raw": "30同心结兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "界伏皇后",
+        "pageUpdatedAt": "2025-12-17T05:28:14Z"
+      },
+      "g682": {
+        "raw": "45同心结兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "裴元绍",
+        "pageUpdatedAt": "2026-03-28T01:26:47Z"
+      },
+      "g655": {
+        "raw": "45同心结兑换/8传世玉玺兑换/祈愿台概率获得",
+        "field": "经典获取方式",
+        "wikiTitle": "牛辅",
+        "pageUpdatedAt": "2026-03-28T01:30:17Z"
+      },
+      "g709": {
+        "raw": "1W翻翻乐积分/800同心结/180传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "祢衡",
+        "pageUpdatedAt": "2026-12-01T18:22:18Z"
+      },
+      "g710": {
+        "raw": "50传世玉玺兑换/祈愿台概率获得",
+        "field": "经典获取方式",
+        "wikiTitle": "魔司马懿",
+        "pageUpdatedAt": "2025-12-17T05:21:26Z"
+      },
+      "g694": {
+        "raw": "240如意节兑换/50传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "族杨修",
+        "pageUpdatedAt": "2025-12-17T05:12:27Z"
+      },
+      "g691": {
+        "raw": "85如意节兑换/18传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "族杨赐",
+        "pageUpdatedAt": "2025-12-17T05:13:10Z"
+      },
+      "g626": {
+        "raw": "2000亲密度获得（酒馆招募）",
+        "field": "经典获取方式",
+        "wikiTitle": "界刘表",
+        "pageUpdatedAt": "2026-02-15T08:10:28Z"
+      },
+      "g666": {
+        "raw": "70如意节兑换/18传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "杨阜",
+        "pageUpdatedAt": "2026-03-28T01:26:20Z"
+      },
+      "g641": {
+        "raw": "30如意节兑换/8传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "界廖化",
+        "pageUpdatedAt": "2025-12-17T05:25:57Z"
+      },
+      "g629": {
+        "raw": "240如意节兑换/50传世玉玺兑换/祈愿台概率获得",
+        "field": "经典获取方式",
+        "wikiTitle": "界曹植",
+        "pageUpdatedAt": "2026-03-03T17:54:18Z"
+      },
+      "g700": {
+        "raw": "70如意节兑换/18传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "族杨彪",
+        "pageUpdatedAt": "2025-12-17T05:12:43Z"
+      },
+      "g690": {
+        "raw": "2500亲密度获得（酒馆招募）",
+        "field": "经典获取方式",
+        "wikiTitle": "界关兴张苞",
+        "pageUpdatedAt": "2026-02-15T08:09:47Z"
+      },
+      "g701": {
+        "raw": "70如意节兑换/18传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "管亥",
+        "pageUpdatedAt": "2025-12-17T06:08:01Z"
+      },
+      "g714": {
+        "raw": "50传世玉玺兑换/祈愿台概率获得",
+        "field": "经典获取方式",
+        "wikiTitle": "魔吕布",
+        "pageUpdatedAt": "2026-03-18T18:53:11Z"
+      },
+      "g715": {
+        "raw": "400如意节兑换/100传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "魔貂蝉",
+        "pageUpdatedAt": "2025-12-17T07:55:55Z"
+      },
+      "g702": {
+        "raw": "16800元宝开通",
+        "field": "经典获取方式",
+        "wikiTitle": "赵忠",
+        "pageUpdatedAt": "2026-04-05T08:38:02Z"
+      },
+      "g704": {
+        "raw": "300如意结兑换/50传世玉玺兑换/祈愿台概率获得",
+        "field": "经典获取方式",
+        "wikiTitle": "族陆绩",
+        "pageUpdatedAt": "2026-03-28T01:13:25Z"
+      },
+      "g621": {
+        "raw": "40传世玉玺兑换/祈愿台概率获得",
+        "field": "经典获取方式",
+        "wikiTitle": "界王异",
+        "pageUpdatedAt": "2026-03-03T17:58:28Z"
+      },
+      "g654": {
+        "raw": "60如意节/18传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "孔淑",
+        "pageUpdatedAt": "2025-08-28T11:10:55Z"
+      },
+      "g705": {
+        "raw": "50传世玉玺兑换/祈愿台概率获取",
+        "field": "经典获取方式",
+        "wikiTitle": "谋小乔",
+        "pageUpdatedAt": "2026-03-28T01:16:11Z"
+      },
+      "g719": {
+        "raw": "300如意节兑换/60传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "谋许攸",
+        "pageUpdatedAt": "2026-03-28T01:17:00Z"
+      },
+      "g698": {
+        "raw": "40传世玉玺兑换/祈愿台概率获得",
+        "field": "经典获取方式",
+        "wikiTitle": "闪刘宏",
+        "pageUpdatedAt": "2026-03-03T17:56:33Z"
+      },
+      "g601": {
+        "raw": "240同心结兑换/40传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "谋邓艾",
+        "pageUpdatedAt": "2026-03-28T01:17:42Z"
+      },
+      "g658": {
+        "raw": "70如意节兑换/18传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "界郭淮",
+        "pageUpdatedAt": "2026-03-28T01:23:38Z"
+      },
+      "g717": {
+        "raw": "800如意节兑换/180传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "谋诸葛亮",
+        "pageUpdatedAt": "2025-12-20T10:07:15Z"
+      },
+      "g718": {
+        "raw": "50传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "谋鲁肃",
+        "pageUpdatedAt": "2026-04-08T14:52:10Z"
+      },
+      "g696": {
+        "raw": "60如意节兑换/15传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "界马岱",
+        "pageUpdatedAt": "2026-03-28T01:19:20Z"
+      },
+      "g622": {
+        "raw": "200如意节兑换/40传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "谋黄月英",
+        "pageUpdatedAt": "2025-12-17T05:13:44Z"
+      },
+      "g732": {
+        "raw": "16800元宝开通",
+        "field": "经典获取方式",
+        "wikiTitle": "闪张辽",
+        "pageUpdatedAt": "2025-12-14T01:31:29Z"
+      },
+      "g595": {
+        "raw": "300如意节兑换/50传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "族王广",
+        "pageUpdatedAt": "2026-03-28T01:14:26Z"
+      },
+      "g693": {
+        "raw": "30如意节兑换/8传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "李丰",
+        "pageUpdatedAt": "2026-04-21T02:07:12Z"
+      },
+      "g749": {
+        "raw": "400如意节兑换/90传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "界沮授",
+        "pageUpdatedAt": "2025-12-14T01:27:10Z"
+      },
+      "g723": {
+        "raw": "100传世玉玺兑换/400如意结兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "谋戏志才",
+        "pageUpdatedAt": "2026-03-28T01:16:46Z"
+      },
+      "g728": {
+        "raw": "20传世玉玺兑换/祈愿台概率获得",
+        "field": "经典获取方式",
+        "wikiTitle": "鲍信",
+        "pageUpdatedAt": "2026-02-15T08:16:17Z"
+      },
+      "g729": {
+        "raw": "300如意节兑换/50传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "环淑君",
+        "pageUpdatedAt": "2026-08-15T13:01:12Z"
+      },
+      "g648": {
+        "raw": "40传世玉玺兑换/祈愿台概率获得",
+        "field": "经典获取方式",
+        "wikiTitle": "谋公孙瓒",
+        "pageUpdatedAt": "2026-02-15T08:16:43Z"
+      },
+      "g692": {
+        "raw": "充值328元赠送",
+        "field": "经典获取方式",
+        "wikiTitle": "谋卢植",
+        "pageUpdatedAt": "2026-03-28T01:18:25Z"
+      },
+      "g713": {
+        "raw": "350如意节兑换/70传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "魔曹操",
+        "pageUpdatedAt": "2025-12-14T01:20:22Z"
+      },
+      "g703": {
+        "raw": "60如意节兑换/15传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "族杨众",
+        "pageUpdatedAt": "2026-03-28T01:15:07Z"
+      },
+      "g608": {
+        "raw": "寻宝阁获取",
+        "field": "经典获取方式",
+        "wikiTitle": "族王明山",
+        "pageUpdatedAt": "2026-03-28T01:14:39Z"
+      },
+      "g716": {
+        "raw": "350如意节兑换/70传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "吕玲绮",
+        "pageUpdatedAt": "2025-12-31T11:35:41Z"
+      },
+      "g725": {
+        "raw": "充值388元获得",
+        "field": "经典获取方式",
+        "wikiTitle": "闪孙坚",
+        "pageUpdatedAt": "2025-12-31T10:16:12Z"
+      },
+      "g737": {
+        "raw": "40传世玉玺兑换/200如意结兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "族陈群",
+        "pageUpdatedAt": "2026-08-15T13:00:05Z"
+      },
+      "g721": {
+        "raw": "2000亲密度获得（酒馆招募）",
+        "field": "经典获取方式",
+        "wikiTitle": "乔国老",
+        "pageUpdatedAt": "2026-02-15T08:07:46Z"
+      },
+      "g720": {
+        "raw": "85如意结兑换/18传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "闪朱儁",
+        "pageUpdatedAt": "2026-02-23T10:24:46Z"
+      },
+      "g756": {
+        "raw": "活跃活动获得（7天签到）",
+        "field": "经典获取方式",
+        "wikiTitle": "界于禁",
+        "pageUpdatedAt": "2026-12-09T15:07:41Z"
+      },
+      "g712": {
+        "raw": "400如意结兑换/100传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "族荀彧",
+        "pageUpdatedAt": "2026-08-15T12:59:46Z"
+      },
+      "g738": {
+        "raw": "50传世玉玺兑换/祈愿台概率获得",
+        "field": "经典获取方式",
+        "wikiTitle": "族荀莳",
+        "pageUpdatedAt": "2026-08-15T13:01:41Z"
+      },
+      "g706": {
+        "raw": "寻宝阁活动获得",
+        "field": "经典获取方式",
+        "wikiTitle": "族陆景",
+        "pageUpdatedAt": "2026-02-23T10:19:26Z"
+      },
+      "g699": {
+        "raw": "20传世玉玺兑换/祈愿台概率获得",
+        "field": "经典获取方式",
+        "wikiTitle": "张曼成",
+        "pageUpdatedAt": "2026-02-28T17:25:26Z"
+      },
+      "g707": {
+        "raw": "翻翻乐3600分兑换/40玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "孙鸢",
+        "pageUpdatedAt": "2026-07-22T10:10:34Z"
+      },
+      "g735": {
+        "raw": "50玉玺兑换/祈愿台概率获得",
+        "field": "经典获取方式",
+        "wikiTitle": "谋董昭",
+        "pageUpdatedAt": "2026-08-15T13:00:56Z"
+      },
+      "g697": {
+        "raw": "500如意结兑换/180传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "谋张让",
+        "pageUpdatedAt": "2026-04-08T14:49:34Z"
+      },
+      "g727": {
+        "raw": "翻翻乐2000分/单笔充值32800元宝获得",
+        "field": "经典获取方式",
+        "wikiTitle": "阮瑀",
+        "pageUpdatedAt": "2026-06-28T18:35:24Z"
+      },
+      "g752": {
+        "raw": "6000元宝折扣直购",
+        "field": "经典获取方式",
+        "wikiTitle": "界夏侯氏",
+        "pageUpdatedAt": "2026-09-30T17:32:39Z"
+      },
+      "g711": {
+        "raw": "500如意结/180传世玉玺兑换/祈愿台概率获得",
+        "field": "经典获取方式",
+        "wikiTitle": "魔孙权",
+        "pageUpdatedAt": "2026-04-30T13:01:13Z"
+      },
+      "g750": {
+        "raw": "祈愿台概率获得/50传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "魔张飞",
+        "pageUpdatedAt": "2026-05-10T07:52:36Z"
+      },
+      "g739": {
+        "raw": "祈愿台概率获得/40传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "崔琰",
+        "pageUpdatedAt": "2026-05-23T05:24:46Z"
+      },
+      "g766": {
+        "raw": "酒馆招募",
+        "field": "经典获取方式",
+        "wikiTitle": "界关平",
+        "pageUpdatedAt": "2026-09-30T17:32:47Z"
+      },
+      "g675": {
+        "raw": "祈愿台概率获得/50传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "刘晔",
+        "pageUpdatedAt": "2026-06-13T16:33:54Z"
+      },
+      "g751": {
+        "raw": "祈福概率获得/200如意结兑换/40传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "族陆郁生",
+        "pageUpdatedAt": "2026-08-25T07:47:38Z"
+      },
+      "g753": {
+        "raw": "寻宝阁获取/15传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "界张松",
+        "pageUpdatedAt": "2026-07-27T16:40:42Z"
+      },
+      "g726": {
+        "raw": "累计充值获得",
+        "field": "经典获取方式",
+        "wikiTitle": "界郭皇后",
+        "pageUpdatedAt": "2026-09-30T17:33:20Z"
+      },
+      "g606": {
+        "raw": "800如意结/240传世玉玺/限时祈愿台活动获取",
+        "field": "经典获取方式",
+        "wikiTitle": "裴秀",
+        "pageUpdatedAt": "2026-07-23T09:13:47Z"
+      },
+      "g663": {
+        "raw": "祈愿台概率获得/50传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "谋贾诩",
+        "pageUpdatedAt": "2026-07-23T09:09:35Z"
+      },
+      "g763": {
+        "raw": "寻宝阁获取/15传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "段煨",
+        "pageUpdatedAt": "2026-09-03T08:28:55Z"
+      },
+      "g765": {
+        "raw": "240如意结/50传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "谋祝融",
+        "pageUpdatedAt": "2026-09-03T08:29:11Z"
+      },
+      "g230": {
+        "raw": "参与“送神黄忠”活动获取（8月20日~9月10日）",
+        "field": "经典获取方式",
+        "wikiTitle": "神黄忠",
+        "pageUpdatedAt": "2026-08-25T08:15:40Z"
+      },
+      "g755": {
+        "raw": "200节钺碎片兑换（2026-08-20~2026-11-10）",
+        "field": "经典获取方式",
+        "wikiTitle": "董予安",
+        "pageUpdatedAt": "2026-12-01T19:06:45Z"
+      },
+      "g683": {
+        "raw": "祈愿台概率获得/60如意结兑换/15传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "刘璋",
+        "pageUpdatedAt": "2026-08-25T07:52:22Z"
+      },
+      "g740": {
+        "raw": "祈福概率获得/350如意结兑换/85传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "曹金玉",
+        "pageUpdatedAt": "2026-08-25T09:14:17Z"
+      },
+      "g775": {
+        "raw": "寻宝阁获取/15传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "界步练师",
+        "pageUpdatedAt": "2026-09-03T08:28:51Z"
+      },
+      "g744": {
+        "raw": "寻宝阁获取/15传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "唐棠",
+        "pageUpdatedAt": "2026-11-20T11:41:08Z"
+      },
+      "g734": {
+        "raw": "240如意结/40传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "谋程昱",
+        "pageUpdatedAt": "2026-11-20T11:41:01Z"
+      },
+      "g748": {
+        "raw": "100如意结/20传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "族荀灌",
+        "pageUpdatedAt": "2026-09-26T05:07:03Z"
+      },
+      "g679": {
+        "raw": "200如意结/40传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "逢纪",
+        "pageUpdatedAt": "2026-09-26T04:37:58Z"
+      },
+      "g770": {
+        "raw": "400如意结/80传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "谋周瑜",
+        "pageUpdatedAt": "2026-11-20T11:41:50Z"
+      },
+      "g769": {
+        "raw": "150如意结/30传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "谢灵毓",
+        "pageUpdatedAt": "2026-11-20T11:42:13Z"
+      },
+      "g659": {
+        "raw": "200如意结/40传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "谋田丰",
+        "pageUpdatedAt": "2026-11-20T11:44:08Z"
+      },
+      "g776": {
+        "raw": "寻宝阁获取/15传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "界刘封",
+        "pageUpdatedAt": "2026-12-01T18:48:57Z"
+      },
+      "g768": {
+        "raw": "200如意结/40传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "王皑",
+        "pageUpdatedAt": "2026-11-20T12:00:55Z"
+      },
+      "g758": {
+        "raw": "300如意结/60传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "界钟会",
+        "pageUpdatedAt": "2026-11-29T15:05:33Z"
+      },
+      "g736": {
+        "raw": "200节钺碎片兑换（2026-11-11~2027-1-20）",
+        "field": "经典获取方式",
+        "wikiTitle": "族陈泰",
+        "pageUpdatedAt": "2026-12-01T19:06:43Z"
+      },
+      "g743": {
+        "raw": "150如意结/30传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "皇甫嵩",
+        "pageUpdatedAt": "2026-12-03T07:35:35Z"
+      },
+      "g774": {
+        "raw": "450如意结/90传世玉玺",
+        "field": "经典获取方式",
+        "wikiTitle": "孙寒华",
+        "pageUpdatedAt": "2026-12-15T08:40:00Z"
+      },
+      "g746": {
+        "raw": "酒馆招募",
+        "field": "经典获取方式",
+        "wikiTitle": "界曹节",
+        "pageUpdatedAt": "2026-12-02T09:33:44Z"
+      },
+      "g667": {
+        "raw": "寻宝阁获取/15传世玉玺兑换",
+        "field": "经典获取方式",
+        "wikiTitle": "蔡贞姬",
+        "pageUpdatedAt": "2026-12-20T05:41:46Z"
+      },
+      "g757": {
+        "raw": "13000翻翻乐/240传世玉玺",
+        "field": "经典获取方式",
+        "wikiTitle": "许劭",
+        "pageUpdatedAt": "2026-12-15T08:40:07Z"
+      },
+      "g742": {
+        "raw": "300如意结/60传世玉玺",
+        "field": "经典获取方式",
+        "wikiTitle": "魔张角",
+        "pageUpdatedAt": "2026-12-15T08:40:46Z"
+      },
+      "g762": {
+        "raw": "300如意结/60传世玉玺",
+        "field": "经典获取方式",
+        "wikiTitle": "族陆昙",
+        "pageUpdatedAt": "2026-12-20T05:43:29Z"
+      },
+      "g767": {
+        "raw": "16800元宝/8传世玉玺",
+        "field": "经典获取方式",
+        "wikiTitle": "界曹休",
+        "pageUpdatedAt": "2026-12-20T05:45:02Z"
+      }
     }
   }
 };

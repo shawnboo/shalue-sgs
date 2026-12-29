@@ -409,7 +409,17 @@
     globalSearch: '',
     globalType: 'all',
     visitorToken: '', visitorData: null, visitorError: '', visitorLoading: false,
-    breakthroughPair: 'g158|g587'
+    breakthroughPair: 'g158|g587',
+    costCalc: {
+      baseYuanbaoPerRmb: 10, rechargeDiscount: 5, lampFace: 1000, lampDiscount: 3,
+      ruyiPerLamp: 0.8, ruyiToTong: 1, tongToYuxi: 9,
+      weeklyCount: 0, weeklyPrice: 12, weeklyYuanbao: 1200,
+      monthlyCard: false, monthlyPrice: 28, monthlyYuanbao: 2800,
+      tierCounts: [0, 0, 0, 0, 0, 0], extraYuanbao: 0,
+      landlordBeans: 0, beansPerLamp: 2500, beanLampCap: 28,
+      treeDays: 0, treeLampsPerDay: 0, otherLamps: 0, targetLamps: 100,
+      customName: '自定义道具', customTotalCny: 0, customQty: 0
+    }
   };
   let encyclopediaSearchRecords = [];
   let toolsSearchRecords = [];
@@ -2495,6 +2505,7 @@
         <span class="gh-watermark" aria-hidden="true">${f.label}</span>
       </section>
 
+      ${renderAcquisitionPanel(g)}
       ${renderBreakthroughInline(g)}
       <div class="general-detail-grid">
         <div class="general-main">
@@ -4179,6 +4190,7 @@
     </div>`;
   }
   const APP_RELEASE_LOG = [
+    { version: 'v6.12', date: '2026-12-29', title: '获取途径与价格计算器', items: ['BWIKI 获取方式 612/613 位（界曹休 16800元宝/8玉玺等）；更新工具自动同步', '充值 / 购灯 / 出结 / 玉玺等价换算与月度攒灯方案模拟；支持周卡、月卡、档位、地主豆、招财树等'] },
     { version: 'v6.11', date: '2026-12-28', title: '界限突破对照', items: ['工具页新增 90 组标准版 ↔ 界武将技能对照：修改 / 新增 / 移除', '技能改动逐字高亮；武将档案内嵌对应版本突破详情与工具入口'] },
     { version: 'v6.10', date: '2026-12-27', title: '访客记录与数据刷新', items: ['自托管 Docker 访客记录：IP / 时间 / 路径 / UA，管理员口令查看与 CSV 导出', '数据快照刷新至 2026-12-27（内容无变化，差异报告 hasChanges=false）；静态 GitHub Pages 不记录访客'] },
     { version: 'v6.9', date: '2026-12-27', title: '配合校订与自动验证', items: ['6 条编辑校订搭配：前提、限制与反例（含“失去前置技能”提醒）', 'tools/verify.mjs 一键验证 + GitHub Actions；PWA / 可访问性 / 性能预算检查'] },
@@ -4318,6 +4330,156 @@
     const other = isBase ? pair.boundary : pair.base;
     return `<section class="bt-inline" id="breakthroughCompare" aria-labelledby="btInlineTitle"><div class="bt-inline-head"><div><span class="kicker">BREAKTHROUGH FILE · 突破对照</span><h2 id="btInlineTitle">${isBase ? `界限突破：${esc(pair.boundary.name)}` : `标准版：${esc(pair.base.name)}`}</h2><p>${isBase ? '看看这位武将在界限突破里改了哪些技能、加了或删了什么。' : '这是界限突破武将；和它的标准版并排看，更容易看出突破点。'} 另一个版本：<a class="text-link" href="#/general/${other.id}">${esc(other.name)} ${icon('arrowRight', 14)}</a></p></div><button type="button" class="btn btn-outline btn-small" data-action="open-breakthrough-tool" data-pair="${esc(pair.key)}">在工具中打开完整对照 ${icon('arrowUpRight', 14)}</button></div>${breakthroughSummaryHtml(pair)}<details class="bt-inline-details"><summary>展开技能突破详情 <small>${pair.modified.length} 修改 / ${pair.added.length} 新增 / ${pair.removed.length} 移除</small></summary>${breakthroughDetailsHtml(pair)}</details></section>`;
   }
+  function acquisitionFor(g) {
+    return DATA.acquisitions && DATA.acquisitions.generals ? DATA.acquisitions.generals[g.id] || null : null;
+  }
+  function renderAcquisitionPanel(g) {
+    const acq = DATA.acquisitions || {};
+    const row = acquisitionFor(g);
+    const meta = acq.meta || {};
+    if (!row) {
+      const missing = (meta.missing || []).find((m) => m.id === g.id);
+      return `<section class="acq-panel acq-missing" aria-label="获取途径"><div class="acq-title">${icon('compass', 17)} 获取途径与花费 <small>BWIKI 暂无独立字段</small></div><p class="acq-missing-text">${g.custom ? '这是你的自建武将，不在 BWIKI 已收录武将中。' : missing && missing.reason ? `暂未取到：${esc(missing.reason)}。不猜测价格。` : '暂无公开的获取方式记录。'}</p></section>`;
+    }
+    const parts = row.raw.split(/\s*[/／]\s*/).filter(Boolean);
+    const wikiUrl = `https://wiki.biligame.com/sgsol/${encodeURIComponent(row.wikiTitle || g.name)}`;
+    return `<section class="acq-panel" aria-label="获取途径与花费">
+      <div class="acq-head"><div class="acq-title">${icon('compass', 17)} 获取途径与花费 <small>BWIKI 获取方式原文</small></div><span class="acq-updated">抓取 ${esc(meta.fetchedAt || '')}${row.pageUpdatedAt ? ` · 页面更新 ${esc(row.pageUpdatedAt.slice(0, 10))}` : ''}${row.field === '国战获取方式' ? ' · 国战获取字段' : ''}</span></div>
+      <div class="acq-offers">${parts.map((p) => `<span class="acq-offer">${esc(p)}</span>`).join('')}</div>
+      <div class="acq-actions"><a class="acq-source" href="${esc(wikiUrl)}" target="_blank" rel="noopener noreferrer">BWIKI 来源页 ${icon('arrowUpRight', 12)}</a><button type="button" class="quiet-btn acq-calc-link" data-action="open-cost-calculator">去道具价格计算器折算 ${icon('arrowRight', 13)}</button><span>以游戏内 / 当期官方公告为准；活动可能返场或改价</span></div>
+    </section>`;
+  }
+  // ───────────────────────────── 道具价格计算器 / 月度攒灯方案模拟 ─────────────────────────────
+  const COST_TIERS = [
+    { price: 6, yuanbao: 600 }, { price: 30, yuanbao: 3000 }, { price: 60, yuanbao: 6000 },
+    { price: 128, yuanbao: 12800 }, { price: 328, yuanbao: 32800 }, { price: 648, yuanbao: 64800 }
+  ];
+  function defaultCostCalcState() {
+    return {
+      baseYuanbaoPerRmb: 10, rechargeDiscount: 5, lampFace: 1000, lampDiscount: 3,
+      ruyiPerLamp: 0.8, ruyiToTong: 1, tongToYuxi: 9,
+      weeklyCount: 0, weeklyPrice: 12, weeklyYuanbao: 1200,
+      monthlyCard: false, monthlyPrice: 28, monthlyYuanbao: 2800,
+      tierCounts: [0, 0, 0, 0, 0, 0], extraYuanbao: 0,
+      landlordBeans: 0, beansPerLamp: 2500, beanLampCap: 28,
+      treeDays: 0, treeLampsPerDay: 0, otherLamps: 0, targetLamps: 100,
+      customName: '自定义道具', customTotalCny: 0, customQty: 0
+    };
+  }
+  function costFmt(v, digits = 2) {
+    if (v === null || v === undefined || !Number.isFinite(Number(v))) return '—';
+    return Number(v).toLocaleString('zh-CN', { maximumFractionDigits: digits });
+  }
+  function costMoney(v) { return v === null || !Number.isFinite(Number(v)) ? '—' : `¥${costFmt(v, 2)}`; }
+  function computeCostValues() {
+    const c = state.costCalc;
+    const factor = c.rechargeDiscount > 0 ? c.rechargeDiscount / 10 : 0;
+    const yuanbaoPerRmb = factor > 0 ? c.baseYuanbaoPerRmb / factor : null;
+    const lampYuanbao = c.lampFace * c.lampDiscount / 10;
+    const lampRmb = yuanbaoPerRmb > 0 ? lampYuanbao / yuanbaoPerRmb : null;
+    const ruyiRmb = lampRmb !== null && c.ruyiPerLamp > 0 ? lampRmb / c.ruyiPerLamp : null;
+    const tongRmb = ruyiRmb !== null && c.ruyiToTong > 0 ? ruyiRmb / c.ruyiToTong : null;
+    const yuxiRmb = tongRmb !== null && c.tongToYuxi > 0 ? tongRmb * c.tongToYuxi : null;
+    const tenRuyi = c.ruyiPerLamp * 10;
+    const tenTong = tenRuyi * c.ruyiToTong;
+    const tenYuxi = c.tongToYuxi > 0 ? tenTong / c.tongToYuxi : null;
+    const customUnitCny = c.customQty > 0 ? c.customTotalCny / c.customQty : null;
+    const customUnitYuanbao = customUnitCny !== null && yuanbaoPerRmb > 0 ? customUnitCny * yuanbaoPerRmb : null;
+    return { yuanbaoPerRmb, lampYuanbao, lampRmb, ruyiRmb, tongRmb, yuxiRmb, yuxiYuanbao: yuxiRmb !== null ? yuxiRmb * yuanbaoPerRmb : null, tenRuyi, tenTong, tenYuxi, customUnitCny, customUnitYuanbao };
+  }
+  function computePlanValues() {
+    const c = state.costCalc;
+    const rates = computeCostValues();
+    const tierRows = COST_TIERS.map((tier, i) => ({ ...tier, count: Math.max(0, Math.floor(c.tierCounts[i] || 0)), cost: tier.price * Math.max(0, Math.floor(c.tierCounts[i] || 0)), yb: tier.yuanbao * Math.max(0, Math.floor(c.tierCounts[i] || 0)) }));
+    const weeklyCount = Math.max(0, Math.floor(c.weeklyCount || 0));
+    const weeklyCost = weeklyCount * Math.max(0, c.weeklyPrice);
+    const weeklyYuanbao = weeklyCount * Math.max(0, c.weeklyYuanbao);
+    const monthlyCost = c.monthlyCard ? Math.max(0, c.monthlyPrice) : 0;
+    const monthlyYuanbao = c.monthlyCard ? Math.max(0, c.monthlyYuanbao) : 0;
+    const tiersCost = tierRows.reduce((n, row) => n + row.cost, 0);
+    const tiersYuanbao = tierRows.reduce((n, row) => n + row.yb, 0);
+    const totalRmb = weeklyCost + monthlyCost + tiersCost;
+    const extraYuanbao = Math.max(0, c.extraYuanbao);
+    const paidYuanbao = weeklyYuanbao + monthlyYuanbao + tiersYuanbao + extraYuanbao;
+    const lampsByYuanbao = rates.lampYuanbao > 0 ? Math.floor(paidYuanbao / rates.lampYuanbao) : 0;
+    const leftoverYuanbao = rates.lampYuanbao > 0 ? paidYuanbao - lampsByYuanbao * rates.lampYuanbao : paidYuanbao;
+    const beans = Math.max(0, Math.floor(c.landlordBeans || 0));
+    const perLamp = Math.max(1, c.beansPerLamp || 0);
+    const beanCap = Math.max(0, Math.floor(c.beanLampCap || 0));
+    const beanLamps = Math.min(Math.floor(beans / perLamp), beanCap);
+    const treeLampsRaw = Math.max(0, c.treeDays) * Math.max(0, c.treeLampsPerDay);
+    const treeLamps = Math.floor(treeLampsRaw);
+    const otherLamps = Math.max(0, Math.floor(c.otherLamps || 0));
+    const totalLamps = lampsByYuanbao + beanLamps + treeLamps + otherLamps;
+    const target = Math.max(0, Math.floor(c.targetLamps || 0));
+    const gap = Math.max(0, target - totalLamps);
+    const extraYuanbaoNeed = gap > 0 && rates.lampYuanbao > 0 ? Math.max(0, gap * rates.lampYuanbao - leftoverYuanbao) : 0;
+    const extraRmbNeed = rates.yuanbaoPerRmb > 0 ? extraYuanbaoNeed / rates.yuanbaoPerRmb : null;
+    return { rates, tierRows, weeklyCount, weeklyCost, weeklyYuanbao, monthlyCost, monthlyYuanbao, tiersCost, tiersYuanbao, totalRmb, extraYuanbao, paidYuanbao, lampsByYuanbao, leftoverYuanbao, beans, perLamp, beanCap, beanLamps, treeLampsRaw, treeLamps, otherLamps, totalLamps, target, gap, extraYuanbaoNeed, extraRmbNeed, averageRmb: totalLamps > 0 ? totalRmb / totalLamps : null };
+  }
+  function renderCostResults() {
+    const c = state.costCalc;
+    const v = computeCostValues();
+    return `<div class="cost-result-grid">
+      <article class="cost-result-card is-rate"><span>平均 1 元 → 元宝</span><b>${costFmt(v.yuanbaoPerRmb)} 元宝</b><small>基础 ${costFmt(c.baseYuanbaoPerRmb)} × 10 ÷ 折扣 ${costFmt(c.rechargeDiscount, 1)}</small></article>
+      <article class="cost-result-card"><span>1 盏祈福灯</span><b>${costFmt(v.lampYuanbao)} 元宝</b><small>≈ ${costMoney(v.lampRmb)} · 原价 ${costFmt(c.lampFace)} × ${costFmt(c.lampDiscount, 1)} 折</small></article>
+      <article class="cost-result-card"><span>1 个如意结</span><b>${costMoney(v.ruyiRmb)}</b><small>≈ ${costFmt(v.ruyiRmb !== null && v.yuanbaoPerRmb ? v.ruyiRmb * v.yuanbaoPerRmb : null)} 元宝 · 每灯出结 ${costFmt(c.ruyiPerLamp)}</small></article>
+      <article class="cost-result-card"><span>1 个同心结</span><b>${costMoney(v.tongRmb)}</b><small>1 如意结 = ${costFmt(c.ruyiToTong)} 同心结</small></article>
+      <article class="cost-result-card is-yuxi"><span>1 个传世玉玺</span><b>${costMoney(v.yuxiRmb)}</b><small>≈ ${costFmt(v.yuxiYuanbao)} 元宝 · ${costFmt(c.tongToYuxi)} 同心结 = 1 玉玺</small></article>
+    </div>
+    <div class="cost-chain"><b>换算链：</b>10 盏祈福灯 ≈ <strong>${costFmt(v.tenRuyi)}</strong> 如意结 ≈ <strong>${costFmt(v.tenTong)}</strong> 同心结 ≈ <strong>${costFmt(v.tenYuxi)}</strong> 传世玉玺 <span>（向下取整后才可实际兑换）</span></div>
+    <p class="cost-custom-result"><b>其他道具：</b>${esc(c.customName || '自定义道具')} → ${costMoney(v.customUnitCny)} / 个 ≈ ${costFmt(v.customUnitYuanbao)} 元宝 / 个 <small>（按你填的总价 ÷ 数量）</small></p>`;
+  }
+  function renderPlanResults() {
+    const p = computePlanValues();
+    const reached = p.totalLamps >= p.target;
+    const tierBreakdown = p.tierRows.filter((r) => r.count > 0).map((r) => `${r.price}元档×${r.count}`).join('、') || '未充直购档位';
+    return `<div class="plan-result-headline ${reached ? 'is-met' : ''}"><span>预计本月可攒</span><b>${p.totalLamps} 盏祈福灯</b><em>目标 ${p.target} 盏 · ${reached ? `已达标，超出 ${p.totalLamps - p.target} 盏` : `还差 ${p.gap} 盏`}</em></div>
+      <div class="plan-result-grid">
+        <div><span>本月实付现金</span><b>${costMoney(p.totalRmb)}</b><small>周卡 ${p.weeklyCount} 张 ${costMoney(p.weeklyCost)} · 月卡 ${p.monthlyCost ? costMoney(p.monthlyCost) : '未充'} · 档位 ${costMoney(p.tiersCost)}</small></div>
+        <div><span>充值元宝池</span><b>${costFmt(p.paidYuanbao)}</b><small>合计可买 ${p.lampsByYuanbao} 盏，余 ${costFmt(p.leftoverYuanbao)} 元宝</small></div>
+        <div><span>其他途径</span><b>${p.beanLamps + p.treeLamps + p.otherLamps} 盏</b><small>地主豆 ${p.beanLamps} · 招财树 ${p.treeLamps} · 其他 ${p.otherLamps}</small></div>
+        <div><span>综合平均</span><b>${costMoney(p.averageRmb)} / 盏</b><small>${p.totalLamps ? '总实付 ÷ 总祈福灯' : '暂无祈福灯，无法计算'}</small></div>
+      </div>
+      <ul class="plan-breakdown">
+        <li><b>充值细节：</b>周卡 ${p.weeklyCount} 张（${costFmt(p.weeklyYuanbao)} 元宝）+ 月卡 ${p.monthlyCost ? `${costFmt(p.monthlyYuanbao)} 元宝` : '不充'} + 档位 ${esc(tierBreakdown)} + 其他已有元宝 ${costFmt(p.extraYuanbao)} → <strong>${costFmt(p.paidYuanbao)} 元宝</strong>；每盏灯 ${costFmt(p.rates.lampYuanbao)} 元宝，可买 <b>${p.lampsByYuanbao}</b> 盏，余 ${costFmt(p.leftoverYuanbao)} 元宝。</li>
+        <li><b>其他来源：</b>地主豆 ${p.beans} ÷ ${costFmt(p.perLamp)} = ${Math.floor(p.beans / p.perLamp)} 盏，受上限 ${p.beanCap} 限制实际 <b>${p.beanLamps}</b> 盏；招财树 ${costFmt(state.costCalc.treeDays)} 天 × ${costFmt(state.costCalc.treeLampsPerDay)} = <b>${p.treeLamps}</b> 盏；其他免费 / 活动 <b>${p.otherLamps}</b> 盏。</li>
+      </ul>
+      <p class="plan-verdict">${reached ? `以填写的付出组合已达标；可少换 ${p.totalLamps - p.target} 盏或多攒余量。` : `还差 ${p.gap} 盏：按当前充值效率约需追加 <b>${costMoney(p.extraRmbNeed)}</b>（≈ ${costFmt(p.extraYuanbaoNeed)} 元宝，已抵扣余 ${costFmt(p.leftoverYuanbao)} 元宝）。`}</p>
+      <p class="plan-note">模型只做加减乘除：不把“未抽中”的概率当成确定收益；祈愿台 / 翻翻乐等概率途径的保底随当期活动变化，请用下方或自定义字段自行填入，计算结果仅为预算模拟。</p>`;
+  }
+  function calcField(label, key, unit = '', step = 'any') {
+    return `<label class="calc-field"><span>${label}</span><span class="calc-input"><input type="number" min="0" step="${step}" inputmode="decimal" data-cost="${key}" value="${esc(state.costCalc[key])}">${unit ? `<i>${unit}</i>` : ''}</span></label>`;
+  }
+  function renderCostCalculator() {
+    const c = state.costCalc;
+    const tiers = COST_TIERS.map((t, i) => `<label class="calc-tier"><span>${t.price} 元档<small>${t.yuanbao} 元宝</small></span><span><input type="number" min="0" step="1" inputmode="numeric" data-cost="tier${i}" value="${esc(c.tierCounts[i])}" aria-label="${t.price}元档充值次数"><i>次</i></span></label>`).join('');
+    return `<section class="tool-section cost-calculator" id="costCalculator" aria-labelledby="costCalculatorTitle">
+      <div class="section-head"><span class="kicker">RESOURCE VALUE LAB · 道具价值与攒灯模拟</span><h2 id="costCalculatorTitle">充值和祈福，到底值多少钱？ <small>所有参数可改 · 默认只是演示</small></h2><p>第一块用你输入的充值折扣、购灯折扣、出结率、结→玉玺比例，反推 <strong>1 盏祈福灯 / 1 个如意结 / 1 个同心结 / 1 个传世玉玺</strong> 的等价元宝与人民币。第二块把这些参数和一整套月度充值、地主豆、招财树、活动产出组合起来，看本月能攒多少灯、离目标还差多少。所有结果只是线性预算模拟，不是官方定价、期货价值或消费建议。</p></div>
+      <div class="cost-block">
+        <div class="cost-block-title"><h3>① 单价与等价换算</h3><button type="button" class="quiet-btn" data-action="reset-cost-calc">${icon('rotate', 13)} 恢复默认示例</button></div>
+        <div class="cost-input-grid">${calcField('基础充值：1元 = ? 元宝', 'baseYuanbaoPerRmb', '元宝', '1')}${calcField('充值折扣（折，5=5折）', 'rechargeDiscount', '折', '0.1')}${calcField('祈福灯原价（元宝/盏）', 'lampFace', '元宝', '1')}${calcField('购灯折扣（折）', 'lampDiscount', '折', '0.1')}${calcField('平均每盏灯出如意结', 'ruyiPerLamp', '个', '0.01')}${calcField('1 如意结 = ? 同心结', 'ruyiToTong', '个', '0.01')}${calcField('? 同心结 = 1 传世玉玺', 'tongToYuxi', '个', '1')}</div>
+        <div class="cost-custom-row"><label class="calc-text-field"><span>其他道具名称</span><input type="text" maxlength="30" data-cost="customName" value="${esc(c.customName)}"></label>${calcField('总花费（人民币）', 'customTotalCny', '元', '0.01')}${calcField('总数量', 'customQty', '个', '1')}</div>
+        <div id="costResults" class="cost-results">${renderCostResults()}</div>
+      </div>
+      <div class="cost-block plan-block"><div class="cost-block-title"><h3>② 月度攒灯方案模拟</h3><span>填写充值 + 其他途径 → 看结果</span></div>
+        <div class="plan-fields">
+          <fieldset><legend>充值：周卡 / 月卡</legend><div class="calc-field-grid">${calcField('周卡张数', 'weeklyCount', '张', '1')}${calcField('周卡单价', 'weeklyPrice', '元', '0.01')}${calcField('每张周卡元宝', 'weeklyYuanbao', '元宝', '1')}${calcField('月卡单价', 'monthlyPrice', '元', '0.01')}${calcField('月卡元宝', 'monthlyYuanbao', '元宝', '1')}<label class="calc-check"><input type="checkbox" data-cost="monthlyCard" ${c.monthlyCard ? 'checked' : ''}><span>本月充月卡</span></label></div></fieldset>
+          <fieldset><legend>元宝充值档位（各充几次）</legend><div class="calc-tier-grid">${tiers}</div>${calcField('其他已有 / 额外元宝', 'extraYuanbao', '元宝', '1')}<p class="fieldset-note">档位按标称到账；周卡 / 月卡按你填的“到账元宝”。渠道折扣回到上方第一块单独看等价。</p></fieldset>
+          <fieldset><legend>其他获取途径</legend><div class="calc-field-grid">${calcField('地主豆总数', 'landlordBeans', '豆', '1')}${calcField('每 ? 豆 = 1 灯', 'beansPerLamp', '豆', '1')}${calcField('本月地主豆兑换上限', 'beanLampCap', '盏', '1')}${calcField('摇招财树天数', 'treeDays', '天', '1')}${calcField('招财树平均每天产灯', 'treeLampsPerDay', '盏/天', '0.01')}${calcField('其他免费 / 活动灯', 'otherLamps', '盏', '1')}</div></fieldset>
+          <fieldset><legend>目标</legend>${calcField('想攒多少盏祈福灯', 'targetLamps', '盏', '1')}<p class="fieldset-note">“充哪个档位几次”“地主豆打够多少”“是否每天摇树”等都在上面作为输入。缺省值 0 表示不考虑该途径，不是官方假设。</p></fieldset>
+        </div>
+        <div id="planResults" class="plan-results" aria-live="polite">${renderPlanResults()}</div>
+      </div>
+      <div class="cost-disclaimer">${icon('info', 14)} 计算口径：充值折扣 5 折 → 平均 1 元 = 基础元宝 × 10 ÷ 5；1 盏灯成本 = 原价 × 购灯折扣 ÷ 10；1 如意结 = 灯成本 ÷ 每灯出结率；同心结按比例换算；1 玉玺 = 同心结成本 × 同心结数。出结率、到账元宝、活动产出都可能波动，结果取理论平均值；实际兑换按游戏内整数与限购规则。请理性消费。</div>
+    </section>`;
+  }
+  function updateCostCalculatorResults() {
+    const cr = document.getElementById('costResults');
+    if (cr) cr.innerHTML = renderCostResults();
+    const pr = document.getElementById('planResults');
+    if (pr) pr.innerHTML = renderPlanResults();
+  }
   function renderSkillAtlasSection() {
     const families = getSkillFamilies();
     const kindCounts = new Map();
@@ -4368,6 +4530,7 @@
       { id: 'dataHealth', label: '数据体检与日志', keywords: '数据 完整度 体检 更新 差异 日志 缺失 快照' },
       { id: 'breakthroughTool', label: '界限突破对比', keywords: '界限突破 标准版 对比 界徐盛 界曹休 技能差异 突破点' },
       { id: 'skillAtlas', label: '技能图谱', keywords: '技能 词条 原文 优劣 类似 配合 武将 同将' },
+      { id: 'costCalculator', label: '道具价格计算器', keywords: '充值 折 元宝 祈福灯 如意结 同心结 玉玺 周卡 月卡 招财树 地主豆 攒灯 预算 价值' },
       { id: 'peixiuTool', label: '裴秀十六州', keywords: '路线规划 十六州 棋盘 最优路线 司州 并州' },
       { id: 'peixiuMnemonic', label: '口诀与助记图', keywords: '裴秀走地图顺口溜 羊上蚁下 徐娘 青眼 私域流量 州名 谐音 助记图' },
       { id: 'pxGeo', label: '今日方位图', keywords: '中国地图 方位 罗盘 省份 禹贡 九州' },
@@ -4391,6 +4554,7 @@
       ${renderDataHealthSection()}
       ${renderBreakthroughTool()}
       ${renderSkillAtlasSection()}
+      ${renderCostCalculator()}
       ${renderPeixiuTool()}
       <section class="tool-section glossary-section" id="glossary" aria-labelledby="glossaryTitle">
         <div class="section-head-row"><div class="section-head"><span class="kicker">MECHANICS GLOSSARY · OFFLINE</span><h2 id="glossaryTitle">官方机制词典 · 离线速查 <small>${mechanics.length} 条</small></h2><p>来自 OL 客户端 <code>cha_spell.sgs</code> 的 <code>spellnotes</code>，已清洗为纯文本。技能卡中出现的机制也会自动挂到对应释义。下面的“机制与定位概念”是补充的社区整理素材。</p></div><div class="search-box glossary-search-box">${icon('search', 17)}<input id="glossarySearch" type="search" value="${esc(state.glossarySearch)}" placeholder="搜机制，例如：入魔、拼点…" autocomplete="off" aria-label="搜索机制词典"></div></div>
@@ -4653,6 +4817,12 @@
         scheduleGlobalScroll('breakthroughTool');
         break;
       }
+      case 'open-cost-calculator': {
+        if (currentRoute().name !== 'tools') location.hash = '#/tools';
+        scheduleGlobalScroll('costCalculator');
+        break;
+      }
+      case 'reset-cost-calc': state.costCalc = defaultCostCalcState(); if (currentRoute().name === 'tools') renderApp({ preserveScroll: true }); break;
       case 'close-modal': closeModal(); break;
       case 'scroll-top': window.scrollTo({ top: 0, behavior: 'smooth' }); break;
       case 'clear-culture-search': {
@@ -4825,6 +4995,21 @@
       return;
     }
     if (!(target instanceof HTMLInputElement)) return;
+    if (target.dataset.cost) {
+      const key = target.dataset.cost;
+      if (/^tier\d+$/.test(key)) {
+        const i = Number(key.slice(4));
+        if (Number.isInteger(i) && i >= 0 && i < state.costCalc.tierCounts.length) state.costCalc.tierCounts[i] = Math.max(0, Math.floor(Number(target.value) || 0));
+      } else if (key === 'monthlyCard') {
+        state.costCalc.monthlyCard = target.checked;
+      } else if (key === 'customName') {
+        state.costCalc.customName = target.value.slice(0, 30);
+      } else if (Object.prototype.hasOwnProperty.call(state.costCalc, key)) {
+        state.costCalc[key] = Math.max(0, Number(target.value) || 0);
+      }
+      updateCostCalculatorResults();
+      return;
+    }
     if (target.id === 'cultureSearch') {
       state.cultureSearch = target.value;
       const clear = document.getElementById('cultureSearchClear');

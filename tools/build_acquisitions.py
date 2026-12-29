@@ -1,0 +1,222 @@
+#!/usr/bin/env python3
+"""从三国杀OL BWIKI 抓取每位武将的获取方式，写入 data-src/acquisitions.json。
+
+- 主字段：wikitext 的 `经典获取方式`
+- 没有经典字段的国战专属武将：退回 `国战获取方式`（meta 记录 field 和 fallback 数）
+- 只保存整理后的短文本、字段名、来源页面、页面更新时间、拆分片段和渠道标签；
+  不保存原始长 wikitext。正文仍以官方当期公告 / 游戏内为准。
+- update_library.py --refresh（非 --offline）会自动调用 sync_acquisitions()；
+  也可单独运行：python tools/build_acquisitions.py
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import html
+import json
+import pathlib
+import re
+import sys
+import time
+import urllib.parse
+import urllib.request
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+GENERALS_PATH = ROOT / "data-src" / "generals.json"
+OUT_PATH = ROOT / "data-src" / "acquisitions.json"
+API = "https://wiki.biligame.com/sgsol/api.php"
+SOURCE_PAGE = "https://wiki.biligame.com/sgsol/"
+UA = "shalue-acquisition-sync/1.0 (offline personal study tool)"
+
+# 仅 wiki 页面名与配置显示名不同、且已核对确为同一人的别名。
+# 不用“自动猜名字”，避免把 李典 重定向到 界李典 的字段误配给标准版李典。
+TITLE_ALIASES = {"卧龙诸葛亮": "卧龙诸葛"}
+EXPECTED_MISMATCH_SKIP = {"g2062": "BWIKI 的“李典”页面重定向到界李典，没有独立的标准版李典获取方式字段"}
+
+CHANNELS = [
+    ("元宝", "元宝"), ("玉玺", "玉玺"), ("同心结", "同心结"), ("如意结", "如意结"),
+    ("祈福灯", "祈福灯"), ("灵宝", "灵宝"), ("银两", "银两"), ("星石币", "星石币"),
+    ("箭羽", "箭羽"), ("翻翻乐积分", "翻翻乐积分"), ("节钺碎片", "节钺碎片"),
+    ("武将招募", "武将招募"), ("招募", "招募"), ("酒馆", "酒馆"), ("亲密度", "酒馆/亲密度"),
+    ("武将包", "武将包"), ("礼盒", "礼盒"), ("宝箱", "宝箱"), ("夺宝", "夺宝"),
+    ("祈愿台", "祈愿台"), ("翻翻乐", "翻翻乐"), ("军典", "军典"), ("排位", "排位"),
+    ("山河图", "山河图"), ("活动", "活动"), ("任务", "任务"), ("签到", "签到"),
+    ("新手教程", "新手教程"), ("账号升级", "账号升级"), ("登录", "登录"), ("首充", "首充"),
+]
+
+
+def wiki_title(g: dict) -> str:
+    name = g.get("wikiTitle") or g.get("name") or ""
+    return TITLE_ALIASES.get(name, name)
+
+
+def clean_value(value: str) -> str:
+    value = re.sub(r"<!--.*?-->", "", value, flags=re.S)
+    value = re.sub(r"\{\{\s*头像[^{}]*\|\s*([^{}|]+)\s*\}\}", r"\1", value)
+    value = re.sub(r"\[(?:https?://)[^\s\]]+\s+([^\]]+)\]", r"\1", value)
+    value = re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]+)\]\]", r"\1", value)
+    value = re.sub(r"\{\{[^{}]*\}\}", "", value)
+    value = re.sub(r"<br\s*/?>", " / ", value, flags=re.I)
+    value = html.unescape(value)
+    return re.sub(r"\s+", " ", value).strip(" |")
+
+
+def parse_fields(wikitext: str) -> dict:
+    fields = {}
+    for line in wikitext.splitlines():
+        m = re.match(r"\s*\|\s*([^=]+?)\s*=\s*(.*)\s*$", line)
+        if m:
+            fields[m.group(1).strip()] = m.group(2).strip()
+    return fields
+
+
+def request_batch(titles: list[str], retries: int = 3) -> dict:
+    payload = urllib.parse.urlencode({
+        "action": "query", "prop": "revisions", "rvprop": "content|timestamp", "rvslots": "main",
+        "titles": "|".join(titles), "format": "json", "formatversion": "2", "redirects": "1",
+    }).encode("utf-8")
+    last = None
+    for attempt in range(retries):
+        try:
+            req = urllib.request.Request(API, data=payload, headers={"User-Agent": UA})
+            return json.loads(urllib.request.urlopen(req, timeout=45).read().decode("utf-8"))
+        except Exception as exc:  # noqa: BLE001
+            last = exc
+            time.sleep(1.5 * (attempt + 1))
+    raise RuntimeError(f"BWIKI request failed: {last}")
+
+
+def classify(text: str) -> list[str]:
+    return [label for needle, label in CHANNELS if needle in text]
+
+
+def fetch_acquisitions(generals: list[dict], fetched_at: str | None = None) -> dict:
+    fetched_at = fetched_at or dt.date.today().isoformat()
+    wanted = []
+    for g in generals:
+        title = wiki_title(g)
+        if not title:
+            continue
+        wanted.append((g, title))
+    items, missing, fallback_count = {}, [], 0
+    for start in range(0, len(wanted), 40):
+        batch = wanted[start:start + 40]
+        data = request_batch([t for _, t in batch])
+        pages = data.get("query", {}).get("pages", [])
+        # API 可能 normalize / redirect；用 title 回查请求名（别名只影响卧龙诸葛）。
+        pages_by_title = {p.get("title"): p for p in pages}
+        for g, requested_title in batch:
+            p = pages_by_title.get(requested_title)
+            if p is None:
+                for q in data.get("query", {}).get("normalized", []) + data.get("query", {}).get("redirects", []):
+                    if q.get("from") == requested_title:
+                        p = pages_by_title.get(q.get("to"))
+            if p is None:
+                # 请求本身可能被 normalize（例如繁简/空格）；没有找到就继续，最后记 missing。
+                for r in data.get("query", {}).get("normalized", []):
+                    if r.get("from") == requested_title:
+                        p = pages_by_title.get(r.get("to"))
+            if p is None or p.get("missing") is not None or not p.get("revisions"):
+                missing.append({"id": g["id"], "name": g["name"], "title": requested_title, "reason": "BWIKI 无此页面"})
+                continue
+            wt = p["revisions"][0].get("slots", {}).get("main", {}).get("content", "")
+            fields = parse_fields(wt)
+            actual_title = p.get("title")
+            expected = TITLE_ALIASES.get(g["name"], g["name"])
+            # 页面重定向到别的武将时不能把它人的“获取方式”当成自己的。
+            if actual_title != expected and actual_title != requested_title:
+                missing.append({"id": g["id"], "name": g["name"], "title": actual_title, "reason": f"重定向到 {actual_title}，不是同名版本"})
+                continue
+            value, field = "", ""
+            for candidate in ("经典获取方式", "国战获取方式"):
+                value = clean_value(fields.get(candidate, ""))
+                if value:
+                    field = candidate
+                    break
+            if not value:
+                missing.append({"id": g["id"], "name": g["name"], "title": requested_title, "reason": "页面无经典 / 国战获取方式字段"})
+                continue
+            if field == "国战获取方式":
+                fallback_count += 1
+            items[g["id"]] = {
+                "raw": value, "field": field, "wikiTitle": actual_title,
+                "pageUpdatedAt": p["revisions"][0].get("timestamp") or "",
+            }
+    for gid, why in EXPECTED_MISMATCH_SKIP.items():
+        if gid not in items and not any(m.get("id") == gid for m in missing):
+            missing.append({"id": gid, "name": next((x["name"] for x in generals if x["id"] == gid), gid), "reason": why})
+    return {
+        "meta": {
+            "source": "三国杀OL BWIKI 武将页（MediaWiki API）",
+            "api": API, "sourcePage": SOURCE_PAGE, "fetchedAt": fetched_at,
+            "totalGenerals": len(generals), "withAcquisition": len(items), "missingCount": len(missing),
+            "fallbackGuozhanCount": fallback_count,
+            "note": "获取方式取 BWIKI wikitext 的“经典获取方式”；纯国战 / 无经典字段时退回“国战获取方式”。这些是公开整理的参考，可能滞后或随活动变化，最终以游戏内 / 官方当期公告为准。带“祈愿台概率获得”的条目没有统一固定保底数，请查看当期祈愿台公示；带“开启N个礼盒 / N积分兑换”的是原文写明的数量。",
+            "missing": missing,
+        },
+        "generals": items,
+    }
+
+
+def sync_acquisitions(generals: list[dict] | None = None, offline: bool = False, fetched_at: str | None = None) -> dict:
+    if offline:
+        if not OUT_PATH.exists():
+            raise FileNotFoundError("offline 模式需要已有 data-src/acquisitions.json")
+        data = json.loads(OUT_PATH.read_text(encoding="utf-8"))
+        if generals is not None:
+            known = {g["id"] for g in generals}
+            data["generals"] = {k: v for k, v in data.get("generals", {}).items() if k in known}
+            missing = [m for m in data.get("meta", {}).get("missing", []) if m.get("id") in known]
+            for g in generals:
+                if g["id"] not in data["generals"] and not any(m.get("id") == g["id"] for m in missing):
+                    missing.append({"id": g["id"], "name": g["name"], "reason": "离线模式未重新抓取（保留旧缓存）"})
+            data.setdefault("meta", {})["totalGenerals"] = len(generals)
+            data["meta"]["withAcquisition"] = len(data["generals"])
+            data["meta"]["missing"] = missing
+            data["meta"]["missingCount"] = len(missing)
+            OUT_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        return data
+    if generals is None:
+        generals = json.loads(GENERALS_PATH.read_text(encoding="utf-8"))["generals"]
+    previous = json.loads(OUT_PATH.read_text(encoding="utf-8")) if OUT_PATH.exists() else {}
+    try:
+        data = fetch_acquisitions(generals, fetched_at=fetched_at)
+    except Exception:
+        if previous.get("generals"):
+            print("⚠ 获取方式抓取失败，保留现有 data-src/acquisitions.json", file=sys.stderr)
+            raise
+        raise
+    # 某天个别页面临时失败时，不丢掉上次已确认的值；只清掉不再在名册中的旧 id。
+    prev_items = previous.get("generals", {}) if previous else {}
+    for gid, old in prev_items.items():
+        if gid not in data["generals"] and not any(m.get("id") == gid for m in data["meta"]["missing"]):
+            continue
+    if prev_items:
+        for gid, old in prev_items.items():
+            if gid not in data["generals"] and any(x.get("id") == gid for x in generals):
+                # 仅对“本次临时技术失败”保留旧值；页面明确重定向到他人时不保留。
+                if any(m.get("id") == gid and "重定向" not in m.get("reason", "") for m in data["meta"]["missing"]):
+                    data["generals"][gid] = {**old, "carriedOver": True}
+        data["meta"]["withAcquisition"] = len(data["generals"])
+        data["meta"]["missingCount"] = len(data["meta"]["missing"])
+    OUT_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return data
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description="从三国杀OL BWIKI 同步武将获取方式")
+    ap.add_argument("--offline", action="store_true", help="不访问网络，保留现有 acquisitions.json")
+    args = ap.parse_args(argv)
+    data = sync_acquisitions(offline=args.offline)
+    m = data["meta"]
+    print(f"✓ 获取方式：{m['withAcquisition']} / {m['totalGenerals']} 位（国战字段回退 {m['fallbackGuozhanCount']} 位，缺 {m['missingCount']} 位）· {m['fetchedAt']}")
+    for k in ("g767", "g158", "g587"):
+        if k in data["generals"]:
+            print(f"  {k}：{data['generals'][k]['raw']}")
+    if m["missing"]:
+        print("  未取到：" + "、".join(x["name"] for x in m["missing"][:20]))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

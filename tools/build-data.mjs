@@ -16,6 +16,7 @@ const chinaMapSrc = readJSON('china-map.json');
 const pinyinMap = readJSON('pinyin-map.json');
 const cultureSrc = readJSON('culture.json');
 const rhymesSrc = readJSON('rhymes.json');
+const acquisitionsSrc = readJSON('acquisitions.json');
 
 const SUITS = ['heart', 'diamond', 'club', 'spade'];
 const RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
@@ -386,6 +387,19 @@ addQuestions(quizzesSrc.skill || [], 'skill');
 assert(questions.filter((q) => q.domain === 'cards').length >= 24, '卡牌固定题不足 24 道');
 
 // ---------- 写出浏览器数据 ----------
+// ---------- 获取途径（BWIKI）与当前名册对齐 ----------
+{
+  const knownIds = new Set(generals.map((g) => g.id));
+  const rows = acquisitionsSrc.generals || {};
+  for (const [gid, row] of Object.entries(rows)) {
+    assert(knownIds.has(gid), `获取途径引用了不存在的武将：${gid}`);
+    assert(typeof row.raw === 'string' && row.raw.trim(), `获取途径为空：${gid}`);
+    assert(row.field === '经典获取方式' || row.field === '国战获取方式', `获取途径字段异常：${gid} ${row.field}`);
+  }
+  assert(acquisitionsSrc.meta && acquisitionsSrc.meta.totalGenerals === generals.length, '获取途径的 general 总数与当前名册不一致');
+  assert(acquisitionsSrc.meta.withAcquisition === Object.keys(rows).length, '获取途径覆盖数与实际条目不一致');
+}
+
 const data = {
   meta: {
     title: '杀略 · 三国百科全书 · 三国杀OL研习台',
@@ -422,6 +436,9 @@ const data = {
     skillGrantItemCount,
     withSkillGrantGroups: skillsWithGrantGroups,
     excludedCount: generalsSrc.meta.excluded.length,
+    acquisitionUpdatedAt: acquisitionsSrc.meta.fetchedAt,
+    acquisitionCount: Object.keys(acquisitionsSrc.generals || {}).length,
+    acquisitionMissingCount: acquisitionsSrc.meta.missingCount,
     yearCounts: Object.fromEntries(yearCount)
   },
   groups: cardsSrc.groups,
@@ -437,7 +454,8 @@ const data = {
   chinaMap: chinaMapSrc,
   pinyinMap,
   culture: cultureSrc,
-  rhymes: rhymesSrc
+  rhymes: rhymesSrc,
+  acquisitions: acquisitionsSrc
 };
 assert(data.meta.skillReferenceCount === skillRefCount && data.meta.withSkillReferences === skillsWithRefs && data.meta.skillVariantCount === skillVariantCount && data.meta.withSkillVariants === skillsWithVariants, '输出 data.js 的 skillReference / skillVariant meta 统计异常');
 assert(data.meta.skillGrantGroupCount === skillGrantGroupCount && data.meta.skillGrantItemCount === skillGrantItemCount && data.meta.withSkillGrantGroups === skillsWithGrantGroups, '输出 data.js 的未点名可获得技能 meta 统计异常');

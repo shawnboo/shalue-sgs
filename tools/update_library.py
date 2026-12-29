@@ -18,6 +18,9 @@
      （类型 × 标签分布）都由 js/app.js 从更新后的 generals[].skills 实时派生
      （技能名分组、原文版本、标签推演、相似 / 互补、类型 / 标签去重计数）。
      本脚本只统计这些输入并确认可被发现；更新技能后仍走 build-data 即可。
+  5. 非离线模式会调用 build_acquisitions.sync_acquisitions 从 BWIKI 重抓
+     每位武将的“经典获取方式”（缺失时回退“国战获取方式”），写入 data-src/acquisitions.json；
+     BWIKI 暂时失败时保留现有文件并警告，不阻断武将 / 技能更新。
   
 常用：
   python tools/update_library.py --refresh        # 重新下载官方配置并更新
@@ -517,6 +520,14 @@ def main(argv=None) -> int:
     print(f"✓ 技能图谱输入：{atlas['families']} 个技能名 / {atlas['entries']} 条技能词条 / {atlas['nameRule']} 个名称+原文版本；同名共享 {atlas['sharedNames']} 组、同名不同文 {atlas['multiRuleNames']} 组")
     print(f"✓ 技阵输入：{atlas['kindCount']} 类型 × {atlas['tagCount']} 标签；与技能卡共用同一批技能名，类型 / 标签可重叠计数，无需额外导出")
     print(f"✓ 更新体检：新增武将 {len(change_report['addedGenerals'])}、移除 {len(change_report['removedGenerals'])}、改名 {len(change_report['renamedGenerals'])}、字段改动 {sum(change_report['changedFields'].values())} 项；技能新增 {len(change_report['skillsAdded'])} / 移除 {len(change_report['skillsRemoved'])} / 修改 {len(change_report['skillsChanged'])}；hasChanges={change_report['hasChanges']}")
+    try:
+        sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+        from build_acquisitions import sync_acquisitions
+        acq = sync_acquisitions(out, offline=args.offline)
+        acq_meta = acq["meta"]
+        print(f"✓ 获取途径：{acq_meta['withAcquisition']} / {acq_meta['totalGenerals']} 位（国战字段回退 {acq_meta['fallbackGuozhanCount']} 位，缺 {acq_meta['missingCount']} 位）· 来源 BWIKI · {acq_meta['fetchedAt']}")
+    except Exception as exc:  # noqa: BLE001
+        print(f"⚠ 获取方式同步失败（保留现有 data-src/acquisitions.json）：{exc}", file=sys.stderr)
     print("下一步：node tools/build-data.mjs（技能卡与技阵会由 js/app.js 从新的 generals[].skills 自动重建）；如已安装 pypinyin，再运行 python tools/build_pinyin_map.py（建议在改词条/新增武将后运行）")
     return 0
 
