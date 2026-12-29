@@ -24,6 +24,7 @@ import urllib.request
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 GENERALS_PATH = ROOT / "data-src" / "generals.json"
 OUT_PATH = ROOT / "data-src" / "acquisitions.json"
+CURRENT_PATH = ROOT / "data-src" / "acquisition-current.json"
 API = "https://wiki.biligame.com/sgsol/api.php"
 SOURCE_PAGE = "https://wiki.biligame.com/sgsol/"
 UA = "shalue-acquisition-sync/1.0 (offline personal study tool)"
@@ -58,6 +59,8 @@ def clean_value(value: str) -> str:
     value = re.sub(r"\{\{[^{}]*\}\}", "", value)
     value = re.sub(r"<br\s*/?>", " / ", value, flags=re.I)
     value = html.unescape(value)
+    # BWIKI 部分条目的常见同音错字（官方术语与其它 30 条均为“如意结”）。
+    value = value.replace("如意节", "如意结")
     return re.sub(r"\s+", " ", value).strip(" |")
 
 
@@ -151,11 +154,46 @@ def fetch_acquisitions(generals: list[dict], fetched_at: str | None = None) -> d
             "api": API, "sourcePage": SOURCE_PAGE, "fetchedAt": fetched_at,
             "totalGenerals": len(generals), "withAcquisition": len(items), "missingCount": len(missing),
             "fallbackGuozhanCount": fallback_count,
-            "note": "获取方式取 BWIKI wikitext 的“经典获取方式”；纯国战 / 无经典字段时退回“国战获取方式”。这些是公开整理的参考，可能滞后或随活动变化，最终以游戏内 / 官方当期公告为准。带“祈愿台概率获得”的条目没有统一固定保底数，请查看当期祈愿台公示；带“开启N个礼盒 / N积分兑换”的是原文写明的数量。",
+            "note": "基础层取 BWIKI wikitext 的“经典获取方式”；纯国战 / 无经典字段时退回“国战获取方式”。另叠加 data-src/acquisition-current.json 的当期活动价目（带 validFrom / validTo / sourceId）；它用于补齐或校正 BWIKI 的滞后或错字，过期后自动不显示。带“祈愿台概率获得”的条目没有统一固定保底数，请查看当期祈愿台公示；带“开启N个礼盒 / N积分兑换”的是原文写明的数量。最终以游戏内 / 当期官方公告为准。",
             "missing": missing,
         },
         "generals": items,
     }
+
+
+def apply_current_offers(data: dict, observed_at: str) -> dict:
+    """把人工/公告复核的当期活动价叠加到获取方式上。
+
+    不改写 BWIKI 的 raw（保留原始出处与历史价，便于追溯）；当前价单独放
+    generals[gid].currentOffers，带 validFrom / validTo / sourceId。
+    前端显示时：同一货币族的 BWIKI 旧价被当期价替代，当期新增则追加。
+    """
+    for row in data.get("generals", {}).values():
+        row.pop("currentOffers", None)
+    if not CURRENT_PATH.exists():
+        data["current"] = {"updatedAt": "", "sources": {}, "offerCount": 0, "generalsWithOffers": 0}
+        return data
+    overlay = json.loads(CURRENT_PATH.read_text(encoding="utf-8"))
+    sources = overlay.get("meta", {}).get("sources", {})
+    active = []
+    for offer in overlay.get("offers", []):
+        if not (offer.get("validFrom", "") <= observed_at <= offer.get("validTo", "")):
+            continue
+        if offer.get("gid") not in data.get("generals", {}):
+            continue
+        if offer.get("sourceId") not in sources:
+            continue
+        active.append(offer)
+        data["generals"][offer["gid"]].setdefault("currentOffers", []).append({
+            "currency": offer["currency"], "family": offer["family"], "amount": offer["amount"],
+            "text": offer["text"], "validFrom": offer["validFrom"], "validTo": offer["validTo"], "sourceId": offer["sourceId"],
+        })
+    data["current"] = {
+        "updatedAt": overlay.get("meta", {}).get("updatedAt", ""), "observedAt": observed_at,
+        "sources": sources, "offerCount": len(active), "generalsWithOffers": len({x["gid"] for x in active}),
+        "note": overlay.get("meta", {}).get("note", ""),
+    }
+    return data
 
 
 def sync_acquisitions(generals: list[dict] | None = None, offline: bool = False, fetched_at: str | None = None) -> dict:
@@ -174,6 +212,7 @@ def sync_acquisitions(generals: list[dict] | None = None, offline: bool = False,
             data["meta"]["withAcquisition"] = len(data["generals"])
             data["meta"]["missing"] = missing
             data["meta"]["missingCount"] = len(missing)
+            apply_current_offers(data, dt.date.today().isoformat())
             OUT_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         return data
     if generals is None:
@@ -199,6 +238,7 @@ def sync_acquisitions(generals: list[dict] | None = None, offline: bool = False,
                     data["generals"][gid] = {**old, "carriedOver": True}
         data["meta"]["withAcquisition"] = len(data["generals"])
         data["meta"]["missingCount"] = len(data["meta"]["missing"])
+    apply_current_offers(data, fetched_at or dt.date.today().isoformat())
     OUT_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return data
 
@@ -210,6 +250,8 @@ def main(argv=None) -> int:
     data = sync_acquisitions(offline=args.offline)
     m = data["meta"]
     print(f"✓ 获取方式：{m['withAcquisition']} / {m['totalGenerals']} 位（国战字段回退 {m['fallbackGuozhanCount']} 位，缺 {m['missingCount']} 位）· {m['fetchedAt']}")
+    current = data.get("current", {})
+    print(f"✓ 当期活动补充：{current.get('generalsWithOffers', 0)} 位 / {current.get('offerCount', 0)} 条当期价（有效期覆盖 {current.get('observedAt', '')}）")
     for k in ("g767", "g158", "g587"):
         if k in data["generals"]:
             print(f"  {k}：{data['generals'][k]['raw']}")

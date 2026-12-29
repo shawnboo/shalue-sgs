@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>杀略 · 使用与更新手册（v6.12）</title>
+<title>杀略 · 使用与更新手册（v6.13）</title>
 <style>
 :root { --ink:#1f2d27; --muted:#647268; --paper:#f6f0e2; --card:#fffdf6; --line:rgba(55,73,59,.16); --red:#9b4032; --green:#26584a; --gold:#9c6e32; }
 * { box-sizing:border-box; }
@@ -47,7 +47,7 @@ footer { margin-top:25px; color:var(--muted); font-size:12px; text-align:center;
 <header class="hero">
   <span class="kicker">SHALUE · FIELD MANUAL</span>
   <h1>杀略 · 使用与更新手册</h1>
-  <p>面向三国杀OL研习台的本地使用、从官方静态配置更新、验证和 GitHub Pages 发布。v6.12 · 2026-12-29。</p>
+  <p>面向三国杀OL研习台的本地使用、从官方静态配置更新、验证和 GitHub Pages 发布。v6.13 · 2026-12-29。</p>
   <div class="badges"><span>613 位全量已上线武将</span><span>1246 个技能词条</span><span>含经典旧将</span><span>书签与导出</span><span>数据体检</span><span>全局搜索</span><span>间隔复习</span><span>技阵</span><span>牌阵双视角</span><span>技能图谱</span><span>吸顶浮动目录</span><span>全页检索</span><span>模式雷达图</span><span>42 典故 / 全量人物志</span><span>名称优先分层搜索</span><span>离线可用</span></div>
 </header>
 
@@ -82,7 +82,7 @@ footer { margin-top:25px; color:var(--muted); font-size:12px; text-align:center;
     <tr><td><code>我的连招</code>（在魔孙权笔记中）</td><td>魔孙权</td><td>全文 / 笔记回退</td></tr>
   </table>
   <p>结果计数旁会显示 <strong>名称匹配 / 称号匹配 / 技能名匹配 / 称号 / 技能名匹配 / 全文匹配</strong> 标签，便于确认是哪一层命中。牌堆图谱的牌名搜索仍支持中文与拼音（<code>tao</code> → 桃、桃园结义）；机制词典 / 概念百科的中文名称也支持拼音。</p>
-  <p><small class="muted">拼音采用离线字符表（3164 字）与逐音节组合匹配；多音字按内置默认读音，支持全拼、首字母、两者混输。当前 <code>index.html</code> 的 CSS / JS 地址已带 <code>?v=6.12.0</code>，避免浏览器继续命中旧版搜索脚本；如果仍看到旧行为，请 <code>Ctrl+F5</code> 强制刷新。</small></p>
+  <p><small class="muted">拼音采用离线字符表（3164 字）与逐音节组合匹配；多音字按内置默认读音，支持全拼、首字母、两者混输。当前 <code>index.html</code> 的 CSS / JS 地址已带 <code>?v=6.13.0</code>，避免浏览器继续命中旧版搜索脚本；如果仍看到旧行为，请 <code>Ctrl+F5</code> 强制刷新。</small></p>
   <h3>经典旧将年份</h3>
   <p>2017 年前上线的武将中，一部分在 BWIKI 有可用于核对的上线日期（2013–2016），会显示对应年份；资料中没有具体日期的武将归入<strong>“经典旧将”</strong>（年份筛选值为 0，卡片显示“经典”）。这些武将仍有完整的官方技能原文与原画。</p>
   <h3>人物小传</h3>
@@ -171,13 +171,13 @@ footer { margin-top:25px; color:var(--muted); font-size:12px; text-align:center;
     <li><strong>模式适配提示</strong>：技能卡新增按类型 / 标签给出的思考角度，如主公技在身份场主公最自然、限定技在斗地主/单骑的窗口更短、翻面在长局与快节奏的代价不同。明确标注“自动思考角度 · 非强度评级”，不是模式胜率或梯队。</li>
     <li><strong>书签与学习清单</strong>：技能卡、牌名详情、武将档案均可点“收藏”。首页新增“我的书签与学习单”（目录第 6 项），列出收藏，技能可从首页直接跳到技能图谱；可逐个移除。书签随本地进度保存，也进入 v3 备份 / 恢复。</li>
     <li><strong>Markdown / 打印版导出</strong>：首页书签区提供“导出 Markdown”（含学习概览、书签、全部个人笔记，按武将 / 技能分组）与“导出打印版复习单”（生成 HTML，含书签、笔记、今日到期复习题快照与打印按钮，打开后点打印）。</li>
-    <li><strong>PWA 安装与离线</strong>：新增 <code>manifest.webmanifest</code>、<code>assets/pwa/icon-192.png</code> / <code>icon-512.png</code> 和 <code>sw.js</code>。GitHub Pages（HTTPS）或本地 HTTP 服务下浏览器可安装为独立应用；Service Worker 预缓存应用壳，页面导航网络优先、离线回退缓存首页；CSS/JS 使用 <code>?v=6.12.0</code> 戳。首次安装不提示，已安装后再发现新版本会在页脚提示“刷新即可更新”。直接双击 <code>file://</code> 打开时会跳过 manifest / Service Worker，避免 CORS 报错，其余功能不受影响。</li>
+    <li><strong>PWA 安装与离线</strong>：新增 <code>manifest.webmanifest</code>、<code>assets/pwa/icon-192.png</code> / <code>icon-512.png</code> 和 <code>sw.js</code>。GitHub Pages（HTTPS）或本地 HTTP 服务下浏览器可安装为独立应用；Service Worker 预缓存应用壳，页面导航网络优先、离线回退缓存首页；CSS/JS 使用 <code>?v=6.13.0</code> 戳。首次安装不提示，已安装后再发现新版本会在页脚提示“刷新即可更新”。直接双击 <code>file://</code> 打开时会跳过 manifest / Service Worker，避免 CORS 报错，其余功能不受影响。</li>
     <li><strong>可访问性 / 性能</strong>：新增 <code>prefers-reduced-motion</code>，系统减少动效时关闭平滑滚动与过渡动画；资源继续按需缓存，图片已有 lazy loading。</li>
   </ul>
   <h3>校订配合示例与自动验证（v6.9）</h3>
   <ul>
     <li><strong>校订搭配示例</strong>：技能卡新增“有原文依据与限制 · 非固定组合表”的校订块，只有涉及该技能的条目才出现，其他技能名可点击。共 6 条：<code>仁德→武圣</code>（红牌交给关羽转杀，含两版仁德限制提示）、<code>仁德→激将</code>（主公刘备给蜀将递牌，依赖身份 / 队友）、<code>权御→天恩</code>（按同轮所选权御效果相同 / 不同结算）、<code>乾纲会失去天恩</code>（冲突 / 升级：不能按三个技能同时在场估收益）、<code>天妒×遗计</code>（反例：同将不等于触发链）、<code>制衡×救援</code>（反例：找桃不等于触发救援）。每条都有“配合 / 冲突提醒 / 反例辨析”、前提、注意 / 反例、涉及技能链接；不是固定搭配表，也不能替代官方规则。</li>
-    <li><strong>一键验证</strong>：新增 <code>tools/verify.mjs</code>，在应用目录运行 <code>node tools/verify.mjs</code> 会依次：重建 data.js → 语法检查 → 全量 E2E 并回写 docs/e2e-full.log → 静态检查。当前 E2E <strong>324 条 / 65 张图</strong>；静态检查 13 项，含 lang、skip-link、manifest 图标真实 PNG 尺寸（192 / 512）、SW 版本与 index 资源戳一致、减少动效 / 焦点样式、app.js 412.0 KB ≤500、data.js 2403.2 KB ≤2600、styles.css 310.2 KB ≤400、首屏关键文件合计 3183.6 KB ≤3300。任一失败即非零退出。</li>
+    <li><strong>一键验证</strong>：新增 <code>tools/verify.mjs</code>，在应用目录运行 <code>node tools/verify.mjs</code> 会依次：重建 data.js → 语法检查 → 全量 E2E 并回写 docs/e2e-full.log → 静态检查。当前 E2E <strong>325 条 / 66 张图</strong>；静态检查 13 项，含 lang、skip-link、manifest 图标真实 PNG 尺寸（192 / 512）、SW 版本与 index 资源戳一致、减少动效 / 焦点样式、app.js 414.4 KB ≤500、data.js 2426.0 KB ≤2600、styles.css 311.2 KB ≤400、首屏关键文件合计 3209.9 KB ≤3300。任一失败即非零退出。</li>
     <li><strong>GitHub Actions</strong>：新增 <code>.github/workflows/verify.yml</code>，push main / pull_request / 手动触发时在 windows-latest + Node 24 运行同一脚本，并上传 E2E 日志与截图目录（失败也尝试上传日志）。仍需注意：游戏数据本身的抓取更新是单独的 <code>tools/update_library.py</code> 流程，CI 只做构建与回归，不联网改数据快照。</li>
     <li><strong>更新工具</strong>：v6.9 无数据 / 规则变更，无需改 update_library；v6.7 差异报告机制保留。</li>
   </ul>
@@ -202,10 +202,20 @@ footer { margin-top:25px; color:var(--muted); font-size:12px; text-align:center;
     <li><strong>每个武将详情新增“获取途径与花费”</strong>：位于 Hero 下方，按“/”拆成费用胶囊并保留原文。例：界曹休 <code>16800元宝 / 8传世玉玺</code>；界徐盛 <code>开启1000个元旦武将礼盒获得 / 20传世玉玺兑换 / 祈愿台概率获得</code>；徐盛 <code>1600元宝开通 / 武将招募获得</code>；界张飞 <code>2598元宝开通 / 武将招募获得</code>。下方附 BWIKI 来源链接、页面更新时间、抓取日期、跳转价格计算器按钮。</li>
     <li><strong>覆盖与数据源</strong>：新脚本 <code>tools/build_acquisitions.py</code> 批量读取三国杀OL BWIKI 的 MediaWiki wikitext，取 <code>经典获取方式</code>；无经典字段的国战专属 15 位回退 <code>国战获取方式</code>。当前 <strong>612/613</strong> 位有数据，只有标准版李典因 BWIKI“李典”重定向到界李典、没有独立标准版字段，显示未收录且明确不猜测。数据存 <code>data-src/acquisitions.json</code>（含 raw、field、wikiTitle、pageUpdatedAt），再进 <code>js/data.js</code>；不是硬编码在 app.js。概率途径原文写“开启 N 个礼盒 / N 积分兑换”的 N 保留原文；只说“祈愿台概率获得”的没有统一保底数字，页面不编造，以当期官方公示为准。</li>
     <li><strong>更新工具联动</strong>：<code>python tools/update_library.py --refresh</code> 现在会在刷新武将库后自动调用 <code>sync_acquisitions</code> 重抓 BWIKI 获取方式；失败只警告并保留现有 <code>acquisitions.json</code>，不阻断技能更新。<code>--offline</code> 不联网，保留并按当前名册对齐现有数据。2026-12-29 实跑：官方数据 613/1246/1048 不变、hasChanges=false，同时获取方式 612/613、国战回退 15、缺 1（李典）。</li>
-    <li><strong>工具页“道具价格计算器” · 单价</strong>：可改 7 个参数——基础 1 元 X 元宝（默认 10）、充值折扣（默认 5 折）、灯原价（默认 1000 元宝）、购灯折扣（默认 3 折）、每灯平均出结率（默认 0.8）、1 如意结=多少同心结（默认 1）、多少同心结=1 传世玉玺（默认 9）。实时输出 1 元→元宝、1 灯→元宝/¥、1 如意结/同心结→¥、1 传世玉玺→¥/元宝，以及 10 灯≈多少结/玉玺。默认例：5 折→1 元=20 元宝；3 折灯=300 元宝=¥15；每灯 0.8 结→1 如意结=¥18.75；9 结玉玺→¥168.75≈3375 元宝；10 灯≈8 结≈0.89 玉玺。另有自定义道具名 / 总价 / 数量→每件¥与元宝。</li>
-    <li><strong>月度攒灯方案模拟</strong>：可填周卡张数 / 单价 / 每张元宝、是否充月卡 / 单价 / 元宝、6 个元宝档位（6/30/60/128/328/648 元，对应 600/3000/6000/12800/32800/64800 元宝）各几次、其他已有元宝、地主豆总数 / 每 N 豆换 1 灯 / 本月上限、招财树天数 × 日均灯、其他免费灯、目标灯数。输出本月实付、元宝池、可买灯、余元宝、其他途径灯、合计灯、达标/差多少、综合平均¥/盏、约需再追加人民币。所有结果即时更新，“恢复默认示例”可还原；不存个人财务数据。</li>
+    <li><strong>工具页“道具价格计算器” · 单价（v6.13 修正）</strong>：可改 7 个参数——基础充值 1 元 = X 元宝（默认 <strong>100</strong>）、<strong>充值倍率</strong>（默认 <strong>5</strong>；1=原价，5=5倍）、灯原价（默认 1000 元宝）、购灯折扣（默认 3 折）、每灯平均出结率（默认 0.8）、1 如意结=多少同心结（默认 1）、多少同心结=1 传世玉玺（默认 9）。<code>1元=基础元宝×充值倍率</code>；旧“充值折扣”的除法口径已在 v6.13 彻底替换为乘法倍率。默认例：基础100×倍率5 → 1元=500元宝；3折灯=300元宝=¥0.6；每灯0.8结 → 1如意结=¥0.75；9结玉玺 → ¥6.75≈3375元宝；10灯≈8结≈0.89玉玺。另有自定义道具名 / 总价 / 数量→每件¥与元宝。</li>
+    <li><strong>月度攒灯方案模拟</strong>：可填周卡张数 / 单价 / 每张元宝、是否充月卡 / 单价 / 元宝、6 个元宝档位（6/30/60/128/328/648 元，对应 600/3000/6000/12800/32800/64800 元宝）各几次、其他已有元宝、地主豆总数 / 每 N 豆换 1 灯 / 本月上限、招财树天数 × 日均灯、其他免费灯、目标灯数。输出本月实付、元宝池、可买灯、余元宝、其他途径灯、合计灯、达标/差多少、综合平均¥/盏、约需再追加人民币。示例：2周卡+月卡+30元档1次+7500豆+30天×0.1灯/天+其他1灯 → 34灯、实付¥82、目标100差66盏≈按默认倍率追加¥39.4；改目标30则超4盏。所有结果即时更新，“恢复默认示例”可还原；不存个人财务数据。</li>
     <li><strong>口径与边界</strong>：所有默认数只是演示占位，用户应改成当期实际价格/渠道/到账元宝；模型只做线性加减乘除、理论平均，不模拟随机抽取、概率保底、限购、重复返还或价格波动，不构成官方定价或消费建议。祈愿台 / 翻翻乐等请将当期保底或保底折算成输入再算。获取方式同样可能随返场/活动变化，以游戏内和当期公告为准。</li>
-    <li><strong>验证</strong>：新增 10 条 E2E 断言（界徐盛获取途径原文/来源/日期、界曹休 16800元宝+8玉玺、数据覆盖 612/613、获取面板跨工具页、计算器默认公式、改折扣即时重算、恢复默认、自定义道具、月度方案 34 灯/¥82/差66盏≈¥985、改目标达标）。最终 E2E <strong>324 条</strong> / <strong>65 张截图</strong>（新增 desktop-cost-calculator.png）；工具目录 11 项；verify 通过（app412.0KB / data2403.2KB / css310.2KB / 关键3183.6KB）。</li>
+    <li><strong>初版验证（v6.12；数值已由 v6.13 修正）</strong>：当期活动复核与倍率改造后的最终验证见下一小节；最终 E2E <strong>325 条 / 66 张</strong>，含新增 desktop-cost-calculator.png 与 desktop-acquisition-current.png；工具目录 11 项；verify 全部通过。</li>
+  </ul>
+  <h3>获取途径复核与充值倍率（v6.13）</h3>
+  <ul>
+    <li><strong>发现并补上的缺项</strong>：界徐盛在原有“1000个元旦武将礼盒 / 20传世玉玺 / 祈愿台概率”之外，当期还可 <strong>100同心结兑换</strong>。现已标“当期”并附有效期（同心结至 2027-01-09）与来源。</li>
+    <li><strong>获取途径自查（当期活动层）</strong>：新增 <code>data-src/acquisition-current.json</code>；从 12.26–12.31 官方公告的玉玺兑换一 / 二全表、12.26–1.09 官方社区活动预览的同心结名单（对界徐盛 100 的当期价与截图/实机交叉确认）整理 <strong>65 位 / 68 条价</strong>（50 条玉玺 + 18 条同心结）。对比归一后的 BWIKI：<strong>新增 17 条</strong>（界徐盛100同心结、界张角15同心结、邓忠85同心结，以及李傕/羊祜/黄祖/唐姬/周群等 14 条当期玉玺），<strong>校正 4 条旧价</strong>（王荣 200→240同心结、族王允 300→240、袁姬 200→240、成公英 30→45），其余 47 条一致。例：当期“玉玺兑换二”界徐盛20玉玺仍保留；当期“同心结兑换”新增100同心结；不再漏项。</li>
+    <li><strong>错字归一</strong>：BWIKI 的 21 处“如意<strong>节</strong>”统一清洗为“如意<strong>结</strong>”（官方术语；与另外30条“如意结”一致）；原始 wiki 页面仍可在来源链接查看。保留 BWIKI 的 raw 作为基础层，另挂 currentOffers（currency/family/amount/text/validFrom/validTo/sourceId），<code>build-data.mjs</code> 校验有效期/来源/计数，避免把当期价写成永久价。</li>
+    <li><strong>界面如何展示</strong>：档案里的费用胶囊中，当期价带红色“当期”小标，下方显示“当期活动价（传世玉玺至 2026-12-31；同心结至 2027-01-09）”和来源链接；若覆盖/新增了 BWIKI 原记录，会另列“BWIKI 原记录：…”可追溯。前端按本地当天日期过滤，过期/未开始的活动条目不显示；更新工具 <code>--refresh</code> 实跑仍自动重抓 BWIKI，并重新叠加当期层。缓存仍 612/613（15 国战回退，仅李典缺），当前活动层 65 位 / 68 条。</li>
+    <li><strong>道具值复查 · 充值倍率</strong>：计算器输入从“充值折扣”改为 <strong>充值倍率</strong>：<code>元宝/元 = 基础元宝 × 充值倍率</code>；基础默认从 10 修正为 <strong>100 元宝/元</strong>，充值倍率默认 <strong>5</strong> → <strong>1元=500元宝</strong>（用户例：基础100×倍率5=500）。其余购灯折扣仍为“原价 × 折扣 ÷ 10”：3折灯300元宝=¥0.6；每灯0.8如意结→1如意结=1同心结≈¥0.75；9同心结→1玉玺≈¥6.75=3375元宝；10灯≈8结≈0.89玉玺。改充值倍率为10默认基础下→1元1000元宝、1灯¥0.3、1玉玺¥3.38；恢复默认还原基础100/倍率5。</li>
+    <li><strong>月度方案示例随倍率更新</strong>：同一组合 2周卡+月卡+30元档1次+7500豆+30天×0.1灯/天+其他1灯 → 仍 34灯、实付¥82、目标100差66盏；按默认充值倍率（1元500元宝）追加估算从按旧口径的¥985变为约 <strong>¥39.4</strong>（19800-100=19700元宝 ÷ 500）。注意：月度方案里的周卡/月卡/档位实际到账元宝仍按各自输入值，不乘充值倍率；此倍率用于“1元→元宝”的单价视图及差额估算。所有默认值仍只是演示、可改。</li>
+    <li><strong>验证</strong>：E2E 324→<strong>325 条</strong>（+1 独立数据自检断言，写清当期活动校正）；新增截图 <code>desktop-acquisition-current.png</code>→<strong>66 张</strong>；测试核对界徐盛四个途径（含100同心结，2个当期标）、界曹休“8传世玉玺兑换”、65位/68条当期层、4条校正/17新增/错字0、默认100×5→500元宝、动态倍率10→¥3.38、自定义¥2.5→1250元宝、方案差66≈¥39.4。verify最终通过：app414.4KB / data2426.0KB / css311.2KB / 首屏关键3209.9KB，均在预算内；E2E 325 / 66 PNG；13项静态检查。`update_library.py --refresh` 再次实跑成功并自动同步获取方式。</li>
   </ul>
   <h3>数据更新提示</h3>
   <p>页脚与“数据与范围说明”均提供本手册入口；工具页“资料来源与在线参考”中新增了辉弥天野资源站与离线更新工具卡片。</p>
@@ -264,7 +274,7 @@ node tools\e2e.mjs</code></pre>
   <h3>3.1 校验与 E2E</h3>
   <pre><code>node tools\build-data.mjs
 node tools\e2e.mjs</code></pre>
-  <p>本版数据校验通过；E2E <strong>324 条断言全部通过</strong>、65 张运行截图。E2E 需要本机 Edge 与 Node（脚本会启动自己的无头 Edge，不影响正常浏览器）。详见 <a href="验证记录.md">验证记录.md</a> 与 <a href="e2e-full.log">e2e-full.log</a>。</p>
+  <p>本版数据校验通过；E2E <strong>325 条断言全部通过</strong>、66 张运行截图。E2E 需要本机 Edge 与 Node（脚本会启动自己的无头 Edge，不影响正常浏览器）。详见 <a href="验证记录.md">验证记录.md</a> 与 <a href="e2e-full.log">e2e-full.log</a>。</p>
   <h3>3.2 本地 Docker</h3>
   <pre><code>docker compose up -d --build
 docker compose ps
@@ -287,7 +297,7 @@ docker compose ps
   <h3>4.2 命令行 Git（适用于其他电脑）</h3>
   <pre><code>git status
 git add -A
-git commit -m "v6.12: 获取途径与价格计算器"
+git commit -m "v6.13: 获取途径复核与充值倍率修正"
 git push origin main</code></pre>
   <p>首次使用 HTTPS 推送时，用 GitHub Desktop 登录、Git Credential Manager 或临时 PAT 认证；<strong>不要把 PAT 写进 README、脚本、环境变量文件或提交记录</strong>。用完可在 GitHub Tokens 设置里撤销。</p>
   <h3>4.3 如果仓库改名 / 搬家 / 变成自己的 fork</h3>
@@ -334,7 +344,7 @@ https://shawnboo.github.io/shalue-sgs/?v=20261223#/general/g742
     <tr><td><code>tools/update_library.py</code></td><td>全量更新工具（官方配置、筛选、原画下载、引用重算）</td></tr>
     <tr><td><code>tools/build_pinyin_map.py</code></td><td>重建拼音字符表（需要 pypinyin，仅构建时）</td></tr>
     <tr><td><code>tools/enrich_skill_refs.py</code></td><td>引用、技能修改后描述、未点名可获得技能的统一规则与校验辅助</td></tr>
-    <tr><td><code>tools/build-data.mjs</code>, <code>tools/e2e.mjs</code></td><td>数据校验与 324 条无头 Edge E2E</td></tr>
+    <tr><td><code>tools/build-data.mjs</code>, <code>tools/e2e.mjs</code></td><td>数据校验与 325 条无头 Edge E2E</td></tr>
     <tr><td><code>docs/数据来源.md</code>, <code>docs/验证记录.md</code></td><td>字段来源、修复记录、版本边界与测试结果</td></tr>
   </table>
   <ul>
@@ -346,7 +356,7 @@ https://shawnboo.github.io/shalue-sgs/?v=20261223#/general/g742
   <p class="note good">本手册与项目文档是离线 HTML/Markdown，可直接双击打开；链接需联网。最新版仓库与 Pages 链接见页首。</p>
 </section>
 
-<footer>杀略 · 三国杀OL研习台 · 使用与更新手册 v6.12 · 2026-12-29 · 仅供个人学习交流；游戏素材与设定版权归权利人所有。</footer>
+<footer>杀略 · 三国杀OL研习台 · 使用与更新手册 v6.13 · 2026-12-29 · 仅供个人学习交流；游戏素材与设定版权归权利人所有。</footer>
 </main>
 </body>
 </html>

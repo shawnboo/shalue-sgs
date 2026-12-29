@@ -395,9 +395,17 @@ assert(questions.filter((q) => q.domain === 'cards').length >= 24, '卡牌固定
     assert(knownIds.has(gid), `获取途径引用了不存在的武将：${gid}`);
     assert(typeof row.raw === 'string' && row.raw.trim(), `获取途径为空：${gid}`);
     assert(row.field === '经典获取方式' || row.field === '国战获取方式', `获取途径字段异常：${gid} ${row.field}`);
+    assert(!row.raw.includes('如意节'), `获取方式仍有 BWIKI 错字“如意节”：${gid}（应归一为如意结）`);
+    for (const offer of row.currentOffers || []) {
+      assert(['玉玺', '结'].includes(offer.family), `当期活动货币族异常：${gid} ${offer.family}`);
+      assert(offer.text && offer.validFrom && offer.validTo && offer.sourceId, `当期活动条目缺字段：${gid}`);
+      const source = acquisitionsSrc.current && acquisitionsSrc.current.sources && acquisitionsSrc.current.sources[offer.sourceId];
+      assert(source && source.url && source.label, `当期活动来源未登记：${gid} ${offer.sourceId}`);
+    }
   }
   assert(acquisitionsSrc.meta && acquisitionsSrc.meta.totalGenerals === generals.length, '获取途径的 general 总数与当前名册不一致');
   assert(acquisitionsSrc.meta.withAcquisition === Object.keys(rows).length, '获取途径覆盖数与实际条目不一致');
+  assert(acquisitionsSrc.current && acquisitionsSrc.current.offerCount === Object.values(rows).reduce((n, row) => n + (row.currentOffers || []).length, 0), '当期活动条目计数不一致');
 }
 
 const data = {

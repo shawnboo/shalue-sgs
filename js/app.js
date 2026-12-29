@@ -411,7 +411,7 @@
     visitorToken: '', visitorData: null, visitorError: '', visitorLoading: false,
     breakthroughPair: 'g158|g587',
     costCalc: {
-      baseYuanbaoPerRmb: 10, rechargeDiscount: 5, lampFace: 1000, lampDiscount: 3,
+      baseYuanbaoPerRmb: 100, rechargeMultiplier: 5, lampFace: 1000, lampDiscount: 3,
       ruyiPerLamp: 0.8, ruyiToTong: 1, tongToYuxi: 9,
       weeklyCount: 0, weeklyPrice: 12, weeklyYuanbao: 1200,
       monthlyCard: false, monthlyPrice: 28, monthlyYuanbao: 2800,
@@ -4190,6 +4190,7 @@
     </div>`;
   }
   const APP_RELEASE_LOG = [
+    { version: 'v6.13', date: '2026-12-29', title: '获取途径复核与倍率修正', items: ['复核当期活动：65 位 / 68 条价，新增 17 条、校正 4 条（界徐盛 +100同心结）；归一“如意节”错字', '计算器用充值倍率：1元 = 基础元宝 × 倍率；默认基础 100、倍率 5 → 500 元宝'] },
     { version: 'v6.12', date: '2026-12-29', title: '获取途径与价格计算器', items: ['BWIKI 获取方式 612/613 位（界曹休 16800元宝/8玉玺等）；更新工具自动同步', '充值 / 购灯 / 出结 / 玉玺等价换算与月度攒灯方案模拟；支持周卡、月卡、档位、地主豆、招财树等'] },
     { version: 'v6.11', date: '2026-12-28', title: '界限突破对照', items: ['工具页新增 90 组标准版 ↔ 界武将技能对照：修改 / 新增 / 移除', '技能改动逐字高亮；武将档案内嵌对应版本突破详情与工具入口'] },
     { version: 'v6.10', date: '2026-12-27', title: '访客记录与数据刷新', items: ['自托管 Docker 访客记录：IP / 时间 / 路径 / UA，管理员口令查看与 CSV 导出', '数据快照刷新至 2026-12-27（内容无变化，差异报告 hasChanges=false）；静态 GitHub Pages 不记录访客'] },
@@ -4333,6 +4334,15 @@
   function acquisitionFor(g) {
     return DATA.acquisitions && DATA.acquisitions.generals ? DATA.acquisitions.generals[g.id] || null : null;
   }
+  function acquisitionLiveOffers(row) {
+    const today = todayKey();
+    return (row.currentOffers || []).filter((o) => o.validFrom <= today && today <= o.validTo);
+  }
+  function acquisitionCurrencyFamily(part) {
+    if (/玉玺/.test(part)) return '玉玺';
+    if (/同心结|如意结/.test(part)) return '结';
+    return '';
+  }
   function renderAcquisitionPanel(g) {
     const acq = DATA.acquisitions || {};
     const row = acquisitionFor(g);
@@ -4341,11 +4351,27 @@
       const missing = (meta.missing || []).find((m) => m.id === g.id);
       return `<section class="acq-panel acq-missing" aria-label="获取途径"><div class="acq-title">${icon('compass', 17)} 获取途径与花费 <small>BWIKI 暂无独立字段</small></div><p class="acq-missing-text">${g.custom ? '这是你的自建武将，不在 BWIKI 已收录武将中。' : missing && missing.reason ? `暂未取到：${esc(missing.reason)}。不猜测价格。` : '暂无公开的获取方式记录。'}</p></section>`;
     }
-    const parts = row.raw.split(/\s*[/／]\s*/).filter(Boolean);
+    const live = acquisitionLiveOffers(row);
+    const baseParts = row.raw.split(/\s*[/／]\s*/).filter(Boolean);
+    const liveByFamily = new Map(live.map((o) => [o.family, o]));
+    const usedFamilies = new Set();
+    const parts = [];
+    for (const p of baseParts) {
+      const family = acquisitionCurrencyFamily(p);
+      const offer = family ? liveByFamily.get(family) : null;
+      if (!offer) { parts.push({ text: p, live: false }); continue; }
+      if (usedFamilies.has(family)) continue;
+      usedFamilies.add(family);
+      parts.push({ text: offer.text, live: true, offer });
+    }
+    for (const offer of live) if (!usedFamilies.has(offer.family)) parts.push({ text: offer.text, live: true, offer });
+    const changedFromWiki = parts.map((x) => x.text).join('/') !== row.raw;
+    const sourceRows = [...new Set(live.map((o) => o.sourceId))].map((id) => ({ id, ...(acq.current?.sources?.[id] || {}) })).filter((s) => s.url);
     const wikiUrl = `https://wiki.biligame.com/sgsol/${encodeURIComponent(row.wikiTitle || g.name)}`;
     return `<section class="acq-panel" aria-label="获取途径与花费">
       <div class="acq-head"><div class="acq-title">${icon('compass', 17)} 获取途径与花费 <small>BWIKI 获取方式原文</small></div><span class="acq-updated">抓取 ${esc(meta.fetchedAt || '')}${row.pageUpdatedAt ? ` · 页面更新 ${esc(row.pageUpdatedAt.slice(0, 10))}` : ''}${row.field === '国战获取方式' ? ' · 国战获取字段' : ''}</span></div>
-      <div class="acq-offers">${parts.map((p) => `<span class="acq-offer">${esc(p)}</span>`).join('')}</div>
+      <div class="acq-offers">${parts.map((p) => p.live ? `<span class="acq-offer is-live" title="当期活动 ${esc(p.offer.validFrom)} ~ ${esc(p.offer.validTo)} · ${esc(acq.current?.sources?.[p.offer.sourceId]?.label || '')}">${esc(p.text)}<em>当期</em></span>` : `<span class="acq-offer">${esc(p.text)}</span>`).join('')}</div>
+      ${live.length ? `<div class="acq-live-note">${icon('info', 13)} <span><b>当期活动价</b>（${[...new Set(live.map((o) => `${o.currency}至 ${o.validTo}`))].join('；')}）：${sourceRows.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)} ${icon('arrowUpRight', 11)}</a>`).join(' · ')}${changedFromWiki ? `<br><span class="acq-wiki-old">BWIKI 原记录：${esc(row.raw)}（已被当期价校正；标记“当期”的片段以活动为准）</span>` : ''}</span></div>` : ''}
       <div class="acq-actions"><a class="acq-source" href="${esc(wikiUrl)}" target="_blank" rel="noopener noreferrer">BWIKI 来源页 ${icon('arrowUpRight', 12)}</a><button type="button" class="quiet-btn acq-calc-link" data-action="open-cost-calculator">去道具价格计算器折算 ${icon('arrowRight', 13)}</button><span>以游戏内 / 当期官方公告为准；活动可能返场或改价</span></div>
     </section>`;
   }
@@ -4356,7 +4382,7 @@
   ];
   function defaultCostCalcState() {
     return {
-      baseYuanbaoPerRmb: 10, rechargeDiscount: 5, lampFace: 1000, lampDiscount: 3,
+      baseYuanbaoPerRmb: 100, rechargeMultiplier: 5, lampFace: 1000, lampDiscount: 3,
       ruyiPerLamp: 0.8, ruyiToTong: 1, tongToYuxi: 9,
       weeklyCount: 0, weeklyPrice: 12, weeklyYuanbao: 1200,
       monthlyCard: false, monthlyPrice: 28, monthlyYuanbao: 2800,
@@ -4368,13 +4394,15 @@
   }
   function costFmt(v, digits = 2) {
     if (v === null || v === undefined || !Number.isFinite(Number(v))) return '—';
-    return Number(v).toLocaleString('zh-CN', { maximumFractionDigits: digits });
+    // 避免 0.3 / 0.8 * 9 这类二进制小数显示成 3.374999… / 3.37；按展示精度四舍五入。
+    const factor = 10 ** digits;
+    const rounded = Math.round((Number(v) + Number.EPSILON) * factor) / factor;
+    return rounded.toLocaleString('zh-CN', { maximumFractionDigits: digits });
   }
   function costMoney(v) { return v === null || !Number.isFinite(Number(v)) ? '—' : `¥${costFmt(v, 2)}`; }
   function computeCostValues() {
     const c = state.costCalc;
-    const factor = c.rechargeDiscount > 0 ? c.rechargeDiscount / 10 : 0;
-    const yuanbaoPerRmb = factor > 0 ? c.baseYuanbaoPerRmb / factor : null;
+    const yuanbaoPerRmb = c.baseYuanbaoPerRmb * c.rechargeMultiplier;
     const lampYuanbao = c.lampFace * c.lampDiscount / 10;
     const lampRmb = yuanbaoPerRmb > 0 ? lampYuanbao / yuanbaoPerRmb : null;
     const ruyiRmb = lampRmb !== null && c.ruyiPerLamp > 0 ? lampRmb / c.ruyiPerLamp : null;
@@ -4421,7 +4449,7 @@
     const c = state.costCalc;
     const v = computeCostValues();
     return `<div class="cost-result-grid">
-      <article class="cost-result-card is-rate"><span>平均 1 元 → 元宝</span><b>${costFmt(v.yuanbaoPerRmb)} 元宝</b><small>基础 ${costFmt(c.baseYuanbaoPerRmb)} × 10 ÷ 折扣 ${costFmt(c.rechargeDiscount, 1)}</small></article>
+      <article class="cost-result-card is-rate"><span>平均 1 元 → 元宝</span><b>${costFmt(v.yuanbaoPerRmb)} 元宝</b><small>基础 ${costFmt(c.baseYuanbaoPerRmb)} × 倍率 ${costFmt(c.rechargeMultiplier, 2)}</small></article>
       <article class="cost-result-card"><span>1 盏祈福灯</span><b>${costFmt(v.lampYuanbao)} 元宝</b><small>≈ ${costMoney(v.lampRmb)} · 原价 ${costFmt(c.lampFace)} × ${costFmt(c.lampDiscount, 1)} 折</small></article>
       <article class="cost-result-card"><span>1 个如意结</span><b>${costMoney(v.ruyiRmb)}</b><small>≈ ${costFmt(v.ruyiRmb !== null && v.yuanbaoPerRmb ? v.ruyiRmb * v.yuanbaoPerRmb : null)} 元宝 · 每灯出结 ${costFmt(c.ruyiPerLamp)}</small></article>
       <article class="cost-result-card"><span>1 个同心结</span><b>${costMoney(v.tongRmb)}</b><small>1 如意结 = ${costFmt(c.ruyiToTong)} 同心结</small></article>
@@ -4455,10 +4483,10 @@
     const c = state.costCalc;
     const tiers = COST_TIERS.map((t, i) => `<label class="calc-tier"><span>${t.price} 元档<small>${t.yuanbao} 元宝</small></span><span><input type="number" min="0" step="1" inputmode="numeric" data-cost="tier${i}" value="${esc(c.tierCounts[i])}" aria-label="${t.price}元档充值次数"><i>次</i></span></label>`).join('');
     return `<section class="tool-section cost-calculator" id="costCalculator" aria-labelledby="costCalculatorTitle">
-      <div class="section-head"><span class="kicker">RESOURCE VALUE LAB · 道具价值与攒灯模拟</span><h2 id="costCalculatorTitle">充值和祈福，到底值多少钱？ <small>所有参数可改 · 默认只是演示</small></h2><p>第一块用你输入的充值折扣、购灯折扣、出结率、结→玉玺比例，反推 <strong>1 盏祈福灯 / 1 个如意结 / 1 个同心结 / 1 个传世玉玺</strong> 的等价元宝与人民币。第二块把这些参数和一整套月度充值、地主豆、招财树、活动产出组合起来，看本月能攒多少灯、离目标还差多少。所有结果只是线性预算模拟，不是官方定价、期货价值或消费建议。</p></div>
+      <div class="section-head"><span class="kicker">RESOURCE VALUE LAB · 道具价值与攒灯模拟</span><h2 id="costCalculatorTitle">充值和祈福，到底值多少钱？ <small>所有参数可改 · 默认只是演示</small></h2><p>第一块用你输入的充值倍率、购灯折扣、出结率、结→玉玺比例，反推 <strong>1 盏祈福灯 / 1 个如意结 / 1 个同心结 / 1 个传世玉玺</strong> 的等价元宝与人民币。第二块把这些参数和一整套月度充值、地主豆、招财树、活动产出组合起来，看本月能攒多少灯、离目标还差多少。所有结果只是线性预算模拟，不是官方定价、期货价值或消费建议。</p></div>
       <div class="cost-block">
         <div class="cost-block-title"><h3>① 单价与等价换算</h3><button type="button" class="quiet-btn" data-action="reset-cost-calc">${icon('rotate', 13)} 恢复默认示例</button></div>
-        <div class="cost-input-grid">${calcField('基础充值：1元 = ? 元宝', 'baseYuanbaoPerRmb', '元宝', '1')}${calcField('充值折扣（折，5=5折）', 'rechargeDiscount', '折', '0.1')}${calcField('祈福灯原价（元宝/盏）', 'lampFace', '元宝', '1')}${calcField('购灯折扣（折）', 'lampDiscount', '折', '0.1')}${calcField('平均每盏灯出如意结', 'ruyiPerLamp', '个', '0.01')}${calcField('1 如意结 = ? 同心结', 'ruyiToTong', '个', '0.01')}${calcField('? 同心结 = 1 传世玉玺', 'tongToYuxi', '个', '1')}</div>
+        <div class="cost-input-grid">${calcField('基础充值：1元 = ? 元宝', 'baseYuanbaoPerRmb', '元宝', '1')}${calcField('充值倍率（1=原价，5=5倍）', 'rechargeMultiplier', '倍', '0.1')}${calcField('祈福灯原价（元宝/盏）', 'lampFace', '元宝', '1')}${calcField('购灯折扣（折）', 'lampDiscount', '折', '0.1')}${calcField('平均每盏灯出如意结', 'ruyiPerLamp', '个', '0.01')}${calcField('1 如意结 = ? 同心结', 'ruyiToTong', '个', '0.01')}${calcField('? 同心结 = 1 传世玉玺', 'tongToYuxi', '个', '1')}</div>
         <div class="cost-custom-row"><label class="calc-text-field"><span>其他道具名称</span><input type="text" maxlength="30" data-cost="customName" value="${esc(c.customName)}"></label>${calcField('总花费（人民币）', 'customTotalCny', '元', '0.01')}${calcField('总数量', 'customQty', '个', '1')}</div>
         <div id="costResults" class="cost-results">${renderCostResults()}</div>
       </div>
@@ -4471,7 +4499,7 @@
         </div>
         <div id="planResults" class="plan-results" aria-live="polite">${renderPlanResults()}</div>
       </div>
-      <div class="cost-disclaimer">${icon('info', 14)} 计算口径：充值折扣 5 折 → 平均 1 元 = 基础元宝 × 10 ÷ 5；1 盏灯成本 = 原价 × 购灯折扣 ÷ 10；1 如意结 = 灯成本 ÷ 每灯出结率；同心结按比例换算；1 玉玺 = 同心结成本 × 同心结数。出结率、到账元宝、活动产出都可能波动，结果取理论平均值；实际兑换按游戏内整数与限购规则。请理性消费。</div>
+      <div class="cost-disclaimer">${icon('info', 14)} 计算口径：1 元 = 基础元宝 × 充值倍率（例：基础 100、倍率 5 → 1 元 = 500 元宝）；1 盏灯成本 = 原价 × 购灯折扣 ÷ 10；1 如意结 = 灯成本 ÷ 每灯出结率；同心结按比例换算；1 玉玺 = 同心结成本 × 同心结数。出结率、到账元宝、活动产出都可能波动，结果取理论平均值；实际兑换按游戏内整数与限购规则。请理性消费。</div>
     </section>`;
   }
   function updateCostCalculatorResults() {
