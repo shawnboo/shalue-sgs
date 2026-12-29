@@ -413,11 +413,11 @@
     costCalc: {
       baseYuanbaoPerRmb: 100, rechargeMultiplier: 5, lampFace: 1000, lampDiscount: 3,
       ruyiPerLamp: 0.8, ruyiToTong: 1, tongToYuxi: 9,
-      weeklyCount: 0, weeklyPrice: 12, weeklyYuanbao: 1200,
-      monthlyCard: false, monthlyPrice: 28, monthlyYuanbao: 2800,
-      tierCounts: [0, 0, 0, 0, 0, 0], extraYuanbao: 0,
-      landlordBeans: 0, beansPerLamp: 2500, beanLampCap: 28,
-      treeDays: 0, treeLampsPerDay: 0, otherLamps: 0, targetLamps: 100,
+      weeklyCount: 0, weeklyPrice: 12, weeklyYuanbao: 1200, weeklyMultiplier: 5,
+      monthlyCard: false, monthlyPrice: 30, monthlyYuanbao: 3000, monthlyMultiplier: 6,
+      tierCounts: [0, 0, 0, 0, 0, 0], tierMultipliers: [1, 1, 1, 1, 1, 1], extraYuanbao: 0,
+      landlordBeans: 0, beansPerLamp: 2500, beanLampCap: 30,
+      treeDays: 0, treeYuanbaoPerDay: 120, otherLamps: 0, targetLamps: 100,
       customName: '自定义道具', customTotalCny: 0, customQty: 0
     }
   };
@@ -4190,6 +4190,7 @@
     </div>`;
   }
   const APP_RELEASE_LOG = [
+    { version: 'v6.14', date: '2026-12-29', title: '月度攒灯倍率模型', items: ['周卡 1200×倍率5；月卡30元/3000×倍率6；6个充值档位各加倍数（默认1）', '招财树改为平均每天元宝数（默认120），与全部充值元宝统一买灯；地主豆上限默认30盏'] },
     { version: 'v6.13', date: '2026-12-29', title: '获取途径复核与倍率修正', items: ['复核当期活动：65 位 / 68 条价，新增 17 条、校正 4 条（界徐盛 +100同心结）；归一“如意节”错字', '计算器用充值倍率：1元 = 基础元宝 × 倍率；默认基础 100、倍率 5 → 500 元宝'] },
     { version: 'v6.12', date: '2026-12-29', title: '获取途径与价格计算器', items: ['BWIKI 获取方式 612/613 位（界曹休 16800元宝/8玉玺等）；更新工具自动同步', '充值 / 购灯 / 出结 / 玉玺等价换算与月度攒灯方案模拟；支持周卡、月卡、档位、地主豆、招财树等'] },
     { version: 'v6.11', date: '2026-12-28', title: '界限突破对照', items: ['工具页新增 90 组标准版 ↔ 界武将技能对照：修改 / 新增 / 移除', '技能改动逐字高亮；武将档案内嵌对应版本突破详情与工具入口'] },
@@ -4384,11 +4385,11 @@
     return {
       baseYuanbaoPerRmb: 100, rechargeMultiplier: 5, lampFace: 1000, lampDiscount: 3,
       ruyiPerLamp: 0.8, ruyiToTong: 1, tongToYuxi: 9,
-      weeklyCount: 0, weeklyPrice: 12, weeklyYuanbao: 1200,
-      monthlyCard: false, monthlyPrice: 28, monthlyYuanbao: 2800,
-      tierCounts: [0, 0, 0, 0, 0, 0], extraYuanbao: 0,
-      landlordBeans: 0, beansPerLamp: 2500, beanLampCap: 28,
-      treeDays: 0, treeLampsPerDay: 0, otherLamps: 0, targetLamps: 100,
+      weeklyCount: 0, weeklyPrice: 12, weeklyYuanbao: 1200, weeklyMultiplier: 5,
+      monthlyCard: false, monthlyPrice: 30, monthlyYuanbao: 3000, monthlyMultiplier: 6,
+      tierCounts: [0, 0, 0, 0, 0, 0], tierMultipliers: [1, 1, 1, 1, 1, 1], extraYuanbao: 0,
+      landlordBeans: 0, beansPerLamp: 2500, beanLampCap: 30,
+      treeDays: 0, treeYuanbaoPerDay: 120, otherLamps: 0, targetLamps: 100,
       customName: '自定义道具', customTotalCny: 0, customQty: 0
     };
   }
@@ -4418,32 +4419,44 @@
   function computePlanValues() {
     const c = state.costCalc;
     const rates = computeCostValues();
-    const tierRows = COST_TIERS.map((tier, i) => ({ ...tier, count: Math.max(0, Math.floor(c.tierCounts[i] || 0)), cost: tier.price * Math.max(0, Math.floor(c.tierCounts[i] || 0)), yb: tier.yuanbao * Math.max(0, Math.floor(c.tierCounts[i] || 0)) }));
+    const tierRows = COST_TIERS.map((tier, i) => {
+      const count = Math.max(0, Math.floor(c.tierCounts[i] || 0));
+      const multiplier = Math.max(0, Number(c.tierMultipliers[i]) || 0);
+      return { ...tier, count, multiplier, ybPer: tier.yuanbao * multiplier, cost: tier.price * count, yb: tier.yuanbao * multiplier * count };
+    });
     const weeklyCount = Math.max(0, Math.floor(c.weeklyCount || 0));
     const weeklyCost = weeklyCount * Math.max(0, c.weeklyPrice);
-    const weeklyYuanbao = weeklyCount * Math.max(0, c.weeklyYuanbao);
+    const weeklyYuanbaoBase = Math.max(0, c.weeklyYuanbao);
+    const weeklyMultiplier = Math.max(0, c.weeklyMultiplier || 0);
+    const weeklyPerCard = weeklyYuanbaoBase * weeklyMultiplier;
+    const weeklyYuanbao = weeklyCount * weeklyPerCard;
     const monthlyCost = c.monthlyCard ? Math.max(0, c.monthlyPrice) : 0;
-    const monthlyYuanbao = c.monthlyCard ? Math.max(0, c.monthlyYuanbao) : 0;
+    const monthlyYuanbaoBase = Math.max(0, c.monthlyYuanbao);
+    const monthlyMultiplier = Math.max(0, c.monthlyMultiplier || 0);
+    const monthlyPerCard = monthlyYuanbaoBase * monthlyMultiplier;
+    const monthlyYuanbao = c.monthlyCard ? monthlyPerCard : 0;
     const tiersCost = tierRows.reduce((n, row) => n + row.cost, 0);
     const tiersYuanbao = tierRows.reduce((n, row) => n + row.yb, 0);
     const totalRmb = weeklyCost + monthlyCost + tiersCost;
     const extraYuanbao = Math.max(0, c.extraYuanbao);
-    const paidYuanbao = weeklyYuanbao + monthlyYuanbao + tiersYuanbao + extraYuanbao;
-    const lampsByYuanbao = rates.lampYuanbao > 0 ? Math.floor(paidYuanbao / rates.lampYuanbao) : 0;
-    const leftoverYuanbao = rates.lampYuanbao > 0 ? paidYuanbao - lampsByYuanbao * rates.lampYuanbao : paidYuanbao;
+    const rechargeYuanbao = weeklyYuanbao + monthlyYuanbao + tiersYuanbao + extraYuanbao;
+    const treeDays = Math.max(0, c.treeDays || 0);
+    const treeYuanbaoPerDay = Math.max(0, c.treeYuanbaoPerDay || 0);
+    const treeYuanbao = treeDays * treeYuanbaoPerDay;
+    const totalYuanbao = rechargeYuanbao + treeYuanbao;
+    const lampsByYuanbao = rates.lampYuanbao > 0 ? Math.floor(totalYuanbao / rates.lampYuanbao) : 0;
+    const leftoverYuanbao = rates.lampYuanbao > 0 ? totalYuanbao - lampsByYuanbao * rates.lampYuanbao : totalYuanbao;
     const beans = Math.max(0, Math.floor(c.landlordBeans || 0));
     const perLamp = Math.max(1, c.beansPerLamp || 0);
     const beanCap = Math.max(0, Math.floor(c.beanLampCap || 0));
     const beanLamps = Math.min(Math.floor(beans / perLamp), beanCap);
-    const treeLampsRaw = Math.max(0, c.treeDays) * Math.max(0, c.treeLampsPerDay);
-    const treeLamps = Math.floor(treeLampsRaw);
     const otherLamps = Math.max(0, Math.floor(c.otherLamps || 0));
-    const totalLamps = lampsByYuanbao + beanLamps + treeLamps + otherLamps;
+    const totalLamps = lampsByYuanbao + beanLamps + otherLamps;
     const target = Math.max(0, Math.floor(c.targetLamps || 0));
     const gap = Math.max(0, target - totalLamps);
     const extraYuanbaoNeed = gap > 0 && rates.lampYuanbao > 0 ? Math.max(0, gap * rates.lampYuanbao - leftoverYuanbao) : 0;
     const extraRmbNeed = rates.yuanbaoPerRmb > 0 ? extraYuanbaoNeed / rates.yuanbaoPerRmb : null;
-    return { rates, tierRows, weeklyCount, weeklyCost, weeklyYuanbao, monthlyCost, monthlyYuanbao, tiersCost, tiersYuanbao, totalRmb, extraYuanbao, paidYuanbao, lampsByYuanbao, leftoverYuanbao, beans, perLamp, beanCap, beanLamps, treeLampsRaw, treeLamps, otherLamps, totalLamps, target, gap, extraYuanbaoNeed, extraRmbNeed, averageRmb: totalLamps > 0 ? totalRmb / totalLamps : null };
+    return { rates, tierRows, weeklyCount, weeklyCost, weeklyYuanbaoBase, weeklyMultiplier, weeklyPerCard, weeklyYuanbao, monthlyCost, monthlyYuanbaoBase, monthlyMultiplier, monthlyPerCard, monthlyYuanbao, tiersCost, tiersYuanbao, totalRmb, extraYuanbao, rechargeYuanbao, treeDays, treeYuanbaoPerDay, treeYuanbao, totalYuanbao, lampsByYuanbao, leftoverYuanbao, beans, perLamp, beanCap, beanLamps, otherLamps, totalLamps, target, gap, extraYuanbaoNeed, extraRmbNeed, averageRmb: totalLamps > 0 ? totalRmb / totalLamps : null };
   }
   function renderCostResults() {
     const c = state.costCalc;
@@ -4461,29 +4474,35 @@
   function renderPlanResults() {
     const p = computePlanValues();
     const reached = p.totalLamps >= p.target;
-    const tierBreakdown = p.tierRows.filter((r) => r.count > 0).map((r) => `${r.price}元档×${r.count}`).join('、') || '未充直购档位';
+    const tierBreakdown = p.tierRows.filter((r) => r.count > 0).map((r) => `${r.price}元档×${r.count}次×${costFmt(r.multiplier)}倍`).join('、') || '未充直购档位';
+    const weeklyText = p.weeklyCount ? `周卡 ${p.weeklyCount} 张（每张 ${costFmt(p.weeklyYuanbaoBase)}×${costFmt(p.weeklyMultiplier)}=${costFmt(p.weeklyPerCard)}元宝 → ${costFmt(p.weeklyYuanbao)}元宝）` : '周卡 0 张';
+    const monthlyText = p.monthlyCost ? `月卡（${costFmt(p.monthlyYuanbaoBase)}×${costFmt(p.monthlyMultiplier)}=${costFmt(p.monthlyPerCard)}元宝 → ${costFmt(p.monthlyYuanbao)}元宝）` : '月卡不充';
+    const tierText = p.tierRows.filter((r) => r.count > 0).map((r) => `${r.price}元档×${r.count}次×${costFmt(r.multiplier)}倍 = ${costFmt(r.yb)}元宝`).join('；') || '档位不充';
+    const lampDiscountLabel = costFmt(state.costCalc.lampDiscount, 1);
     return `<div class="plan-result-headline ${reached ? 'is-met' : ''}"><span>预计本月可攒</span><b>${p.totalLamps} 盏祈福灯</b><em>目标 ${p.target} 盏 · ${reached ? `已达标，超出 ${p.totalLamps - p.target} 盏` : `还差 ${p.gap} 盏`}</em></div>
       <div class="plan-result-grid">
         <div><span>本月实付现金</span><b>${costMoney(p.totalRmb)}</b><small>周卡 ${p.weeklyCount} 张 ${costMoney(p.weeklyCost)} · 月卡 ${p.monthlyCost ? costMoney(p.monthlyCost) : '未充'} · 档位 ${costMoney(p.tiersCost)}</small></div>
-        <div><span>充值元宝池</span><b>${costFmt(p.paidYuanbao)}</b><small>合计可买 ${p.lampsByYuanbao} 盏，余 ${costFmt(p.leftoverYuanbao)} 元宝</small></div>
-        <div><span>其他途径</span><b>${p.beanLamps + p.treeLamps + p.otherLamps} 盏</b><small>地主豆 ${p.beanLamps} · 招财树 ${p.treeLamps} · 其他 ${p.otherLamps}</small></div>
+        <div><span>全部可用于买灯的元宝</span><b>${costFmt(p.totalYuanbao)}</b><small>充值 / 已有 ${costFmt(p.rechargeYuanbao)} + 招财树 ${costFmt(p.treeYuanbao)} · 可买 ${p.lampsByYuanbao} 盏，余 ${costFmt(p.leftoverYuanbao)} 元宝</small></div>
+        <div><span>其他途径灯</span><b>${p.beanLamps + p.otherLamps} 盏</b><small>地主豆 ${p.beanLamps} · 其他免费 / 活动 ${p.otherLamps} · 招财树已进元宝池</small></div>
         <div><span>综合平均</span><b>${costMoney(p.averageRmb)} / 盏</b><small>${p.totalLamps ? '总实付 ÷ 总祈福灯' : '暂无祈福灯，无法计算'}</small></div>
       </div>
       <ul class="plan-breakdown">
-        <li><b>充值细节：</b>周卡 ${p.weeklyCount} 张（${costFmt(p.weeklyYuanbao)} 元宝）+ 月卡 ${p.monthlyCost ? `${costFmt(p.monthlyYuanbao)} 元宝` : '不充'} + 档位 ${esc(tierBreakdown)} + 其他已有元宝 ${costFmt(p.extraYuanbao)} → <strong>${costFmt(p.paidYuanbao)} 元宝</strong>；每盏灯 ${costFmt(p.rates.lampYuanbao)} 元宝，可买 <b>${p.lampsByYuanbao}</b> 盏，余 ${costFmt(p.leftoverYuanbao)} 元宝。</li>
-        <li><b>其他来源：</b>地主豆 ${p.beans} ÷ ${costFmt(p.perLamp)} = ${Math.floor(p.beans / p.perLamp)} 盏，受上限 ${p.beanCap} 限制实际 <b>${p.beanLamps}</b> 盏；招财树 ${costFmt(state.costCalc.treeDays)} 天 × ${costFmt(state.costCalc.treeLampsPerDay)} = <b>${p.treeLamps}</b> 盏；其他免费 / 活动 <b>${p.otherLamps}</b> 盏。</li>
+        <li><b>充值细节：</b>${weeklyText}；${monthlyText}；${tierText}；其他已有元宝 ${costFmt(p.extraYuanbao)}元宝 → 充值合计 <strong>${costFmt(p.rechargeYuanbao)}元宝</strong>。</li>
+        <li><b>招财树：</b>${costFmt(p.treeDays)} 天 × ${costFmt(p.treeYuanbaoPerDay)} 元宝/天 = <strong>${costFmt(p.treeYuanbao)}元宝</strong>；<strong>并入元宝池</strong>，不直接记成灯。</li>
+        <li><b>全部元宝买灯：</b>${costFmt(p.rechargeYuanbao)} + ${costFmt(p.treeYuanbao)} = <strong>${costFmt(p.totalYuanbao)}元宝</strong>；全部按上方购灯折扣（${lampDiscountLabel} 折，${costFmt(p.rates.lampYuanbao)}元宝/盏）→ <b>${p.lampsByYuanbao}</b> 盏，余 ${costFmt(p.leftoverYuanbao)}元宝。</li>
+        <li><b>其他来源：</b>地主豆 ${costFmt(p.beans)} ÷ ${costFmt(p.perLamp)} = ${Math.floor(p.beans / p.perLamp)} 盏，受本月上限 ${p.beanCap} 盏限制实际 <b>${p.beanLamps}</b> 盏；其他免费 / 活动 <b>${p.otherLamps}</b> 盏。</li>
       </ul>
       <p class="plan-verdict">${reached ? `以填写的付出组合已达标；可少换 ${p.totalLamps - p.target} 盏或多攒余量。` : `还差 ${p.gap} 盏：按当前充值效率约需追加 <b>${costMoney(p.extraRmbNeed)}</b>（≈ ${costFmt(p.extraYuanbaoNeed)} 元宝，已抵扣余 ${costFmt(p.leftoverYuanbao)} 元宝）。`}</p>
-      <p class="plan-note">模型只做加减乘除：不把“未抽中”的概率当成确定收益；祈愿台 / 翻翻乐等概率途径的保底随当期活动变化，请用下方或自定义字段自行填入，计算结果仅为预算模拟。</p>`;
+      <p class="plan-note">所有元宝（充值 / 已有 / 招财树）全部用于按上方购灯折扣买灯（默认 3 折），不另留元宝。模型只做加减乘除：不把“未抽中”的概率当成确定收益；祈愿台 / 翻翻乐等概率途径的保底随当期活动变化，计算结果仅为预算模拟。</p>`;
   }
   function calcField(label, key, unit = '', step = 'any') {
     return `<label class="calc-field"><span>${label}</span><span class="calc-input"><input type="number" min="0" step="${step}" inputmode="decimal" data-cost="${key}" value="${esc(state.costCalc[key])}">${unit ? `<i>${unit}</i>` : ''}</span></label>`;
   }
   function renderCostCalculator() {
     const c = state.costCalc;
-    const tiers = COST_TIERS.map((t, i) => `<label class="calc-tier"><span>${t.price} 元档<small>${t.yuanbao} 元宝</small></span><span><input type="number" min="0" step="1" inputmode="numeric" data-cost="tier${i}" value="${esc(c.tierCounts[i])}" aria-label="${t.price}元档充值次数"><i>次</i></span></label>`).join('');
+    const tiers = COST_TIERS.map((t, i) => `<div class="calc-tier"><span>${t.price} 元档<small>${t.yuanbao} 元宝</small></span><span class="calc-tier-inputs"><input type="number" min="0" step="1" inputmode="numeric" data-cost="tier${i}" value="${esc(c.tierCounts[i])}" aria-label="${t.price}元档充值次数"><i>次</i><input type="number" min="0" step="0.1" inputmode="decimal" data-cost="tierMult${i}" value="${esc(c.tierMultipliers[i])}" aria-label="${t.price}元档元宝倍数"><i>倍</i></span></div>`).join('');
     return `<section class="tool-section cost-calculator" id="costCalculator" aria-labelledby="costCalculatorTitle">
-      <div class="section-head"><span class="kicker">RESOURCE VALUE LAB · 道具价值与攒灯模拟</span><h2 id="costCalculatorTitle">充值和祈福，到底值多少钱？ <small>所有参数可改 · 默认只是演示</small></h2><p>第一块用你输入的充值倍率、购灯折扣、出结率、结→玉玺比例，反推 <strong>1 盏祈福灯 / 1 个如意结 / 1 个同心结 / 1 个传世玉玺</strong> 的等价元宝与人民币。第二块把这些参数和一整套月度充值、地主豆、招财树、活动产出组合起来，看本月能攒多少灯、离目标还差多少。所有结果只是线性预算模拟，不是官方定价、期货价值或消费建议。</p></div>
+      <div class="section-head"><span class="kicker">RESOURCE VALUE LAB · 道具价值与攒灯模拟</span><h2 id="costCalculatorTitle">充值和祈福，到底值多少钱？ <small>所有参数可改 · 默认只是演示</small></h2><p>第一块用你输入的充值倍率、购灯折扣、出结率、结→玉玺比例，反推 <strong>1 盏祈福灯 / 1 个如意结 / 1 个同心结 / 1 个传世玉玺</strong> 的等价元宝与人民币。第二块把周卡 / 月卡 / 充值档位各自的元宝倍率、地主豆、招财树元宝与活动产出组合起来；<strong>所有元宝（含招财树）全部用于购买上方折扣的祈福灯（默认3折）</strong>，看本月能攒多少灯、离目标还差多少。所有结果只是线性预算模拟，不是官方定价、期货价值或消费建议。</p></div>
       <div class="cost-block">
         <div class="cost-block-title"><h3>① 单价与等价换算</h3><button type="button" class="quiet-btn" data-action="reset-cost-calc">${icon('rotate', 13)} 恢复默认示例</button></div>
         <div class="cost-input-grid">${calcField('基础充值：1元 = ? 元宝', 'baseYuanbaoPerRmb', '元宝', '1')}${calcField('充值倍率（1=原价，5=5倍）', 'rechargeMultiplier', '倍', '0.1')}${calcField('祈福灯原价（元宝/盏）', 'lampFace', '元宝', '1')}${calcField('购灯折扣（折）', 'lampDiscount', '折', '0.1')}${calcField('平均每盏灯出如意结', 'ruyiPerLamp', '个', '0.01')}${calcField('1 如意结 = ? 同心结', 'ruyiToTong', '个', '0.01')}${calcField('? 同心结 = 1 传世玉玺', 'tongToYuxi', '个', '1')}</div>
@@ -4492,10 +4511,10 @@
       </div>
       <div class="cost-block plan-block"><div class="cost-block-title"><h3>② 月度攒灯方案模拟</h3><span>填写充值 + 其他途径 → 看结果</span></div>
         <div class="plan-fields">
-          <fieldset><legend>充值：周卡 / 月卡</legend><div class="calc-field-grid">${calcField('周卡张数', 'weeklyCount', '张', '1')}${calcField('周卡单价', 'weeklyPrice', '元', '0.01')}${calcField('每张周卡元宝', 'weeklyYuanbao', '元宝', '1')}${calcField('月卡单价', 'monthlyPrice', '元', '0.01')}${calcField('月卡元宝', 'monthlyYuanbao', '元宝', '1')}<label class="calc-check"><input type="checkbox" data-cost="monthlyCard" ${c.monthlyCard ? 'checked' : ''}><span>本月充月卡</span></label></div></fieldset>
-          <fieldset><legend>元宝充值档位（各充几次）</legend><div class="calc-tier-grid">${tiers}</div>${calcField('其他已有 / 额外元宝', 'extraYuanbao', '元宝', '1')}<p class="fieldset-note">档位按标称到账；周卡 / 月卡按你填的“到账元宝”。渠道折扣回到上方第一块单独看等价。</p></fieldset>
-          <fieldset><legend>其他获取途径</legend><div class="calc-field-grid">${calcField('地主豆总数', 'landlordBeans', '豆', '1')}${calcField('每 ? 豆 = 1 灯', 'beansPerLamp', '豆', '1')}${calcField('本月地主豆兑换上限', 'beanLampCap', '盏', '1')}${calcField('摇招财树天数', 'treeDays', '天', '1')}${calcField('招财树平均每天产灯', 'treeLampsPerDay', '盏/天', '0.01')}${calcField('其他免费 / 活动灯', 'otherLamps', '盏', '1')}</div></fieldset>
-          <fieldset><legend>目标</legend>${calcField('想攒多少盏祈福灯', 'targetLamps', '盏', '1')}<p class="fieldset-note">“充哪个档位几次”“地主豆打够多少”“是否每天摇树”等都在上面作为输入。缺省值 0 表示不考虑该途径，不是官方假设。</p></fieldset>
+          <fieldset><legend>充值：周卡 / 月卡（基础元宝 × 倍率）</legend><div class="calc-field-grid">${calcField('周卡张数', 'weeklyCount', '张', '1')}${calcField('周卡单价', 'weeklyPrice', '元', '0.01')}${calcField('每张周卡元宝', 'weeklyYuanbao', '元宝', '1')}${calcField('周卡倍率', 'weeklyMultiplier', '倍', '0.1')}${calcField('月卡单价', 'monthlyPrice', '元', '0.01')}${calcField('月卡元宝', 'monthlyYuanbao', '元宝', '1')}${calcField('月卡倍率', 'monthlyMultiplier', '倍', '0.1')}<label class="calc-check"><input type="checkbox" data-cost="monthlyCard" ${c.monthlyCard ? 'checked' : ''}><span>本月充月卡</span></label></div><p class="fieldset-note">例：周卡每张 1,200 × 倍率 5 = 6,000元宝；月卡 3,000 × 倍率 6 = 18,000元宝；未充月卡时月卡不产出元宝。</p></fieldset>
+          <fieldset><legend>元宝充值档位（次数 × 倍数）</legend><div class="calc-tier-grid">${tiers}</div>${calcField('其他已有 / 额外元宝', 'extraYuanbao', '元宝', '1')}<p class="fieldset-note">每个档位到账 = 标称元宝 × 该档倍数；档位金额为 6/30/60/128/328/648 元。所有到账元宝全部进入灯池买灯。</p></fieldset>
+          <fieldset><legend>其他获取途径</legend><div class="calc-field-grid">${calcField('地主豆总数', 'landlordBeans', '豆', '1')}${calcField('每 ? 豆 = 1 灯', 'beansPerLamp', '豆', '1')}${calcField('本月地主豆兑换上限灯数', 'beanLampCap', '盏', '1')}${calcField('摇招财树天数', 'treeDays', '天', '1')}${calcField('招财树平均每天元宝数', 'treeYuanbaoPerDay', '元宝/天', '0.01')}${calcField('其他免费 / 活动灯', 'otherLamps', '盏', '1')}</div><p class="fieldset-note">招财树按“天数 × 每天元宝数”产出元宝，全部并入灯池买灯，不再直接记为灯。</p></fieldset>
+          <fieldset><legend>目标与口径</legend>${calcField('想攒多少盏祈福灯', 'targetLamps', '盏', '1')}<p class="fieldset-note">所有元宝（充值 / 已有 / 招财树）全部用于购买上方购灯折扣的灯（默认 3 折 = 300元宝/盏）。地主豆仍按兑灯数计入；缺省值 0 表示不考虑该途径。</p></fieldset>
         </div>
         <div id="planResults" class="plan-results" aria-live="polite">${renderPlanResults()}</div>
       </div>
@@ -5025,7 +5044,10 @@
     if (!(target instanceof HTMLInputElement)) return;
     if (target.dataset.cost) {
       const key = target.dataset.cost;
-      if (/^tier\d+$/.test(key)) {
+      if (/^tierMult\d+$/.test(key)) {
+        const i = Number(key.slice(8));
+        if (Number.isInteger(i) && i >= 0 && i < state.costCalc.tierMultipliers.length) state.costCalc.tierMultipliers[i] = Math.max(0, Number(target.value) || 0);
+      } else if (/^tier\d+$/.test(key)) {
         const i = Number(key.slice(4));
         if (Number.isInteger(i) && i >= 0 && i < state.costCalc.tierCounts.length) state.costCalc.tierCounts[i] = Math.max(0, Math.floor(Number(target.value) || 0));
       } else if (key === 'monthlyCard') {
