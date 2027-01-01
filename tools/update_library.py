@@ -432,6 +432,16 @@ def main(argv=None) -> int:
             new_count += 1
         out.append(g)
 
+    # 2027-01-01 元旦新将：BWIKI 页面尚未更新上线日期（或还未建页），
+    # 官方 1.1–1.9 元旦公告明确 2027-01-01 上线；仅在官方配置完全没有日期时补正。
+    # 之后若 BWIKI / 官方配置提供了日期，则以那边的真实日期为准（不覆盖非空日期）。
+    release_date_overrides = {"族诸葛果": "2027-01-01", "谋孟获": "2027-01-01", "界辛宪英": "2027-01-01"}
+    for g in out:
+        override = release_date_overrides.get(g["name"])
+        if override and not g.get("releaseDate"):
+            g["releaseDate"] = override
+            g["year"] = int(override[:4])
+
     # 排序：已知年份 / 日期升序；未知上线的“经典旧将”放最前（year=0）。
     out.sort(key=lambda g: (int(g.get("year") or 0), str(g.get("releaseDate") or ""), g["name"]))
     for i, g in enumerate(out, 1):

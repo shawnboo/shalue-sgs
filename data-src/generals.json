@@ -1,16 +1,16 @@
 {
   "meta": {
-    "count": 613,
-    "skillCount": 1246,
-    "uniqueSkillCount": 1048,
+    "count": 616,
+    "skillCount": 1252,
+    "uniqueSkillCount": 1052,
     "skinImageCount": 857,
     "withSkins": 319,
     "dateFrom": "2013-05-31",
-    "dateTo": "2026-12-19",
-    "updatedAt": "2026-12-29",
+    "dateTo": "2027-01-01",
+    "updatedAt": "2027-01-01",
     "libraryTitle": "全量已上线武将",
     "sourceNote": "名册与技能原文取自三国杀OL公开静态配置 character.sgs / cha_spell.sgs（更新当天核对，入口与 olziyuan.hmty.top 资源站所用官方地址一致）；经典原画来自同站官方静态资源；称号 / 经典定位 / 画师 / 小传 / 台词优先沿用既有 BWIKI 缓存，新增旧将缓存有则补、无则留空。",
-    "scopeNote": "范围：三国杀OL已启用（GeneralEnable=1 或上线日期）且有品质的全部主版本武将，共 613 位；同一显示名的国战 / 1v1 / 3v3 等模式版本只保留一个主版本（已有 396 位保持原版本，避免重复）；含 2017 年以前的经典旧将。上线日期未知的经典旧将 year=0，在“经典旧将”分组显示。",
+    "scopeNote": "范围：三国杀OL已启用（GeneralEnable=1 或上线日期）且有品质的全部主版本武将，共 616 位；同一显示名的国战 / 1v1 / 3v3 等模式版本只保留一个主版本（已有 396 位保持原版本，避免重复）；含 2017 年以前的经典旧将。上线日期未知的经典旧将 year=0，在“经典旧将”分组显示。",
     "excluded": [
       {
         "name": "步度根",
@@ -139,32 +139,36 @@
         "reason": "OL 主配置尚未启用 / BWIKI 标为测试中或不会上线"
       }
     ],
-    "skillReferenceUpdatedAt": "2026-12-29",
+    "skillReferenceUpdatedAt": "2027-01-01",
     "skillReferenceNote": "技能原文中的 {0} 等运行时占位符已按官方公告 / BWIKI 当前正式描述修复为可读文本；富文本标签剥离后留下的引号 / 括号内空格、标点前空格、中英文混用引号与三条混合括号已统一为中文排版，缺失的技能名引号已补回（语义不变）；技能对象新增 references：来自官方 cha_spell 配置的 font href / m 字段与引号技能名，引用解释采用同一份官方原文（经典技能也保留），仅作离线速查，不代表官方裁定。",
-    "skillReferenceCount": 198,
-    "withSkillReferences": 136,
-    "skillVariantUpdatedAt": "2026-12-29",
+    "skillReferenceCount": 199,
+    "withSkillReferences": 137,
+    "skillVariantUpdatedAt": "2027-01-01",
     "skillVariantNote": "v5.3：每个技能新增 variants[]，记录被其他技能修改后的描述。ap/aq/ar 取官方 cha_spell 的修改后备选文本，按修改阶段标注 label / condition / sourceId / sourceName；诗怨（余威）与才望（纳降）没有官方备选字段，按修改技能原文做等价文字替换。引用对象新增 modifies，供界面把“修改某技能”的说明直接链接到目标技能的修改后描述。",
     "skillVariantCount": 20,
     "withSkillVariants": 15,
-    "skillGrantUpdatedAt": "2026-12-29",
+    "skillGrantUpdatedAt": "2027-01-01",
     "skillGrantNote": "v5.4：技能新增 grantGroups[]，补全未点名但可确定的“可获得技能”：天启的 5 种属性伤害牌对应技能，以及许劭世论 / 濯名共享的 62 个“评鉴”技能池（社区整理，版本可能变化）。每项含触发（牌或时机）、技能 id / 名称 / 官方原文 / 归属；天启按 2026-12-07 首发公告的对应表。",
     "skillGrantGroupCount": 3,
     "skillGrantItemCount": 129,
     "withSkillGrantGroups": 3,
     "updateNote": "运行 python tools/update_library.py --refresh 可重新抓取官方配置；工具页“技能图谱”的技能卡与“技阵”（类型 × 标签）都会随更新的 generals[].skills 自动重建；详细步骤见 docs/使用手册.html。",
     "lastUpdateReport": {
-      "generatedAt": "2026-12-29",
+      "generatedAt": "2027-01-01",
       "oldGeneralCount": 613,
-      "newGeneralCount": 613,
-      "addedGenerals": [],
+      "newGeneralCount": 616,
+      "addedGenerals": [
+        "族诸葛果",
+        "界辛宪英",
+        "谋孟获"
+      ],
       "removedGenerals": [],
       "renamedGenerals": [],
       "changedFields": {},
       "skillsAdded": [],
       "skillsRemoved": [],
       "skillsChanged": [],
-      "hasChanges": false
+      "hasChanges": true
     }
   },
   "factions": {
@@ -50942,6 +50946,216 @@
       "quote": "。",
       "wikiTitle": "界曹休",
       "index": 612
+    },
+    {
+      "id": "g772",
+      "sourceId": 772,
+      "name": "族诸葛果",
+      "faction": "shu",
+      "hp": 3,
+      "gender": "女",
+      "quality": "限定",
+      "releaseDate": "2027-01-01",
+      "year": 2027,
+      "pack": "经典武将",
+      "family": "经典武将",
+      "series": "经典武将",
+      "tagline": "通过调整手牌进行灵活的印卡。",
+      "summary": "通过调整手牌进行灵活的印卡。",
+      "bio": "传说中诸葛亮与黄月英的女儿，自幼跟随诸葛亮修行，习得禳[ráng]斗之法，终身未嫁，最终得道成仙，飞升而去。",
+      "artist": "未署名",
+      "skills": [
+        {
+          "id": 4034,
+          "name": "扶摇",
+          "kind": "转换技",
+          "timing": "出牌阶段",
+          "tags": [
+            "转化"
+          ],
+          "rule": "转换技，出牌阶段，你可以将手牌中展示过和未展示过的牌： 阳：展示至两者数量相同； 阴：弃置至两者数量相同。 然后视为使用一张本阶段未以此法使用过的单目标普通锦囊牌，并重铸一张牌。",
+          "strategy": "",
+          "mechanics": [
+            "普通锦囊牌",
+            "重铸"
+          ],
+          "variants": [],
+          "grantGroups": [],
+          "references": []
+        },
+        {
+          "id": 4033,
+          "name": "纷势",
+          "kind": "宗族技",
+          "timing": "按技能原文",
+          "tags": [
+            "技能"
+          ],
+          "rule": "宗族技，每回合限一次，若有同族角色手牌数等于势力数，你的锦囊牌可额外结算一次。",
+          "strategy": "",
+          "mechanics": [],
+          "variants": [],
+          "grantGroups": [],
+          "references": []
+        }
+      ],
+      "skins": [],
+      "art": "assets/generals/g772.webp",
+      "guide": [
+        "发动窗口：出牌阶段。",
+        "技能结构：1 个转换技、1 个宗族技。",
+        "次数提醒：每回合限一次。",
+        "关键词：普通锦囊牌、重铸。读不懂时点开下方技能卡里的关键词词典。"
+      ],
+      "roles": [],
+      "honor": "",
+      "quote": "",
+      "wikiTitle": "族诸葛果",
+      "index": 613
+    },
+    {
+      "id": "g747",
+      "sourceId": 747,
+      "name": "界辛宪英",
+      "faction": "wei",
+      "hp": 3,
+      "gender": "女",
+      "quality": "史诗",
+      "releaseDate": "2027-01-01",
+      "year": 2027,
+      "pack": "经典武将",
+      "family": "经典武将",
+      "series": "经典武将",
+      "tagline": "可增加手牌上限与回血，技能还可展示其他角色手牌。",
+      "summary": "可增加手牌上限与回血，技能还可展示其他角色手牌。",
+      "bio": "字宪英，颍川阳翟（今河南禹州）人。出身陇西辛氏。魏晋时期著名才女，曹魏侍中辛毗之女，卫尉羊耽之妻，魏晋时期名将羊祜之叔母。辛宪英聪朗有才鉴，曾劝弟辛敞尽忠职守，预言钟会将会叛乱。",
+      "artist": "未署名",
+      "skills": [
+        {
+          "id": 3859,
+          "name": "才识",
+          "kind": "触发技",
+          "timing": "按技能原文",
+          "tags": [
+            "回复"
+          ],
+          "rule": "当你每轮首次使用一种类型的牌后，你的手牌上限+1。然后若你的手牌上限为全场最大，你可令一名角色回复1点体力，然后此技能本回合失效。",
+          "strategy": "",
+          "mechanics": [
+            "手牌上限"
+          ],
+          "variants": [],
+          "grantGroups": [],
+          "references": []
+        },
+        {
+          "id": 3860,
+          "name": "忠鉴",
+          "kind": "主动技",
+          "timing": "出牌阶段",
+          "tags": [
+            "过牌",
+            "拆牌"
+          ],
+          "rule": "出牌阶段限一次，你可展示一名其他角色X张手牌（X为其体力值），然后你展示一张手牌。若展示其的牌包含：与你展示牌颜色相同的牌，你摸一张牌或弃置其一张牌；与你展示牌名相同的牌，本阶段此技能改为限两次。",
+          "strategy": "",
+          "mechanics": [],
+          "variants": [],
+          "grantGroups": [],
+          "references": []
+        }
+      ],
+      "skins": [],
+      "art": "assets/generals/g747.webp",
+      "guide": [
+        "发动窗口：出牌阶段。",
+        "技能结构：1 个触发技、1 个主动技。",
+        "次数提醒：出牌阶段限一次。",
+        "关键词：手牌上限。读不懂时点开下方技能卡里的关键词词典。"
+      ],
+      "roles": [],
+      "honor": "",
+      "quote": "",
+      "wikiTitle": "界辛宪英",
+      "index": 614
+    },
+    {
+      "id": "g781",
+      "sourceId": 781,
+      "name": "谋孟获",
+      "faction": "shu",
+      "hp": 4,
+      "gender": "男",
+      "quality": "传说",
+      "releaseDate": "2027-01-01",
+      "year": 2027,
+      "pack": "经典武将",
+      "family": "经典武将",
+      "series": "经典武将",
+      "tagline": "可以破坏敌人手牌结构，转化决斗，可以获得大量的杀。",
+      "summary": "可以破坏敌人手牌结构，转化决斗，可以获得大量的杀。",
+      "bio": "孟获，三国时期南中少数民族首领，曾为建宁大姓，东汉末年起兵反蜀汉，被诸葛亮七擒七纵后归顺。后官至御史中丞，成为蜀汉官员。",
+      "artist": "未署名",
+      "skills": [
+        {
+          "id": 7101,
+          "name": "击虚",
+          "kind": "触发技",
+          "timing": "按技能原文",
+          "tags": [
+            "过牌",
+            "伤害",
+            "转化"
+          ],
+          "rule": "每回合各限一次，你使用伤害牌时，你可观看一个目标的手牌并可用一张手牌交换其中一张。若交换牌中有能响应该伤害牌的牌，你摸两张牌。你使用伤害牌后，若造成了伤害，你可将任意张牌当【决斗】对等量角色使用。",
+          "strategy": "",
+          "mechanics": [
+            "伤害牌"
+          ],
+          "variants": [],
+          "grantGroups": [],
+          "references": []
+        },
+        {
+          "id": 7102,
+          "name": "再砺",
+          "kind": "触发技",
+          "timing": "按技能原文",
+          "tags": [
+            "牌差",
+            "拆牌"
+          ],
+          "rule": "每回合限一次，当本回合弃牌堆中【杀】的数量等于你的已损体力值时，你可将这些牌交给一名角色，然后“击虚”视为未发动过。",
+          "strategy": "",
+          "mechanics": [
+            "视为未发动"
+          ],
+          "variants": [],
+          "grantGroups": [],
+          "references": [
+            {
+              "id": 7101,
+              "name": "击虚",
+              "rule": "每回合各限一次，你使用伤害牌时，你可观看一个目标的手牌并可用一张手牌交换其中一张。若交换牌中有能响应该伤害牌的牌，你摸两张牌。你使用伤害牌后，若造成了伤害，你可将任意张牌当【决斗】对等量角色使用。",
+              "ownerId": "g781",
+              "ownerName": "谋孟获",
+              "via": "quote"
+            }
+          ]
+        }
+      ],
+      "skins": [],
+      "art": "assets/generals/g781.webp",
+      "guide": [
+        "技能结构：2 个触发技。",
+        "次数提醒：每回合各限一次、每回合限一次。",
+        "关键词：伤害牌、视为未发动。读不懂时点开下方技能卡里的关键词词典。"
+      ],
+      "roles": [],
+      "honor": "",
+      "quote": "",
+      "wikiTitle": "谋孟获",
+      "index": 615
     }
   ]
 }

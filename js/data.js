@@ -2,53 +2,57 @@
 window.SGS_DATA = {
   "meta": {
     "title": "杀略 · 三国百科全书 · 三国杀OL研习台",
-    "updatedAt": "2026-12-29",
+    "updatedAt": "2027-01-01",
     "deckName": "经典军争八人牌堆",
     "deckShortName": "军争160",
     "deckTotal": 160,
     "deckUniqueNames": 43,
     "deckScopeNote": "牌表采用玩家常用的标准版 + 军争篇 160 张经典军争牌堆，不混入用间篇等后续扩展；当前 OL 活动场的牌堆配置可能随版本变化，请以游戏内为准。",
-    "generalCount": 613,
-    "skillCount": 1246,
-    "uniqueSkillCount": 1048,
+    "generalCount": 616,
+    "skillCount": 1252,
+    "uniqueSkillCount": 1052,
     "skinImageCount": 857,
     "withSkins": 319,
     "recentWithSkins": 319,
     "questionCount": 26,
     "libraryTitle": "全量已上线武将",
     "dateFrom": "2013-05-31",
-    "dateTo": "2026-12-19",
+    "dateTo": "2027-01-01",
     "lastUpdateReport": {
-      "generatedAt": "2026-12-29",
+      "generatedAt": "2027-01-01",
       "oldGeneralCount": 613,
-      "newGeneralCount": 613,
-      "addedGenerals": [],
+      "newGeneralCount": 616,
+      "addedGenerals": [
+        "族诸葛果",
+        "界辛宪英",
+        "谋孟获"
+      ],
       "removedGenerals": [],
       "renamedGenerals": [],
       "changedFields": {},
       "skillsAdded": [],
       "skillsRemoved": [],
       "skillsChanged": [],
-      "hasChanges": false
+      "hasChanges": true
     },
     "sourceNote": "名册与技能原文取自三国杀OL公开静态配置 character.sgs / cha_spell.sgs（更新当天核对，入口与 olziyuan.hmty.top 资源站所用官方地址一致）；经典原画来自同站官方静态资源；称号 / 经典定位 / 画师 / 小传 / 台词优先沿用既有 BWIKI 缓存，新增旧将缓存有则补、无则留空。",
-    "scopeNote": "范围：三国杀OL已启用（GeneralEnable=1 或上线日期）且有品质的全部主版本武将，共 613 位；同一显示名的国战 / 1v1 / 3v3 等模式版本只保留一个主版本（已有 396 位保持原版本，避免重复）；含 2017 年以前的经典旧将。上线日期未知的经典旧将 year=0，在“经典旧将”分组显示。",
-    "skillReferenceUpdatedAt": "2026-12-29",
+    "scopeNote": "范围：三国杀OL已启用（GeneralEnable=1 或上线日期）且有品质的全部主版本武将，共 616 位；同一显示名的国战 / 1v1 / 3v3 等模式版本只保留一个主版本（已有 396 位保持原版本，避免重复）；含 2017 年以前的经典旧将。上线日期未知的经典旧将 year=0，在“经典旧将”分组显示。",
+    "skillReferenceUpdatedAt": "2027-01-01",
     "skillReferenceNote": "技能原文中的 {0} 等运行时占位符已按官方公告 / BWIKI 当前正式描述修复为可读文本；富文本标签剥离后留下的引号 / 括号内空格、标点前空格、中英文混用引号与三条混合括号已统一为中文排版，缺失的技能名引号已补回（语义不变）；技能对象新增 references：来自官方 cha_spell 配置的 font href / m 字段与引号技能名，引用解释采用同一份官方原文（经典技能也保留），仅作离线速查，不代表官方裁定。",
-    "skillReferenceCount": 198,
-    "withSkillReferences": 136,
-    "skillVariantUpdatedAt": "2026-12-29",
+    "skillReferenceCount": 199,
+    "withSkillReferences": 137,
+    "skillVariantUpdatedAt": "2027-01-01",
     "skillVariantNote": "v5.3：每个技能新增 variants[]，记录被其他技能修改后的描述。ap/aq/ar 取官方 cha_spell 的修改后备选文本，按修改阶段标注 label / condition / sourceId / sourceName；诗怨（余威）与才望（纳降）没有官方备选字段，按修改技能原文做等价文字替换。引用对象新增 modifies，供界面把“修改某技能”的说明直接链接到目标技能的修改后描述。",
     "skillVariantCount": 20,
     "withSkillVariants": 15,
-    "skillGrantUpdatedAt": "2026-12-29",
+    "skillGrantUpdatedAt": "2027-01-01",
     "skillGrantNote": "v5.4：技能新增 grantGroups[]，补全未点名但可确定的“可获得技能”：天启的 5 种属性伤害牌对应技能，以及许劭世论 / 濯名共享的 62 个“评鉴”技能池（社区整理，版本可能变化）。每项含触发（牌或时机）、技能 id / 名称 / 官方原文 / 归属；天启按 2026-12-07 首发公告的对应表。",
     "skillGrantGroupCount": 3,
     "skillGrantItemCount": 129,
     "withSkillGrantGroups": 3,
     "excludedCount": 21,
-    "acquisitionUpdatedAt": "2026-12-29",
-    "acquisitionCount": 612,
+    "acquisitionUpdatedAt": "2027-01-01",
+    "acquisitionCount": 615,
     "acquisitionMissingCount": 1,
     "yearCounts": {
       "0": 134,
@@ -65,7 +69,8 @@ window.SGS_DATA = {
       "2023": 59,
       "2024": 53,
       "2025": 59,
-      "2026": 49
+      "2026": 49,
+      "2027": 3
     }
   },
   "groups": {
@@ -52730,6 +52735,216 @@ window.SGS_DATA = {
       "quote": "。",
       "wikiTitle": "界曹休",
       "index": 612
+    },
+    {
+      "id": "g772",
+      "sourceId": 772,
+      "name": "族诸葛果",
+      "faction": "shu",
+      "hp": 3,
+      "gender": "女",
+      "quality": "限定",
+      "releaseDate": "2027-01-01",
+      "year": 2027,
+      "pack": "经典武将",
+      "family": "经典武将",
+      "series": "经典武将",
+      "tagline": "通过调整手牌进行灵活的印卡。",
+      "summary": "通过调整手牌进行灵活的印卡。",
+      "bio": "传说中诸葛亮与黄月英的女儿，自幼跟随诸葛亮修行，习得禳[ráng]斗之法，终身未嫁，最终得道成仙，飞升而去。",
+      "artist": "未署名",
+      "skills": [
+        {
+          "id": 4034,
+          "name": "扶摇",
+          "kind": "转换技",
+          "timing": "出牌阶段",
+          "tags": [
+            "转化"
+          ],
+          "rule": "转换技，出牌阶段，你可以将手牌中展示过和未展示过的牌： 阳：展示至两者数量相同； 阴：弃置至两者数量相同。 然后视为使用一张本阶段未以此法使用过的单目标普通锦囊牌，并重铸一张牌。",
+          "strategy": "",
+          "mechanics": [
+            "普通锦囊牌",
+            "重铸"
+          ],
+          "variants": [],
+          "grantGroups": [],
+          "references": []
+        },
+        {
+          "id": 4033,
+          "name": "纷势",
+          "kind": "宗族技",
+          "timing": "按技能原文",
+          "tags": [
+            "技能"
+          ],
+          "rule": "宗族技，每回合限一次，若有同族角色手牌数等于势力数，你的锦囊牌可额外结算一次。",
+          "strategy": "",
+          "mechanics": [],
+          "variants": [],
+          "grantGroups": [],
+          "references": []
+        }
+      ],
+      "skins": [],
+      "art": "assets/generals/g772.webp",
+      "guide": [
+        "发动窗口：出牌阶段。",
+        "技能结构：1 个转换技、1 个宗族技。",
+        "次数提醒：每回合限一次。",
+        "关键词：普通锦囊牌、重铸。读不懂时点开下方技能卡里的关键词词典。"
+      ],
+      "roles": [],
+      "honor": "",
+      "quote": "",
+      "wikiTitle": "族诸葛果",
+      "index": 613
+    },
+    {
+      "id": "g747",
+      "sourceId": 747,
+      "name": "界辛宪英",
+      "faction": "wei",
+      "hp": 3,
+      "gender": "女",
+      "quality": "史诗",
+      "releaseDate": "2027-01-01",
+      "year": 2027,
+      "pack": "经典武将",
+      "family": "经典武将",
+      "series": "经典武将",
+      "tagline": "可增加手牌上限与回血，技能还可展示其他角色手牌。",
+      "summary": "可增加手牌上限与回血，技能还可展示其他角色手牌。",
+      "bio": "字宪英，颍川阳翟（今河南禹州）人。出身陇西辛氏。魏晋时期著名才女，曹魏侍中辛毗之女，卫尉羊耽之妻，魏晋时期名将羊祜之叔母。辛宪英聪朗有才鉴，曾劝弟辛敞尽忠职守，预言钟会将会叛乱。",
+      "artist": "未署名",
+      "skills": [
+        {
+          "id": 3859,
+          "name": "才识",
+          "kind": "触发技",
+          "timing": "按技能原文",
+          "tags": [
+            "回复"
+          ],
+          "rule": "当你每轮首次使用一种类型的牌后，你的手牌上限+1。然后若你的手牌上限为全场最大，你可令一名角色回复1点体力，然后此技能本回合失效。",
+          "strategy": "",
+          "mechanics": [
+            "手牌上限"
+          ],
+          "variants": [],
+          "grantGroups": [],
+          "references": []
+        },
+        {
+          "id": 3860,
+          "name": "忠鉴",
+          "kind": "主动技",
+          "timing": "出牌阶段",
+          "tags": [
+            "过牌",
+            "拆牌"
+          ],
+          "rule": "出牌阶段限一次，你可展示一名其他角色X张手牌（X为其体力值），然后你展示一张手牌。若展示其的牌包含：与你展示牌颜色相同的牌，你摸一张牌或弃置其一张牌；与你展示牌名相同的牌，本阶段此技能改为限两次。",
+          "strategy": "",
+          "mechanics": [],
+          "variants": [],
+          "grantGroups": [],
+          "references": []
+        }
+      ],
+      "skins": [],
+      "art": "assets/generals/g747.webp",
+      "guide": [
+        "发动窗口：出牌阶段。",
+        "技能结构：1 个触发技、1 个主动技。",
+        "次数提醒：出牌阶段限一次。",
+        "关键词：手牌上限。读不懂时点开下方技能卡里的关键词词典。"
+      ],
+      "roles": [],
+      "honor": "",
+      "quote": "",
+      "wikiTitle": "界辛宪英",
+      "index": 614
+    },
+    {
+      "id": "g781",
+      "sourceId": 781,
+      "name": "谋孟获",
+      "faction": "shu",
+      "hp": 4,
+      "gender": "男",
+      "quality": "传说",
+      "releaseDate": "2027-01-01",
+      "year": 2027,
+      "pack": "经典武将",
+      "family": "经典武将",
+      "series": "经典武将",
+      "tagline": "可以破坏敌人手牌结构，转化决斗，可以获得大量的杀。",
+      "summary": "可以破坏敌人手牌结构，转化决斗，可以获得大量的杀。",
+      "bio": "孟获，三国时期南中少数民族首领，曾为建宁大姓，东汉末年起兵反蜀汉，被诸葛亮七擒七纵后归顺。后官至御史中丞，成为蜀汉官员。",
+      "artist": "未署名",
+      "skills": [
+        {
+          "id": 7101,
+          "name": "击虚",
+          "kind": "触发技",
+          "timing": "按技能原文",
+          "tags": [
+            "过牌",
+            "伤害",
+            "转化"
+          ],
+          "rule": "每回合各限一次，你使用伤害牌时，你可观看一个目标的手牌并可用一张手牌交换其中一张。若交换牌中有能响应该伤害牌的牌，你摸两张牌。你使用伤害牌后，若造成了伤害，你可将任意张牌当【决斗】对等量角色使用。",
+          "strategy": "",
+          "mechanics": [
+            "伤害牌"
+          ],
+          "variants": [],
+          "grantGroups": [],
+          "references": []
+        },
+        {
+          "id": 7102,
+          "name": "再砺",
+          "kind": "触发技",
+          "timing": "按技能原文",
+          "tags": [
+            "牌差",
+            "拆牌"
+          ],
+          "rule": "每回合限一次，当本回合弃牌堆中【杀】的数量等于你的已损体力值时，你可将这些牌交给一名角色，然后“击虚”视为未发动过。",
+          "strategy": "",
+          "mechanics": [
+            "视为未发动"
+          ],
+          "variants": [],
+          "grantGroups": [],
+          "references": [
+            {
+              "id": 7101,
+              "name": "击虚",
+              "rule": "每回合各限一次，你使用伤害牌时，你可观看一个目标的手牌并可用一张手牌交换其中一张。若交换牌中有能响应该伤害牌的牌，你摸两张牌。你使用伤害牌后，若造成了伤害，你可将任意张牌当【决斗】对等量角色使用。",
+              "ownerId": "g781",
+              "ownerName": "谋孟获",
+              "via": "quote"
+            }
+          ]
+        }
+      ],
+      "skins": [],
+      "art": "assets/generals/g781.webp",
+      "guide": [
+        "技能结构：2 个触发技。",
+        "次数提醒：每回合各限一次、每回合限一次。",
+        "关键词：伤害牌、视为未发动。读不懂时点开下方技能卡里的关键词词典。"
+      ],
+      "roles": [],
+      "honor": "",
+      "quote": "",
+      "wikiTitle": "谋孟获",
+      "index": 615
     }
   ],
   "questions": [
@@ -61041,9 +61256,10 @@ window.SGS_DATA = {
       "source": "三国杀OL BWIKI 武将页（MediaWiki API）",
       "api": "https://wiki.biligame.com/sgsol/api.php",
       "sourcePage": "https://wiki.biligame.com/sgsol/",
-      "fetchedAt": "2026-12-29",
-      "totalGenerals": 613,
-      "withAcquisition": 612,
+      "fetchedAt": "2027-01-01",
+      "totalGenerals": 616,
+      "withAcquisition": 615,
+      "withAcquisitionWiki": 613,
       "missingCount": 1,
       "fallbackGuozhanCount": 15,
       "note": "基础层取 BWIKI wikitext 的“经典获取方式”；纯国战 / 无经典字段时退回“国战获取方式”。另叠加 data-src/acquisition-current.json 的当期活动价目（带 validFrom / validTo / sourceId）；它用于补齐或校正 BWIKI 的滞后或错字，过期后自动不显示。带“祈愿台概率获得”的条目没有统一固定保底数，请查看当期祈愿台公示；带“开启N个礼盒 / N积分兑换”的是原文写明的数量。最终以游戏内 / 当期官方公告为准。",
@@ -61054,7 +61270,28 @@ window.SGS_DATA = {
           "title": "界李典",
           "reason": "重定向到 界李典，不是同名版本"
         }
-      ]
+      ],
+      "wikiMissing": [
+        {
+          "id": "g772",
+          "name": "族诸葛果",
+          "title": "族诸葛果",
+          "reason": "BWIKI 无此页面"
+        },
+        {
+          "id": "g2062",
+          "name": "李典",
+          "title": "界李典",
+          "reason": "重定向到 界李典，不是同名版本"
+        },
+        {
+          "id": "g781",
+          "name": "谋孟获",
+          "title": "谋孟获",
+          "reason": "BWIKI 无此页面"
+        }
+      ],
+      "overlayOnlyCount": 2
     },
     "generals": {
       "g103": {
@@ -61560,6 +61797,33 @@ window.SGS_DATA = {
         "field": "经典获取方式",
         "wikiTitle": "界张辽",
         "pageUpdatedAt": "2025-06-01T05:35:14Z"
+      },
+      "g747": {
+        "raw": "即将上线（测试中）",
+        "field": "经典获取方式",
+        "wikiTitle": "界辛宪英",
+        "pageUpdatedAt": "2025-12-31T10:48:58Z",
+        "currentOffers": [
+          {
+            "currency": "传世玉玺",
+            "family": "玉玺",
+            "amount": 15,
+            "text": "15传世玉玺兑换",
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
+          },
+          {
+            "currency": "寻宝阁",
+            "family": "活动",
+            "amount": 0,
+            "text": "寻宝阁抽取（本期大奖；概率/保底见当期公示）",
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-29",
+            "sourceId": "official_news_20261231"
+          }
+        ],
+        "hideWikiRaw": true
       },
       "g46": {
         "raw": "1600元宝开通/武将招募获得",
@@ -62525,18 +62789,7 @@ window.SGS_DATA = {
         "raw": "400同心结兑换",
         "field": "经典获取方式",
         "wikiTitle": "鲍三娘",
-        "pageUpdatedAt": "2026-03-03T18:34:32Z",
-        "currentOffers": [
-          {
-            "currency": "同心结",
-            "family": "结",
-            "amount": 400,
-            "text": "400同心结兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2027-01-09",
-            "sourceId": "community_preview_20261223"
-          }
-        ]
+        "pageUpdatedAt": "2026-03-03T18:34:32Z"
       },
       "g402": {
         "raw": "800灵宝兑换/开启武将包获得",
@@ -62578,18 +62831,7 @@ window.SGS_DATA = {
         "raw": "武将招募获得",
         "field": "经典获取方式",
         "wikiTitle": "蒯良蒯越",
-        "pageUpdatedAt": "2025-06-01T04:19:57Z",
-        "currentOffers": [
-          {
-            "currency": "传世玉玺",
-            "family": "玉玺",
-            "amount": 8,
-            "text": "8传世玉玺兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2026-12-31",
-            "sourceId": "official_news_20261225"
-          }
-        ]
+        "pageUpdatedAt": "2025-06-01T04:19:57Z"
       },
       "g416": {
         "raw": "8000灵宝兑换/100传世玉玺兑换/武将招募获得",
@@ -62602,9 +62844,9 @@ window.SGS_DATA = {
             "family": "玉玺",
             "amount": 100,
             "text": "100传世玉玺兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2026-12-31",
-            "sourceId": "official_news_20261225"
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
           }
         ]
       },
@@ -62618,13 +62860,35 @@ window.SGS_DATA = {
         "raw": "400同心结兑换",
         "field": "经典获取方式",
         "wikiTitle": "徐荣",
-        "pageUpdatedAt": "2026-03-03T18:32:13Z"
+        "pageUpdatedAt": "2026-03-03T18:32:13Z",
+        "currentOffers": [
+          {
+            "currency": "如意结",
+            "family": "结",
+            "amount": 350,
+            "text": "350如意结兑换",
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-10",
+            "sourceId": "official_news_20261231"
+          }
+        ]
       },
       "g415": {
         "raw": "1000灵宝兑换/武将招募获得",
         "field": "经典获取方式",
         "wikiTitle": "张绣",
-        "pageUpdatedAt": "2025-06-01T04:22:29Z"
+        "pageUpdatedAt": "2025-06-01T04:22:29Z",
+        "currentOffers": [
+          {
+            "currency": "传世玉玺",
+            "family": "玉玺",
+            "amount": 20,
+            "text": "20传世玉玺兑换",
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
+          }
+        ]
       },
       "g414": {
         "raw": "800灵宝开通/开启武将包获得",
@@ -62637,9 +62901,9 @@ window.SGS_DATA = {
             "family": "玉玺",
             "amount": 8,
             "text": "8传世玉玺兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2026-12-31",
-            "sourceId": "official_news_20261225"
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
           }
         ]
       },
@@ -62684,9 +62948,9 @@ window.SGS_DATA = {
             "family": "玉玺",
             "amount": 20,
             "text": "20传世玉玺兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2026-12-31",
-            "sourceId": "official_news_20261225"
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
           }
         ]
       },
@@ -62754,18 +63018,7 @@ window.SGS_DATA = {
         "raw": "9500元宝开通/武将招募获得",
         "field": "经典获取方式",
         "wikiTitle": "界张角",
-        "pageUpdatedAt": "2025-09-15T01:01:48Z",
-        "currentOffers": [
-          {
-            "currency": "同心结",
-            "family": "结",
-            "amount": 15,
-            "text": "15同心结兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2027-01-09",
-            "sourceId": "community_preview_20261223"
-          }
-        ]
+        "pageUpdatedAt": "2025-09-15T01:01:48Z"
       },
       "g449": {
         "raw": "35灵宝兑换/武将招募获得",
@@ -62909,18 +63162,7 @@ window.SGS_DATA = {
         "raw": "400同心结兑换",
         "field": "经典获取方式",
         "wikiTitle": "曹爽",
-        "pageUpdatedAt": "2026-12-20T07:55:47Z",
-        "currentOffers": [
-          {
-            "currency": "同心结",
-            "family": "结",
-            "amount": 400,
-            "text": "400同心结兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2027-01-09",
-            "sourceId": "community_preview_20261223"
-          }
-        ]
+        "pageUpdatedAt": "2026-12-20T07:55:47Z"
       },
       "g457": {
         "raw": "120灵宝兑换/武将招募获得",
@@ -63035,9 +63277,9 @@ window.SGS_DATA = {
             "family": "玉玺",
             "amount": 2,
             "text": "2传世玉玺兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2026-12-31",
-            "sourceId": "official_news_20261225"
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
           }
         ]
       },
@@ -63051,18 +63293,7 @@ window.SGS_DATA = {
         "raw": "开启120个严畯武将宝箱获得",
         "field": "经典获取方式",
         "wikiTitle": "严畯",
-        "pageUpdatedAt": "2025-06-01T06:39:25Z",
-        "currentOffers": [
-          {
-            "currency": "传世玉玺",
-            "family": "玉玺",
-            "amount": 8,
-            "text": "8传世玉玺兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2026-12-31",
-            "sourceId": "official_news_20261225"
-          }
-        ]
+        "pageUpdatedAt": "2025-06-01T06:39:25Z"
       },
       "g471": {
         "raw": "200灵宝兑换",
@@ -63110,18 +63341,7 @@ window.SGS_DATA = {
         "raw": "开启100个黄祖武将宝箱获得",
         "field": "经典获取方式",
         "wikiTitle": "黄祖",
-        "pageUpdatedAt": "2025-06-01T06:50:13Z",
-        "currentOffers": [
-          {
-            "currency": "传世玉玺",
-            "family": "玉玺",
-            "amount": 8,
-            "text": "8传世玉玺兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2026-12-31",
-            "sourceId": "official_news_20261225"
-          }
-        ]
+        "pageUpdatedAt": "2025-06-01T06:50:13Z"
       },
       "g7012": {
         "raw": "5500元宝开通",
@@ -63211,18 +63431,7 @@ window.SGS_DATA = {
         "raw": "200同心结兑换",
         "field": "经典获取方式",
         "wikiTitle": "王荣",
-        "pageUpdatedAt": "2026-12-03T13:15:10Z",
-        "currentOffers": [
-          {
-            "currency": "同心结",
-            "family": "结",
-            "amount": 240,
-            "text": "240同心结兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2027-01-09",
-            "sourceId": "community_preview_20261223"
-          }
-        ]
+        "pageUpdatedAt": "2026-12-03T13:15:10Z"
       },
       "g485": {
         "raw": "400灵宝兑换",
@@ -63241,9 +63450,9 @@ window.SGS_DATA = {
             "family": "玉玺",
             "amount": 3,
             "text": "3传世玉玺兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2026-12-31",
-            "sourceId": "official_news_20261225"
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
           }
         ]
       },
@@ -63264,9 +63473,9 @@ window.SGS_DATA = {
             "family": "玉玺",
             "amount": 40,
             "text": "40传世玉玺兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2026-12-31",
-            "sourceId": "official_news_20261225"
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
           }
         ]
       },
@@ -63299,9 +63508,9 @@ window.SGS_DATA = {
             "family": "玉玺",
             "amount": 2,
             "text": "2传世玉玺兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2026-12-31",
-            "sourceId": "official_news_20261225"
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
           }
         ]
       },
@@ -63309,18 +63518,7 @@ window.SGS_DATA = {
         "raw": "240同心结兑换",
         "field": "经典获取方式",
         "wikiTitle": "刘辩",
-        "pageUpdatedAt": "2025-06-01T06:25:07Z",
-        "currentOffers": [
-          {
-            "currency": "同心结",
-            "family": "结",
-            "amount": 240,
-            "text": "240同心结兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2027-01-09",
-            "sourceId": "community_preview_20261223"
-          }
-        ]
+        "pageUpdatedAt": "2025-06-01T06:25:07Z"
       },
       "g492": {
         "raw": "400灵宝兑换",
@@ -63339,9 +63537,9 @@ window.SGS_DATA = {
             "family": "玉玺",
             "amount": 18,
             "text": "18传世玉玺兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2026-12-31",
-            "sourceId": "official_news_20261225"
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
           }
         ]
       },
@@ -63356,9 +63554,9 @@ window.SGS_DATA = {
             "family": "玉玺",
             "amount": 1,
             "text": "1传世玉玺兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2026-12-31",
-            "sourceId": "official_news_20261225"
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
           }
         ]
       },
@@ -63373,9 +63571,9 @@ window.SGS_DATA = {
             "family": "玉玺",
             "amount": 20,
             "text": "20传世玉玺兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2026-12-31",
-            "sourceId": "official_news_20261225"
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
           }
         ]
       },
@@ -63408,9 +63606,9 @@ window.SGS_DATA = {
             "family": "玉玺",
             "amount": 8,
             "text": "8传世玉玺兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2026-12-31",
-            "sourceId": "official_news_20261225"
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
           }
         ]
       },
@@ -63449,9 +63647,9 @@ window.SGS_DATA = {
             "family": "玉玺",
             "amount": 8,
             "text": "8传世玉玺兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2026-12-31",
-            "sourceId": "official_news_20261225"
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
           }
         ]
       },
@@ -63478,9 +63676,9 @@ window.SGS_DATA = {
             "family": "玉玺",
             "amount": 50,
             "text": "50传世玉玺兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2026-12-31",
-            "sourceId": "official_news_20261225"
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
           }
         ]
       },
@@ -63519,9 +63717,9 @@ window.SGS_DATA = {
             "family": "玉玺",
             "amount": 8,
             "text": "8传世玉玺兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2026-12-31",
-            "sourceId": "official_news_20261225"
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
           }
         ]
       },
@@ -63548,9 +63746,9 @@ window.SGS_DATA = {
             "family": "玉玺",
             "amount": 180,
             "text": "180传世玉玺兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2026-12-31",
-            "sourceId": "official_news_20261225"
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
           }
         ]
       },
@@ -63565,9 +63763,9 @@ window.SGS_DATA = {
             "family": "玉玺",
             "amount": 2,
             "text": "2传世玉玺兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2026-12-31",
-            "sourceId": "official_news_20261225"
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
           }
         ]
       },
@@ -63581,7 +63779,18 @@ window.SGS_DATA = {
         "raw": "开启100个刘宏武将宝箱获得",
         "field": "经典获取方式",
         "wikiTitle": "刘宏",
-        "pageUpdatedAt": "2025-06-01T06:25:45Z"
+        "pageUpdatedAt": "2025-06-01T06:25:45Z",
+        "currentOffers": [
+          {
+            "currency": "传世玉玺",
+            "family": "玉玺",
+            "amount": 8,
+            "text": "8传世玉玺兑换",
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
+          }
+        ]
       },
       "g511": {
         "raw": "1000箭羽兑换/2000翻翻乐积分兑换",
@@ -63623,18 +63832,7 @@ window.SGS_DATA = {
         "raw": "1000箭羽兑换",
         "field": "经典获取方式",
         "wikiTitle": "邓忠",
-        "pageUpdatedAt": "2025-06-01T07:06:52Z",
-        "currentOffers": [
-          {
-            "currency": "同心结",
-            "family": "结",
-            "amount": 85,
-            "text": "85同心结兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2027-01-09",
-            "sourceId": "community_preview_20261223"
-          }
-        ]
+        "pageUpdatedAt": "2025-06-01T07:06:52Z"
       },
       "g513": {
         "raw": "800星石币兑换/800箭羽兑换",
@@ -63658,18 +63856,7 @@ window.SGS_DATA = {
         "raw": "开启130个阎柔武将宝箱获得/1600翻翻乐积分兑换",
         "field": "经典获取方式",
         "wikiTitle": "阎柔",
-        "pageUpdatedAt": "2025-06-01T07:07:01Z",
-        "currentOffers": [
-          {
-            "currency": "传世玉玺",
-            "family": "玉玺",
-            "amount": 8,
-            "text": "8传世玉玺兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2026-12-31",
-            "sourceId": "official_news_20261225"
-          }
-        ]
+        "pageUpdatedAt": "2025-06-01T07:07:01Z"
       },
       "g528": {
         "raw": "9000翻翻乐积分兑换",
@@ -63747,18 +63934,7 @@ window.SGS_DATA = {
         "raw": "400同心结兑换/85传世玉玺兑换",
         "field": "经典获取方式",
         "wikiTitle": "曹宪曹华",
-        "pageUpdatedAt": "2026-03-03T18:36:13Z",
-        "currentOffers": [
-          {
-            "currency": "同心结",
-            "family": "结",
-            "amount": 400,
-            "text": "400同心结兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2027-01-09",
-            "sourceId": "community_preview_20261223"
-          }
-        ]
+        "pageUpdatedAt": "2026-03-03T18:36:13Z"
       },
       "g227": {
         "raw": "6666翻翻乐积分兑换",
@@ -63770,18 +63946,7 @@ window.SGS_DATA = {
         "raw": "开启350个谯周武将宝箱获得",
         "field": "经典获取方式",
         "wikiTitle": "谯周",
-        "pageUpdatedAt": "2025-06-01T06:28:34Z",
-        "currentOffers": [
-          {
-            "currency": "传世玉玺",
-            "family": "玉玺",
-            "amount": 8,
-            "text": "8传世玉玺兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2026-12-31",
-            "sourceId": "official_news_20261225"
-          }
-        ]
+        "pageUpdatedAt": "2025-06-01T06:28:34Z"
       },
       "g26": {
         "raw": "完成界限突破武将对局获得/武将招募获得",
@@ -63824,9 +63989,9 @@ window.SGS_DATA = {
             "family": "玉玺",
             "amount": 50,
             "text": "50传世玉玺兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2026-12-31",
-            "sourceId": "official_news_20261225"
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
           }
         ]
       },
@@ -63858,18 +64023,7 @@ window.SGS_DATA = {
         "raw": "开启240个阎圃武将礼盒获得/30同心结兑换",
         "field": "经典获取方式",
         "wikiTitle": "阎圃",
-        "pageUpdatedAt": "2025-06-01T06:40:26Z",
-        "currentOffers": [
-          {
-            "currency": "传世玉玺",
-            "family": "玉玺",
-            "amount": 8,
-            "text": "8传世玉玺兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2026-12-31",
-            "sourceId": "official_news_20261225"
-          }
-        ]
+        "pageUpdatedAt": "2025-06-01T06:40:26Z"
       },
       "g523": {
         "raw": "6000翻翻乐积分兑换/50传世玉玺兑换",
@@ -63888,9 +64042,9 @@ window.SGS_DATA = {
             "family": "玉玺",
             "amount": 50,
             "text": "50传世玉玺兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2026-12-31",
-            "sourceId": "official_news_20261225"
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
           }
         ]
       },
@@ -63935,9 +64089,9 @@ window.SGS_DATA = {
             "family": "玉玺",
             "amount": 180,
             "text": "180传世玉玺兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2026-12-31",
-            "sourceId": "official_news_20261225"
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
           }
         ]
       },
@@ -63948,13 +64102,13 @@ window.SGS_DATA = {
         "pageUpdatedAt": "2026-03-03T18:40:19Z",
         "currentOffers": [
           {
-            "currency": "同心结",
-            "family": "结",
-            "amount": 85,
-            "text": "85同心结兑换",
-            "validFrom": "2026-12-26",
+            "currency": "传世玉玺",
+            "family": "玉玺",
+            "amount": 18,
+            "text": "18传世玉玺兑换",
+            "validFrom": "2027-01-01",
             "validTo": "2027-01-09",
-            "sourceId": "community_preview_20261223"
+            "sourceId": "official_news_20261231"
           }
         ]
       },
@@ -63999,9 +64153,9 @@ window.SGS_DATA = {
             "family": "玉玺",
             "amount": 85,
             "text": "85传世玉玺兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2026-12-31",
-            "sourceId": "official_news_20261225"
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
           }
         ]
       },
@@ -64027,18 +64181,7 @@ window.SGS_DATA = {
         "raw": "300同心结兑换/50传世玉玺兑换",
         "field": "经典获取方式",
         "wikiTitle": "族王允",
-        "pageUpdatedAt": "2024-11-23T02:53:22Z",
-        "currentOffers": [
-          {
-            "currency": "同心结",
-            "family": "结",
-            "amount": 240,
-            "text": "240同心结兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2027-01-09",
-            "sourceId": "community_preview_20261223"
-          }
-        ]
+        "pageUpdatedAt": "2024-11-23T02:53:22Z"
       },
       "g583": {
         "raw": "2W公会贡献兑换/武将招募获得",
@@ -64087,9 +64230,9 @@ window.SGS_DATA = {
             "family": "玉玺",
             "amount": 8,
             "text": "8传世玉玺兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2026-12-31",
-            "sourceId": "official_news_20261225"
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
           }
         ]
       },
@@ -64116,18 +64259,9 @@ window.SGS_DATA = {
             "family": "玉玺",
             "amount": 10,
             "text": "10传世玉玺兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2026-12-31",
-            "sourceId": "official_news_20261225"
-          },
-          {
-            "currency": "同心结",
-            "family": "结",
-            "amount": 45,
-            "text": "45同心结兑换",
-            "validFrom": "2026-12-26",
+            "validFrom": "2027-01-01",
             "validTo": "2027-01-09",
-            "sourceId": "community_preview_20261223"
+            "sourceId": "official_news_20261231"
           }
         ]
       },
@@ -64141,13 +64275,35 @@ window.SGS_DATA = {
         "raw": "600星石币兑换/8传世玉玺兑换",
         "field": "经典获取方式",
         "wikiTitle": "界凌统",
-        "pageUpdatedAt": "2023-11-20T15:09:10Z"
+        "pageUpdatedAt": "2023-11-20T15:09:10Z",
+        "currentOffers": [
+          {
+            "currency": "传世玉玺",
+            "family": "玉玺",
+            "amount": 8,
+            "text": "8传世玉玺兑换",
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
+          }
+        ]
       },
       "g551": {
         "raw": "开启500个成济成倅武将礼盒获得",
         "field": "经典获取方式",
         "wikiTitle": "成济成倅",
-        "pageUpdatedAt": "2023-12-01T13:57:36Z"
+        "pageUpdatedAt": "2023-12-01T13:57:36Z",
+        "currentOffers": [
+          {
+            "currency": "传世玉玺",
+            "family": "玉玺",
+            "amount": 15,
+            "text": "15传世玉玺兑换",
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
+          }
+        ]
       },
       "g600": {
         "raw": "10界简雍特惠资格卡兑换",
@@ -64165,7 +64321,18 @@ window.SGS_DATA = {
         "raw": "500同心结兑换/85传世玉玺兑换",
         "field": "经典获取方式",
         "wikiTitle": "费祎",
-        "pageUpdatedAt": "2024-03-28T12:11:15Z"
+        "pageUpdatedAt": "2024-03-28T12:11:15Z",
+        "currentOffers": [
+          {
+            "currency": "如意结",
+            "family": "结",
+            "amount": 350,
+            "text": "350如意结兑换",
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-10",
+            "sourceId": "official_news_20261231"
+          }
+        ]
       },
       "g598": {
         "raw": "2000翻翻乐积分兑换",
@@ -64178,9 +64345,9 @@ window.SGS_DATA = {
             "family": "玉玺",
             "amount": 8,
             "text": "8传世玉玺兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2026-12-31",
-            "sourceId": "official_news_20261225"
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
           }
         ]
       },
@@ -64195,18 +64362,9 @@ window.SGS_DATA = {
             "family": "玉玺",
             "amount": 20,
             "text": "20传世玉玺兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2026-12-31",
-            "sourceId": "official_news_20261225"
-          },
-          {
-            "currency": "同心结",
-            "family": "结",
-            "amount": 100,
-            "text": "100同心结兑换",
-            "validFrom": "2026-12-26",
+            "validFrom": "2027-01-01",
             "validTo": "2027-01-09",
-            "sourceId": "community_preview_20261223"
+            "sourceId": "official_news_20261231"
           }
         ]
       },
@@ -64250,7 +64408,18 @@ window.SGS_DATA = {
         "raw": "60同心结兑换/15传世玉玺兑换/祈愿台概率获得",
         "field": "经典获取方式",
         "wikiTitle": "谋太史慈",
-        "pageUpdatedAt": "2025-12-17T05:17:16Z"
+        "pageUpdatedAt": "2025-12-17T05:17:16Z",
+        "currentOffers": [
+          {
+            "currency": "传世玉玺",
+            "family": "玉玺",
+            "amount": 15,
+            "text": "15传世玉玺兑换",
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
+          }
+        ]
       },
       "g592": {
         "raw": "800星石币兑换",
@@ -64274,18 +64443,7 @@ window.SGS_DATA = {
         "raw": "50传世玉玺兑换/祈愿台概率获得",
         "field": "经典获取方式",
         "wikiTitle": "谋袁绍",
-        "pageUpdatedAt": "2025-08-11T14:55:10Z",
-        "currentOffers": [
-          {
-            "currency": "传世玉玺",
-            "family": "玉玺",
-            "amount": 50,
-            "text": "50传世玉玺兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2026-12-31",
-            "sourceId": "official_news_20261225"
-          }
-        ]
+        "pageUpdatedAt": "2025-08-11T14:55:10Z"
       },
       "g624": {
         "raw": "45同心结兑换/8传世玉玺兑换/祈愿台概率获得",
@@ -64310,9 +64468,9 @@ window.SGS_DATA = {
             "family": "玉玺",
             "amount": 8,
             "text": "8传世玉玺兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2026-12-31",
-            "sourceId": "official_news_20261225"
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
           }
         ]
       },
@@ -64327,9 +64485,9 @@ window.SGS_DATA = {
             "family": "玉玺",
             "amount": 50,
             "text": "50传世玉玺兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2026-12-31",
-            "sourceId": "official_news_20261225"
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
           }
         ]
       },
@@ -64344,9 +64502,9 @@ window.SGS_DATA = {
             "family": "玉玺",
             "amount": 8,
             "text": "8传世玉玺兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2026-12-31",
-            "sourceId": "official_news_20261225"
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
           }
         ]
       },
@@ -64367,9 +64525,9 @@ window.SGS_DATA = {
             "family": "玉玺",
             "amount": 8,
             "text": "8传世玉玺兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2026-12-31",
-            "sourceId": "official_news_20261225"
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
           }
         ]
       },
@@ -64389,27 +64547,7 @@ window.SGS_DATA = {
         "raw": "45同心结兑换/8传世玉玺兑换",
         "field": "经典获取方式",
         "wikiTitle": "蔡瑁",
-        "pageUpdatedAt": "2026-03-28T01:32:21Z",
-        "currentOffers": [
-          {
-            "currency": "传世玉玺",
-            "family": "玉玺",
-            "amount": 8,
-            "text": "8传世玉玺兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2026-12-31",
-            "sourceId": "official_news_20261225"
-          },
-          {
-            "currency": "同心结",
-            "family": "结",
-            "amount": 45,
-            "text": "45同心结兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2027-01-09",
-            "sourceId": "community_preview_20261223"
-          }
-        ]
+        "pageUpdatedAt": "2026-03-28T01:32:21Z"
       },
       "g562": {
         "raw": "50传世玉玺兑换/祈愿台概率获得",
@@ -64421,7 +64559,18 @@ window.SGS_DATA = {
         "raw": "50传世玉玺兑换/祈愿台概率获得",
         "field": "经典获取方式",
         "wikiTitle": "李婉",
-        "pageUpdatedAt": "2024-06-17T05:05:28Z"
+        "pageUpdatedAt": "2024-06-17T05:05:28Z",
+        "currentOffers": [
+          {
+            "currency": "传世玉玺",
+            "family": "玉玺",
+            "amount": 40,
+            "text": "40传世玉玺兑换",
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
+          }
+        ]
       },
       "g657": {
         "raw": "2024年7-8月普通军典任务获得",
@@ -64457,7 +64606,18 @@ window.SGS_DATA = {
         "raw": "500同心结兑换/85传世玉玺兑换",
         "field": "经典获取方式",
         "wikiTitle": "蒋琬",
-        "pageUpdatedAt": "2025-05-12T08:31:45Z"
+        "pageUpdatedAt": "2025-05-12T08:31:45Z",
+        "currentOffers": [
+          {
+            "currency": "如意结",
+            "family": "结",
+            "amount": 350,
+            "text": "350如意结兑换",
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-10",
+            "sourceId": "official_news_20261231"
+          }
+        ]
       },
       "g635": {
         "raw": "50传世玉玺兑换/祈愿台概率获得",
@@ -64469,7 +64629,18 @@ window.SGS_DATA = {
         "raw": "8传世玉玺兑换/祈愿台概率获得",
         "field": "经典获取方式",
         "wikiTitle": "曹腾",
-        "pageUpdatedAt": "2025-09-16T07:06:14Z"
+        "pageUpdatedAt": "2025-09-16T07:06:14Z",
+        "currentOffers": [
+          {
+            "currency": "传世玉玺",
+            "family": "玉玺",
+            "amount": 8,
+            "text": "8传世玉玺兑换",
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
+          }
+        ]
       },
       "g633": {
         "raw": "188竞猜币兑换/18传世玉玺兑换",
@@ -64482,9 +64653,9 @@ window.SGS_DATA = {
             "family": "玉玺",
             "amount": 18,
             "text": "18传世玉玺兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2026-12-31",
-            "sourceId": "official_news_20261225"
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
           }
         ]
       },
@@ -64505,9 +64676,9 @@ window.SGS_DATA = {
             "family": "玉玺",
             "amount": 15,
             "text": "15传世玉玺兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2026-12-31",
-            "sourceId": "official_news_20261225"
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
           }
         ]
       },
@@ -64528,9 +64699,9 @@ window.SGS_DATA = {
             "family": "玉玺",
             "amount": 50,
             "text": "50传世玉玺兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2026-12-31",
-            "sourceId": "official_news_20261225"
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
           }
         ]
       },
@@ -64545,9 +64716,9 @@ window.SGS_DATA = {
             "family": "玉玺",
             "amount": 8,
             "text": "8传世玉玺兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2026-12-31",
-            "sourceId": "official_news_20261225"
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
           }
         ]
       },
@@ -64568,9 +64739,9 @@ window.SGS_DATA = {
             "family": "玉玺",
             "amount": 50,
             "text": "50传世玉玺兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2026-12-31",
-            "sourceId": "official_news_20261225"
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
           }
         ]
       },
@@ -64590,7 +64761,18 @@ window.SGS_DATA = {
         "raw": "50传世玉玺兑换/祈愿台概率获得",
         "field": "经典获取方式",
         "wikiTitle": "谋孔融",
-        "pageUpdatedAt": "2024-10-25T11:08:49Z"
+        "pageUpdatedAt": "2024-10-25T11:08:49Z",
+        "currentOffers": [
+          {
+            "currency": "传世玉玺",
+            "family": "玉玺",
+            "amount": 50,
+            "text": "50传世玉玺兑换",
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
+          }
+        ]
       },
       "g644": {
         "raw": "50传世玉玺兑换/祈愿台概率获得",
@@ -64603,9 +64785,9 @@ window.SGS_DATA = {
             "family": "玉玺",
             "amount": 50,
             "text": "50传世玉玺兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2026-12-31",
-            "sourceId": "official_news_20261225"
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
           }
         ]
       },
@@ -64620,9 +64802,9 @@ window.SGS_DATA = {
             "family": "玉玺",
             "amount": 15,
             "text": "15传世玉玺兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2026-12-31",
-            "sourceId": "official_news_20261225"
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
           }
         ]
       },
@@ -64633,13 +64815,22 @@ window.SGS_DATA = {
         "pageUpdatedAt": "2025-12-17T05:11:16Z",
         "currentOffers": [
           {
+            "currency": "如意结",
+            "family": "结",
+            "amount": 45,
+            "text": "45如意结兑换",
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-10",
+            "sourceId": "official_news_20261231"
+          },
+          {
             "currency": "传世玉玺",
             "family": "玉玺",
             "amount": 8,
             "text": "8传世玉玺兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2026-12-31",
-            "sourceId": "official_news_20261225"
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
           }
         ]
       },
@@ -64647,7 +64838,18 @@ window.SGS_DATA = {
         "raw": "40传世玉玺兑换/祈愿台概率获得",
         "field": "经典获取方式",
         "wikiTitle": "韩馥",
-        "pageUpdatedAt": "2025-05-09T06:56:50Z"
+        "pageUpdatedAt": "2025-05-09T06:56:50Z",
+        "currentOffers": [
+          {
+            "currency": "传世玉玺",
+            "family": "玉玺",
+            "amount": 40,
+            "text": "40传世玉玺兑换",
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
+          }
+        ]
       },
       "g689": {
         "raw": "13000翻翻乐积分兑换/240传世玉玺兑换/祈愿台概率获得",
@@ -64656,13 +64858,22 @@ window.SGS_DATA = {
         "pageUpdatedAt": "2026-05-15T13:17:09Z",
         "currentOffers": [
           {
+            "currency": "如意结",
+            "family": "结",
+            "amount": 1000,
+            "text": "1000如意结兑换",
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-10",
+            "sourceId": "official_news_20261231"
+          },
+          {
             "currency": "传世玉玺",
             "family": "玉玺",
             "amount": 240,
             "text": "240传世玉玺兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2026-12-31",
-            "sourceId": "official_news_20261225"
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
           }
         ]
       },
@@ -64694,30 +64905,41 @@ window.SGS_DATA = {
         "raw": "50传世玉玺兑换/祈愿台概率获得",
         "field": "经典获取方式",
         "wikiTitle": "SP曹操",
-        "pageUpdatedAt": "2025-12-17T05:22:14Z"
+        "pageUpdatedAt": "2025-12-17T05:22:14Z",
+        "currentOffers": [
+          {
+            "currency": "传世玉玺",
+            "family": "玉玺",
+            "amount": 50,
+            "text": "50传世玉玺兑换",
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
+          }
+        ]
       },
       "g637": {
         "raw": "30同心结兑换/8传世玉玺兑换/祈愿台概率获得",
         "field": "经典获取方式",
         "wikiTitle": "成公英",
-        "pageUpdatedAt": "2024-12-27T12:24:12Z",
-        "currentOffers": [
-          {
-            "currency": "同心结",
-            "family": "结",
-            "amount": 45,
-            "text": "45同心结兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2027-01-09",
-            "sourceId": "community_preview_20261223"
-          }
-        ]
+        "pageUpdatedAt": "2024-12-27T12:24:12Z"
       },
       "g669": {
         "raw": "2000亲密度获得（酒馆招募）",
         "field": "经典获取方式",
         "wikiTitle": "马元义",
-        "pageUpdatedAt": "2026-02-15T08:13:02Z"
+        "pageUpdatedAt": "2026-02-15T08:13:02Z",
+        "currentOffers": [
+          {
+            "currency": "如意结",
+            "family": "结",
+            "amount": 30,
+            "text": "30如意结兑换",
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-10",
+            "sourceId": "official_news_20261231"
+          }
+        ]
       },
       "g646": {
         "raw": "50传世玉玺兑换/祈愿台概率获得",
@@ -64735,18 +64957,7 @@ window.SGS_DATA = {
         "raw": "200同心结兑换",
         "field": "经典获取方式",
         "wikiTitle": "袁姬",
-        "pageUpdatedAt": "2026-04-05T08:40:22Z",
-        "currentOffers": [
-          {
-            "currency": "同心结",
-            "family": "结",
-            "amount": 240,
-            "text": "240同心结兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2027-01-09",
-            "sourceId": "community_preview_20261223"
-          }
-        ]
+        "pageUpdatedAt": "2026-04-05T08:40:22Z"
       },
       "g687": {
         "raw": "50传世玉玺兑换/祈愿台概率获得",
@@ -64764,7 +64975,18 @@ window.SGS_DATA = {
         "raw": "45同心结兑换",
         "field": "经典获取方式",
         "wikiTitle": "吴景",
-        "pageUpdatedAt": "2025-02-13T14:25:32Z"
+        "pageUpdatedAt": "2025-02-13T14:25:32Z",
+        "currentOffers": [
+          {
+            "currency": "如意结",
+            "family": "结",
+            "amount": 45,
+            "text": "45如意结兑换",
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-10",
+            "sourceId": "official_news_20261231"
+          }
+        ]
       },
       "g653": {
         "raw": "500同心结兑换/85传世玉玺兑换/祈愿台概率获得",
@@ -64782,18 +65004,7 @@ window.SGS_DATA = {
         "raw": "60同心结兑换",
         "field": "经典获取方式",
         "wikiTitle": "陶谦",
-        "pageUpdatedAt": "2025-12-17T05:33:15Z",
-        "currentOffers": [
-          {
-            "currency": "同心结",
-            "family": "结",
-            "amount": 60,
-            "text": "60同心结兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2027-01-09",
-            "sourceId": "community_preview_20261223"
-          }
-        ]
+        "pageUpdatedAt": "2025-12-17T05:33:15Z"
       },
       "g650": {
         "raw": "200同心结兑换/40传世玉玺兑换",
@@ -64817,7 +65028,18 @@ window.SGS_DATA = {
         "raw": "85同心结兑换/18传世玉玺兑换",
         "field": "经典获取方式",
         "wikiTitle": "袁涣",
-        "pageUpdatedAt": "2025-12-17T05:32:42Z"
+        "pageUpdatedAt": "2025-12-17T05:32:42Z",
+        "currentOffers": [
+          {
+            "currency": "如意结",
+            "family": "结",
+            "amount": 85,
+            "text": "85如意结兑换",
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-10",
+            "sourceId": "official_news_20261231"
+          }
+        ]
       },
       "g681": {
         "raw": "300同心结兑换/50传世玉玺兑换/祈愿台概率获得",
@@ -64847,18 +65069,7 @@ window.SGS_DATA = {
         "raw": "45同心结兑换/8传世玉玺兑换/祈愿台概率获得",
         "field": "经典获取方式",
         "wikiTitle": "牛辅",
-        "pageUpdatedAt": "2026-03-28T01:30:17Z",
-        "currentOffers": [
-          {
-            "currency": "同心结",
-            "family": "结",
-            "amount": 45,
-            "text": "45同心结兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2027-01-09",
-            "sourceId": "community_preview_20261223"
-          }
-        ]
+        "pageUpdatedAt": "2026-03-28T01:30:17Z"
       },
       "g709": {
         "raw": "1W翻翻乐积分/800同心结/180传世玉玺兑换",
@@ -64882,18 +65093,7 @@ window.SGS_DATA = {
         "raw": "85如意结兑换/18传世玉玺兑换",
         "field": "经典获取方式",
         "wikiTitle": "族杨赐",
-        "pageUpdatedAt": "2025-12-17T05:13:10Z",
-        "currentOffers": [
-          {
-            "currency": "同心结",
-            "family": "结",
-            "amount": 85,
-            "text": "85同心结兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2027-01-09",
-            "sourceId": "community_preview_20261223"
-          }
-        ]
+        "pageUpdatedAt": "2025-12-17T05:13:10Z"
       },
       "g626": {
         "raw": "2000亲密度获得（酒馆招募）",
@@ -64924,9 +65124,9 @@ window.SGS_DATA = {
             "family": "玉玺",
             "amount": 50,
             "text": "50传世玉玺兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2026-12-31",
-            "sourceId": "official_news_20261225"
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
           }
         ]
       },
@@ -64970,7 +65170,18 @@ window.SGS_DATA = {
         "raw": "300如意结兑换/50传世玉玺兑换/祈愿台概率获得",
         "field": "经典获取方式",
         "wikiTitle": "族陆绩",
-        "pageUpdatedAt": "2026-03-28T01:13:25Z"
+        "pageUpdatedAt": "2026-03-28T01:13:25Z",
+        "currentOffers": [
+          {
+            "currency": "如意结",
+            "family": "结",
+            "amount": 300,
+            "text": "300如意结兑换",
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-10",
+            "sourceId": "official_news_20261231"
+          }
+        ]
       },
       "g621": {
         "raw": "40传世玉玺兑换/祈愿台概率获得",
@@ -64994,7 +65205,27 @@ window.SGS_DATA = {
         "raw": "300如意结兑换/60传世玉玺兑换",
         "field": "经典获取方式",
         "wikiTitle": "谋许攸",
-        "pageUpdatedAt": "2026-03-28T01:17:00Z"
+        "pageUpdatedAt": "2026-03-28T01:17:00Z",
+        "currentOffers": [
+          {
+            "currency": "如意结",
+            "family": "结",
+            "amount": 300,
+            "text": "300如意结兑换",
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-10",
+            "sourceId": "official_news_20261231"
+          },
+          {
+            "currency": "传世玉玺",
+            "family": "玉玺",
+            "amount": 60,
+            "text": "60传世玉玺兑换",
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
+          }
+        ]
       },
       "g698": {
         "raw": "40传世玉玺兑换/祈愿台概率获得",
@@ -65018,35 +65249,13 @@ window.SGS_DATA = {
         "raw": "800如意结兑换/180传世玉玺兑换",
         "field": "经典获取方式",
         "wikiTitle": "谋诸葛亮",
-        "pageUpdatedAt": "2025-12-20T10:07:15Z",
-        "currentOffers": [
-          {
-            "currency": "同心结",
-            "family": "结",
-            "amount": 800,
-            "text": "800同心结兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2027-01-09",
-            "sourceId": "community_preview_20261223"
-          }
-        ]
+        "pageUpdatedAt": "2025-12-20T10:07:15Z"
       },
       "g718": {
         "raw": "50传世玉玺兑换",
         "field": "经典获取方式",
         "wikiTitle": "谋鲁肃",
-        "pageUpdatedAt": "2026-04-08T14:52:10Z",
-        "currentOffers": [
-          {
-            "currency": "传世玉玺",
-            "family": "玉玺",
-            "amount": 50,
-            "text": "50传世玉玺兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2026-12-31",
-            "sourceId": "official_news_20261225"
-          }
-        ]
+        "pageUpdatedAt": "2026-04-08T14:52:10Z"
       },
       "g696": {
         "raw": "60如意结兑换/15传世玉玺兑换",
@@ -65100,7 +65309,18 @@ window.SGS_DATA = {
         "raw": "300如意结兑换/50传世玉玺兑换",
         "field": "经典获取方式",
         "wikiTitle": "环淑君",
-        "pageUpdatedAt": "2026-08-15T13:01:12Z"
+        "pageUpdatedAt": "2026-08-15T13:01:12Z",
+        "currentOffers": [
+          {
+            "currency": "如意结",
+            "family": "结",
+            "amount": 300,
+            "text": "300如意结兑换",
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-10",
+            "sourceId": "official_news_20261231"
+          }
+        ]
       },
       "g648": {
         "raw": "40传世玉玺兑换/祈愿台概率获得",
@@ -65136,7 +65356,18 @@ window.SGS_DATA = {
         "raw": "350如意结兑换/70传世玉玺兑换",
         "field": "经典获取方式",
         "wikiTitle": "吕玲绮",
-        "pageUpdatedAt": "2025-12-31T11:35:41Z"
+        "pageUpdatedAt": "2025-12-31T11:35:41Z",
+        "currentOffers": [
+          {
+            "currency": "如意结",
+            "family": "结",
+            "amount": 350,
+            "text": "350如意结兑换",
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-10",
+            "sourceId": "official_news_20261231"
+          }
+        ]
       },
       "g725": {
         "raw": "充值388元获得",
@@ -65148,7 +65379,18 @@ window.SGS_DATA = {
         "raw": "40传世玉玺兑换/200如意结兑换",
         "field": "经典获取方式",
         "wikiTitle": "族陈群",
-        "pageUpdatedAt": "2026-08-15T13:00:05Z"
+        "pageUpdatedAt": "2026-08-15T13:00:05Z",
+        "currentOffers": [
+          {
+            "currency": "如意结",
+            "family": "结",
+            "amount": 200,
+            "text": "200如意结兑换",
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-10",
+            "sourceId": "official_news_20261231"
+          }
+        ]
       },
       "g721": {
         "raw": "2000亲密度获得（酒馆招募）",
@@ -65160,7 +65402,18 @@ window.SGS_DATA = {
         "raw": "85如意结兑换/18传世玉玺兑换",
         "field": "经典获取方式",
         "wikiTitle": "闪朱儁",
-        "pageUpdatedAt": "2026-02-23T10:24:46Z"
+        "pageUpdatedAt": "2026-02-23T10:24:46Z",
+        "currentOffers": [
+          {
+            "currency": "如意结",
+            "family": "结",
+            "amount": 70,
+            "text": "70如意结兑换",
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-10",
+            "sourceId": "official_news_20261231"
+          }
+        ]
       },
       "g756": {
         "raw": "活跃活动获得（7天签到）",
@@ -65172,7 +65425,18 @@ window.SGS_DATA = {
         "raw": "400如意结兑换/100传世玉玺兑换",
         "field": "经典获取方式",
         "wikiTitle": "族荀彧",
-        "pageUpdatedAt": "2026-08-15T12:59:46Z"
+        "pageUpdatedAt": "2026-08-15T12:59:46Z",
+        "currentOffers": [
+          {
+            "currency": "如意结",
+            "family": "结",
+            "amount": 400,
+            "text": "400如意结兑换",
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-10",
+            "sourceId": "official_news_20261231"
+          }
+        ]
       },
       "g738": {
         "raw": "50传世玉玺兑换/祈愿台概率获得",
@@ -65202,7 +65466,18 @@ window.SGS_DATA = {
         "raw": "50玉玺兑换/祈愿台概率获得",
         "field": "经典获取方式",
         "wikiTitle": "谋董昭",
-        "pageUpdatedAt": "2026-08-15T13:00:56Z"
+        "pageUpdatedAt": "2026-08-15T13:00:56Z",
+        "currentOffers": [
+          {
+            "currency": "传世玉玺",
+            "family": "玉玺",
+            "amount": 50,
+            "text": "50传世玉玺兑换",
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
+          }
+        ]
       },
       "g697": {
         "raw": "500如意结兑换/180传世玉玺兑换",
@@ -65232,7 +65507,18 @@ window.SGS_DATA = {
         "raw": "祈愿台概率获得/50传世玉玺兑换",
         "field": "经典获取方式",
         "wikiTitle": "魔张飞",
-        "pageUpdatedAt": "2026-05-10T07:52:36Z"
+        "pageUpdatedAt": "2026-05-10T07:52:36Z",
+        "currentOffers": [
+          {
+            "currency": "传世玉玺",
+            "family": "玉玺",
+            "amount": 50,
+            "text": "50传世玉玺兑换",
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
+          }
+        ]
       },
       "g739": {
         "raw": "祈愿台概率获得/40传世玉玺兑换",
@@ -65274,24 +65560,24 @@ window.SGS_DATA = {
         "raw": "800如意结/240传世玉玺/限时祈愿台活动获取",
         "field": "经典获取方式",
         "wikiTitle": "裴秀",
-        "pageUpdatedAt": "2026-07-23T09:13:47Z"
+        "pageUpdatedAt": "2026-07-23T09:13:47Z",
+        "currentOffers": [
+          {
+            "currency": "如意结",
+            "family": "结",
+            "amount": 800,
+            "text": "800如意结兑换",
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-10",
+            "sourceId": "official_news_20261231"
+          }
+        ]
       },
       "g663": {
         "raw": "祈愿台概率获得/50传世玉玺兑换",
         "field": "经典获取方式",
         "wikiTitle": "谋贾诩",
-        "pageUpdatedAt": "2026-07-23T09:09:35Z",
-        "currentOffers": [
-          {
-            "currency": "传世玉玺",
-            "family": "玉玺",
-            "amount": 50,
-            "text": "50传世玉玺兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2026-12-31",
-            "sourceId": "official_news_20261225"
-          }
-        ]
+        "pageUpdatedAt": "2026-07-23T09:09:35Z"
       },
       "g763": {
         "raw": "寻宝阁获取/15传世玉玺兑换",
@@ -65321,7 +65607,18 @@ window.SGS_DATA = {
         "raw": "祈愿台概率获得/60如意结兑换/15传世玉玺兑换",
         "field": "经典获取方式",
         "wikiTitle": "刘璋",
-        "pageUpdatedAt": "2026-08-25T07:52:22Z"
+        "pageUpdatedAt": "2026-08-25T07:52:22Z",
+        "currentOffers": [
+          {
+            "currency": "如意结",
+            "family": "结",
+            "amount": 60,
+            "text": "60如意结兑换",
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-10",
+            "sourceId": "official_news_20261231"
+          }
+        ]
       },
       "g740": {
         "raw": "祈福概率获得/350如意结兑换/85传世玉玺兑换",
@@ -65351,19 +65648,52 @@ window.SGS_DATA = {
         "raw": "100如意结/20传世玉玺兑换",
         "field": "经典获取方式",
         "wikiTitle": "族荀灌",
-        "pageUpdatedAt": "2026-09-26T05:07:03Z"
+        "pageUpdatedAt": "2026-09-26T05:07:03Z",
+        "currentOffers": [
+          {
+            "currency": "如意结",
+            "family": "结",
+            "amount": 100,
+            "text": "100如意结兑换",
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-10",
+            "sourceId": "official_news_20261231"
+          }
+        ]
       },
       "g679": {
         "raw": "200如意结/40传世玉玺兑换",
         "field": "经典获取方式",
         "wikiTitle": "逢纪",
-        "pageUpdatedAt": "2026-09-26T04:37:58Z"
+        "pageUpdatedAt": "2026-09-26T04:37:58Z",
+        "currentOffers": [
+          {
+            "currency": "如意结",
+            "family": "结",
+            "amount": 200,
+            "text": "200如意结兑换",
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-10",
+            "sourceId": "official_news_20261231"
+          }
+        ]
       },
       "g770": {
         "raw": "400如意结/80传世玉玺兑换",
         "field": "经典获取方式",
         "wikiTitle": "谋周瑜",
-        "pageUpdatedAt": "2026-11-20T11:41:50Z"
+        "pageUpdatedAt": "2026-11-20T11:41:50Z",
+        "currentOffers": [
+          {
+            "currency": "如意结",
+            "family": "结",
+            "amount": 400,
+            "text": "400如意结兑换",
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-10",
+            "sourceId": "official_news_20261231"
+          }
+        ]
       },
       "g769": {
         "raw": "150如意结/30传世玉玺兑换",
@@ -65405,13 +65735,35 @@ window.SGS_DATA = {
         "raw": "150如意结/30传世玉玺兑换",
         "field": "经典获取方式",
         "wikiTitle": "皇甫嵩",
-        "pageUpdatedAt": "2026-12-03T07:35:35Z"
+        "pageUpdatedAt": "2026-12-03T07:35:35Z",
+        "currentOffers": [
+          {
+            "currency": "如意结",
+            "family": "结",
+            "amount": 150,
+            "text": "150如意结兑换",
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-10",
+            "sourceId": "official_news_20261231"
+          }
+        ]
       },
       "g774": {
         "raw": "450如意结/90传世玉玺",
         "field": "经典获取方式",
         "wikiTitle": "孙寒华",
-        "pageUpdatedAt": "2026-12-15T08:40:00Z"
+        "pageUpdatedAt": "2026-12-15T08:40:00Z",
+        "currentOffers": [
+          {
+            "currency": "如意结",
+            "family": "结",
+            "amount": 450,
+            "text": "450如意结兑换",
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-10",
+            "sourceId": "official_news_20261231"
+          }
+        ]
       },
       "g746": {
         "raw": "酒馆招募",
@@ -65448,9 +65800,9 @@ window.SGS_DATA = {
             "family": "玉玺",
             "amount": 60,
             "text": "60传世玉玺兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2026-12-31",
-            "sourceId": "official_news_20261225"
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
           }
         ]
       },
@@ -65465,33 +65817,99 @@ window.SGS_DATA = {
             "family": "玉玺",
             "amount": 8,
             "text": "8传世玉玺兑换",
-            "validFrom": "2026-12-26",
-            "validTo": "2026-12-31",
-            "sourceId": "official_news_20261225"
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
+          }
+        ]
+      },
+      "g772": {
+        "raw": "",
+        "field": "当期活动公告",
+        "wikiTitle": "族诸葛果",
+        "pageUpdatedAt": "",
+        "overlayOnly": true,
+        "currentOffers": [
+          {
+            "currency": "如意结",
+            "family": "结",
+            "amount": 350,
+            "text": "350如意结兑换",
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-10",
+            "sourceId": "official_news_20261231"
+          },
+          {
+            "currency": "传世玉玺",
+            "family": "玉玺",
+            "amount": 70,
+            "text": "70传世玉玺兑换",
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
+          },
+          {
+            "currency": "元旦祈福",
+            "family": "活动",
+            "amount": 0,
+            "text": "元旦祈福：累计抽取600次可领宝箱，随机开出（非必得）",
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
+          }
+        ]
+      },
+      "g781": {
+        "raw": "",
+        "field": "当期活动公告",
+        "wikiTitle": "谋孟获",
+        "pageUpdatedAt": "",
+        "overlayOnly": true,
+        "currentOffers": [
+          {
+            "currency": "如意结",
+            "family": "结",
+            "amount": 200,
+            "text": "200如意结兑换",
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-10",
+            "sourceId": "official_news_20261231"
+          },
+          {
+            "currency": "传世玉玺",
+            "family": "玉玺",
+            "amount": 40,
+            "text": "40传世玉玺兑换",
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
+          },
+          {
+            "currency": "元旦祈福",
+            "family": "活动",
+            "amount": 0,
+            "text": "元旦祈福：累计抽取600次可领宝箱，随机开出（非必得）",
+            "validFrom": "2027-01-01",
+            "validTo": "2027-01-09",
+            "sourceId": "official_news_20261231"
           }
         ]
       }
     },
     "current": {
-      "updatedAt": "2026-12-29",
-      "observedAt": "2026-12-29",
+      "updatedAt": "2027-01-01",
+      "observedAt": "2027-01-01",
       "sources": {
-        "official_news_20261225": {
-          "label": "三国杀OL官网《12.26-12.31 谋诸葛亮祈福返场》",
-          "url": "https://www.sanguosha.com/news/20261222_1823_5613",
+        "official_news_20261231": {
+          "label": "三国杀OL官网《1.1-1.9 元旦祈福族诸葛果&谋孟获来袭 寻宝阁界辛宪英上新》",
+          "url": "https://www.sanguosha.com/news/20261228_8078_0915",
           "kind": "官方公告",
-          "verifiedAt": "2026-12-29"
-        },
-        "community_preview_20261223": {
-          "label": "三国杀OL官方社区《12.26-12.31活动预览》（含当期同心结价）",
-          "url": "https://club.sanguosha.com/thread-2516542-1-1.html",
-          "kind": "官方社区帖子，非官方公告",
-          "verifiedAt": "2026-12-29"
+          "verifiedAt": "2027-01-01"
         }
       },
-      "offerCount": 68,
-      "generalsWithOffers": 65,
-      "note": "当期活动限时价目补充层：只用于覆盖/补充 BWIKI 的常驻历史字段。带 validFrom / validTo，过期或未到期的条目不显示；不是官方永久价。user confirmed界徐盛100同心结，官方社区活动预览与截图交叉核对。"
+      "offerCount": 84,
+      "generalsWithOffers": 76,
+      "note": "当期活动限时价目补充层：来源为官方公告，带 validFrom / validTo；过期自动不显示。玉玺/如意结是兑换价；祈福/寻宝阁是概率途径，公告未给固定保底数字，不能编造保底。"
     }
   }
 };

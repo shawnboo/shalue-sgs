@@ -152,10 +152,11 @@ def fetch_acquisitions(generals: list[dict], fetched_at: str | None = None) -> d
         "meta": {
             "source": "三国杀OL BWIKI 武将页（MediaWiki API）",
             "api": API, "sourcePage": SOURCE_PAGE, "fetchedAt": fetched_at,
-            "totalGenerals": len(generals), "withAcquisition": len(items), "missingCount": len(missing),
+            "totalGenerals": len(generals), "withAcquisition": len(items), "withAcquisitionWiki": len(items), "missingCount": len(missing),
             "fallbackGuozhanCount": fallback_count,
             "note": "基础层取 BWIKI wikitext 的“经典获取方式”；纯国战 / 无经典字段时退回“国战获取方式”。另叠加 data-src/acquisition-current.json 的当期活动价目（带 validFrom / validTo / sourceId）；它用于补齐或校正 BWIKI 的滞后或错字，过期后自动不显示。带“祈愿台概率获得”的条目没有统一固定保底数，请查看当期祈愿台公示；带“开启N个礼盒 / N积分兑换”的是原文写明的数量。最终以游戏内 / 当期官方公告为准。",
             "missing": missing,
+            "wikiMissing": missing,
         },
         "generals": items,
     }
@@ -168,31 +169,57 @@ def apply_current_offers(data: dict, observed_at: str) -> dict:
     generals[gid].currentOffers，带 validFrom / validTo / sourceId。
     前端显示时：同一货币族的 BWIKI 旧价被当期价替代，当期新增则追加。
     """
+    meta = data.setdefault("meta", {})
+    wiki_missing = meta.get("wikiMissing")
+    if wiki_missing is None:
+        wiki_missing = list(meta.get("missing", []))
+        meta["wikiMissing"] = wiki_missing
+    # 当期层可以给“BWIKI 尚无页面”的新武将补充途径；每次重算前先移除旧的
+    # overlay-only 行，避免过期活动留下空壳。
+    for gid in list(data.get("generals", {})):
+        if data["generals"][gid].get("overlayOnly"):
+            del data["generals"][gid]
     for row in data.get("generals", {}).values():
         row.pop("currentOffers", None)
-    if not CURRENT_PATH.exists():
-        data["current"] = {"updatedAt": "", "sources": {}, "offerCount": 0, "generalsWithOffers": 0}
-        return data
-    overlay = json.loads(CURRENT_PATH.read_text(encoding="utf-8"))
-    sources = overlay.get("meta", {}).get("sources", {})
+        row.pop("hideWikiRaw", None)
+    meta["withAcquisitionWiki"] = len(data.get("generals", {}))
     active = []
-    for offer in overlay.get("offers", []):
-        if not (offer.get("validFrom", "") <= observed_at <= offer.get("validTo", "")):
-            continue
-        if offer.get("gid") not in data.get("generals", {}):
-            continue
-        if offer.get("sourceId") not in sources:
-            continue
-        active.append(offer)
-        data["generals"][offer["gid"]].setdefault("currentOffers", []).append({
-            "currency": offer["currency"], "family": offer["family"], "amount": offer["amount"],
-            "text": offer["text"], "validFrom": offer["validFrom"], "validTo": offer["validTo"], "sourceId": offer["sourceId"],
-        })
-    data["current"] = {
-        "updatedAt": overlay.get("meta", {}).get("updatedAt", ""), "observedAt": observed_at,
-        "sources": sources, "offerCount": len(active), "generalsWithOffers": len({x["gid"] for x in active}),
-        "note": overlay.get("meta", {}).get("note", ""),
-    }
+    if CURRENT_PATH.exists():
+        overlay = json.loads(CURRENT_PATH.read_text(encoding="utf-8"))
+        sources = overlay.get("meta", {}).get("sources", {})
+        for offer in overlay.get("offers", []):
+            if not (offer.get("validFrom", "") <= observed_at <= offer.get("validTo", "")):
+                continue
+            if offer.get("sourceId") not in sources:
+                continue
+            gid = offer.get("gid")
+            if gid not in data.get("generals", {}):
+                miss = next((m for m in wiki_missing if m.get("id") == gid), None)
+                if miss is None:
+                    continue
+                # 公告已给出获取途径、但 BWIKI 尚未建页（或页面缺字段）的新武将。
+                data["generals"][gid] = {"raw": "", "field": "当期活动公告", "wikiTitle": miss.get("title") or miss.get("name") or gid,
+                                         "pageUpdatedAt": "", "overlayOnly": True}
+            active.append(offer)
+            data["generals"][gid].setdefault("currentOffers", []).append({
+                "currency": offer["currency"], "family": offer["family"], "amount": offer["amount"],
+                "text": offer["text"], "validFrom": offer["validFrom"], "validTo": offer["validTo"], "sourceId": offer["sourceId"],
+            })
+        for gid in overlay.get("meta", {}).get("hideWikiRawFor", []):
+            row = data.get("generals", {}).get(gid)
+            if row and row.get("currentOffers"):
+                row["hideWikiRaw"] = True
+        data["current"] = {
+            "updatedAt": overlay.get("meta", {}).get("updatedAt", ""), "observedAt": observed_at,
+            "sources": sources, "offerCount": len(active), "generalsWithOffers": len({x["gid"] for x in active}),
+            "note": overlay.get("meta", {}).get("note", ""),
+        }
+    else:
+        data["current"] = {"updatedAt": "", "sources": {}, "offerCount": 0, "generalsWithOffers": 0}
+    meta["withAcquisition"] = len(data.get("generals", {}))
+    meta["overlayOnlyCount"] = sum(1 for row in data.get("generals", {}).values() if row.get("overlayOnly"))
+    meta["missing"] = [m for m in wiki_missing if m.get("id") not in data.get("generals", {})]
+    meta["missingCount"] = len(meta["missing"])
     return data
 
 

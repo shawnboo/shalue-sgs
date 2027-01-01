@@ -2501,7 +2501,7 @@ a.footer-btn { text-decoration: none; }
 
 /* v6.1 模式适配雷达图 */
 .battle-radar-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.battle-radar { display: block; width: min(100%, 640px); height: auto; overflow: visible; }
+.battle-radar { display: block; width: min(100%, 720px); height: auto; overflow: visible; }
 .radar-grid polygon { fill: rgba(45, 89, 75, .018); stroke: rgba(48, 87, 74, .18); stroke-width: 1; }
 .radar-grid polygon.is-outer { fill: rgba(45, 89, 75, .025); stroke: rgba(48, 87, 74, .34); stroke-width: 1.2; }
 .radar-axes line { stroke: rgba(48, 87, 74, .22); stroke-width: 1; stroke-dasharray: 2 4; }

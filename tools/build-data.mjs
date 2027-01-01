@@ -393,11 +393,13 @@ assert(questions.filter((q) => q.domain === 'cards').length >= 24, '卡牌固定
   const rows = acquisitionsSrc.generals || {};
   for (const [gid, row] of Object.entries(rows)) {
     assert(knownIds.has(gid), `获取途径引用了不存在的武将：${gid}`);
-    assert(typeof row.raw === 'string' && row.raw.trim(), `获取途径为空：${gid}`);
-    assert(row.field === '经典获取方式' || row.field === '国战获取方式', `获取途径字段异常：${gid} ${row.field}`);
+    assert(typeof row.raw === 'string' && (row.raw.trim() || (row.overlayOnly && (row.currentOffers || []).length)), `获取途径为空：${gid}`);
+    const validFields = row.overlayOnly ? ['当期活动公告'] : ['经典获取方式', '国战获取方式'];
+    assert(validFields.includes(row.field), `获取途径字段异常：${gid} ${row.field}`);
     assert(!row.raw.includes('如意节'), `获取方式仍有 BWIKI 错字“如意节”：${gid}（应归一为如意结）`);
     for (const offer of row.currentOffers || []) {
-      assert(['玉玺', '结'].includes(offer.family), `当期活动货币族异常：${gid} ${offer.family}`);
+    assert(['玉玺', '结', '活动'].includes(offer.family), `当期活动货币族异常：${gid} ${offer.family}`);
+    if (offer.family !== '活动') assert(Number.isFinite(offer.amount) && offer.amount > 0, `当期活动数量无效：${gid} ${offer.text}`);
       assert(offer.text && offer.validFrom && offer.validTo && offer.sourceId, `当期活动条目缺字段：${gid}`);
       const source = acquisitionsSrc.current && acquisitionsSrc.current.sources && acquisitionsSrc.current.sources[offer.sourceId];
       assert(source && source.url && source.label, `当期活动来源未登记：${gid} ${offer.sourceId}`);

@@ -2087,29 +2087,33 @@
     { key: 'farmer', label: '农民', hint: '斗地主 · 农民：保核、限制地主、残局配合。' },
     { key: 'first', label: '排位先手', hint: '排位先手：抢节奏、先手压制与打开局面。' },
     { key: 'second', label: '排位后手', hint: '排位后手：抗压、反打、补位与续航。' },
+    { key: 'singleFirst', label: '单骑无双先手', hint: '单骑无双 · 先手：1v1肉鸽先手，抢节奏、首轮压制与建立雪球。' },
+    { key: 'singleSecond', label: '单骑无双后手', hint: '单骑无双 · 后手：利用后手牌差、抗压反打与战法成长。' },
+    { key: 'shanhetu', label: '山河图', hint: '山河图 · PVE：看持续作战、回复、防御、发育与技能组合容错。' },
     { key: 'lord', label: '主公', hint: '身份场 · 主公：抗集火与带着忠臣打节奏。' },
     { key: 'loyal', label: '忠臣', hint: '身份场 · 忠臣：保主、开团、补输出。' },
     { key: 'renegade', label: '内奸', hint: '身份场 · 内奸：自保、蓄力与残局单挑。' },
     { key: 'rebel', label: '反贼', hint: '身份场 · 反贼：集火主忠、爆发与团队收益。' }
   ];
-  // 行=经典定位，列=上表 8 个位置。数字是适配度（0–1），不是胜率。
+  // 行=经典定位，列=上表 11 个模式位置（地主/农民/排位先手/排位后手/单骑先手/单骑后手/山河图/主公/忠臣/内奸/反贼）。
+  // 数字是适配度（0–1），不是胜率；单骑先手更看先手节奏，后手更看抗压牌差，山河图更看 PVE 续航与成长。
   const BATTLE_ROLE_FITS = {
-    '攻击': [0.86, 0.58, 0.90, 0.62, 0.50, 0.88, 0.55, 0.92],
-    '爆发': [0.96, 0.62, 0.94, 0.55, 0.60, 0.88, 0.70, 0.92],
-    '控制': [0.58, 0.84, 0.82, 0.86, 0.75, 0.84, 0.70, 0.86],
-    '过牌': [0.62, 0.70, 0.76, 0.75, 0.67, 0.76, 0.72, 0.76],
-    '防御': [0.42, 0.84, 0.55, 0.92, 0.90, 0.66, 0.92, 0.55],
-    '续航': [0.46, 0.80, 0.50, 0.86, 0.90, 0.62, 0.98, 0.50],
-    '辅助': [0.20, 0.94, 0.55, 0.86, 0.80, 0.96, 0.25, 0.70],
-    '全能': [0.65, 0.78, 0.72, 0.82, 0.85, 0.82, 0.90, 0.82],
-    '卖血': [0.40, 0.70, 0.45, 0.85, 0.72, 0.60, 0.76, 0.55],
-    '生存': [0.40, 0.78, 0.55, 0.86, 0.86, 0.58, 0.94, 0.50],
-    '单挑': [0.75, 0.35, 0.75, 0.58, 0.55, 0.45, 0.95, 0.62],
-    '保护': [0.25, 0.90, 0.45, 0.88, 0.82, 0.84, 0.35, 0.58],
-    '发育': [0.60, 0.55, 0.55, 0.62, 0.60, 0.45, 0.82, 0.50],
-    '回复': [0.35, 0.82, 0.52, 0.85, 0.86, 0.76, 0.92, 0.60],
-    '爆破': [0.90, 0.65, 0.88, 0.68, 0.60, 0.85, 0.55, 0.95],
-    '均衡': [0.55, 0.65, 0.60, 0.65, 0.70, 0.72, 0.72, 0.68]
+    '攻击': [0.86, 0.58, 0.90, 0.62, 0.88, 0.68, 0.78, 0.50, 0.88, 0.55, 0.92],
+    '爆发': [0.96, 0.62, 0.94, 0.55, 0.94, 0.64, 0.78, 0.60, 0.88, 0.70, 0.92],
+    '控制': [0.58, 0.84, 0.82, 0.86, 0.74, 0.84, 0.62, 0.75, 0.84, 0.70, 0.86],
+    '过牌': [0.62, 0.70, 0.76, 0.75, 0.78, 0.76, 0.82, 0.67, 0.76, 0.72, 0.76],
+    '防御': [0.42, 0.84, 0.55, 0.92, 0.54, 0.86, 0.82, 0.90, 0.66, 0.92, 0.55],
+    '续航': [0.46, 0.80, 0.50, 0.86, 0.50, 0.82, 0.92, 0.90, 0.62, 0.98, 0.50],
+    '辅助': [0.20, 0.94, 0.55, 0.86, 0.42, 0.72, 0.80, 0.80, 0.96, 0.25, 0.70],
+    '全能': [0.65, 0.78, 0.72, 0.82, 0.76, 0.80, 0.88, 0.85, 0.82, 0.90, 0.82],
+    '卖血': [0.40, 0.70, 0.45, 0.85, 0.58, 0.80, 0.78, 0.72, 0.60, 0.76, 0.55],
+    '生存': [0.40, 0.78, 0.55, 0.86, 0.52, 0.84, 0.90, 0.86, 0.58, 0.94, 0.50],
+    '单挑': [0.75, 0.35, 0.75, 0.58, 0.88, 0.82, 0.72, 0.55, 0.45, 0.95, 0.62],
+    '保护': [0.25, 0.90, 0.45, 0.88, 0.40, 0.78, 0.78, 0.82, 0.84, 0.35, 0.58],
+    '发育': [0.60, 0.55, 0.55, 0.62, 0.58, 0.74, 0.90, 0.60, 0.45, 0.82, 0.50],
+    '回复': [0.35, 0.82, 0.52, 0.85, 0.54, 0.80, 0.90, 0.86, 0.76, 0.92, 0.60],
+    '爆破': [0.90, 0.65, 0.88, 0.68, 0.92, 0.70, 0.80, 0.60, 0.85, 0.55, 0.95],
+    '均衡': [0.55, 0.65, 0.60, 0.65, 0.64, 0.72, 0.76, 0.70, 0.72, 0.72, 0.68]
   };
   const BATTLE_ROLE_STRENGTH = {
     '攻击': '输出压制：能把伤害稳定压到关键目标身上。',
@@ -2310,15 +2314,16 @@
     const weak = p.modes.filter((m) => m.rating === '慎选').map((m) => m.label);
     const verdict = `以「${p.roles.join(' / ')}」的${p.rolesInferred ? '技能画像' : '经典定位'}看，${best.length ? `推荐场景是 ${best.join('、')}` : '没有特别突出的推荐场景，更适合按将池补位'}${weak.length ? `；${weak.join('、')}需谨慎，等队友或将池补足短板再选` : ''}。`;
     const f = factions[g.faction];
-    const radarCx = 320, radarCy = 225, radarR = 128;
+    const radarCx = 360, radarCy = 260, radarR = 150;
+    const radarStep = Math.PI * 2 / p.modes.length;
     const radarPoint = (i, value) => {
-      const angle = -Math.PI / 2 + i * Math.PI / 4;
+      const angle = -Math.PI / 2 + i * radarStep;
       return [radarCx + Math.cos(angle) * radarR * value, radarCy + Math.sin(angle) * radarR * value];
     };
     const radarRings = [0.25, 0.5, 0.75, 1].map((value) => p.modes.map((_, i) => radarPoint(i, value).map((v) => v.toFixed(1)).join(',')).join(' '));
     const radarShape = p.modes.map((m, i) => radarPoint(i, Math.max(0, Math.min(1, m.score))).map((v) => v.toFixed(1)).join(',')).join(' ');
     const radarLabels = p.modes.map((m, i) => {
-      const angle = -Math.PI / 2 + i * Math.PI / 4;
+      const angle = -Math.PI / 2 + i * radarStep;
       const sin = Math.sin(angle), cos = Math.cos(angle);
       const x = radarCx + cos * (radarR + 44), y = radarCy + sin * (radarR + 44) + (sin > .35 ? 11 : sin < -.35 ? 0 : 5);
       const anchor = Math.abs(cos) < .2 ? 'middle' : cos > 0 ? 'start' : 'end';
@@ -2337,9 +2342,9 @@
         <div class="battle-mini battle-caution"><h3>注意</h3><ul>${p.cautions.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
       </div>
       <div class="battle-subsection">
-        <h3>模式适配参考 <small>按定位与技能机制拟合 · 非胜率</small></h3>
+        <h3>模式适配参考 <small>${p.modes.length} 项模式 · 按定位与技能机制拟合 · 非胜率</small></h3>
         <div class="battle-radar-wrap">
-          <svg class="battle-radar" viewBox="0 0 640 445" role="img" aria-label="模式适配雷达图：${esc(radarAria)}">
+          <svg class="battle-radar" viewBox="0 0 720 520" role="img" aria-label="模式适配雷达图：${esc(radarAria)}">
             <g class="radar-grid">${radarRings.map((pts, i) => `<polygon points="${pts}" class="${i === radarRings.length - 1 ? 'is-outer' : ''}" />`).join('')}</g>
             <g class="radar-axes">${p.modes.map((_, i) => { const [x, y] = radarPoint(i, 1); return `<line x1="${radarCx}" y1="${radarCy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" />`; }).join('')}</g>
             <polygon class="radar-shape" points="${radarShape}" fill="${esc(f.color)}" fill-opacity=".22" stroke="${esc(f.color)}" />
@@ -4190,6 +4195,7 @@
     </div>`;
   }
   const APP_RELEASE_LOG = [
+    { version: 'v6.15', date: '2027-01-01', title: '新武将收录与11轴模式雷达', items: ['元旦新武将：族诸葛果、谋孟获、界辛宪英；616位 / 1252技能词条，获取途径615/616', '每位武将评价雷达新增单骑无双先手 / 后手、山河图；8轴→11轴并同步图例与档案'] },
     { version: 'v6.14', date: '2026-12-29', title: '月度攒灯倍率模型', items: ['周卡 1200×倍率5；月卡30元/3000×倍率6；6个充值档位各加倍数（默认1）', '招财树改为平均每天元宝数（默认120），与全部充值元宝统一买灯；地主豆上限默认30盏'] },
     { version: 'v6.13', date: '2026-12-29', title: '获取途径复核与倍率修正', items: ['复核当期活动：65 位 / 68 条价，新增 17 条、校正 4 条（界徐盛 +100同心结）；归一“如意节”错字', '计算器用充值倍率：1元 = 基础元宝 × 倍率；默认基础 100、倍率 5 → 500 元宝'] },
     { version: 'v6.12', date: '2026-12-29', title: '获取途径与价格计算器', items: ['BWIKI 获取方式 612/613 位（界曹休 16800元宝/8玉玺等）；更新工具自动同步', '充值 / 购灯 / 出结 / 玉玺等价换算与月度攒灯方案模拟；支持周卡、月卡、档位、地主豆、招财树等'] },
@@ -4215,7 +4221,7 @@
     const missingMech = entries.filter((s) => !(s.mechanics || []).length).length;
     const pct = (n, d) => d ? Math.round((n / d) * 100) : 0;
     const gauges = [
-      { label: '名册 · 势力 · 技能原文', good: totalG, total: totalG, note: '613 位名册与 1246 条技能原文均有值' },
+      { label: '名册 · 势力 · 技能原文', good: totalG, total: totalG, note: `${totalG} 位名册与 ${totalS} 条技能原文均有值` },
       { label: '经典定位', good: totalG - missingRoles, total: totalG, note: `仍有 ${missingRoles} 位未填` },
       { label: '称号', good: totalG - missingHonor, total: totalG, note: `仍有 ${missingHonor} 位未填` },
       { label: '阵亡台词', good: totalG - missingQuote, total: totalG, note: `仍有 ${missingQuote} 位未填` },
@@ -4353,7 +4359,10 @@
       return `<section class="acq-panel acq-missing" aria-label="获取途径"><div class="acq-title">${icon('compass', 17)} 获取途径与花费 <small>BWIKI 暂无独立字段</small></div><p class="acq-missing-text">${g.custom ? '这是你的自建武将，不在 BWIKI 已收录武将中。' : missing && missing.reason ? `暂未取到：${esc(missing.reason)}。不猜测价格。` : '暂无公开的获取方式记录。'}</p></section>`;
     }
     const live = acquisitionLiveOffers(row);
-    const baseParts = row.raw.split(/\s*[/／]\s*/).filter(Boolean);
+    if (row.overlayOnly && !live.length) {
+      return `<section class="acq-panel acq-missing" aria-label="获取途径"><div class="acq-title">${icon('compass', 17)} 获取途径与花费 <small>当期公告补充</small></div><p class="acq-missing-text">该武将的当期公告补充已过期，BWIKI 暂无独立字段；不猜测永久获取方式。</p></section>`;
+    }
+    const baseParts = (row.overlayOnly || row.hideWikiRaw) ? [] : row.raw.split(/\s*[/／]\s*/).filter(Boolean);
     const liveByFamily = new Map(live.map((o) => [o.family, o]));
     const usedFamilies = new Set();
     const parts = [];
@@ -4366,14 +4375,14 @@
       parts.push({ text: offer.text, live: true, offer });
     }
     for (const offer of live) if (!usedFamilies.has(offer.family)) parts.push({ text: offer.text, live: true, offer });
-    const changedFromWiki = parts.map((x) => x.text).join('/') !== row.raw;
+    const changedFromWiki = !!row.raw && parts.map((x) => x.text).join('/') !== row.raw;
     const sourceRows = [...new Set(live.map((o) => o.sourceId))].map((id) => ({ id, ...(acq.current?.sources?.[id] || {}) })).filter((s) => s.url);
     const wikiUrl = `https://wiki.biligame.com/sgsol/${encodeURIComponent(row.wikiTitle || g.name)}`;
     return `<section class="acq-panel" aria-label="获取途径与花费">
-      <div class="acq-head"><div class="acq-title">${icon('compass', 17)} 获取途径与花费 <small>BWIKI 获取方式原文</small></div><span class="acq-updated">抓取 ${esc(meta.fetchedAt || '')}${row.pageUpdatedAt ? ` · 页面更新 ${esc(row.pageUpdatedAt.slice(0, 10))}` : ''}${row.field === '国战获取方式' ? ' · 国战获取字段' : ''}</span></div>
+      <div class="acq-head"><div class="acq-title">${icon('compass', 17)} 获取途径与花费 <small>${(row.overlayOnly || row.hideWikiRaw) ? '当期官方公告补充' : 'BWIKI 获取方式原文'}</small></div><span class="acq-updated">抓取 ${esc(meta.fetchedAt || '')}${row.pageUpdatedAt ? ` · 页面更新 ${esc(row.pageUpdatedAt.slice(0, 10))}` : ''}${row.field === '国战获取方式' ? ' · 国战获取字段' : ''}</span></div>
       <div class="acq-offers">${parts.map((p) => p.live ? `<span class="acq-offer is-live" title="当期活动 ${esc(p.offer.validFrom)} ~ ${esc(p.offer.validTo)} · ${esc(acq.current?.sources?.[p.offer.sourceId]?.label || '')}">${esc(p.text)}<em>当期</em></span>` : `<span class="acq-offer">${esc(p.text)}</span>`).join('')}</div>
       ${live.length ? `<div class="acq-live-note">${icon('info', 13)} <span><b>当期活动价</b>（${[...new Set(live.map((o) => `${o.currency}至 ${o.validTo}`))].join('；')}）：${sourceRows.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)} ${icon('arrowUpRight', 11)}</a>`).join(' · ')}${changedFromWiki ? `<br><span class="acq-wiki-old">BWIKI 原记录：${esc(row.raw)}（已被当期价校正；标记“当期”的片段以活动为准）</span>` : ''}</span></div>` : ''}
-      <div class="acq-actions"><a class="acq-source" href="${esc(wikiUrl)}" target="_blank" rel="noopener noreferrer">BWIKI 来源页 ${icon('arrowUpRight', 12)}</a><button type="button" class="quiet-btn acq-calc-link" data-action="open-cost-calculator">去道具价格计算器折算 ${icon('arrowRight', 13)}</button><span>以游戏内 / 当期官方公告为准；活动可能返场或改价</span></div>
+      <div class="acq-actions">${row.overlayOnly ? '' : `<a class="acq-source" href="${esc(wikiUrl)}" target="_blank" rel="noopener noreferrer">BWIKI 来源页 ${icon('arrowUpRight', 12)}</a>`}<button type="button" class="quiet-btn acq-calc-link" data-action="open-cost-calculator">去道具价格计算器折算 ${icon('arrowRight', 13)}</button><span>以游戏内 / 当期官方公告为准；活动可能返场或改价</span></div>
     </section>`;
   }
   // ───────────────────────────── 道具价格计算器 / 月度攒灯方案模拟 ─────────────────────────────

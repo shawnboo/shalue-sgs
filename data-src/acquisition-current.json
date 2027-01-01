@@ -1,142 +1,269 @@
 {
   "meta": {
-    "updatedAt": "2026-12-29",
-    "note": "当期活动限时价目补充层：只用于覆盖/补充 BWIKI 的常驻历史字段。带 validFrom / validTo，过期或未到期的条目不显示；不是官方永久价。user confirmed界徐盛100同心结，官方社区活动预览与截图交叉核对。",
+    "updatedAt": "2027-01-01",
+    "hideWikiRawFor": [
+      "g747"
+    ],
+    "note": "当期活动限时价目补充层：来源为官方公告，带 validFrom / validTo；过期自动不显示。玉玺/如意结是兑换价；祈福/寻宝阁是概率途径，公告未给固定保底数字，不能编造保底。",
     "sources": {
-      "official_news_20261225": {
-        "label": "三国杀OL官网《12.26-12.31 谋诸葛亮祈福返场》",
-        "url": "https://www.sanguosha.com/news/20261222_1823_5613",
+      "official_news_20261231": {
+        "label": "三国杀OL官网《1.1-1.9 元旦祈福族诸葛果&谋孟获来袭 寻宝阁界辛宪英上新》",
+        "url": "https://www.sanguosha.com/news/20261228_8078_0915",
         "kind": "官方公告",
-        "verifiedAt": "2026-12-29"
-      },
-      "community_preview_20261223": {
-        "label": "三国杀OL官方社区《12.26-12.31活动预览》（含当期同心结价）",
-        "url": "https://club.sanguosha.com/thread-2516542-1-1.html",
-        "kind": "官方社区帖子，非官方公告",
-        "verifiedAt": "2026-12-29"
+        "verifiedAt": "2027-01-01"
       }
     }
   },
   "offers": [
     {
-      "gid": "g762",
-      "currency": "传世玉玺",
-      "family": "玉玺",
+      "gid": "g772",
+      "currency": "如意结",
+      "family": "结",
+      "amount": 350,
+      "text": "350如意结兑换",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-10",
+      "sourceId": "official_news_20261231"
+    },
+    {
+      "gid": "g781",
+      "currency": "如意结",
+      "family": "结",
+      "amount": 200,
+      "text": "200如意结兑换",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-10",
+      "sourceId": "official_news_20261231"
+    },
+    {
+      "gid": "g689",
+      "currency": "如意结",
+      "family": "结",
+      "amount": 1000,
+      "text": "1000如意结兑换",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-10",
+      "sourceId": "official_news_20261231"
+    },
+    {
+      "gid": "g606",
+      "currency": "如意结",
+      "family": "结",
+      "amount": 800,
+      "text": "800如意结兑换",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-10",
+      "sourceId": "official_news_20261231"
+    },
+    {
+      "gid": "g774",
+      "currency": "如意结",
+      "family": "结",
+      "amount": 450,
+      "text": "450如意结兑换",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-10",
+      "sourceId": "official_news_20261231"
+    },
+    {
+      "gid": "g712",
+      "currency": "如意结",
+      "family": "结",
+      "amount": 400,
+      "text": "400如意结兑换",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-10",
+      "sourceId": "official_news_20261231"
+    },
+    {
+      "gid": "g770",
+      "currency": "如意结",
+      "family": "结",
+      "amount": 400,
+      "text": "400如意结兑换",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-10",
+      "sourceId": "official_news_20261231"
+    },
+    {
+      "gid": "g716",
+      "currency": "如意结",
+      "family": "结",
+      "amount": 350,
+      "text": "350如意结兑换",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-10",
+      "sourceId": "official_news_20261231"
+    },
+    {
+      "gid": "g568",
+      "currency": "如意结",
+      "family": "结",
+      "amount": 350,
+      "text": "350如意结兑换",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-10",
+      "sourceId": "official_news_20261231"
+    },
+    {
+      "gid": "g576",
+      "currency": "如意结",
+      "family": "结",
+      "amount": 350,
+      "text": "350如意结兑换",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-10",
+      "sourceId": "official_news_20261231"
+    },
+    {
+      "gid": "g417",
+      "currency": "如意结",
+      "family": "结",
+      "amount": 350,
+      "text": "350如意结兑换",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-10",
+      "sourceId": "official_news_20261231"
+    },
+    {
+      "gid": "g729",
+      "currency": "如意结",
+      "family": "结",
+      "amount": 300,
+      "text": "300如意结兑换",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-10",
+      "sourceId": "official_news_20261231"
+    },
+    {
+      "gid": "g704",
+      "currency": "如意结",
+      "family": "结",
+      "amount": 300,
+      "text": "300如意结兑换",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-10",
+      "sourceId": "official_news_20261231"
+    },
+    {
+      "gid": "g719",
+      "currency": "如意结",
+      "family": "结",
+      "amount": 300,
+      "text": "300如意结兑换",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-10",
+      "sourceId": "official_news_20261231"
+    },
+    {
+      "gid": "g737",
+      "currency": "如意结",
+      "family": "结",
+      "amount": 200,
+      "text": "200如意结兑换",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-10",
+      "sourceId": "official_news_20261231"
+    },
+    {
+      "gid": "g679",
+      "currency": "如意结",
+      "family": "结",
+      "amount": 200,
+      "text": "200如意结兑换",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-10",
+      "sourceId": "official_news_20261231"
+    },
+    {
+      "gid": "g743",
+      "currency": "如意结",
+      "family": "结",
+      "amount": 150,
+      "text": "150如意结兑换",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-10",
+      "sourceId": "official_news_20261231"
+    },
+    {
+      "gid": "g748",
+      "currency": "如意结",
+      "family": "结",
+      "amount": 100,
+      "text": "100如意结兑换",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-10",
+      "sourceId": "official_news_20261231"
+    },
+    {
+      "gid": "g665",
+      "currency": "如意结",
+      "family": "结",
+      "amount": 85,
+      "text": "85如意结兑换",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-10",
+      "sourceId": "official_news_20261231"
+    },
+    {
+      "gid": "g720",
+      "currency": "如意结",
+      "family": "结",
+      "amount": 70,
+      "text": "70如意结兑换",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-10",
+      "sourceId": "official_news_20261231"
+    },
+    {
+      "gid": "g683",
+      "currency": "如意结",
+      "family": "结",
       "amount": 60,
-      "text": "60传世玉玺兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2026-12-31",
-      "sourceId": "official_news_20261225"
-    },
-    {
-      "gid": "g418",
-      "currency": "传世玉玺",
-      "family": "玉玺",
-      "amount": 20,
-      "text": "20传世玉玺兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2026-12-31",
-      "sourceId": "official_news_20261225"
-    },
-    {
-      "gid": "g542",
-      "currency": "传世玉玺",
-      "family": "玉玺",
-      "amount": 8,
-      "text": "8传世玉玺兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2026-12-31",
-      "sourceId": "official_news_20261225"
-    },
-    {
-      "gid": "g767",
-      "currency": "传世玉玺",
-      "family": "玉玺",
-      "amount": 8,
-      "text": "8传世玉玺兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2026-12-31",
-      "sourceId": "official_news_20261225"
-    },
-    {
-      "gid": "g561",
-      "currency": "传世玉玺",
-      "family": "玉玺",
-      "amount": 15,
-      "text": "15传世玉玺兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2026-12-31",
-      "sourceId": "official_news_20261225"
-    },
-    {
-      "gid": "g404",
-      "currency": "传世玉玺",
-      "family": "玉玺",
-      "amount": 8,
-      "text": "8传世玉玺兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2026-12-31",
-      "sourceId": "official_news_20261225"
-    },
-    {
-      "gid": "g567",
-      "currency": "传世玉玺",
-      "family": "玉玺",
-      "amount": 50,
-      "text": "50传世玉玺兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2026-12-31",
-      "sourceId": "official_news_20261225"
-    },
-    {
-      "gid": "g612",
-      "currency": "传世玉玺",
-      "family": "玉玺",
-      "amount": 8,
-      "text": "8传世玉玺兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2026-12-31",
-      "sourceId": "official_news_20261225"
-    },
-    {
-      "gid": "g477",
-      "currency": "传世玉玺",
-      "family": "玉玺",
-      "amount": 8,
-      "text": "8传世玉玺兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2026-12-31",
-      "sourceId": "official_news_20261225"
-    },
-    {
-      "gid": "g609",
-      "currency": "传世玉玺",
-      "family": "玉玺",
-      "amount": 50,
-      "text": "50传世玉玺兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2026-12-31",
-      "sourceId": "official_news_20261225"
+      "text": "60如意结兑换",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-10",
+      "sourceId": "official_news_20261231"
     },
     {
       "gid": "g564",
-      "currency": "传世玉玺",
-      "family": "玉玺",
-      "amount": 8,
-      "text": "8传世玉玺兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2026-12-31",
-      "sourceId": "official_news_20261225"
+      "currency": "如意结",
+      "family": "结",
+      "amount": 45,
+      "text": "45如意结兑换",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-10",
+      "sourceId": "official_news_20261231"
     },
     {
-      "gid": "g596",
+      "gid": "g668",
+      "currency": "如意结",
+      "family": "结",
+      "amount": 45,
+      "text": "45如意结兑换",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-10",
+      "sourceId": "official_news_20261231"
+    },
+    {
+      "gid": "g669",
+      "currency": "如意结",
+      "family": "结",
+      "amount": 30,
+      "text": "30如意结兑换",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-10",
+      "sourceId": "official_news_20261231"
+    },
+    {
+      "gid": "g772",
       "currency": "传世玉玺",
       "family": "玉玺",
-      "amount": 8,
-      "text": "8传世玉玺兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2026-12-31",
-      "sourceId": "official_news_20261225"
+      "amount": 70,
+      "text": "70传世玉玺兑换",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
     },
     {
       "gid": "g629",
@@ -144,29 +271,29 @@
       "family": "玉玺",
       "amount": 50,
       "text": "50传世玉玺兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2026-12-31",
-      "sourceId": "official_news_20261225"
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
     },
     {
-      "gid": "g640",
+      "gid": "g507",
       "currency": "传世玉玺",
       "family": "玉玺",
       "amount": 8,
       "text": "8传世玉玺兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2026-12-31",
-      "sourceId": "official_news_20261225"
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
     },
     {
-      "gid": "g473",
+      "gid": "g781",
       "currency": "传世玉玺",
       "family": "玉玺",
-      "amount": 8,
-      "text": "8传世玉玺兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2026-12-31",
-      "sourceId": "official_news_20261225"
+      "amount": 40,
+      "text": "40传世玉玺兑换",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
     },
     {
       "gid": "g625",
@@ -174,99 +301,109 @@
       "family": "玉玺",
       "amount": 50,
       "text": "50传世玉玺兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2026-12-31",
-      "sourceId": "official_news_20261225"
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
     },
     {
-      "gid": "g598",
+      "gid": "g418",
+      "currency": "传世玉玺",
+      "family": "玉玺",
+      "amount": 20,
+      "text": "20传世玉玺兑换",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
+    },
+    {
+      "gid": "g747",
+      "currency": "传世玉玺",
+      "family": "玉玺",
+      "amount": 15,
+      "text": "15传世玉玺兑换",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
+    },
+    {
+      "gid": "g577",
+      "currency": "传世玉玺",
+      "family": "玉玺",
+      "amount": 40,
+      "text": "40传世玉玺兑换",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
+    },
+    {
+      "gid": "g561",
+      "currency": "传世玉玺",
+      "family": "玉玺",
+      "amount": 15,
+      "text": "15传世玉玺兑换",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
+    },
+    {
+      "gid": "g762",
+      "currency": "传世玉玺",
+      "family": "玉玺",
+      "amount": 60,
+      "text": "60传世玉玺兑换",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
+    },
+    {
+      "gid": "g651",
+      "currency": "传世玉玺",
+      "family": "玉玺",
+      "amount": 40,
+      "text": "40传世玉玺兑换",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
+    },
+    {
+      "gid": "g612",
       "currency": "传世玉玺",
       "family": "玉玺",
       "amount": 8,
       "text": "8传世玉玺兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2026-12-31",
-      "sourceId": "official_news_20261225"
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
     },
     {
-      "gid": "g631",
+      "gid": "g719",
+      "currency": "传世玉玺",
+      "family": "玉玺",
+      "amount": 60,
+      "text": "60传世玉玺兑换",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
+    },
+    {
+      "gid": "g415",
+      "currency": "传世玉玺",
+      "family": "玉玺",
+      "amount": 20,
+      "text": "20传世玉玺兑换",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
+    },
+    {
+      "gid": "g564",
       "currency": "传世玉玺",
       "family": "玉玺",
       "amount": 8,
       "text": "8传世玉玺兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2026-12-31",
-      "sourceId": "official_news_20261225"
-    },
-    {
-      "gid": "g718",
-      "currency": "传世玉玺",
-      "family": "玉玺",
-      "amount": 50,
-      "text": "50传世玉玺兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2026-12-31",
-      "sourceId": "official_news_20261225"
-    },
-    {
-      "gid": "g575",
-      "currency": "传世玉玺",
-      "family": "玉玺",
-      "amount": 8,
-      "text": "8传世玉玺兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2026-12-31",
-      "sourceId": "official_news_20261225"
-    },
-    {
-      "gid": "g521",
-      "currency": "传世玉玺",
-      "family": "玉玺",
-      "amount": 8,
-      "text": "8传世玉玺兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2026-12-31",
-      "sourceId": "official_news_20261225"
-    },
-    {
-      "gid": "g623",
-      "currency": "传世玉玺",
-      "family": "玉玺",
-      "amount": 50,
-      "text": "50传世玉玺兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2026-12-31",
-      "sourceId": "official_news_20261225"
-    },
-    {
-      "gid": "g414",
-      "currency": "传世玉玺",
-      "family": "玉玺",
-      "amount": 8,
-      "text": "8传世玉玺兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2026-12-31",
-      "sourceId": "official_news_20261225"
-    },
-    {
-      "gid": "g663",
-      "currency": "传世玉玺",
-      "family": "玉玺",
-      "amount": 50,
-      "text": "50传世玉玺兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2026-12-31",
-      "sourceId": "official_news_20261225"
-    },
-    {
-      "gid": "g540",
-      "currency": "传世玉玺",
-      "family": "玉玺",
-      "amount": 8,
-      "text": "8传世玉玺兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2026-12-31",
-      "sourceId": "official_news_20261225"
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
     },
     {
       "gid": "g644",
@@ -274,9 +411,179 @@
       "family": "玉玺",
       "amount": 50,
       "text": "50传世玉玺兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2026-12-31",
-      "sourceId": "official_news_20261225"
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
+    },
+    {
+      "gid": "g556",
+      "currency": "传世玉玺",
+      "family": "玉玺",
+      "amount": 18,
+      "text": "18传世玉玺兑换",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
+    },
+    {
+      "gid": "g640",
+      "currency": "传世玉玺",
+      "family": "玉玺",
+      "amount": 8,
+      "text": "8传世玉玺兑换",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
+    },
+    {
+      "gid": "g643",
+      "currency": "传世玉玺",
+      "family": "玉玺",
+      "amount": 50,
+      "text": "50传世玉玺兑换",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
+    },
+    {
+      "gid": "g551",
+      "currency": "传世玉玺",
+      "family": "玉玺",
+      "amount": 15,
+      "text": "15传世玉玺兑换",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
+    },
+    {
+      "gid": "g598",
+      "currency": "传世玉玺",
+      "family": "玉玺",
+      "amount": 8,
+      "text": "8传世玉玺兑换",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
+    },
+    {
+      "gid": "g661",
+      "currency": "传世玉玺",
+      "family": "玉玺",
+      "amount": 50,
+      "text": "50传世玉玺兑换",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
+    },
+    {
+      "gid": "g602",
+      "currency": "传世玉玺",
+      "family": "玉玺",
+      "amount": 15,
+      "text": "15传世玉玺兑换",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
+    },
+    {
+      "gid": "g575",
+      "currency": "传世玉玺",
+      "family": "玉玺",
+      "amount": 8,
+      "text": "8传世玉玺兑换",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
+    },
+    {
+      "gid": "g735",
+      "currency": "传世玉玺",
+      "family": "玉玺",
+      "amount": 50,
+      "text": "50传世玉玺兑换",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
+    },
+    {
+      "gid": "g619",
+      "currency": "传世玉玺",
+      "family": "玉玺",
+      "amount": 8,
+      "text": "8传世玉玺兑换",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
+    },
+    {
+      "gid": "g414",
+      "currency": "传世玉玺",
+      "family": "玉玺",
+      "amount": 8,
+      "text": "8传世玉玺兑换",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
+    },
+    {
+      "gid": "g750",
+      "currency": "传世玉玺",
+      "family": "玉玺",
+      "amount": 50,
+      "text": "50传世玉玺兑换",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
+    },
+    {
+      "gid": "g596",
+      "currency": "传世玉玺",
+      "family": "玉玺",
+      "amount": 8,
+      "text": "8传世玉玺兑换",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
+    },
+    {
+      "gid": "g567",
+      "currency": "传世玉玺",
+      "family": "玉玺",
+      "amount": 50,
+      "text": "50传世玉玺兑换",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
+    },
+    {
+      "gid": "g767",
+      "currency": "传世玉玺",
+      "family": "玉玺",
+      "amount": 8,
+      "text": "8传世玉玺兑换",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
+    },
+    {
+      "gid": "g609",
+      "currency": "传世玉玺",
+      "family": "玉玺",
+      "amount": 50,
+      "text": "50传世玉玺兑换",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
+    },
+    {
+      "gid": "g588",
+      "currency": "传世玉玺",
+      "family": "玉玺",
+      "amount": 8,
+      "text": "8传世玉玺兑换",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
     },
     {
       "gid": "g689",
@@ -284,9 +591,9 @@
       "family": "玉玺",
       "amount": 240,
       "text": "240传世玉玺兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2026-12-31",
-      "sourceId": "official_news_20261225"
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
     },
     {
       "gid": "g587",
@@ -294,9 +601,9 @@
       "family": "玉玺",
       "amount": 20,
       "text": "20传世玉玺兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2026-12-31",
-      "sourceId": "official_news_20261225"
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
     },
     {
       "gid": "g504",
@@ -304,9 +611,9 @@
       "family": "玉玺",
       "amount": 8,
       "text": "8传世玉玺兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2026-12-31",
-      "sourceId": "official_news_20261225"
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
     },
     {
       "gid": "g510",
@@ -314,9 +621,9 @@
       "family": "玉玺",
       "amount": 180,
       "text": "180传世玉玺兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2026-12-31",
-      "sourceId": "official_news_20261225"
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
     },
     {
       "gid": "g357",
@@ -324,9 +631,9 @@
       "family": "玉玺",
       "amount": 20,
       "text": "20传世玉玺兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2026-12-31",
-      "sourceId": "official_news_20261225"
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
     },
     {
       "gid": "g434",
@@ -334,9 +641,9 @@
       "family": "玉玺",
       "amount": 3,
       "text": "3传世玉玺兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2026-12-31",
-      "sourceId": "official_news_20261225"
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
     },
     {
       "gid": "g543",
@@ -344,9 +651,9 @@
       "family": "玉玺",
       "amount": 180,
       "text": "180传世玉玺兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2026-12-31",
-      "sourceId": "official_news_20261225"
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
     },
     {
       "gid": "g633",
@@ -354,9 +661,9 @@
       "family": "玉玺",
       "amount": 18,
       "text": "18传世玉玺兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2026-12-31",
-      "sourceId": "official_news_20261225"
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
     },
     {
       "gid": "g503",
@@ -364,9 +671,9 @@
       "family": "玉玺",
       "amount": 2,
       "text": "2传世玉玺兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2026-12-31",
-      "sourceId": "official_news_20261225"
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
     },
     {
       "gid": "g416",
@@ -374,9 +681,9 @@
       "family": "玉玺",
       "amount": 100,
       "text": "100传世玉玺兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2026-12-31",
-      "sourceId": "official_news_20261225"
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
     },
     {
       "gid": "g490",
@@ -384,9 +691,9 @@
       "family": "玉玺",
       "amount": 18,
       "text": "18传世玉玺兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2026-12-31",
-      "sourceId": "official_news_20261225"
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
     },
     {
       "gid": "g465",
@@ -394,9 +701,9 @@
       "family": "玉玺",
       "amount": 2,
       "text": "2传世玉玺兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2026-12-31",
-      "sourceId": "official_news_20261225"
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
     },
     {
       "gid": "g548",
@@ -404,9 +711,9 @@
       "family": "玉玺",
       "amount": 85,
       "text": "85传世玉玺兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2026-12-31",
-      "sourceId": "official_news_20261225"
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
     },
     {
       "gid": "g628",
@@ -414,9 +721,9 @@
       "family": "玉玺",
       "amount": 15,
       "text": "15传世玉玺兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2026-12-31",
-      "sourceId": "official_news_20261225"
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
     },
     {
       "gid": "g435",
@@ -424,9 +731,9 @@
       "family": "玉玺",
       "amount": 2,
       "text": "2传世玉玺兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2026-12-31",
-      "sourceId": "official_news_20261225"
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
     },
     {
       "gid": "g554",
@@ -434,9 +741,9 @@
       "family": "玉玺",
       "amount": 50,
       "text": "50传世玉玺兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2026-12-31",
-      "sourceId": "official_news_20261225"
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
     },
     {
       "gid": "g580",
@@ -444,9 +751,9 @@
       "family": "玉玺",
       "amount": 10,
       "text": "10传世玉玺兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2026-12-31",
-      "sourceId": "official_news_20261225"
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
     },
     {
       "gid": "g358",
@@ -454,9 +761,9 @@
       "family": "玉玺",
       "amount": 1,
       "text": "1传世玉玺兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2026-12-31",
-      "sourceId": "official_news_20261225"
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
     },
     {
       "gid": "g559",
@@ -464,9 +771,9 @@
       "family": "玉玺",
       "amount": 50,
       "text": "50传世玉玺兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2026-12-31",
-      "sourceId": "official_news_20261225"
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
     },
     {
       "gid": "g630",
@@ -474,9 +781,9 @@
       "family": "玉玺",
       "amount": 8,
       "text": "8传世玉玺兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2026-12-31",
-      "sourceId": "official_news_20261225"
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
     },
     {
       "gid": "g497",
@@ -484,9 +791,9 @@
       "family": "玉玺",
       "amount": 50,
       "text": "50传世玉玺兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2026-12-31",
-      "sourceId": "official_news_20261225"
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
     },
     {
       "gid": "g489",
@@ -494,9 +801,9 @@
       "family": "玉玺",
       "amount": 8,
       "text": "8传世玉玺兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2026-12-31",
-      "sourceId": "official_news_20261225"
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
     },
     {
       "gid": "g354",
@@ -504,9 +811,9 @@
       "family": "玉玺",
       "amount": 40,
       "text": "40传世玉玺兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2026-12-31",
-      "sourceId": "official_news_20261225"
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
     },
     {
       "gid": "g498",
@@ -514,189 +821,39 @@
       "family": "玉玺",
       "amount": 8,
       "text": "8传世玉玺兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2026-12-31",
-      "sourceId": "official_news_20261225"
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-09",
+      "sourceId": "official_news_20261231"
     },
     {
-      "gid": "g717",
-      "currency": "同心结",
-      "family": "结",
-      "amount": 800,
-      "text": "800同心结兑换",
-      "validFrom": "2026-12-26",
+      "gid": "g772",
+      "currency": "元旦祈福",
+      "family": "活动",
+      "amount": 0,
+      "text": "元旦祈福：累计抽取600次可领宝箱，随机开出（非必得）",
+      "validFrom": "2027-01-01",
       "validTo": "2027-01-09",
-      "sourceId": "community_preview_20261223"
+      "sourceId": "official_news_20261231"
     },
     {
-      "gid": "g509",
-      "currency": "同心结",
-      "family": "结",
-      "amount": 400,
-      "text": "400同心结兑换",
-      "validFrom": "2026-12-26",
+      "gid": "g781",
+      "currency": "元旦祈福",
+      "family": "活动",
+      "amount": 0,
+      "text": "元旦祈福：累计抽取600次可领宝箱，随机开出（非必得）",
+      "validFrom": "2027-01-01",
       "validTo": "2027-01-09",
-      "sourceId": "community_preview_20261223"
+      "sourceId": "official_news_20261231"
     },
     {
-      "gid": "g469",
-      "currency": "同心结",
-      "family": "结",
-      "amount": 400,
-      "text": "400同心结兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2027-01-09",
-      "sourceId": "community_preview_20261223"
-    },
-    {
-      "gid": "g351",
-      "currency": "同心结",
-      "family": "结",
-      "amount": 400,
-      "text": "400同心结兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2027-01-09",
-      "sourceId": "community_preview_20261223"
-    },
-    {
-      "gid": "g344",
-      "currency": "同心结",
-      "family": "结",
-      "amount": 240,
-      "text": "240同心结兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2027-01-09",
-      "sourceId": "community_preview_20261223"
-    },
-    {
-      "gid": "g555",
-      "currency": "同心结",
-      "family": "结",
-      "amount": 240,
-      "text": "240同心结兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2027-01-09",
-      "sourceId": "community_preview_20261223"
-    },
-    {
-      "gid": "g652",
-      "currency": "同心结",
-      "family": "结",
-      "amount": 240,
-      "text": "240同心结兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2027-01-09",
-      "sourceId": "community_preview_20261223"
-    },
-    {
-      "gid": "g487",
-      "currency": "同心结",
-      "family": "结",
-      "amount": 240,
-      "text": "240同心结兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2027-01-09",
-      "sourceId": "community_preview_20261223"
-    },
-    {
-      "gid": "g587",
-      "currency": "同心结",
-      "family": "结",
-      "amount": 100,
-      "text": "100同心结兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2027-01-09",
-      "sourceId": "community_preview_20261223"
-    },
-    {
-      "gid": "g691",
-      "currency": "同心结",
-      "family": "结",
-      "amount": 85,
-      "text": "85同心结兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2027-01-09",
-      "sourceId": "community_preview_20261223"
-    },
-    {
-      "gid": "g556",
-      "currency": "同心结",
-      "family": "结",
-      "amount": 85,
-      "text": "85同心结兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2027-01-09",
-      "sourceId": "community_preview_20261223"
-    },
-    {
-      "gid": "g512",
-      "currency": "同心结",
-      "family": "结",
-      "amount": 85,
-      "text": "85同心结兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2027-01-09",
-      "sourceId": "community_preview_20261223"
-    },
-    {
-      "gid": "g649",
-      "currency": "同心结",
-      "family": "结",
-      "amount": 60,
-      "text": "60同心结兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2027-01-09",
-      "sourceId": "community_preview_20261223"
-    },
-    {
-      "gid": "g631",
-      "currency": "同心结",
-      "family": "结",
-      "amount": 45,
-      "text": "45同心结兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2027-01-09",
-      "sourceId": "community_preview_20261223"
-    },
-    {
-      "gid": "g580",
-      "currency": "同心结",
-      "family": "结",
-      "amount": 45,
-      "text": "45同心结兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2027-01-09",
-      "sourceId": "community_preview_20261223"
-    },
-    {
-      "gid": "g637",
-      "currency": "同心结",
-      "family": "结",
-      "amount": 45,
-      "text": "45同心结兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2027-01-09",
-      "sourceId": "community_preview_20261223"
-    },
-    {
-      "gid": "g655",
-      "currency": "同心结",
-      "family": "结",
-      "amount": 45,
-      "text": "45同心结兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2027-01-09",
-      "sourceId": "community_preview_20261223"
-    },
-    {
-      "gid": "g448",
-      "currency": "同心结",
-      "family": "结",
-      "amount": 15,
-      "text": "15同心结兑换",
-      "validFrom": "2026-12-26",
-      "validTo": "2027-01-09",
-      "sourceId": "community_preview_20261223"
+      "gid": "g747",
+      "currency": "寻宝阁",
+      "family": "活动",
+      "amount": 0,
+      "text": "寻宝阁抽取（本期大奖；概率/保底见当期公示）",
+      "validFrom": "2027-01-01",
+      "validTo": "2027-01-29",
+      "sourceId": "official_news_20261231"
     }
   ]
 }
